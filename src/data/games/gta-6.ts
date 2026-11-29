@@ -43,7 +43,11 @@ export const gta6Module: GameModule = {
     },
     {
       question: "What is the cheapest way to fund GTA VI digital editions or currency on PS5 and Xbox?",
-      answer: "Instead of charging your card at full console store retail, stacking discounted PlayStation Network (PSN) or US Xbox digital gift cards (e.g., $50 + $20 combinations) before redeeming in your console wallet lowers your effective USD cost with instant code delivery."
+      answer: "Instead of charging your card at full console store retail, stacking discounted PlayStation Network (PSN) or US Xbox digital gift cards (e.g., $50 + $20 + $10 combinations after state sales tax) before redeeming in your console wallet lowers your effective USD cost with instant code delivery."
+    },
+    {
+      question: "Why do high-end luxury cars get rejected at Port Gellhorn chop contacts in Chapter 2?",
+      answer: "Early Chapter 2 chop runs through Moses Watkins only accept untracked street coupes and standard sedans without active factory GPS transponders; exotic luxury exports require unlocking Randy's Balsero dock contact in Chapter 3."
     }
   ],
     art: {
