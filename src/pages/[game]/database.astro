@@ -2,6 +2,7 @@
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
 import MonetizationBar from '../../components/MonetizationBar.astro';
+import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
@@ -16,121 +17,336 @@ interface Props {
   game: GameModule;
 }
 const { game } = Astro.props;
-const pageTitle = game.seo?.dbTitle ?? `${game.title} Database & Reference Index — ${hubConfig.brandName}`;
+const pageTitle = game.seo?.dbTitle ?? `${game.title} Master Database & Sortable Index — ${hubConfig.brandName}`;
 const pageDesc = game.seo?.dbDesc ?? game.summary;
-const lookupHeading = game.seo?.quickLookupHeading ?? 'Verified Unlock Breakpoints & Quick Reference';
-const isEconomyStyle = game.calcStyle === 'economy' || game.slug === 'marvel-rivals' || game.slug === 'gta-6' || game.slug === 'we-march-as-one';
+const lookupHeading = game.seo?.quickLookupHeading ?? `${game.title} — Verified Codes, Breakpoints & Reference Gates`;
+
+const CRAFTING_SLUGS = new Set(['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone']);
+const isCraftingGame = CRAFTING_SLUGS.has(game.slug);
+const isUsdValueGame = game.slug === 'gta-6' || game.slug === 'no-asteroids';
+
+const valueColHeader =
+  game.slug === 'gta-6'
+    ? 'Payout ($ USD)'
+    : game.slug === 'no-asteroids'
+      ? 'Sell Value ($ USD)'
+      : game.slug === 'marvel-rivals'
+        ? 'Lattice / Value'
+        : game.slug === 'hero-clash'
+          ? 'Diamond / Pack Val'
+          : game.slug === 'we-march-as-one'
+            ? 'Gold / Unit Val'
+            : game.slug === 'queens-domain'
+              ? 'Power / Coin Val'
+              : 'Base Value';
+
+const specColHeader = isCraftingGame
+  ? game.slug === 'main-sequence'
+    ? 'Cycle & MW Load'
+    : 'Batch & Craft Cycle'
+  : game.slug === 'we-march-as-one'
+    ? 'Unlock & Role Tier'
+    : game.slug === 'queens-domain'
+      ? 'Evolution / Scaling'
+      : 'Breakdown / Formula';
+
+const sourceColHeader = isCraftingGame
+  ? 'Station & Biome Source'
+  : game.slug === 'gta-6'
+    ? 'Chapter & Fence Contact'
+    : game.slug === 'marvel-rivals' || game.slug === 'hero-clash'
+      ? 'Store Tier & Bonus Rule'
+      : game.slug === 'we-march-as-one'
+        ? 'Skill Tree & Counter Rule'
+        : 'Location & Unlock Rule';
+
+const searchPlaceholder = isCraftingGame
+  ? `Search ${game.title} item, recipe input, rarity, or station...`
+  : `Search ${game.title} entry, tier, stat, or unlock source...`;
+
+const RARITY_RANK: Record<string, number> = {
+  Legendary: 5,
+  Epic: 4,
+  Rare: 3,
+  Uncommon: 2,
+  Common: 1,
+};
+
+const itemMap = new Map(game.items.map((i) => [i.id, i]));
+const categories = Array.from(new Set(game.items.map((i) => i.category)));
+
+function formatMetric(val: number): string {
+  if (isUsdValueGame) return `$${val.toLocaleString('en-US')}`;
+  if (game.slug === 'we-march-as-one') return `${val.toLocaleString('en-US')}g`;
+  return val.toLocaleString('en-US');
+}
+
+const datasetSchema: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
+      { '@type': 'ListItem', position: 3, name: 'Database', item: `${hubConfig.siteUrl}/${game.slug}/database/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: `${game.title} Verified Reference Database (${game.statusBadge})`,
+    description: pageDesc,
+    url: `${hubConfig.siteUrl}/${game.slug}/database/`,
+    creator: {
+      '@type': 'Organization',
+      name: hubConfig.brandName,
+      url: hubConfig.siteUrl,
+    },
+  },
+];
 ---
 <HubLayout
   title={pageTitle}
   description={pageDesc}
   ogImage={game.art.header}
+  jsonLd={datasetSchema}
 >
   <GameHero
     game={game}
     active="database"
-    heading={`${game.title} — Reference Database (${game.items.length})`}
+    heading={`${game.title} — Sortable Master Database (${game.items.length})`}
     subtitle={pageDesc}
   />
 
   <MonetizationBar game={game} />
 
   {game.quickCodes && game.quickCodes.length > 0 && (
-    <section class="card" style="margin-bottom:1.25rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.85rem;">
+    <section class="panel" style="margin-bottom:1.2rem;" aria-label="Verified Codes and Progression Breakpoints">
+      <div class="panel-head">
         <div>
-          <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">QUICK REFERENCE ({game.quickCodes.length})</span>
-          <h2 style="margin:0; font-size:1.1rem;">{lookupHeading}</h2>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">QUICK REFERENCE ({game.quickCodes.length})</span>
+          <h2 class="panel-title">{lookupHeading}</h2>
         </div>
         <input
           id="code-filter"
           class="input"
           type="search"
-          placeholder="Filter target, requirement, or note..."
+          placeholder="Filter code, milestone, region, or effect..."
           aria-label="Filter reference entries"
-          style="max-width:360px;"
+          style="max-width:340px; padding:0.34rem 0.68rem; font-size:0.81rem;"
         />
       </div>
-      <div class="table-scroll">
+      <div class="table-scroll" style="max-height:420px; overflow-y:auto;">
         <table>
-          <thead>
+          <thead style="position:sticky; top:0; z-index:2; background:#0c1018;">
             <tr>
-              <th>Target / Layer</th>
+              <th>Target / Milestone</th>
               <th>Type</th>
-              <th>Breakpoint / Formula</th>
+              <th>Code / Requirement</th>
               <th>Unlock Condition</th>
               <th>Verified Note</th>
             </tr>
           </thead>
           <tbody id="code-tbody">
-            {game.quickCodes.map((qc) => (
-              <tr data-codehay={`${qc.target} ${qc.type} ${qc.codeOrCombo} ${qc.regionOrUnlock} ${qc.note}`.toLowerCase()}>
-                <td><strong>{qc.target}</strong></td>
-                <td><span class="badge rarity-Rare">{qc.type}</span></td>
-                <td><code style="color:var(--emerald); font-weight:700; font-size:0.9rem;">{qc.codeOrCombo}</code></td>
-                <td>{qc.regionOrUnlock}</td>
-                <td style="color:var(--muted); font-size:0.82rem;">{qc.note}</td>
-              </tr>
-            ))}
+            {game.quickCodes.map((qc) => {
+              const isCopyable =
+                qc.type === 'Secret Weapon Code' ||
+                qc.type === 'Redeem Gift Code' ||
+                qc.type === 'Safe Code';
+              return (
+                <tr data-codehay={`${qc.target} ${qc.type} ${qc.codeOrCombo} ${qc.regionOrUnlock} ${qc.note}`.toLowerCase()}>
+                  <td><strong>{qc.target}</strong></td>
+                  <td><span class="badge rarity-Rare">{qc.type}</span></td>
+                  <td>
+                    <span style="display:inline-flex; align-items:center; gap:0.42rem;">
+                      <code style="color:var(--emerald); font-weight:700; font-size:0.88rem;">{qc.codeOrCombo}</code>
+                      {isCopyable && (
+                        <button
+                          type="button"
+                          class="btn btn-xs btn-outline db-copy-btn"
+                          data-copy={qc.codeOrCombo}
+                          style="padding:0.12rem 0.42rem; font-size:0.68rem;"
+                        >
+                          Copy
+                        </button>
+                      )}
+                    </span>
+                  </td>
+                  <td style="font-size:0.82rem;">{qc.regionOrUnlock}</td>
+                  <td style="color:var(--text-dim); font-size:0.81rem;">{qc.note}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
     </section>
   )}
 
-  <section class="card">
-    <div style="margin-bottom:1rem; max-width:440px;">
-      <input id="db-filter" class="input" type="search" placeholder="Search item name, rarity, or crafting station..." aria-label="Filter items" />
+  <section class="panel" style="margin-bottom:1.2rem;" aria-label={`${game.title} Sortable Master Table`}>
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="db" size={16} />
+          <span>Master Index — <span id="db-visible-count">{game.items.length}</span> of {game.items.length} Entries</span>
+        </h2>
+        <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+          Click column headers to sort by value or rarity, or filter by category below.
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+        <select
+          id="db-rarity-select"
+          class="input"
+          aria-label="Filter by rarity"
+          style="width:auto; min-width:148px; flex:0 0 auto; padding:0.36rem 0.65rem; font-size:0.81rem;"
+        >
+          <option value="ALL">All Rarities</option>
+          <option value="Legendary">Legendary</option>
+          <option value="Epic">Epic</option>
+          <option value="Rare">Rare</option>
+          <option value="Uncommon">Uncommon</option>
+          <option value="Common">Common</option>
+        </select>
+        <input
+          id="db-filter"
+          class="input"
+          type="search"
+          placeholder={searchPlaceholder}
+          aria-label="Filter database entries"
+          style="width:310px; max-width:100%; flex:1 1 250px; padding:0.36rem 0.68rem; font-size:0.81rem;"
+        />
+      </div>
     </div>
+
+    <div style="padding:0.62rem 1rem; border-bottom:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.35rem;">
+      <button type="button" class="btn btn-xs db-cat-btn" data-cat="ALL">All ({game.items.length})</button>
+      {categories.map((cat) => {
+        const cnt = game.items.filter((i) => i.category === cat).length;
+        return (
+          <button type="button" class="btn btn-xs btn-outline db-cat-btn" data-cat={cat}>
+            {cat} ({cnt})
+          </button>
+        );
+      })}
+    </div>
+
     <div class="table-scroll">
       <table>
         <thead>
           <tr>
-            <th>Item</th>
+            <th>
+              <button type="button" class="db-sort-btn" data-sort="name" style="all:unset; cursor:pointer; font-weight:800; color:inherit;">
+                Entry Name ↕
+              </button>
+            </th>
             <th>Category</th>
-            <th>Rarity</th>
-            <th>Base Value</th>
-            <th>{isEconomyStyle ? 'Batch / Tier' : 'Cycle / Load'}</th>
-            <th>Source / Details</th>
+            <th>
+              <button type="button" class="db-sort-btn" data-sort="rarity" style="all:unset; cursor:pointer; font-weight:800; color:inherit;">
+                Rarity ↕
+              </button>
+            </th>
+            <th>
+              <button type="button" class="db-sort-btn" data-sort="value" style="all:unset; cursor:pointer; font-weight:800; color:inherit;">
+                {valueColHeader} ↕
+              </button>
+            </th>
+            <th>{specColHeader}</th>
+            <th>{sourceColHeader}</th>
+            <th>Tool</th>
           </tr>
         </thead>
         <tbody id="db-tbody">
           {game.items.map((it) => {
             const code = it.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-            const cycleLabel = it.craftTimeSec
-              ? `${it.outputQty && it.outputQty > 1 ? `${it.outputQty}x / ` : ''}${it.craftTimeSec}s`
-              : '—';
-            const powerLabel = it.powerKw
+            const inputs = (it.recipe || []).map((ing) => {
+              const sub = itemMap.get(ing.itemId);
+              return {
+                qty: ing.qty,
+                name: sub ? sub.name.split('(')[0].trim() : ing.itemId,
+                iconUrl: sub?.iconUrl,
+              };
+            });
+            const showCycle = (game.slug === 'main-sequence' && (inputs.length > 0 || Boolean(it.powerKw))) || (isCraftingGame && inputs.length > 0);
+            const cycleLabel = showCycle && it.craftTimeSec
+              ? `${it.outputQty && it.outputQty > 1 ? `${it.outputQty}× / ` : ''}${it.craftTimeSec}s`
+              : '';
+            const powerLabel = showCycle && it.powerKw
               ? it.powerKw >= 1000
                 ? ` · ${+(it.powerKw / 1000).toFixed(1)} MW`
                 : ` · ${it.powerKw} kW`
               : '';
+            const hay = `${it.name} ${it.category} ${it.rarity} ${it.biomeOrSource} ${inputs.map((x) => x.name).join(' ')}`.toLowerCase();
             return (
-              <tr data-hay={`${it.name} ${it.category} ${it.rarity} ${it.biomeOrSource}`.toLowerCase()}>
+              <tr
+                data-hay={hay}
+                data-cat={it.category}
+                data-rarity={it.rarity}
+                data-rarity-rank={String(RARITY_RANK[it.rarity] || 0)}
+                data-val={String(it.baseValue)}
+                data-name={it.name.toLowerCase()}
+              >
                 <td>
                   <span class="item-cell">
                     {it.iconUrl ? (
                       <img
                         src={it.iconUrl}
                         alt=""
-                        width="26"
-                        height="26"
+                        width="28"
+                        height="28"
                         loading="lazy"
-                        style="width:26px;height:26px;object-fit:contain;border-radius:5px;border:1px solid var(--border);background:var(--surface-2);padding:2px;flex-shrink:0;"
+                        style="width:28px;height:28px;object-fit:contain;border-radius:5px;border:1px solid var(--border);background:var(--surface-2);padding:2px;flex-shrink:0;"
                       />
                     ) : (
-                      <span class={`item-glyph rarity-${it.rarity}`}>{code}</span>
+                      <span class={`item-glyph rarity-${it.rarity}`}>{it.icon || code}</span>
                     )}
                     <strong>{it.name}</strong>
                   </span>
                 </td>
-                <td>{it.category}</td>
+                <td style="font-size:0.8rem; color:var(--text-dim);">{it.category}</td>
                 <td><span class={`badge rarity-${it.rarity}`}>{it.rarity}</span></td>
-                <td><strong>{it.baseValue}</strong></td>
-                <td style="color:var(--muted); font-size:0.82rem;">
-                  {cycleLabel}{powerLabel}
+                <td><strong style="color:var(--emerald);">{formatMetric(it.baseValue)}</strong></td>
+                <td style="font-size:0.8rem; color:var(--text-dim);">
+                  {isCraftingGame ? (
+                    <div>
+                      {cycleLabel && <div style="font-weight:700; color:var(--text); margin-bottom:0.18rem;">{cycleLabel}{powerLabel}</div>}
+                      {inputs.length > 0 ? (
+                        <div style="display:flex; flex-wrap:wrap; gap:0.25rem;">
+                          {inputs.map((ing) => (
+                            <span style="display:inline-flex; align-items:center; gap:0.2rem; padding:0.1rem 0.36rem; border-radius:4px; background:var(--bg-rail); border:1px solid var(--border); font-size:0.72rem;">
+                              <strong style="color:var(--text);">{ing.qty}×</strong>
+                              {ing.iconUrl && (
+                                <img src={ing.iconUrl} alt="" width="14" height="14" loading="lazy" style="width:14px;height:14px;object-fit:contain;" />
+                              )}
+                              <span>{ing.name}</span>
+                            </span>
+                          ))}
+                        </div>
+                      ) : !cycleLabel ? (
+                        <span>Raw / Gatherable</span>
+                      ) : null}
+                    </div>
+                  ) : inputs.length > 0 ? (
+                    <div style="display:flex; flex-wrap:wrap; gap:0.25rem;">
+                      {inputs.map((ing) => (
+                        <span style="display:inline-flex; align-items:center; gap:0.2rem; padding:0.1rem 0.36rem; border-radius:4px; background:var(--bg-rail); border:1px solid var(--border); font-size:0.72rem;">
+                          <strong style="color:var(--text);">{ing.qty}×</strong>
+                          <span>{ing.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span>{it.outputQty && it.outputQty > 1 ? `${it.outputQty}× Yield` : `${it.rarity} Tier`}</span>
+                  )}
                 </td>
-                <td>{it.biomeOrSource}</td>
+                <td style="font-size:0.81rem; color:var(--text-dim);">{it.biomeOrSource}</td>
+                <td>
+                  {isCraftingGame && it.recipe && it.recipe.length > 0 ? (
+                    <a class="btn btn-xs" href={`/${game.slug}/calculator/?item=${it.id}`}>Calc →</a>
+                  ) : (
+                    <a class="btn btn-xs btn-outline" href={`/${game.slug}/calculator/`}>Open</a>
+                  )}
+                </td>
               </tr>
             );
           })}
@@ -139,26 +355,137 @@ const isEconomyStyle = game.calcStyle === 'economy' || game.slug === 'marvel-riv
     </div>
   </section>
 
+  {game.tradeValues && game.tradeValues.length > 0 && (
+    <section class="panel" aria-label={`${game.title} Key Progression Benchmarks`}>
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">TIER BENCHMARKS</span>
+          <h2 class="panel-title">{game.title} — High-Priority Progression &amp; Value Benchmarks</h2>
+        </div>
+        <a class="btn btn-xs btn-outline" href={`/${game.slug}/calculator/`}>Simulate in Calculator →</a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark Milestone / Item</th>
+              <th>Reference Score / Value</th>
+              <th>Priority Rating</th>
+              <th>Rarity Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            {game.tradeValues.map((tv) => {
+              const code = tv.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+              return (
+                <tr>
+                  <td>
+                    <span class="item-cell">
+                      <span class={`item-glyph rarity-${tv.rarity}`}>{tv.icon || code}</span>
+                      <strong>{tv.name}</strong>
+                    </span>
+                  </td>
+                  <td><strong style="color:var(--accent-bright);">{formatMetric(tv.score)}</strong></td>
+                  <td style="font-size:0.82rem; color:var(--text-dim);">{tv.demand} / 10 Priority</td>
+                  <td><span class={`badge rarity-${tv.rarity}`}>{tv.rarity}</span></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
   <script is:inline>
-    const input = document.getElementById('db-filter');
-    const rows = Array.from(document.querySelectorAll('#db-tbody tr'));
-    if (input) {
-      input.addEventListener('input', () => {
-        const q = input.value.trim().toLowerCase();
+    (() => {
+      const input = document.getElementById('db-filter');
+      const raritySel = document.getElementById('db-rarity-select');
+      const countEl = document.getElementById('db-visible-count');
+      const tbody = document.getElementById('db-tbody');
+      const catBtns = Array.from(document.querySelectorAll('.db-cat-btn'));
+      const rows = Array.from(document.querySelectorAll('#db-tbody tr'));
+      let activeCat = 'ALL';
+      let sortField = '';
+      let sortAsc = false;
+
+      function applyFilters() {
+        const q = (input ? input.value : '').trim().toLowerCase();
+        const rar = raritySel ? raritySel.value : 'ALL';
+        let visible = 0;
         rows.forEach((r) => {
-          r.style.display = !q || (r.getAttribute('data-hay') || '').includes(q) ? '' : 'none';
+          const catOk = activeCat === 'ALL' || r.getAttribute('data-cat') === activeCat;
+          const rarOk = rar === 'ALL' || r.getAttribute('data-rarity') === rar;
+          const hayOk = !q || (r.getAttribute('data-hay') || '').includes(q);
+          const show = catOk && rarOk && hayOk;
+          r.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = String(visible);
+      }
+
+      if (input) input.addEventListener('input', applyFilters);
+      if (raritySel) raritySel.addEventListener('change', applyFilters);
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-cat') || 'ALL';
+          catBtns.forEach((b) => {
+            if ((b.getAttribute('data-cat') || 'ALL') === activeCat) b.classList.remove('btn-outline');
+            else b.classList.add('btn-outline');
+          });
+          applyFilters();
         });
       });
-    }
-    const codeInput = document.getElementById('code-filter');
-    const codeRows = Array.from(document.querySelectorAll('#code-tbody tr'));
-    if (codeInput) {
-      codeInput.addEventListener('input', () => {
-        const q = codeInput.value.trim().toLowerCase();
-        codeRows.forEach((r) => {
-          r.style.display = !q || (r.getAttribute('data-codehay') || '').includes(q) ? '' : 'none';
+
+      document.querySelectorAll('.db-sort-btn').forEach((sBtn) => {
+        sBtn.addEventListener('click', () => {
+          const field = sBtn.getAttribute('data-sort') || 'value';
+          if (sortField === field) sortAsc = !sortAsc;
+          else {
+            sortField = field;
+            sortAsc = field === 'name';
+          }
+          const sorted = [...rows].sort((a, b) => {
+            if (field === 'name') {
+              const na = a.getAttribute('data-name') || '';
+              const nb = b.getAttribute('data-name') || '';
+              return sortAsc ? na.localeCompare(nb) : nb.localeCompare(na);
+            }
+            const attr = field === 'rarity' ? 'data-rarity-rank' : 'data-val';
+            const va = parseFloat(a.getAttribute(attr) || '0');
+            const vb = parseFloat(b.getAttribute(attr) || '0');
+            return sortAsc ? va - vb : vb - va;
+          });
+          if (tbody) sorted.forEach((r) => tbody.appendChild(r));
         });
       });
-    }
+
+      const codeInput = document.getElementById('code-filter');
+      const codeRows = Array.from(document.querySelectorAll('#code-tbody tr'));
+      if (codeInput) {
+        codeInput.addEventListener('input', () => {
+          const q = codeInput.value.trim().toLowerCase();
+          codeRows.forEach((r) => {
+            r.style.display = !q || (r.getAttribute('data-codehay') || '').includes(q) ? '' : 'none';
+          });
+        });
+      }
+
+      document.querySelectorAll('.db-copy-btn').forEach((cBtn) => {
+        cBtn.addEventListener('click', async () => {
+          const code = cBtn.getAttribute('data-copy') || '';
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code);
+            const prev = cBtn.textContent;
+            cBtn.textContent = 'Copied ✓';
+            setTimeout(() => {
+              cBtn.textContent = prev || 'Copy';
+            }, 1400);
+          } catch {}
+        });
+      });
+    })();
   </script>
 </HubLayout>

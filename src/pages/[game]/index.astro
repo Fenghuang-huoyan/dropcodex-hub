@@ -39,6 +39,7 @@ const sortedItems = [...game.items].sort((a, b) => {
 });
 const categories = Array.from(new Set(game.items.map((i) => i.category)));
 const craftableCount = game.items.filter((i) => i.recipe && i.recipe.length > 0).length;
+const isCraftingHub = ['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone'].includes(game.slug);
 
 const primaryToolCta =
   game.slug === 'we-march-as-one'
@@ -214,10 +215,12 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
       <div>
         <h2 class="panel-title">
           <Icon name="db" size={16} />
-          <span>{game.title} — Complete Item, Stat &amp; Recipe Explorer ({game.items.length})</span>
+          <span>{game.title} — {isCraftingHub ? `Complete Item, Stat & Recipe Explorer (${game.items.length})` : `Complete Stat, Tier & Unlock Explorer (${game.items.length})`}</span>
         </h2>
         <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
-          Filter by game category or search any item, station, damage value, or ingredient below.
+          {isCraftingHub
+            ? 'Filter by game category or search any item, station, damage value, or ingredient below.'
+            : 'Filter by category tab or search any unit, weapon tier, bundle value, or unlock rule below.'}
         </div>
       </div>
       <input
@@ -249,8 +252,8 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
             <th>Entry / Stats</th>
             <th>Category</th>
             <th>Rarity</th>
-            <th>Direct Inputs / Formula</th>
-            <th>Station / Unlock Source</th>
+            <th>{isCraftingHub ? 'Direct Inputs / Formula' : 'Breakdown / Multiplier'}</th>
+            <th>{isCraftingHub ? 'Station / Biome Source' : 'Unlock / Acquisition Source'}</th>
             <th>Action</th>
           </tr>
         </thead>

@@ -127,10 +127,7 @@ export const gta6Module: GameModule = {
         craftTimeSec: 15,
         powerKw: 0,
         biomeOrSource: 'Yasmani Fence (Little Cuba)',
-        recipe: [
-          { itemId: 'small-bank-marked-bills', qty: 2 },
-          { itemId: 'pawn-stolen-jewelry', qty: 1 },
-        ],
+        recipe: [{ itemId: 'small-bank-marked-bills', qty: 3 }],
       },
       {
         id: 'randy-supercar-export',
@@ -142,10 +139,6 @@ export const gta6Module: GameModule = {
         craftTimeSec: 20,
         powerKw: 0,
         biomeOrSource: 'Randy Dock (Balsero, Ch.3)',
-        recipe: [
-          { itemId: 'moses-clean-car-payout', qty: 4 },
-          { itemId: 'untracked-street-coupe', qty: 2 },
-        ],
       },
       {
         id: 'ch4-large-bank-vault-hit',
@@ -157,10 +150,6 @@ export const gta6Module: GameModule = {
         craftTimeSec: 30,
         powerKw: 0,
         biomeOrSource: 'Armored Truck Vault Strike (Ch.4)',
-        recipe: [
-          { itemId: 'yasmani-cleared-bills', qty: 2 },
-          { itemId: 'yasmani-laundered-jewelry', qty: 1 },
-        ],
       },
     ],
     mapPins: [
