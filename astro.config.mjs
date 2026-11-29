@@ -22,7 +22,7 @@ export default defineConfig({
         return true;
       },
       serialize: (item) => {
-        item.lastmod = new Date('2026-11-28T00:00:00Z').toISOString();
+        item.lastmod = new Date('2026-11-29T00:00:00Z').toISOString();
         return item;
       },
     }),
