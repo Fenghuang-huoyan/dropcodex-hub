@@ -46,6 +46,24 @@ export const queensDomainModule: GameModule = {
     "Damage type syntax & movement tech: Weapons listing two types joined by '+' (such as Pierce + Slash on Puwema's Wind Dancer) apply both types simultaneously on every swing (enemy resistances stack additively), whereas '/' splits types between Primary (LMB/RT) and Secondary (RMB/LT) attacks. For traversal, Holy Sword Endu and Soul Bound Endu chain up to 5x Wind Dashes (10x on True Holy Sword Akunra), Pandora Blade scales to Lv.100 (+300%) while preserving jump momentum, and secret weapon Zerkhander (code: ZERK) provides the fastest ground-reset dash.",
     "Umbada's Shop & Treasure economy: Treasures have zero quest or crafting uses and exist solely to be sold for Coins (Gold Fish Treasure = 22c, Golden Crab = 21c, Stake of Wodaso = 20c, Fortune Lamp = 16c). Handing the Silver, Golden, Mechanical, and Ancient Stone Duck Figurines to Umbada unlocks priority power spikes including the Brutal Amulet (+25% Power, 24 Coins), Warding Amulet (+25% Damage Resistance, 20 Coins), Vampiric Scimitar (42 Coins), and Plasma Sword (35 Coins).",
   ],
+  playerFaqs: [
+    {
+      question: "Why does early-game combat feel so slow and deal almost zero damage?",
+      answer: "Weapon damage in Queen's Domain scales dynamically with how full your yellow Stamina bar is—swinging on an empty bar deals wet-noodle damage. Wait for full Stamina, hold attack until the bar turns blue for heavy charged hits, match enemy weaknesses (Slash, Pierce, Impact), and smash every pot/crate/urn for hidden healing herbs."
+    },
+    {
+      question: "How do Rusted Weapons evolve and does overkill damage count toward Weapon XP?",
+      answer: "Every 1 point of damage dealt equals 1 Weapon XP (and in v1.0, overkill damage counts in full!). Standard weapons cap at Lv.10 (+30%), while all 8 Rusted/Wooden weapons evolve at Lv.9 (800 cumulative damage XP) into legendary boss-tier arms (such as Wodaso's Holy Lightning Power 22 and Jigeki's Rot Power 20) and unlock clean 10-Coin shop versions at Umbada's Islet."
+    },
+    {
+      question: "Should I hoard Treasures for quests or sell them at Umbada's Shop?",
+      answer: "Sell all Treasures immediately—none of them are used for quests or crafting. Rush the Silver Duck Figurine to buy the Brutal Amulet (+25% Power, 24 Coins) and Warding Amulet (+25% Damage Resistance, 20 Coins)."
+    },
+    {
+      question: "How do the 26 Secret Weapon Codes work?",
+      answer: "Entering verified developer codes (such as ZERK for the Zerkhander dash blade or FLYKNIGHT for Saurian Wing) unlocks special weapons that scale up to Level 25 (+75% bonus damage). Filter or copy all 26 codes directly in the quick reference table."
+    }
+  ],
   art: {
     header: '/images/games/queens-domain/header.jpg',
     hero: '/images/games/queens-domain/hero.jpg',
@@ -574,8 +592,8 @@ export const queensDomainModule: GameModule = {
       id: 'qd-pin-4',
       title: 'Obmuer Temple (4 Crystal Monuments)',
       category: 'Resource',
-      xPercent: 42,
-      yPercent: 64,
+      xPercent: 31,
+      yPercent: 62,
       note: "Agaanmi's Camp, Sacred Cistern, Prison Corridor & Lift Room · Trident, Splash Hammer, Wraith Blade & Amethyst Tear Charm.",
     },
     {
@@ -612,10 +630,10 @@ export const queensDomainModule: GameModule = {
     },
     {
       id: 'qd-pin-9',
-      title: 'Forgotten Dungeon: Pit of Despair & Blood Angel Lords',
+      title: 'Forgotten Dungeon: Pit of Despair',
       category: 'Boss',
-      xPercent: 60,
-      yPercent: 68,
+      xPercent: 54,
+      yPercent: 69,
       note: 'Defeat Blood Angel Lords for Blood Angel Pendant (20% Life Steal); Tarnished Key chest holds Amulet of the White Branch (+20 Luck).',
     },
     {
@@ -628,10 +646,10 @@ export const queensDomainModule: GameModule = {
     },
     {
       id: 'qd-pin-11',
-      title: 'Rotting Cavern & Petrified Garden (4 Monuments)',
+      title: 'Rotting Cavern & Petrified Garden',
       category: 'Extraction',
-      xPercent: 72,
-      yPercent: 74,
+      xPercent: 80,
+      yPercent: 77,
       note: 'Decaying Great Tree, Temple Entrance, Crumbling Fortress & Stone Hut · Kintsugi Zweihander & Epha Sword (Trident Puzzle).',
     },
     {

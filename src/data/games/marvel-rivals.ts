@@ -36,6 +36,20 @@ export const marvelRivalsModule: GameModule = {
     "Best-value breakpoint: A Legendary Hero Bundle costs 2,200 Units. Instead of buying both the 2,180 Lattice pack ($19.99) and an extra 100 Lattice pack ($0.99), claim 20 free Units from any starter Heroic Achievement milestone so a single 2,180 pack unlocks the full 2,200 bundle cleanly.",
     "Luxury BattlePass math: Upgrading for 990 Lattice returns 600 Lattice plus 600 Units across completed pages (1,200 combined value). Players recharging Lattice via UID can also check third-party partner bundles on LootBar using only their numeric in-game UID."
 ],
+  playerFaqs: [
+    {
+      question: "What is the difference between Lattice, Units, and Chrono Tokens?",
+      answer: "Lattice (Gold coins) is the paid premium currency used to unlock the 990 Lattice Luxury BattlePass or convert 1:1 into Units. Units (Blue coins) buy hero skins and bundles in the Store and can also be earned free via Heroic Achievements. Chrono Tokens (Purple) are seasonal mission tokens used to claim BattlePass pages—unspent Chrono Tokens only convert to Units at season end if you unlocked the Luxury Pass and cleared the final page."
+    },
+    {
+      question: "Does the 990 Lattice Luxury BattlePass pay for itself?",
+      answer: "Completing all pages of the 990 Lattice Luxury BattlePass refunds 600 Lattice + 600 Units (1,200 total cosmetic value). While the 600 returned Lattice leaves a net 390 Lattice (~$3.99) gap toward next season's pass, the combined 1,200 return exceeds the 990 entry cost before counting all included skins."
+    },
+    {
+      question: "What is the cheapest way to buy a 2,200 Unit Legendary Hero Bundle?",
+      answer: "Never buy 2,180 ($19.99) + 100 ($0.99) = $20.98 if you haven't checked your Heroic Achievements tab—claiming just 20 free Units from any starter achievement lets a single 2,180 Lattice pack unlock the full 2,200 Legendary bundle cleanly, and UID direct top-ups shave additional regional savings off the $19.99 pack."
+    }
+  ],
     art: {
       header: '/images/games/marvel-rivals/header.jpg',
       hero: '/images/games/marvel-rivals/hero.jpg',

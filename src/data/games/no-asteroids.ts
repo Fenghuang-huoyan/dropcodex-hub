@@ -11,7 +11,7 @@ export const noAsteroidsModule: GameModule = {
     officialStoreUrl: 'https://store.steampowered.com/app/5527800/No_Asteroids/',
     priceLabel: 'Free Demo (#5541510) · Steam Hit',
     summary: '100% client-extracted v1.0.6 mining database (Build #26931893): exact ore prices ($3–$1,000), market glut 0.5x floor thresholds, rock hardness gates (Basalt 1.9 / Core 2.3 / Neutronium 3.0), and mining haul calculators for Drills, Lasers, Plasma Cutters & Orbital Collapsars.',
-  hasRealMap: true,
+  hasRealMap: false,
   hasPlayerTrading: false,
   calcStyle: 'economy',
   unitSuffix: ' USD',
@@ -38,6 +38,24 @@ export const noAsteroidsModule: GameModule = {
     "Market Glut formula: Every mineral has a hidden shift glut pool (Space Ice 2,500, Meteoric Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter/Antimatter 800, and Neutronium 2,250). Selling past that pool decays unit payout via 1 / (1 + sold / glut) down to a 0.50x floor. Because Neutronium ($45) has nearly triple the glut cap of Antimatter (2,250 vs. 800) and never drains suit oxygen, it is the strongest mid-to-late bulk cash mineral once you reach 3.0 Hit Power.",
     "Hardness breakpoints (+5% Power per skill level, +10% global multiplier from the Dinos artifact set): Deep Stone requires 1.20 Power (Drill 1.30 native), Basalt requires 1.90 (Laser 2.00 native or Drill +10 Power), Core requires 2.30, Dark Matter 2.60, Neutronium 3.00 (Plasma Cutter 3.00 native), and Strange Matter ($1,000, gate 1e7) requires Core Lance, Slicer, Orbital Strike, or Collapsar."
 ],
+  playerFaqs: [
+    {
+      question: "Why did my Gold or Antimatter payout suddenly drop toward 50%?",
+      answer: "Every mineral has a hidden Market Glut pool (Space Ice 2,500, Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter & Antimatter 800, Neutronium 2,250). Selling beyond that cap decays payout via 1 / (1 + sold / glut) down to a 0.50x floor. Rotate into Neutronium ($45, 2,250 cap) for bulk cash without saturation."
+    },
+    {
+      question: "How many Hit Power upgrades do I need to break Basalt, Core, and Neutronium?",
+      answer: "Each Hit Power level adds +5% base tool power (+10% global multiplier once you finish the Dinos artifact set): Deep Stone (1.20) breaks natively with the Rotary Drill (1.30); Basalt (1.90) takes Mining Laser (2.00) or Drill +10 Power (1.95); Asteroid Core (2.30) takes Laser +3 Power; Dark Matter (2.60) takes Laser +6 Power; and Neutronium (3.00) takes Plasma Cutter ($125k) or Laser +10 Power."
+    },
+    {
+      question: "Why can't my Plasma Cutter or Laser scratch Strange Matter ($1,000)?",
+      answer: "Strange Matter has an immunity hardness gate of 10,000,000. You must unlock endgame bypass weapons: Orbital Strike ($300k), Core Lance ($1.2M), Slicer ($1.2M), or Collapsar ($1.2M)—Missile Swarm ($600k) also applies a 0.5x bypass."
+    },
+    {
+      question: "How do you reveal all 36 hidden artifacts and the $15,000 Core Safe?",
+      answer: "Upgrade your Mineral Scanner to Level 6 (90m radius), which flips the internal 'finds: true' flag and highlights all 36 buried artifacts—including the Dinos set (+10% permanent mining power) and the $15,000 Core Safe."
+    }
+  ],
     art: {
       header: '/images/games/no-asteroids/header.jpg',
       hero: '/images/games/no-asteroids/hero.jpg',

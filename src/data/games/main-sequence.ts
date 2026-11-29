@@ -32,9 +32,23 @@ export const mainSequenceModule: GameModule = {
 },
   introParagraphs: [
     "All 84 items and 63 production recipes in this Main Sequence workbench were extracted directly from the Unreal Engine 5 IoStore client archive (Early Access Build #26097974). Every crafting cycle is normalized to 60Hz tick throughput so your Refinery, Chemical Plant, and Assembler counts stay balanced without belt starvation.",
-    "Key extracted optimization: Standard Smelting converts raw Cobalt, Nickel, or Titanium Ore at a 1:1 ratio, whereas routing ore through an Enrichment Chamber with Acid or Coolant triples plate output (3x yield per cycle) at the cost of higher MW reactor load. Select either standard or '(Enriched)' variants in the calculator to compare exact machine footprints.",
-    "Power figures reflect active facility draw (e.g., Smelter 2 MW, Enrichment Chamber 4 MW, Assembler 6 MW, Growth Chamber 6 MW) while personal Armoury gear crafts at 0 MW grid load. Bookmark or copy the browser URL after selecting any module to share your exact target rate."
+    "Key extracted optimization: Standard Smelting converts raw Cobalt, Nickel, or Titanium Ore at a 1:1 ratio in Refineries, whereas routing ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore) feeding 4 Refineries (1 Enriched Ore → 3 Plates) doubles total plate output (200% / 2x yield) at a clean 36 MW combined load.",
+    "Power figures reflect exact extracted MegawattsStat active facility draw (Refinery 4.5 MW, Assembler 6.0 MW, Growth Chamber 6.0 MW, Science Lab 12.0 MW, Enrichment Chamber 18.0 MW, Supercomputer 18.0 MW) while personal Armoury gear crafts at 0 MW grid load."
 ],
+  playerFaqs: [
+    {
+      question: "How does Enriched Smelting double your plate output per raw ore?",
+      answer: "Standard smelting runs 1:1 in Refineries. Routing raw Titanium, Nickel, or Cobalt through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) converts 120 Raw Ore/min into 240 Plates/min—a clean 1:4 machine ratio for 200% ore yield."
+    },
+    {
+      question: "Do you have to keep harvesting Xeno cultures for Biolattice and Chitin?",
+      answer: "No. Every Enzyme and Alpha/Beta Protein craft outputs 1x Biomass as a byproduct. Piping that Biomass back into Growth Chamber culture recycling (1 Culture + 1 Biomass → 2 Culture) makes your biotech chain 100% self-sustaining on Graphite, Silica, and Water Ice alone."
+    },
+    {
+      question: "Why is my Multisensor line starving for Encoded Simulation Matrices?",
+      answer: "While Empty Simulation Matrices craft in 3.0s (20/min), encoding them inside a Supercomputer (18 MW) takes a full 15.0s cycle (only 4/min per Supercomputer). Plan 5x Supercomputers for every full-speed Multisensor Advanced Assembler."
+    }
+  ],
     "art": {
       "header": "/images/games/main-sequence/header.jpg",
       "hero": "/images/games/main-sequence/hero.jpg",

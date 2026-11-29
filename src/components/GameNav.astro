@@ -10,13 +10,21 @@ const { game, active } = Astro.props;
 const showMap = game.hasRealMap !== false;
 const showValues = Boolean(game.hasPlayerTrading);
 const calcTabLabel =
-  game.slug === 'marvel-rivals'
-    ? 'Lattice Planner'
-    : game.slug === 'gta-6'
-      ? 'Payout Planner'
-      : game.slug === 'we-march-as-one'
-        ? 'Army Planner'
-        : 'Ratio Calculator';
+  game.slug === 'main-sequence'
+    ? '60Hz Ratio Calc'
+    : game.slug === 'marvel-rivals'
+      ? 'Lattice Planner'
+      : game.slug === 'hero-clash'
+        ? 'Top-Up Optimizer'
+        : game.slug === 'gta-6'
+          ? 'Heist & Wallet Calc'
+          : game.slug === 'we-march-as-one'
+            ? 'Counter Simulator'
+            : game.slug === 'queens-domain'
+              ? 'Weapon XP & Coin'
+              : game.slug === 'no-asteroids'
+                ? 'Hardness & Glut'
+                : 'Crafting Planner';
 ---
 <nav class="tool-tabs" aria-label={`${game.title} tools`}>
   <a class:list={['tool-tab', active === 'overview' && 'active']} href={`/${game.slug}/`}>
@@ -30,12 +38,12 @@ const calcTabLabel =
   {showMap && (
     <a class:list={['tool-tab', active === 'map' && 'active']} href={`/${game.slug}/map/`}>
       <Icon name="map" size={15} />
-      <span>Interactive Map</span>
+      <span>Zone Tracker</span>
     </a>
   )}
   <a class:list={['tool-tab', active === 'database' && 'active']} href={`/${game.slug}/database/`}>
     <Icon name="db" size={15} />
-    <span>Item Database</span>
+    <span>Full Database</span>
   </a>
   {showValues && (
     <a class:list={['tool-tab', active === 'values' && 'active']} href={`/${game.slug}/values/`}>

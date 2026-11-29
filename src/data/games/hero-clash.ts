@@ -44,6 +44,20 @@ export const heroClashModule: GameModule = {
     'Important whale & dolphin split-pack breakpoint: On third-party UID recharge partners like LootBar, tiers from 499+20 ($4.41 vs. $4.99) up to 9,999+400 ($88.20 vs. $99.99) carry an ~11.8% discount (~117.9 Red Diamonds per USD), whereas the single 19,999+800 tier is priced at $186.00 (~7.0% off). Buying 2× (9,999 + 400) packs delivers 20,798 Red Diamonds for $176.40 — saving an extra $9.60 USD over the single 19,999 pack and $23.59 USD vs. official App Store checkout.',
     'Safe UID recharge & gift code policy: Direct top-ups only require your numeric Player ID (tap your top-left Profile Avatar) and International Server region — never share your account password. Below our calculator and in the Database tab, we also maintain verified active exchange codes (such as THANKSGV26 and GOLDHCNOV1) while filtering out dead rumor strings like HC666/HC777.',
   ],
+  playerFaqs: [
+    {
+      question: 'Why is buying 2× (9,999+400) Red Diamonds cheaper than 1× (19,999+800)?',
+      answer: 'On UID recharge channels, tiers up to 9,999+400 carry an ~11.8% discount ($88.20 USD for 10,399 RD), whereas the top 19,999+800 pack is priced at $186.00 (~7.0% off). Splitting into 2× (9,999+400) yields 20,798 Red Diamonds for $176.40—saving $9.60 USD over the single 19,999 pack and $23.59 USD vs. in-app retail.'
+    },
+    {
+      question: 'What should you spend Red Diamonds on first in Hero Clash?',
+      answer: 'Never burn paid Red Diamonds on standard tavern scrolls. Prioritize High/Super Monthly Cards, Growth Funds, and S+ Void/God hero event milestone packs where 1 Red Diamond unlocks 5x–10x equivalent summon value.'
+    },
+    {
+      question: 'How do you redeem Hero Clash gift codes and find your numeric UID?',
+      answer: 'Tap your top-left Profile Avatar in the main city screen: your numeric Player ID is displayed under your name for safe password-free UID top-ups, and tapping Exchange Code lets you paste active strings like THANKSGV26 and GOLDHCNOV1.'
+    }
+  ],
   art: {
     header: '/images/games/hero-clash/header.jpg',
     hero: '/images/games/hero-clash/hero.jpg',

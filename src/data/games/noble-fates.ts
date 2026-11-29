@@ -12,31 +12,51 @@ export const nobleFatesModule: GameModule = {
     priceLabel: '$24.99 · Free Demo on Steam',
     summary:
       'Patch 1.0.3.6 verified OctDat database (Build #26823432): calculate exact Foundry & Forge metal rod trees, Stove meal comfort tiers, Winery vintages, Platemail sets, and Royal Prestige gear.',
-  hasRealMap: true,
+  hasRealMap: false,
   hasPlayerTrading: false,
+  calcStyle: 'economy',
+  unitSuffix: 'g',
   seo: {
-    "overviewTitle": "Noble Fates 1.0.3.6 Crafting Calculator & OctDats Recipe DB — DropCodex",
-    "overviewDesc": "Verified for Noble Fates Patch 1.0.3.6 (Build #26823432 OctDats): 30 core smelting, Steel Plate Mail, Royal Crown, brewing, and cooking chains with native icons.",
-    "calcTitle": "Noble Fates 1.0.3.6 Production, Smelting & Gear Calculator — DropCodex",
-    "calcDesc": "Verified for Patch 1.0.3.6: calculate exact raw Iron, Copper, Silver, Gold, and crop inputs for Noble Fates weapons, Steel Plate Mail, Winery vintages, and feasts.",
-    "calcHeading": "Noble Fates 1.0.3.6 — Kingdom Crafting & Smelting Planner",
-    "calcCardTitle": "OctDats Crafting & Smelting Calculator",
-    "calcCardDesc": "Plan exact Wood, Ore, Crop, and Hide batches for kingdom armor, weapons, and tavern feasts (Patch 1.0.3.6 verified).",
+    "overviewTitle": "Noble Fates 1.0.3.6 Crafting Calculator, Meal Comfort & Esteem Guide — DropCodex",
+    "overviewDesc": "Verified for Noble Fates Patch 1.0.3.6 (Build #26823432 OctDats): calculate per-piece Steel Plate & Royal Crown ore costs, 4-tier Stove meal comfort, and Noble Esteem rooms.",
+    "calcTitle": "Noble Fates 1.0.3.6 Gear Ore Calculator & Meal Comfort Planner — DropCodex",
+    "calcDesc": "Calculate exact raw Iron, Copper, Silver, Gold, Leather, and crop totals per piece of Steel Plate armor, Royal Crown, or tavern feast in Noble Fates 1.0.3.6.",
+    "calcHeading": "Noble Fates 1.0.3.6 — Kingdom Gear & Feast Material Planner",
+    "calcCardTitle": "Kingdom Gear & Feast Material Calculator",
+    "calcCardDesc": "Compute exact raw Ore, Hide, and Crop totals per armor set, Royal Crown, or Winery batch (Patch 1.0.3.6 verified).",
     "dbTitle": "Noble Fates 1.0.3.6 Item & OctDats Recipe Database — DropCodex",
-    "dbDesc": "Client-extracted Noble Fates (Build #26823432 · Patch 1.0.3.6 verified) item values, batch yields, and crafting bench requirements.",
-    "dbCardDesc": "Search 30 extracted OctDats items across Foundry, Smithy, Brewery, and Kitchen.",
-    "mapTitle": "Noble Fates 1.0.3.6 Kingdom Resource & Raid Defense Checklist — DropCodex",
-    "mapDesc": "Interactive kingdom settlement checklist covering surface veins, deep shafts, fertile plots, and raid choke points.",
+    "dbDesc": "Client-extracted Noble Fates (Build #26823432 · Patch 1.0.3.6 verified) item Worth values, batch sizes, and crafting bench requirements.",
+    "dbCardDesc": "Search 30 extracted OctDats items across Foundry, Forge, Winery, and Kitchen.",
+    "mapTitle": "Noble Fates 1.0.3.6 Kingdom Settlement Checklist — DropCodex",
+    "mapDesc": "Kingdom settlement checklist covering mining veins, fertile plots, and raid choke points.",
     "mapCardDesc": "Track kingdom mining shafts, orchard zones, and raid defense milestones.",
     "valuesTitle": "Noble Fates 1.0.3.6 Prestige & Trade Worth Benchmarks — DropCodex",
-    "valuesDesc": "Extracted Worth values for high-prestige Noble Fates gear and royal items."
+    "valuesDesc": "Extracted Worth values for high-prestige Noble Fates gear and royal items.",
+    "quickLookupHeading": "Stove Meal Comfort Tiers, Esteem Rooms & Foundry Rules (1.0.3.6)"
 },
   introParagraphs: [
-    "All 30 core production chains and native icons in this Noble Fates 1.0.3.6 workbench were parsed directly from the game's StreamingAssets/OctDats files (Steam Build #26823432, covering 464 items and 180 recipes) and cross-verified against the Foundry's 50% salvage recovery math to confirm exact per-batch output quantities.",
-    "Patch 1.0.3.6 & 1.0.3.4 Production Audit (Nov 28, 2026): Official Steam hotfix 1.0.3.6 resolved the crafting blocker triggered by Infinite quantity rules, fixed crashes with crated Fermentation Barrels and clicking trade Offers, and followed Minor Update 3 (1.0.3.4) which clarified that clearing or disabling Auto Sell rules now strictly means Never Sell. No OctDat crafting ratios or base Worth values changed between 1.0.2.2 and 1.0.3.6, so all smelting, forging, and Winery chains below remain 100% current.",
-    "Metallurgy and esteem highlights: Refining Iron, Silver, and Gold Rods at the Foundry (5 Ore per Rod) feeds Steel Swords, Steel Plate armor, and the tri-metal Gold Fine Crown at the Forge. High-esteem Noble bedrooms and Throne Rooms scale rapidly when stocked with Royal Cloaks, Royal Crowns, and Winery vintages.",
-    "Select any end-product in the calculator above to recursively sum raw Timber, Stone, Ore, Hide, and farm harvests per minute of crafter work."
+    "All 30 core crafting chains and native skill icons in this Noble Fates 1.0.3.6 workbench were parsed directly from StreamingAssets/OctDats (Steam Build #26823432, covering 464 items, 180 recipes, and 493 buildings) and cross-verified against the Foundry's 50% salvage recovery table to confirm exact single-item ore inputs.",
+    "Patch 1.0.3.6 & 1.0.3.4 Production Audit (Nov 28, 2026): Official hotfix 1.0.3.6 fixed the crafting blocker caused by Infinite quantity rules, resolved crashes with crated Fermentation Barrels and clicking trade Offers, and followed Minor Update 3 (1.0.3.4) where clearing Auto Sell rules now strictly means Never Sell. No OctDat ore or meal ratios changed through 1.0.3.6.",
+    "Select any armor piece, weapon, Royal regalia, or feast quantity in the planner to sum exact raw Ore, Timber, Hide, and crop ingredients without miscounting Foundry batch sizes."
 ],
+  playerFaqs: [
+    {
+      question: "Why do my Nobles or settlers suddenly get miserable and leave the kingdom?",
+      answer: "Open the character's Esteem tab and check the red grievance lines. The fastest fix is building private 4x4 apartments (bed + table + chair + shelf) and explicitly assigning bed/room ownership to that Noble, paired with a schedule of 8h sleep at sunset, 2 meal slots, and 2–3 rest/social blocks."
+    },
+    {
+      question: "Which cooked meals give the biggest Comfort and Mood boost?",
+      answer: "Stove meals scale strictly by distinct ingredient sources: Simple Meal (1 source, 1.5 nutrition) gives +6.25 Comfort (4d indoor shelf life); Fine Meal (2 sources) gives +12.5 Comfort (3d); Nice Meal (3 sources) gives +18.75 Comfort (2d); and Fancy Meal (4 distinct sources, 3.0 nutrition) grants +25.0 Comfort and +0.25 Mood (1d indoor)."
+    },
+    {
+      question: "Why is my settler's Building or Crafting skill stuck at 0 despite working all day?",
+      answer: "Inspect the symbol next to that skill on their character sheet: a minus sign (–) means an innate aptitude penalty that slows XP gain to a crawl, whereas a plus sign (+) accelerates XP gain. Reassign (–) mortals to hauling/foraging or balance starting points in Custom Difficulty."
+    },
+    {
+      question: "Does 5 Iron Ore at the Foundry make 1 Iron Rod or 8 Iron Rods?",
+      answer: "5 Ore makes 1 Metal Rod (yield = 1), while batch = 8 only sets the max queue stack a crafter works on at once. This is confirmed by the 50% Foundry salvage math: a Steel Sword costs 16 Iron Rods (80 Iron total) and salvages back into exactly 40 Iron."
+    }
+  ],
     art: {
       header: '/images/games/noble-fates/header.jpg',
       hero: '/images/games/noble-fates/hero.jpg',

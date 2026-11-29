@@ -46,6 +46,20 @@ export const enshroudedModule: GameModule = {
     "Metallurgy & Blast Furnace Breakpoints: Early metals process in the Blacksmith's Forge Furnace using Charcoal (12 Wood Logs + 3 Dirt → 10 Charcoal at the Charcoal Kiln) — 10 Copper Ore + 10 Charcoal → 10 Copper Bars, 15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars, and 7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars. Unlocking the Blast Furnace (via the Bellows quest in Albaneve Summits' Forge of Obsidia) shifts late-game metallurgy to a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars.",
     "Traversal & Cinder's Cradle Readiness: Reaching Cinder's Cradle requires Flame Level 10 (60 Sparks, 16 sheltered Survivors, and the Broken Guard of the North Crown from Cromville Throne Room in Veilwater Basin). Because Cinder's Cradle features vertical floating islands linked by Shroud tendrils, crafting the Legendary Ghost Glider (250% range, Speed 25, unlocked at the Scatterbone Sun Temple) and Celestium Pickaxe (Lv.45 Epic: 2 Basalt + 2 Celestium Bars + 2 Gold Bars) dramatically cuts farming and traversal downtime.",
   ],
+  playerFaqs: [
+    {
+      question: "How do you unlock the Blast Furnace for Steel, Gold, and Celestium Bars?",
+      answer: "Complete the Bellows quest inside the Forge of Obsidia in Albaneve Summits. Once placed at the Blacksmith, the Blast Furnace smelts Iron, Steel, Silver, Gold, and v1.0 Celestium Bars at a clean 20 Ore + 40 Coal → 20 Bars batch ratio."
+    },
+    {
+      question: "What Flame Altar level is required to enter Cinder's Cradle in 1.0?",
+      answer: "You need Flame Level 10 (60 Sparks, 16 sheltered Survivors, and the Broken Guard of the North Crown boss trophy from Cromville Throne Room in Veilwater Basin) to survive the deadly Shroud barrier into Cinder's Cradle, and Flame Level 11 (80 Sparks + 18 Survivors) for max +10 global stats."
+    },
+    {
+      question: "Where do you unlock the Legendary Ghost Glider (250% range)?",
+      answer: "Clear the Sun Temple southeast of Scatterbone in Kindlewastes to loot the Ghost Glider chest or unlock its Alchemist crafting recipe—essential before tackling Cinder's Cradle's floating volcanic islands."
+    }
+  ],
   art: {
     header: '/images/games/enshrouded/header.jpg',
     hero: '/images/games/enshrouded/hero.jpg',
@@ -859,8 +873,8 @@ export const enshroudedModule: GameModule = {
       id: 'en-pin-2',
       title: 'Revelwood Ancient Spire & Flax Meadows (Lv.10–15)',
       category: 'Resource',
-      xPercent: 22,
-      yPercent: 58,
+      xPercent: 19,
+      yPercent: 63,
       note: 'Flame Lv.3 zone · First Copper Ore veins, wild Flax for Linen/Fabric, Shroud Sacks, and Scavenger Matron boss (Flame Lv.3).',
     },
     {
@@ -868,7 +882,7 @@ export const enshroudedModule: GameModule = {
       title: "Pikemead's Reach Imperial Citadel (Fell Wispwyvern)",
       category: 'Boss',
       xPercent: 36,
-      yPercent: 52,
+      yPercent: 50,
       note: 'Defeat the Fell Wispwyvern boss for its Head trophy required to unlock Flame Level 4 (+3 Attributes, 8 min Shroud).',
     },
     {
@@ -883,8 +897,8 @@ export const enshroudedModule: GameModule = {
       id: 'en-pin-5',
       title: 'Nomad Highlands Ancient Spire & Umber Hollow (Lv.15–20)',
       category: 'Resource',
-      xPercent: 48,
-      yPercent: 60,
+      xPercent: 50,
+      yPercent: 57,
       note: 'Flame Lv.4 zone · Tin Ore cliffs, Ammonia Glands (giant red mushrooms for Leather), Shroud Adhesive, and Fell Monstrosity (Flame Lv.5).',
     },
     {

@@ -6,68 +6,47 @@ import { gamesRegistry } from '../data/games';
 
 const [leadGame, ...otherGames] = gamesRegistry;
 
-const RARITY_RANK: Record<string, number> = {
-  Legendary: 5,
-  Epic: 4,
-  Rare: 3,
-  Uncommon: 2,
-  Common: 1,
-};
+const TOPUP_SLUGS = new Set(['marvel-rivals', 'hero-clash', 'gta-6']);
+const RPG_SLUGS = new Set(['queens-domain', 'enshrouded']);
 
-// Flatten all items across games with recursive raw-ore crafting margin & visual recipe input icons
-const rawMatrixRows = gamesRegistry.flatMap((g, gIdx) => {
-  const map = new Map(g.items.map((i) => [i.id, i]));
-  function calcRawCost(item: typeof g.items[number], depth = 0): number {
-    if (depth > 16 || !item.recipe || item.recipe.length === 0) return item.baseValue;
-    const rawSum = item.recipe.reduce((sum, ing) => {
-      const sub = map.get(ing.itemId);
-      return sum + (sub ? calcRawCost(sub, depth + 1) : 0) * ing.qty;
-    }, 0);
-    return Math.round(rawSum / (item.outputQty || 1));
+function getGamePillar(slug: string): 'sim' | 'topup' | 'rpg' {
+  if (TOPUP_SLUGS.has(slug)) return 'topup';
+  if (RPG_SLUGS.has(slug)) return 'rpg';
+  return 'sim';
+}
+
+function getPrimaryToolLabel(slug: string): string {
+  switch (slug) {
+    case 'main-sequence':
+      return '60Hz Ratio & MW Planner';
+    case 'we-march-as-one':
+      return '8-Shape Counter Simulator';
+    case 'noble-fates':
+      return 'Gear Ore & Meal Comfort';
+    case 'no-asteroids':
+      return 'Hardness & Glut Calculator';
+    case 'below-the-stone':
+      return 'Delver Ore & Coal Planner';
+    case 'marvel-rivals':
+      return 'Lattice & Pass Optimizer';
+    case 'hero-clash':
+      return 'Red Diamonds Split-Pack';
+    case 'gta-6':
+      return 'Payout & Gift Card Math';
+    case 'queens-domain':
+      return 'Weapon XP & 26 Secret Codes';
+    case 'enshrouded':
+      return 'Blast Furnace & Flame Lv.11';
+    default:
+      return 'Open Calculator';
   }
-  return g.items.map((it) => {
-    const isCraftable = Boolean(it.recipe && it.recipe.length > 0);
-    const margin = isCraftable ? it.baseValue - calcRawCost(it) : 0;
-    const code = it.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-    const recipeInputs = (it.recipe || []).slice(0, 3).map((ing) => {
-      const sub = map.get(ing.itemId);
-      const subName = sub ? sub.name : ing.itemId;
-      return {
-        qty: ing.qty,
-        name: subName,
-        iconUrl: sub?.iconUrl,
-        code: subName.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
-        rarity: sub?.rarity || 'Common',
-      };
-    });
-    const extraCount = Math.max(0, (it.recipe?.length || 0) - 3);
-    return {
-      gameIdx: gIdx,
-      gameSlug: g.slug,
-      gameTitle: g.title,
-      gameHeader: g.art.header,
-      item: it,
-      code,
-      margin,
-      isCraftable,
-      recipeInputs,
-      extraCount,
-    };
-  });
-});
+}
 
-// Put high-tier craftable bottlenecks above raw ores so first-time visitors immediately see interactive recipes & icons
-const matrixRows = [...rawMatrixRows].sort((a, b) => {
-  if (a.isCraftable !== b.isCraftable) return a.isCraftable ? -1 : 1;
-  const rDiff = (RARITY_RANK[b.item.rarity] || 0) - (RARITY_RANK[a.item.rarity] || 0);
-  if (rDiff !== 0) return rDiff;
-  return a.gameIdx - b.gameIdx;
-});
-
-const totalItems = matrixRows.length;
-const totalPins = gamesRegistry.reduce((s, g) => s + g.mapPins.length, 0);
-const recentModules = [...gamesRegistry].reverse().slice(0, 4);
-const tickerHeadline = recentModules.slice(0, 3).map((g) => `${g.title} (${g.engine})`).join(' · ');
+const totalItems = gamesRegistry.reduce((s, g) => s + g.items.length, 0);
+const totalQuickCodes = gamesRegistry.reduce((s, g) => s + (g.quickCodes?.length || 0), 0);
+const totalFaqs = gamesRegistry.reduce((s, g) => s + (g.playerFaqs?.length || 0), 0);
+const recentModules = [...gamesRegistry].reverse().slice(0, 5);
+const tickerHeadline = recentModules.slice(0, 3).map((g) => `${g.title} (${g.statusBadge})`).join(' · ');
 
 const homeSchemas = [
   {
@@ -87,26 +66,26 @@ const homeSchemas = [
 ];
 ---
 <HubLayout
-  title={`${hubConfig.brandName} — Live Game Calculators, Tactical Maps & Verified Databases`}
+  title={`${hubConfig.brandName} — Second-Screen Game Calculators, Unpacked Databases & Top-Up Optimizers`}
   description={hubConfig.tagline}
   jsonLd={homeSchemas}
 >
-  <!-- Compact Live Patch Status Bar (Data-Driven from gamesRegistry) -->
+  <!-- Live Patch & Extraction Status Ticker -->
   <div class="live-ticker">
     <div>
       <span class="ticker-pulse"></span>
-      <strong>LIVE WORKBENCH:</strong>
+      <strong>VERIFIED WORKBENCHES:</strong>
       <span style="color:var(--text-dim); margin-left:0.35rem;">
         {tickerHeadline}
       </span>
     </div>
     <div style="color:var(--text-dim); font-family:monospace; font-size:0.75rem;">
-      {gamesRegistry.length} Hubs · {totalItems} Recipes/Items · {totalPins} Map Coords
+      {gamesRegistry.length} Dedicated Hubs · {totalItems} Indexed Entries · {totalQuickCodes + totalFaqs} Codes &amp; Breakpoints
     </div>
   </div>
 
-  <!-- Asymmetric Bento Grid (1 Lead Spotlight + 2x2 Action Tiles — Zero Fluff Paragraphs) -->
-  <section class="bento-grid" aria-label="Active Game Workbenches">
+  <!-- Spotlight Bento Grid (Lead Workbench + Top Featured Hubs) -->
+  <section class="bento-grid" aria-label="Featured Game Workbenches">
     <div class="bento-lead">
       <img
         class="bento-lead-img"
@@ -120,228 +99,220 @@ const homeSchemas = [
       <div class="bento-lead-shade"></div>
       <div class="bento-lead-body">
         <span class="badge rarity-Legendary" style="margin-bottom:0.45rem;">{leadGame.statusBadge}</span>
-        <h1 style="margin:0 0 0.25rem; font-size:1.75rem;">{leadGame.title} — Production &amp; Power Planner</h1>
-        <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.86rem; max-width:560px;">
-          Multi-stage smelter ratios, orbital assembler machine counts, kW load balancing &amp; sector resource coordinates.
+        <h1 style="margin:0 0 0.3rem; font-size:1.72rem;">{leadGame.title} — 60Hz Factory &amp; Reactor MW Planner</h1>
+        <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.86rem; max-width:580px;">
+          Client-extracted UE5 DataAssets: 1:4 Enriched Smelting (200% ore yield), closed-loop Xeno Biotech math, exact 48 MW reactor counts &amp; orbital sector coordinates.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
           <a class="btn" href={`/${leadGame.slug}/calculator/`}>
             <Icon name="calc" size={14} />
-            <span>Open Ratio Calculator</span>
+            <span>Open 60Hz Calculator</span>
+          </a>
+          <a class="btn btn-outline" href={`/${leadGame.slug}/`}>
+            <Icon name="grid" size={14} />
+            <span>Full Game Hub</span>
           </a>
           <a class="btn btn-outline" href={`/${leadGame.slug}/map/`}>
             <Icon name="map" size={14} />
-            <span>Sector Map ({leadGame.mapPins.length})</span>
-          </a>
-          <a class="btn btn-outline" href={`/${leadGame.slug}/database/`}>
-            <Icon name="db" size={14} />
-            <span>Module DB ({leadGame.items.length})</span>
+            <span>Orbital Map ({leadGame.mapPins.length})</span>
           </a>
         </div>
       </div>
     </div>
 
     <div class="bento-side">
-      {otherGames.slice(0, 3).map((g) => (
+      {[
+        gamesRegistry.find((g) => g.slug === 'queens-domain')!,
+        gamesRegistry.find((g) => g.slug === 'marvel-rivals')!,
+        gamesRegistry.find((g) => g.slug === 'we-march-as-one')!,
+        gamesRegistry.find((g) => g.slug === 'noble-fates')!,
+      ].filter(Boolean).map((g) => (
         <div class="bento-tile">
           <img class="bento-tile-img" src={g.art.header} alt={g.title} width="460" height="215" loading="lazy" />
           <div class="bento-tile-shade"></div>
           <div class="bento-tile-content">
-            <span class="badge rarity-Rare" style="margin-bottom:0.3rem;">{g.statusBadge}</span>
-            <strong style="display:block; font-size:1.05rem; margin-bottom:0.45rem;">{g.title}</strong>
+            <span class="badge rarity-Rare" style="margin-bottom:0.28rem;">{g.statusBadge}</span>
+            <strong style="display:block; font-size:1.02rem; margin-bottom:0.42rem;">{g.title}</strong>
             <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-              <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>Calculator</a>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map</a>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/database/`}>DB</a>
+              <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
+              <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Hub</a>
+              {g.hasRealMap !== false && (
+                <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map</a>
+              )}
             </div>
           </div>
         </div>
       ))}
-
-      <a class="bento-tile" href="/main-sequence/calculator/?item=encoded-simulation-matrix" style="background:linear-gradient(145deg, #1a1628 0%, #0b101b 100%);">
-        <div class="bento-tile-content">
-          <span class="badge rarity-Epic" style="margin-bottom:0.35rem;">BOTTLENECK SOLVER</span>
-          <strong style="display:block; font-size:0.98rem; margin-bottom:0.25rem;">Multi-Tier Recursive BOM Engine</strong>
-          <span style="font-size:0.78rem; color:var(--text-dim);">
-            Instant raw-ore-to-endgame matrix breakdown with exact facility counts &amp; MW draw.
-          </span>
-        </div>
-      </a>
     </div>
   </section>
 
-  <!-- SteamDB-Style High-Density Live Item & Crafting Matrix + Changelog Split -->
-  <section class="data-split" aria-label="Live Crafting Matrix and Patch Updates">
-    <div class="panel">
-      <div class="panel-head">
+  <!-- Purpose-Built Game Directory (Zero Cross-Game Clutter — Scoped Per Game) -->
+  <section class="panel" style="margin-bottom:1.25rem;" aria-label="All Game Companion Hubs">
+    <div class="panel-head">
+      <div>
         <h2 class="panel-title">
-          <Icon name="db" size={16} />
-          <span>Indexed Crafting &amp; Resource Matrix</span>
+          <Icon name="grid" size={16} />
+          <span>Choose Your Game Workbench ({gamesRegistry.length} Dedicated Hubs)</span>
         </h2>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
-          <select id="matrix-game-filter" class="input" style="width:auto; padding:0.28rem 0.55rem; font-size:0.78rem;">
-            <option value="ALL">All Games ({totalItems})</option>
-            {gamesRegistry.map((g) => (
-              <option value={g.slug}>{g.title}</option>
-            ))}
-          </select>
-          <input
-            id="matrix-text-filter"
-            class="input"
-            type="search"
-            placeholder="Filter item, station, rarity..."
-            style="width:190px; padding:0.28rem 0.6rem; font-size:0.78rem;"
-          />
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Every hub is strictly scoped to a single game's hidden mechanics, client-extracted math, or store bundle breakpoints.
         </div>
       </div>
-
-      <div class="table-scroll" style="max-height:560px; overflow-y:auto;">
-        <table>
-          <thead style="position:sticky; top:0; z-index:2; background:#0c1018;">
-            <tr>
-              <th>Game</th>
-              <th>Item / Module</th>
-              <th>Rarity</th>
-              <th>Recipe Inputs</th>
-              <th>Station</th>
-              <th>Net Margin</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-tbody">
-            {matrixRows.map((r) => (
-              <tr
-                data-game={r.gameSlug}
-                data-hay={`${r.gameTitle} ${r.item.name} ${r.item.rarity} ${r.item.biomeOrSource}`.toLowerCase()}
-              >
-                <td>
-                  <a href={`/${r.gameSlug}/`} title={r.gameTitle}>
-                    <img class="game-thumb-xs" src={r.gameHeader} alt={r.gameTitle} width="136" height="64" loading="lazy" />
-                  </a>
-                </td>
-                <td>
-                  <span class="item-cell">
-                    {r.item.iconUrl ? (
-                      <img
-                        src={r.item.iconUrl}
-                        alt=""
-                        width="26"
-                        height="26"
-                        loading="lazy"
-                        style="width:26px;height:26px;object-fit:contain;border-radius:5px;border:1px solid var(--border);background:var(--surface-2);padding:2px;flex-shrink:0;"
-                      />
-                    ) : (
-                      <span class={`item-glyph rarity-${r.item.rarity}`}>{r.code}</span>
-                    )}
-                    <strong>{r.item.name}</strong>
-                  </span>
-                </td>
-                <td><span class={`badge rarity-${r.item.rarity}`}>{r.item.rarity}</span></td>
-                <td>
-                  {r.recipeInputs.length > 0 ? (
-                    <span style="display:inline-flex; align-items:center; gap:0.3rem; flex-wrap:nowrap;">
-                      {r.recipeInputs.map((ing) => (
-                        <span
-                          title={`${ing.qty}x ${ing.name}`}
-                          style="display:inline-flex;align-items:center;gap:0.2rem;padding:0.1rem 0.32rem;border-radius:4px;background:var(--bg-rail);border:1px solid var(--border);font-size:0.72rem;color:var(--text-dim);white-space:nowrap;"
-                        >
-                          <strong style="color:var(--text);">{ing.qty}×</strong>
-                          {ing.iconUrl ? (
-                            <img src={ing.iconUrl} alt={ing.name} width="16" height="16" loading="lazy" style="width:16px;height:16px;object-fit:contain;flex-shrink:0;" />
-                          ) : (
-                            <span style="font-size:0.65rem;font-weight:800;">{ing.code}</span>
-                          )}
-                        </span>
-                      ))}
-                      {r.extraCount > 0 && (
-                        <span style="font-size:0.7rem;color:var(--text-muted);">+{r.extraCount}</span>
-                      )}
-                    </span>
-                  ) : (
-                    <span style="color:var(--text-muted); font-size:0.76rem;">Raw Feedstock</span>
-                  )}
-                </td>
-                <td style="color:var(--text-dim); font-size:0.8rem;">{r.item.biomeOrSource}</td>
-                <td>
-                  {r.margin > 0 ? (
-                    <span style="color:var(--emerald); font-weight:700; white-space:nowrap;">+{r.margin.toLocaleString('en-US')} pts</span>
-                  ) : (
-                    <span style="color:var(--text-muted); font-size:0.76rem;">Val {r.item.baseValue}</span>
-                  )}
-                </td>
-                <td>
-                  {r.isCraftable ? (
-                    <a class="btn btn-xs" href={`/${r.gameSlug}/calculator/?item=${r.item.id}`}>Calc →</a>
-                  ) : (
-                    <a class="btn btn-xs btn-outline" href={`/${r.gameSlug}/database/`}>Source</a>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div style="display:flex; flex-wrap:wrap; gap:0.38rem; align-items:center;">
+        <button class="btn btn-xs hub-pillar-btn" type="button" data-pillar="ALL">All ({gamesRegistry.length})</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="sim">Unpacked Sim &amp; Strategy (5)</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="rpg">Action RPG &amp; Codes (2)</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="topup">Top-Up &amp; Bundle Math (3)</button>
+        <input
+          id="hub-game-search"
+          class="input"
+          type="search"
+          placeholder="Find game or mechanic..."
+          aria-label="Filter game hubs"
+          style="width:185px; padding:0.28rem 0.6rem; font-size:0.78rem;"
+        />
       </div>
     </div>
 
-    <!-- Right Column: Live Patch & Tool Changelog + Map Quick-Jump -->
-    <div style="display:flex; flex-direction:column; gap:1rem;">
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">
-            <Icon name="bolt" size={15} />
-            <span>Recent Patch &amp; DB Updates</span>
-          </h2>
-        </div>
-        <ul class="changelog-list">
-          {recentModules.map((g) => (
-            <li>
-              <div class="changelog-date">{g.releaseLabel.toUpperCase()} · {g.statusBadge}</div>
-              <a href={`/${g.slug}/calculator/`} style="display:block; margin:0.15rem 0; color:var(--text); text-decoration:none;">
-                <strong>{g.title} — {g.engine}</strong>
-              </a>
-              <span style="color:var(--text-dim);">{g.summary}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h2 class="panel-title">
-            <Icon name="map" size={15} />
-            <span>Tactical Map Workbenches</span>
-          </h2>
-        </div>
-        <ul class="changelog-list">
-          {gamesRegistry.filter((g) => g.hasRealMap !== false).map((g) => (
-            <li style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+    <div class="panel-body">
+      <div
+        id="hub-directory-grid"
+        style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:1rem;"
+      >
+        {gamesRegistry.map((g) => {
+          const pillar = getGamePillar(g.slug);
+          const pillarBadge =
+            pillar === 'topup'
+              ? { label: 'Store & Bundle Optimizer', cls: 'rarity-Legendary' }
+              : pillar === 'rpg'
+                ? { label: 'RPG Progression & Codes', cls: 'rarity-Epic' }
+                : { label: 'Client-Extracted Math', cls: 'rarity-Rare' };
+          return (
+            <article
+              class="card hub-game-card"
+              data-pillar={pillar}
+              data-hay={`${g.title} ${g.genre} ${g.engine} ${g.summary}`.toLowerCase()}
+              style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;"
+            >
               <div>
-                <strong style="display:block;">{g.title}</strong>
-                <span style="color:var(--text-dim); font-size:0.75rem;">{g.mapPins.length} interactive pins · Save sync</span>
+                <a href={`/${g.slug}/`} style="display:block; position:relative; overflow:hidden; border-bottom:1px solid var(--border);">
+                  <img
+                    class="bento-tile-img"
+                    src={g.art.header}
+                    alt={g.title}
+                    width="460"
+                    height="215"
+                    loading="lazy"
+                    style="position:static; width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
+                  />
+                </a>
+                <div style="padding:0.9rem 1rem 0.65rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.4rem;">
+                    <span class={`badge ${pillarBadge.cls}`}>{pillarBadge.label}</span>
+                    <span style="font-size:0.7rem; color:var(--text-muted); font-family:monospace;">{g.statusBadge}</span>
+                  </div>
+                  <h3 style="margin:0 0 0.25rem; font-size:1.08rem;">
+                    <a href={`/${g.slug}/`} style="color:var(--text); text-decoration:none;">{g.title}</a>
+                  </h3>
+                  <div style="font-size:0.75rem; color:var(--accent-bright); font-weight:600; margin-bottom:0.45rem;">
+                    {g.genre} · {g.engine}
+                  </div>
+                  <p style="margin:0; font-size:0.82rem; color:var(--text-dim); line-height:1.5;">
+                    {g.summary}
+                  </p>
+                </div>
               </div>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Open Map →</a>
-            </li>
-          ))}
-        </ul>
+
+              <div style="padding:0.7rem 1rem 0.9rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+                  <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)} →</a>
+                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Full Hub ({g.items.length})</a>
+                  {g.hasRealMap !== false && (
+                    <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map ({g.mapPins.length})</a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Split: Live Patch Audit Log & Second-Screen Verification Standards -->
+  <section class="data-split" aria-label="Patch Changelog and Verification Standards">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <Icon name="bolt" size={15} />
+          <span>Recent Patch &amp; Client Extraction Updates</span>
+        </h2>
+      </div>
+      <ul class="changelog-list">
+        {recentModules.map((g) => (
+          <li>
+            <div class="changelog-date">{g.releaseLabel.toUpperCase()} · {g.statusBadge}</div>
+            <a href={`/${g.slug}/`} style="display:block; margin:0.15rem 0; color:var(--text); text-decoration:none;">
+              <strong>{g.title} — {g.engine}</strong>
+            </a>
+            <span style="color:var(--text-dim);">{g.summary}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <Icon name="db" size={15} />
+          <span>Why Players Keep DropCodex Open on Second Screen</span>
+        </h2>
+      </div>
+      <div class="panel-body" style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.84rem; color:var(--text-dim); line-height:1.58;">
+        <div>
+          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">1. Unpacked Hidden Numbers Over Generic Fluff</strong>
+          We extract underlying UE5 IoStore DataAssets, Unity MonoBehaviours, and OctDat tables to expose hidden armor multipliers, market glut decay floors, and exact tick rates that in-game tooltips hide.
+        </div>
+        <div>
+          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">2. Game-Scoped Tools Built for Real Bottlenecks</strong>
+          Factory games get 60Hz MW planners; tactics games get counter-DPS squad simulators; action RPGs get weapon XP evolution &amp; secret code vaults; live-service titles get split-pack USD optimizers.
+        </div>
+        <div>
+          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">3. Fast, Dark-Mode Native &amp; Zero Intrusive Popups</strong>
+          Designed for late-night dual-monitor, mobile, and Steam Deck sessions with instant client-side filtering, shareable URLs, and patch-verified badges.
+        </div>
       </div>
     </div>
   </section>
 
   <script is:inline>
-    const gameSel = document.getElementById('matrix-game-filter');
-    const textInp = document.getElementById('matrix-text-filter');
-    const rows = Array.from(document.querySelectorAll('#matrix-tbody tr'));
+    const pillarBtns = Array.from(document.querySelectorAll('.hub-pillar-btn'));
+    const searchInput = document.getElementById('hub-game-search');
+    const gameCards = Array.from(document.querySelectorAll('.hub-game-card'));
+    let activePillar = 'ALL';
 
-    function filterMatrix() {
-      const g = gameSel ? gameSel.value : 'ALL';
-      const q = textInp ? textInp.value.trim().toLowerCase() : '';
-      rows.forEach((tr) => {
-        const matchGame = g === 'ALL' || tr.getAttribute('data-game') === g;
-        const matchText = !q || (tr.getAttribute('data-hay') || '').includes(q);
-        tr.style.display = matchGame && matchText ? '' : 'none';
+    function applyHubFilter() {
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      gameCards.forEach((card) => {
+        const pMatch = activePillar === 'ALL' || card.getAttribute('data-pillar') === activePillar;
+        const qMatch = !q || (card.getAttribute('data-hay') || '').includes(q);
+        card.style.display = pMatch && qMatch ? 'flex' : 'none';
       });
     }
-    gameSel?.addEventListener('change', filterMatrix);
-    textInp?.addEventListener('input', filterMatrix);
+
+    pillarBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePillar = btn.getAttribute('data-pillar') || 'ALL';
+        pillarBtns.forEach((b) => {
+          if (b === btn) {
+            b.classList.remove('btn-outline');
+          } else {
+            b.classList.add('btn-outline');
+          }
+        });
+        applyHubFilter();
+      });
+    });
+    searchInput?.addEventListener('input', applyHubFilter);
   </script>
 </HubLayout>

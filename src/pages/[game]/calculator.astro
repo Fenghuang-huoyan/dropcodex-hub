@@ -17,22 +17,31 @@ interface Props {
 }
 const { game } = Astro.props;
 const seo = game.seo;
-const isEconomyStyle = game.calcStyle === 'economy' || game.slug === 'marvel-rivals' || game.slug === 'gta-6' || game.slug === 'we-march-as-one';
-const unitSuffix = game.unitSuffix ?? (game.slug === 'gta-6' ? ' USD' : game.slug === 'marvel-rivals' ? ' Units' : ' pts');
-const mwUnitLabel = isEconomyStyle ? '' : ' MW · ';
-const kwUnitLabel = isEconomyStyle ? '' : ' kW · ';
+
+const isFactoryRateMode = game.slug === 'main-sequence';
+const hideGenericBom =
+  game.slug === 'marvel-rivals' ||
+  game.slug === 'hero-clash' ||
+  game.slug === 'we-march-as-one' ||
+  game.slug === 'gta-6' ||
+  game.slug === 'queens-domain' ||
+  game.slug === 'no-asteroids';
+
+const mwUnitLabel = isFactoryRateMode ? ' MW · ' : '';
+const kwUnitLabel = isFactoryRateMode ? ' kW · ' : '';
 
 const craftableItems = [...game.items.filter((i) => i.recipe && i.recipe.length > 0)].reverse();
 const selectableItems = craftableItems.length > 0 ? craftableItems : game.items;
 const defaultItem = selectableItems[0];
 const itemMapServer = new Map(game.items.map((i) => [i.id, i]));
 
-// Pre-compute SSR default breakdown so crawlers & no-JS visitors see real numbers immediately
-const defaultRate = isEconomyStyle ? 1 : 30;
+// Pre-compute SSR default breakdown for crawlers & instant first paint
+const defaultRate = isFactoryRateMode ? 30 : 1;
 const ssrTotals = new Map<string, number>();
-let ssrRawCost = 0;
+let ssrRawUnits = 0;
 let ssrPowerKw = 0;
 let ssrMachines = 0;
+let ssrBenchSec = 0;
 
 function walkSsr(id: string, needed: number, depth: number) {
   if (depth > 16) return;
@@ -46,29 +55,31 @@ function walkSsr(id: string, needed: number, depth: number) {
   ssrMachines += mac;
   ssrPowerKw += mac * (node.powerKw || 0);
   if (node.recipe && node.recipe.length > 0) {
+    ssrBenchSec += batches * craftSec;
     node.recipe.forEach((ing) => walkSsr(ing.itemId, batches * ing.qty, depth + 1));
   } else {
-    ssrRawCost += needed * (node.baseValue || 0);
+    ssrRawUnits += needed;
   }
 }
-if (defaultItem) {
+if (defaultItem && !hideGenericBom) {
   walkSsr(defaultItem.id, defaultRate, 0);
 }
-const ssrGross = Math.round(defaultRate * (defaultItem?.baseValue || 0));
-const ssrCostRounded = Math.round(ssrRawCost);
-const ssrNet = ssrGross - ssrCostRounded;
-const ssrPowerText = ssrPowerKw >= 1000
-  ? `${(ssrPowerKw / 1000).toFixed(1)} MW · ${ssrMachines.toFixed(1)}x`
-  : ssrPowerKw > 0
-    ? `${Math.ceil(ssrPowerKw)} kW · ${ssrMachines.toFixed(1)}x`
-    : `${ssrMachines.toFixed(1)}x steps`;
+
+const ssrStageCount = ssrTotals.size;
+const ssrPowerText = isFactoryRateMode
+  ? ssrPowerKw >= 1000
+    ? `${(ssrPowerKw / 1000).toFixed(1)} MW · ${ssrMachines.toFixed(1)}x`
+    : `${Math.ceil(ssrPowerKw)} kW · ${ssrMachines.toFixed(1)}x`
+  : ssrBenchSec >= 60
+    ? `${(ssrBenchSec / 60).toFixed(1)} min work`
+    : `${Math.ceil(ssrBenchSec)} sec work`;
 
 const serializedItems = JSON.stringify(game.items);
 const pageTitle = seo?.calcTitle ?? `${game.title} Calculator & Planner — ${hubConfig.brandName}`;
 const pageDesc = seo?.calcDesc ?? game.summary;
 const headingText = seo?.calcHeading ?? `${game.title} — Interactive Planner`;
 
-const schemas = [
+const schemas: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -88,6 +99,18 @@ const schemas = [
     description: pageDesc,
   },
 ];
+
+if (game.playerFaqs && game.playerFaqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: game.playerFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
 ---
 <HubLayout
   title={pageTitle}
@@ -97,261 +120,860 @@ const schemas = [
 >
   <GameHero game={game} active="calculator" heading={headingText} subtitle={game.summary} />
 
+  <!-- ===================================================================== -->
+  <!-- 1. WE MARCH AS ONE: Dedicated 8-Shape Counter-DPS & Army Simulator    -->
+  <!-- ===================================================================== -->
   {game.slug === 'we-march-as-one' && (
-    <div class="card" style="margin-bottom:1rem; padding:0.85rem 1.1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; border-left:3px solid var(--accent-bright);">
-      <div style="font-size:0.88rem; line-height:1.5;">
-        <strong>Looking for the full 25-Wave Campaign &amp; 5-Armor Counter Simulator?</strong>
-        <span style="color:var(--text-dim); margin-left:0.35rem;">Test exact troop matchups against DemoLevels 1–25 with The King &amp; Bastion auras on our dedicated companion wiki.</span>
-      </div>
-      <a class="btn btn-xs btn-primary" href="https://wemarchasone.wiki/calculator" target="_blank" rel="noopener">Open 25-Wave Simulator ↗</a>
-    </div>
-  )}
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">UNPACKED SHAPEWAR.UNITTUNING SIMULATOR</span>
+            <h2 class="panel-title">8-Shape Squad Builder, Armor Counter-DPS &amp; 0.4x Defeat Gold Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Test exact troop counts against Wave 15 Cavalry Stampede or Late-Game Hexagon Heavy Walls (Build #26192930).
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline wmao-preset" data-preset="anti-cav">Wave 15 Anti-Diamond Wall</button>
+            <button type="button" class="btn btn-xs btn-outline wmao-preset" data-preset="anti-hex">Hexagon Tank-Buster</button>
+            <button type="button" class="btn btn-xs btn-outline wmao-preset" data-preset="king-swarm">King + Circle Swarm</button>
+          </div>
+        </div>
 
-  {game.slug === 'marvel-rivals' && (
-    <div class="panel" style="margin-bottom:1.15rem;">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">Marvel Rivals — Cheapest USD Lattice Pack Optimizer</h2>
-          <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">Official US Store Tiers ($0.99 / 100 → $99.99 / 11,680) · Verified Nov 2026</div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-          <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="990" data-mr-have="0">990 Luxury Pass</button>
-          <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="1600" data-mr-have="0">1,600 Epic Skin</button>
-          <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="2200" data-mr-have="20">2,200 Legendary (-20 Free)</button>
-          <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="4400" data-mr-have="0">2x Legendary (4,400)</button>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.85rem; margin-bottom:0.95rem;">
-          <label>
-            <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Units / Lattice Needed</span>
-            <input id="mr-need" class="input" type="number" min="10" max="100000" step="10" value="2200" />
-          </label>
-          <label>
-            <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Lattice + Free Units Owned</span>
-            <input id="mr-have" class="input" type="number" min="0" max="100000" step="10" value="20" />
-          </label>
-        </div>
-        <div class="stat-strip" style="margin-bottom:0.85rem;">
-          <div class="stat-pill">
-            <span>Net Lattice Shortfall</span>
-            <strong id="mr-shortfall">2,180 Lattice</strong>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.85rem; margin-bottom:1rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Enemy Wave Archetype</span>
+              <select id="wmao-enemy" class="input">
+                <option value="diamond">Wave 15 Stampede — Mass Diamond Cavalry</option>
+                <option value="hexagon">Late-Game Wall — Armored Enemy Hexagons</option>
+                <option value="square">Shield Line — Braced Enemy Squares</option>
+                <option value="mixed">Balanced Wave — Mixed Infantry &amp; Archers</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Keystone Aura (160g Skill Node)</span>
+              <select id="wmao-king" class="input">
+                <option value="1">The King Active (+30% Attack Speed Aura + 10x King Circle)</option>
+                <option value="0">No King Aura (Base Unit Stats Only)</option>
+              </select>
+            </label>
           </div>
-          <div class="stat-pill">
-            <span>Cheapest Official Store Combo</span>
-            <strong id="mr-combo" style="color:var(--sky);">1× 2,180 Pack</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Official Retail USD Total</span>
-            <strong id="mr-usd" style="color:var(--emerald);">$19.99 USD</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Leftover Lattice After Unlock</span>
-            <strong id="mr-leftover">+0 Lattice</strong>
-          </div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-          <div style="font-size:0.84rem; color:var(--text-dim);">
-            <strong style="color:var(--text);">UID Direct Recharge Option:</strong> Compare live regional bundle pricing against the <strong id="mr-usd-inline" style="color:var(--text);">$19.99 USD</strong> in-game retail total using only your numeric Marvel Rivals UID.
-          </div>
-          {game.affiliateLinks?.lootbarUrl && (
-            <a
-              class="btn btn-primary"
-              href={game.affiliateLinks.lootbarUrl}
-              target="_blank"
-              rel="sponsored noopener"
-              data-aff-partner="lootbar"
-              data-aff-placement="mr-lattice-optimizer"
-            >
-              Check Live UID Lattice Price on LootBar →
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  )}
 
-  {game.slug === 'hero-clash' && (
-    <div class="panel" style="margin-bottom:1.15rem;">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">Hero Clash — Red Diamonds UID Top-Up &amp; Split-Pack Optimizer</h2>
-          <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">Compares Official In-App Retail ($2.99–$199.99) vs. Live UID Recharge Tiers ($2.65–$186.00) · Verified Nov 2026</div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-          <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="999" data-hc-have="0">999 Monthly Pass</button>
-          <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="1999" data-hc-have="0">1,999 Growth Fund</button>
-          <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="4999" data-hc-have="0">4,999 Event Pack</button>
-          <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="20000" data-hc-have="0">20,000 Whale Split</button>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.85rem; margin-bottom:0.95rem;">
-          <label>
-            <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Red Diamonds Needed</span>
-            <input id="hc-need" class="input" type="number" min="100" max="200000" step="100" value="1999" />
-          </label>
-          <label>
-            <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Red Diamonds Owned</span>
-            <input id="hc-have" class="input" type="number" min="0" max="200000" step="50" value="0" />
-          </label>
-        </div>
-        <div class="stat-strip" style="margin-bottom:0.85rem;">
-          <div class="stat-pill">
-            <span>Cheapest UID Pack Combo</span>
-            <strong id="hc-combo" style="color:var(--sky);">1× (1,999 + 80) Pack</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Official In-App Retail</span>
-            <strong id="hc-retail">$19.99 USD</strong>
-          </div>
-          <div class="stat-pill">
-            <span>UID Direct Top-Up Total</span>
-            <strong id="hc-uid-usd" style="color:var(--emerald);">$17.64 USD</strong>
-          </div>
-          <div class="stat-pill">
-            <span>Instant Savings + Bonus Left</span>
-            <strong id="hc-savings" style="color:var(--accent-bright);">Save $2.35 · +80 RD</strong>
-          </div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-          <div style="font-size:0.84rem; color:var(--text-dim);">
-            <strong style="color:var(--text);">No-Password UID Recharge:</strong> Enter only your Hero Clash Player ID &amp; International Server to lock in <strong id="hc-usd-inline" style="color:var(--emerald);">$17.64 USD</strong> (vs. <span id="hc-retail-inline">$19.99 USD</span> in-app).
-          </div>
-          {game.affiliateLinks?.lootbarUrl && (
-            <a
-              class="btn btn-primary"
-              href={game.affiliateLinks.lootbarUrl}
-              target="_blank"
-              rel="sponsored noopener"
-              data-aff-partner="lootbar"
-              data-aff-placement="hc-red-diamond-optimizer"
-            >
-              Top Up Hero Clash via UID on LootBar →
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  )}
-
-  <div class="panel">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">{isEconomyStyle ? 'Target Bundle / Loadout Parameters' : 'Target Production Parameters'}</h2>
-        <div style="font-size:0.73rem; color:var(--text-dim); margin-top:0.15rem;">Data source: {game.statusBadge} · Verified {game.releaseLabel}</div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
-        {isEconomyStyle ? (
-          <>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="1">1x</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="2">2x</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="5">5x</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="10">10x</button>
-          </>
-        ) : (
-          <>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="15">15/m</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="30">30/m</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="60">60/m</button>
-            <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="120">120/m</button>
-          </>
-        )}
-        <button id="calc-copy-link" class="btn btn-xs btn-outline" type="button" title="Copy shareable link with current parameters">Copy Share Link</button>
-      </div>
-    </div>
-
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.85rem; margin-bottom:1rem;">
-        <label>
-          <span style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">
-            {isEconomyStyle ? 'Target Unlock / Bundle / Operation' : 'Target Output Module / Item'}
-          </span>
-          <select id="calc-target-item" class="input">
-            {selectableItems.map((it) => (
-              <option value={it.id}>{it.name} ({it.rarity} · Val {it.baseValue})</option>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap:0.65rem; margin-bottom:1rem;">
+            {[
+              { id: 'circle', name: '⚪ Circle (1g · 10 HP)', def: 20, max: 300 },
+              { id: 'square', name: '🟦 Square (3g · 1.5x vs Cav)', def: 30, max: 200 },
+              { id: 'triangle', name: '🔺 Triangle (3g · 1.75x vs Sq)', def: 20, max: 200 },
+              { id: 'diamond', name: '🔶 Diamond (5g · 1.5x vs Tri)', def: 0, max: 100 },
+              { id: 'pentagon', name: '⬠ Pentagon (300g · AoE)', def: 0, max: 10 },
+              { id: 'hexagon', name: '⬡ Hexagon (300g · 1800 HP)', def: 1, max: 20 },
+              { id: 'kite', name: '🪁 Kite (300g · 50 DPS Cav)', def: 0, max: 20 },
+              { id: 'chevron', name: '🏹 Chevron (1000g · 1.8x vs Hex)', def: 1, max: 10 },
+            ].map((u) => (
+              <label style="padding:0.55rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+                <span style="display:block; font-size:0.76rem; font-weight:700; margin-bottom:0.3rem;">{u.name}</span>
+                <input
+                  type="number"
+                  class="input wmao-unit-inp"
+                  data-unit={u.id}
+                  min="0"
+                  max={u.max}
+                  step="1"
+                  value={u.def}
+                  style="padding:0.3rem 0.5rem;"
+                />
+              </label>
             ))}
-          </select>
-        </label>
-        <label>
-          <span style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">
-            {isEconomyStyle ? 'Target Quantity / Runs' : 'Desired Output / Minute'}
-          </span>
-          <input id="calc-rate" class="input" type="number" inputmode="decimal" min="0.1" max="100000" step="any" value={defaultRate} />
-          <span id="calc-clamp-hint" style="display:none; margin-top:0.25rem; font-size:0.72rem; color:#fbbf24;"></span>
-        </label>
-      </div>
+          </div>
 
-      <div class="stat-strip">
-        <div class="stat-pill">
-          <span>{isEconomyStyle ? 'Total Target Value' : 'Gross Output / Min'}</span>
-          <strong id="out-gross" style="color:var(--emerald);">{ssrGross.toLocaleString('en-US')}{unitSuffix}</strong>
-        </div>
-        <div class="stat-pill">
-          <span>{isEconomyStyle ? 'Required Input Value' : 'Base Input Cost / Min'}</span>
-          <strong id="out-cost">{ssrCostRounded.toLocaleString('en-US')}{unitSuffix}</strong>
-        </div>
-        <div class="stat-pill">
-          <span>{isEconomyStyle ? 'Net Bonus / Margin' : 'Net Value Added / Min'}</span>
-          <strong id="out-net" style="color:var(--accent-bright);">{ssrNet >= 0 ? '+' : ''}{ssrNet.toLocaleString('en-US')}{unitSuffix}</strong>
-        </div>
-        <div class="stat-pill">
-          <span>{isEconomyStyle ? 'Breakdown Steps' : 'Required Throughput Scale'}</span>
-          <strong id="out-power" style="color:var(--sky);">{ssrPowerText}</strong>
+          <div class="stat-strip" style="margin-bottom:0.8rem;">
+            <div class="stat-pill">
+              <span>Total Squad Gold Cost</span>
+              <strong id="wmao-gold" style="color:var(--accent-bright);">1,470g</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Combined Squad HP Pool</span>
+              <strong id="wmao-hp" style="color:var(--sky);">5,570 HP</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Effective Armor-Adjusted DPS</span>
+              <strong id="wmao-dps" style="color:var(--emerald);">912.4 DPS</strong>
+            </div>
+            <div class="stat-pill">
+              <span>0.4x Wipe Bounty &amp; Verdict</span>
+              <strong id="wmao-verdict">Strong Counter · +240g Floor</strong>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style="font-size:0.76rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.35rem;">
-        Step-by-Step Breakdown Flow
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <h2 class="panel-title">All 8 Extracted Unit Profiles &amp; Hidden Armor Multipliers</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Shape</th>
+                <th>Gold</th>
+                <th>Base HP</th>
+                <th>Attack / Interval</th>
+                <th>Base DPS</th>
+                <th>Range</th>
+                <th>Extracted Hard Counter &amp; Armor Resistances</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>⚪ Circle</strong></td><td>1g</td><td>10</td><td>4.0 / 0.70s</td><td>5.71</td><td>0.75</td><td style="color:var(--text-dim);">Cheap swarm fodder; double-click w/ The King (160g) for 100 HP &amp; +30% aura.</td></tr>
+              <tr><td><strong>🟦 Square</strong></td><td>3g</td><td>28</td><td>6.0 / 0.90s</td><td>6.67</td><td>1.50</td><td style="color:var(--emerald);"><strong>1.50x vs Diamond</strong> · Takes 65% less Cav dmg (0.35x) &amp; 30% less Arrow dmg (0.70x).</td></tr>
+              <tr><td><strong>🔺 Triangle</strong></td><td>3g</td><td>12</td><td>7.0 / 2.47s</td><td>2.83</td><td>16.50</td><td style="color:var(--emerald);"><strong>1.75x vs Square</strong> · Safe backline ranged volley; vulnerable to Diamond charges.</td></tr>
+              <tr><td><strong>🔶 Diamond</strong></td><td>5g</td><td>40</td><td>11.0 / 1.15s</td><td>9.57</td><td>1.40</td><td style="color:var(--emerald);"><strong>1.50x vs Triangle</strong> · 5.0 Move Speed · Takes 45% less Arrow dmg (0.55x).</td></tr>
+              <tr><td><strong>⬠ Pentagon</strong></td><td>300g</td><td>200</td><td>10.0 AoE / 6.30s</td><td>1.59 Splash</td><td>40.00</td><td style="color:var(--text-dim);">Long-range siege artillery; clears dense Circle/Triangle blobs (0.50x vs Hexagon).</td></tr>
+              <tr><td><strong>⬡ Hexagon</strong></td><td>300g</td><td>1,800</td><td>14.0 Sweep / 1.20s</td><td>11.67</td><td>4.50</td><td style="color:var(--sky);">Reduces Arrow &amp; Cav dmg by 70% (0.30x); takes <strong>1.20x extra Bolt dmg</strong>.</td></tr>
+              <tr><td><strong>🪁 Kite</strong></td><td>300g</td><td>800</td><td>30.0 / 0.60s</td><td>50.00</td><td>3.80</td><td style="color:var(--text-dim);">5.0 Speed heavy shock cavalry; shreds unbraced backlines.</td></tr>
+              <tr><td><strong>🏹 Chevron</strong></td><td>1,000g</td><td>2,400</td><td>400.0 / 2.10s</td><td>190.48</td><td>33.00</td><td style="color:var(--accent-bright);"><strong>1.50x vs Big × 1.20x Bolt = 720 Dmg per shot</strong> against enemy Hexagons!</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div id="calc-flow-chain" class="flow-chain" aria-live="polite"></div>
+    </>
+  )}
 
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Stage / Entry</th>
-              <th>Rarity</th>
-              <th>{isEconomyStyle ? 'Required Qty' : 'Throughput / Min'}</th>
-              <th>{isEconomyStyle ? 'Batches' : 'Scale Factor'}</th>
-              <th>Source / Requirement</th>
-            </tr>
-          </thead>
-          <tbody id="calc-bom-rows">
-            {Array.from(ssrTotals.entries()).map(([id, reqRate]) => {
-              const node = itemMapServer.get(id)!;
-              const batches = ((reqRate / (node.outputQty || 1)) / (60 / (node.craftTimeSec || 4))).toFixed(1);
-              return (
-                <tr>
-                  <td><strong>{node.name}</strong></td>
-                  <td><span class={`badge rarity-${node.rarity}`}>{node.rarity}</span></td>
-                  <td><strong>{reqRate.toFixed(1)}</strong></td>
-                  <td><strong>{batches}x</strong></td>
-                  <td style="color:var(--text-dim)">{node.biomeOrSource}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+  <!-- ===================================================================== -->
+  <!-- 2. MARVEL RIVALS: Dedicated Lattice Optimizer, Pass Rebate & Tier DB  -->
+  <!-- ===================================================================== -->
+  {game.slug === 'marvel-rivals' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">LATTICE &amp; LUXURY PASS OPTIMIZER</span>
+            <h2 class="panel-title">Marvel Rivals — Cheapest USD Lattice Pack &amp; BattlePass Rebate Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Official US Store Tiers ($0.99 / 100 → $99.99 / 11,680) · Includes 20-Free-Unit Legendary Breakpoint
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="990" data-mr-have="0">990 Luxury Pass</button>
+            <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="1600" data-mr-have="0">1,600 Epic Bundle</button>
+            <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="2200" data-mr-have="20">2,200 Legendary (-20 Free)</button>
+            <button class="btn btn-xs btn-outline mr-preset" type="button" data-mr-need="4400" data-mr-have="0">2× Legendary (4,400)</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:0.85rem; margin-bottom:0.95rem;">
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Units / Lattice Needed</span>
+              <input id="mr-need" class="input" type="number" min="10" max="100000" step="10" value="2200" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Lattice + Free Units Owned</span>
+              <input id="mr-have" class="input" type="number" min="0" max="100000" step="10" value="20" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Count Completed Luxury Pass Rebate?</span>
+              <select id="mr-pass-rebate" class="input">
+                <option value="0">No — Standard Direct Purchase</option>
+                <option value="1200">Yes — Subtract 600 Lattice + 600 Units Returned</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="stat-strip" style="margin-bottom:0.85rem;">
+            <div class="stat-pill">
+              <span>Net Lattice Shortfall</span>
+              <strong id="mr-shortfall">2,180 Lattice</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Cheapest Official Store Combo</span>
+              <strong id="mr-combo" style="color:var(--sky);">1× 2,180 Pack</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Official Retail USD Total</span>
+              <strong id="mr-usd" style="color:var(--emerald);">$19.99 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Leftover Balance After Unlock</span>
+              <strong id="mr-leftover">+0 Lattice</strong>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="font-size:0.84rem; color:var(--text-dim);">
+              <strong style="color:var(--text);">UID Direct Recharge Comparison:</strong> Check live partner bundle discounts against the <strong id="mr-usd-inline" style="color:var(--text);">$19.99 USD</strong> in-game checkout using only your numeric Marvel Rivals UID (no password required).
+            </div>
+            {game.affiliateLinks?.lootbarUrl && (
+              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+                Compare Marvel Rivals UID Top-Up on LootBar →
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <h2 class="panel-title">All 6 Official Lattice Tiers, Bonus Rates &amp; Skin Bundle Breakpoints</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pack Tier</th>
+                <th>Base + Bonus Lattice</th>
+                <th>Official US Retail</th>
+                <th>Lattice per $1 USD</th>
+                <th>Best Unlock Match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Starter Pack</strong></td><td>100 + 0 = <strong>100</strong></td><td>$0.99</td><td>101.0 / $</td><td style="color:var(--text-dim);">Small gap filler (avoid stacking if 20 free Heroic Units cover the gap)</td></tr>
+              <tr><td><strong>Small Pack</strong></td><td>500 + 0 = <strong>500</strong></td><td>$4.99</td><td>100.2 / $</td><td style="color:var(--text-dim);">Season pass renewal top-off (390 Lattice net gap after 600 rebate)</td></tr>
+              <tr><td><strong>BattlePass Pack</strong></td><td>1,000 + 0 = <strong>1,000</strong></td><td>$9.99</td><td>100.1 / $</td><td style="color:var(--emerald);"><strong>Exact 990 Luxury BattlePass unlock</strong> (+10 leftover; returns 600L + 600U)</td></tr>
+              <tr><td><strong>Legendary Skin Pack</strong></td><td>1,980 + 200 = <strong>2,180</strong></td><td>$19.99</td><td>109.1 / $ (+9%)</td><td style="color:var(--emerald);"><strong>Pair w/ 20 free Heroic Units = 2,200 Legendary Hero Bundle!</strong></td></tr>
+              <tr><td><strong>Multi-Bundle Pack</strong></td><td>4,980 + 700 = <strong>5,680</strong></td><td>$49.99</td><td>113.6 / $ (+14%)</td><td style="color:var(--text-dim);">2× Legendary Bundles (4,400) + 990 Luxury BattlePass (5,390 total)</td></tr>
+              <tr><td><strong>Whale Vault Pack</strong></td><td>9,980 + 1,700 = <strong>11,680</strong></td><td>$99.99</td><td>116.8 / $ (+16.8%)</td><td style="color:var(--text-dim);">5× Legendary Hero Bundles (11,000) with 680 Lattice spare</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- 3. HERO CLASH: Dedicated Red Diamonds Split-Pack Optimizer & Codes    -->
+  <!-- ===================================================================== -->
+  {game.slug === 'hero-clash' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">SPLIT-PACK SAVINGS SOLVER</span>
+            <h2 class="panel-title">Hero Clash — Red Diamonds UID Split-Pack Savings Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Official In-App ($2.99–$199.99) vs. Live UID Recharge ($2.65–$186.00) · Auto-Applies 2× 9,999 Split Discount
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="1500" data-hc-have="0">Monthly Card (1,500)</button>
+            <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="3000" data-hc-have="0">Growth Fund (3,000)</button>
+            <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="10399" data-hc-have="0">10,399 Event Pack</button>
+            <button class="btn btn-xs btn-outline hc-preset" type="button" data-hc-need="20798" data-hc-have="0">20,798 Whale Split (-$23.59)</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.85rem; margin-bottom:0.95rem;">
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Red Diamonds Needed</span>
+              <input id="hc-need" class="input" type="number" min="10" max="200000" step="10" value="20798" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Red Diamonds Owned</span>
+              <input id="hc-have" class="input" type="number" min="0" max="200000" step="10" value="0" />
+            </label>
+          </div>
+          <div class="stat-strip" style="margin-bottom:0.85rem;">
+            <div class="stat-pill">
+              <span>Optimal UID Pack Combo</span>
+              <strong id="hc-combo" style="color:var(--sky);">2× (9,999+400) Pack</strong>
+            </div>
+            <div class="stat-pill">
+              <span>In-App Store Retail</span>
+              <strong id="hc-retail">$199.98 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>UID Direct Recharge Total</span>
+              <strong id="hc-uid-usd" style="color:var(--emerald);">$176.40 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Net USD Saved + Extra RD</span>
+              <strong id="hc-savings" style="color:var(--accent-bright);">Save $23.58 · +0 RD</strong>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="font-size:0.84rem; color:var(--text-dim);">
+              <strong style="color:var(--text);">Password-Free UID Top-Up:</strong> Lock in <strong id="hc-usd-inline" style="color:var(--emerald);">$176.40 USD</strong> (vs. <span id="hc-retail-inline">$199.98 USD</span> in-app) using only your Hero Clash Player ID &amp; Server.
+            </div>
+            {game.affiliateLinks?.lootbarUrl && (
+              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+                Top Up Hero Clash via UID on LootBar →
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <h2 class="panel-title">All 9 Hero Clash Red Diamonds Tiers — Official vs. UID Direct Rates</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pack Label</th>
+                <th>Total Red Diamonds</th>
+                <th>In-App Store Price</th>
+                <th>UID Direct Price</th>
+                <th>Discount &amp; RD / USD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>299 Pack</strong></td><td>299 RD</td><td>$2.99</td><td>$2.65</td><td>11.4% off · 112.8 RD/$</td></tr>
+              <tr><td><strong>499 + 20 Pack</strong></td><td>519 RD</td><td>$4.99</td><td style="color:var(--emerald);">$4.41</td><td>11.6% off · 117.7 RD/$</td></tr>
+              <tr><td><strong>999 + 40 Pack</strong></td><td>1,039 RD</td><td>$9.99</td><td style="color:var(--emerald);">$8.82</td><td>11.7% off · 117.8 RD/$</td></tr>
+              <tr><td><strong>1,499 + 60 Pack</strong></td><td>1,559 RD</td><td>$14.99</td><td style="color:var(--emerald);">$13.23</td><td>11.7% off · 117.8 RD/$</td></tr>
+              <tr><td><strong>1,999 + 80 Pack</strong></td><td>2,079 RD</td><td>$19.99</td><td style="color:var(--emerald);">$17.64</td><td>11.8% off · 117.9 RD/$</td></tr>
+              <tr><td><strong>2,499 + 100 Pack</strong></td><td>2,599 RD</td><td>$24.99</td><td style="color:var(--emerald);">$22.05</td><td>11.8% off · 117.9 RD/$</td></tr>
+              <tr><td><strong>4,999 + 200 Pack</strong></td><td>5,199 RD</td><td>$49.99</td><td style="color:var(--emerald);">$44.10</td><td>11.8% off · 117.9 RD/$</td></tr>
+              <tr><td><strong>9,999 + 400 Pack (Best Rate!)</strong></td><td><strong>10,399 RD</strong></td><td>$99.99</td><td style="color:var(--emerald);"><strong>$88.20</strong></td><td style="color:var(--accent-bright);"><strong>11.8% off · 117.9 RD/$ (Buy 2× = $176.40!)</strong></td></tr>
+              <tr><td><strong>19,999 + 800 Pack</strong></td><td>20,799 RD</td><td>$199.99</td><td>$186.00</td><td style="color:var(--text-dim);">7.0% off · 111.8 RD/$ ($9.60 pricier than 2× 9,999)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- 4. GTA VI: Interactive Heist Fence Split & Console Wallet Calculator  -->
+  <!-- ===================================================================== -->
+  {game.slug === 'gta-6' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">LEONIDA PAYOUT &amp; LAUNDERING SOLVER</span>
+            <h2 class="panel-title">Heist Gross-to-Net Fence Laundering &amp; Crew Split Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Model exact fence cleaning fees (Moses / Yasmani / Randy) and crew cut deductions from raw stolen value.
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline gta-preset" data-gross="18000" data-fence="12" data-crew="15">Ch.3 Branch ($18k)</button>
+            <button type="button" class="btn btn-xs btn-outline gta-preset" data-gross="68000" data-fence="8" data-crew="15">Randy Exotic ($68k)</button>
+            <button type="button" class="btn btn-xs btn-outline gta-preset" data-gross="165000" data-fence="12" data-crew="25">Ch.4 Bank Vault ($165k)</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Raw Stolen / Gross Take ($ USD)</span>
+              <input id="gta-gross" class="input" type="number" min="100" max="10000000" step="500" value="165000" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Leonida Fence Channel Cut</span>
+              <select id="gta-fence" class="input">
+                <option value="0">Clean Cash (0% Fence Fee)</option>
+                <option value="8">Randy Balsero Dock (8% Exotic Cut)</option>
+                <option value="12" selected>Yasmani Little Cuba Fence (12% Marked Bills)</option>
+                <option value="20">Moses Port Gellhorn Chop (20% Early Tier)</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Getaway &amp; Crew Split Deduction</span>
+              <select id="gta-crew" class="input">
+                <option value="0">Solo Boost (0% Crew Cut)</option>
+                <option value="15">1 Driver / Hacker Partner (15% Cut)</option>
+                <option value="25" selected>Full Vault Crew (25% Combined Cut)</option>
+              </select>
+            </label>
+          </div>
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <span>Gross Operation Take</span>
+              <strong id="gta-out-gross">$165,000</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Fence Laundering Fee</span>
+              <strong id="gta-out-fence" style="color:#fbbf24;">-$19,800 (12%)</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Crew Share Deduction</span>
+              <strong id="gta-out-crew" style="color:var(--sky);">-$36,300 (25%)</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Net Spendable Cash</span>
+              <strong id="gta-out-net" style="color:var(--emerald);">$108,900 Clean</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">PS5 &amp; XBOX WALLET DENOMINATION OPTIMIZER</span>
+            <h2 class="panel-title">Console Edition ($69.99 / $99.99) + US Sales Tax Gift Card Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Find the exact $10 / $20 / $25 / $50 / $100 digital gift card stack needed to cover checkout after state sales tax.
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Store Price ($ USD)</span>
+              <select id="gta-ed-price" class="input">
+                <option value="69.99" selected>Standard Edition — $69.99 USD</option>
+                <option value="99.99">Deluxe / Bundle Edition — $99.99 USD</option>
+                <option value="19.99">Online Currency Pack — $19.99 USD</option>
+                <option value="49.99">Mid Currency Bundle — $49.99 USD</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Estimated State Sales Tax (%)</span>
+              <input id="gta-tax" class="input" type="number" min="0" max="15" step="0.25" value="7.5" />
+            </label>
+          </div>
+          <div class="stat-strip" style="margin-bottom:0.85rem;">
+            <div class="stat-pill">
+              <span>Checkout Total w/ Tax</span>
+              <strong id="gta-tax-total">$75.24 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Exact Gift Card Stack</span>
+              <strong id="gta-card-combo" style="color:var(--sky);">1× $50 + 1× $25 + 1× $10</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Face Value Loaded</span>
+              <strong id="gta-card-face" style="color:var(--emerald);">$85.00 Wallet</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Remaining Wallet Balance</span>
+              <strong id="gta-card-left" style="color:var(--accent-bright);">+$9.76 Credit</strong>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+            <div style="font-size:0.83rem; color:var(--text-dim);">
+              <strong style="color:var(--text);">Compare Discounted Console Codes:</strong> Check live partner discounts on PSN and Xbox US wallet denominations before redeeming on your console.
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              {game.affiliateLinks?.lootbarUrl && (
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+                  PSN Gift Cards (LootBar) →
+                </a>
+              )}
+              {game.affiliateLinks?.steamKeyUrl && (
+                <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored">
+                  Xbox US Gift Cards →
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- 5. NO ASTEROIDS: Interactive Hardness Gate & Market Glut Calculator   -->
+  <!-- ===================================================================== -->
+  {game.slug === 'no-asteroids' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">v1.0.6 EXTRACTED PHYSICS &amp; MARKET MATH</span>
+            <h2 class="panel-title">Interactive Hit Power (+5%/Lv, Cap +20) Hardness &amp; Neutronium Glut Calculator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Verify exact tool Hit Power breakpoints and 1 / (1 + sold / glut) market saturation payouts (Build #26931893).
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Equipped Mining Tool</span>
+              <select id="na-tool" class="input">
+                <option value="0.90">Sledgehammer (Base 0.90)</option>
+                <option value="1.30">Rotary Drill ($2k · Base 1.30)</option>
+                <option value="2.00" selected>Mining Laser ($42k · Base 2.00)</option>
+                <option value="3.00">Plasma Cutter ($125k · Base 3.00)</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Hit Power Skill (0–20 Cap)</span>
+              <input id="na-power-lv" class="input" type="number" min="0" max="20" step="1" value="6" />
+              <span id="na-lv-hint" style="display:none; margin-top:0.22rem; font-size:0.71rem; color:#fbbf24;"></span>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Dinos Artifact Set (+10%)</span>
+              <select id="na-dino" class="input">
+                <option value="1">Not Completed (1.00x)</option>
+                <option value="1.1">Completed (+10% Multiplier)</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Neutronium Sold This Shift</span>
+              <input id="na-sold" class="input" type="number" min="1" max="20000" step="50" value="500" />
+            </label>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <span>Effective Mining Power</span>
+              <strong id="na-eff-power" style="color:var(--emerald);">2.60 Power</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Deepest Breakable Layer</span>
+              <strong id="na-max-layer" style="color:var(--sky);">Dark Matter Layer (2.60)</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Neutronium Unit Price (Glut 2,250)</span>
+              <strong id="na-unit-price">$36.82 / unit</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Shift Neutronium Batch Payout</span>
+              <strong id="na-batch-cash" style="color:var(--accent-bright);">$20,322 USD</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">UPGRADE ORE HAUL PLANNER</span>
+            <h2 class="panel-title">Ship Weapon &amp; Drill Upgrade Mineral Haul Calculator</h2>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.8rem; margin-bottom:0.85rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Ship / Handheld Upgrade</span>
+              <select id="na-upg-cost" class="input">
+                <option value="2000">Rotary Drill — $2,000 (Breaks Deep Stone 1.20)</option>
+                <option value="42000">Mining Laser — $42,000 (Breaks Basalt 1.90)</option>
+                <option value="90000">Orbital Mass Driver — $90,000</option>
+                <option value="125000" selected>Plasma Cutter — $125,000 (Breaks Neutronium 3.00)</option>
+                <option value="300000">Orbital Strike — $300,000 (Breaks Strange Matter!)</option>
+                <option value="600000">Missile Swarm — $600,000 (0.5x Strange Matter Bypass)</option>
+                <option value="1200000">Collapsar / Core Lance — $1,200,000 (Endgame Core)</option>
+              </select>
+            </label>
+          </div>
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <span>Upgrade Cash Price</span>
+              <strong id="na-upg-usd">$125,000 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Fresh-Shift Neutronium ($45)</span>
+              <strong id="na-upg-neut" style="color:var(--emerald);">2,778 Neutronium</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Fresh-Shift Plasmite ($26)</span>
+              <strong id="na-upg-plas" style="color:var(--sky);">4,808 Plasmite</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Strange Matter Cores ($1,000)</span>
+              <strong id="na-upg-strange" style="color:var(--accent-bright);">125 Strange Matter</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- 6. QUEEN'S DOMAIN: Weapon Damage XP & Umbada Shop Coin Planner        -->
+  <!-- ===================================================================== -->
+  {game.slug === 'queens-domain' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">v1.0 WEAPON XP &amp; EVOLUTION ENGINE</span>
+            <h2 class="panel-title">Weapon Leveling XP Calculator (1 Damage = 1 XP · Overkill Counts!)</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Select any specific Rusted weapon, Holy Sword tier, or Lv.25 Secret Code arm to calculate exact remaining damage XP and evolved Power.
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Select Weapon &amp; Evolution Path</span>
+              <select id="qd-wtype" class="input">
+                <option value="rusted-gs" data-cap="9" data-pow="22">Rusted Great Sword → Wodaso's Holy Lightning (Pow 22)</option>
+                <option value="rusted-ms" data-cap="9" data-pow="20">Rusted Morning Star → Jigeki's Rot (Pow 20)</option>
+                <option value="rusted-club" data-cap="9" data-pow="18">Wooden Club → Puwema's Blessed Orb (Pow 18)</option>
+                <option value="rusted-axe" data-cap="9" data-pow="17">Rusted Greataxe → Okbujo's Silver Garden (Pow 17)</option>
+                <option value="rusted-ss" data-cap="9" data-pow="14">Rusted Short Sword → Sipeha's Twisted Heart (Pow 14)</option>
+                <option value="rusted-spear" data-cap="9" data-pow="11">Rusted Spear → Jigeki's Serpent Thrust (Pow 11)</option>
+                <option value="rusted-leaf" data-cap="9" data-pow="10">Rusted Leaf Blade → Puwema's Wind Dancer (Pow 10)</option>
+                <option value="rusted-ham" data-cap="9" data-pow="12">Rusted Longhammer → Sipeha's Void Maul (Pow 12)</option>
+                <option value="akunra" data-cap="10" data-pow="17">True Holy Sword Akunra → Lv.10 (Pow 17 → 22.1)</option>
+                <option value="secret" data-cap="25" data-pow="14">Secret Code Weapon (ZERK / FLYKNIGHT) → Lv.25 (+75%)</option>
+                <option value="pandora" data-cap="100" data-pow="10">Pandora Blade → Lv.100 (+300%)</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Weapon Level</span>
+              <input id="qd-cur-lv" class="input" type="number" min="1" max="100" step="1" value="1" />
+              <span id="qd-lv-hint" style="display:none; margin-top:0.22rem; font-size:0.71rem; color:#fbbf24;"></span>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Brutal Amulet (+25% Shop Buff)</span>
+              <select id="qd-amulet" class="input">
+                <option value="1">No Amulet Equipped (1.00x)</option>
+                <option value="1.25" selected>Brutal Amulet Equipped (+25% Power · 24c)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <span>Remaining Damage XP to Cap</span>
+              <strong id="qd-rem-xp" style="color:var(--accent-bright);">800 Damage XP</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Max Level / Evolution Trigger</span>
+              <strong id="qd-bonus-pct" style="color:var(--sky);">Lv.9 (+24%) → Evolves!</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Evolved / Maxed Power</span>
+              <strong id="qd-max-pow" style="color:var(--emerald);">27.5 Power</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Umbada Shop Side-Unlock</span>
+              <strong id="qd-shop-unlock">Unlocks 10-Coin Clean Variant</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">UMBADA'S ISLET SHOP PLANNER</span>
+            <h2 class="panel-title">Duck Figurine Shop Shopping Cart &amp; Treasure Coin Equivalent</h2>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:0.6rem; margin-bottom:0.9rem;">
+            {[
+              { label: 'Brutal Amulet (+25% Power · Silver Duck)', coins: 24, checked: true },
+              { label: 'Warding Amulet (+25% DR · Silver Duck)', coins: 20, checked: true },
+              { label: 'Lantern (900 Light · Golden Duck)', coins: 22, checked: false },
+              { label: 'Trident Key - Amethyst (Golden Duck)', coins: 15, checked: false },
+              { label: 'Plasma Sword (Power 14 · Mech Duck)', coins: 35, checked: false },
+              { label: 'Vampiric Scimitar (Life Steal · Golden Duck)', coins: 42, checked: false },
+            ].map((sh) => (
+              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.55rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer; font-size:0.8rem;">
+                <input type="checkbox" class="qd-shop-chk" data-coins={sh.coins} checked={sh.checked} />
+                <span><strong>{sh.coins}c</strong> — {sh.label}</span>
+              </label>
+            ))}
+          </div>
+          <div class="stat-strip">
+            <div class="stat-pill">
+              <span>Selected Shop Cart Total</span>
+              <strong id="qd-cart-coins" style="color:var(--accent-bright);">44 Coins</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Gold Fish Treasures (22c ea)</span>
+              <strong id="qd-cart-fish" style="color:var(--emerald);">2× Gold Fish</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Stake of Wodaso (20c ea)</span>
+              <strong id="qd-cart-stake" style="color:var(--sky);">3× Stakes</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Safe to Sell Treasures?</span>
+              <strong>100% Safe (Zero Quest Traps)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- 7. NOBLE FATES: Esteem Apartment & 4-Tier Meal Comfort Cheat Sheet    -->
+  <!-- ===================================================================== -->
+  {game.slug === 'noble-fates' && (
+    <div class="panel" style="margin-bottom:1.15rem;">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">SETTLER RETENTION &amp; ESTEEM GUIDE</span>
+          <h2 class="panel-title">Stop Nobles From Leaving — 4×4 Room Formula &amp; Stove Meal Comfort Tiers</h2>
+        </div>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:0.75rem;">
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--emerald); display:block; margin-bottom:0.25rem;">1. Private 4×4 Noble Apartment</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">Build an enclosed 4×4 room with 1 Bed + Table + Chair + Shelf and assign ownership directly to that Noble to clear housing grievances.</span>
+        </div>
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--sky); display:block; margin-bottom:0.25rem;">2. Optimal Daily Schedule</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">Set 8h Sleep right at sunset, 2 separate Eating blocks, and 2–3 Rest/Social blocks so mortals fulfill Esteem chats automatically.</span>
+        </div>
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--accent-bright); display:block; margin-bottom:0.25rem;">3. Stove Meal Comfort Scaling</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">1 Source = +6.25 Comfort (4d) · 2 Sources = +12.5 (3d) · 3 Sources = +18.75 (2d) · <strong>4 Sources = +25.0 Comfort &amp; +0.25 Mood</strong>.</span>
+        </div>
       </div>
     </div>
-  </div>
+  )}
+
+  <!-- ===================================================================== -->
+  <!-- MULTI-STEP RECURSIVE MATERIAL / 60HZ FACTORY PLANNER (No Fake Negs!)  -->
+  <!-- ===================================================================== -->
+  {!hideGenericBom && (
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">
+            {isFactoryRateMode
+              ? '60Hz Orbital Production & Reactor MW Parameters'
+              : 'Recursive Raw Material & Crafting Batch Planner'}
+          </h2>
+          <div style="font-size:0.73rem; color:var(--text-dim); margin-top:0.15rem;">
+            Data source: {game.statusBadge} · {game.releaseLabel}
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+          {isFactoryRateMode ? (
+            <>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="15">15/m</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="30">30/m</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="60">60/m</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="120">120/m</button>
+            </>
+          ) : (
+            <>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="1">1× Piece</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="2">2× Set</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="4">4× Squad</button>
+              <button class="btn btn-xs btn-outline rate-preset" type="button" data-rate="10">10× Batch</button>
+            </>
+          )}
+          <button id="calc-copy-link" class="btn btn-xs btn-outline" type="button" title="Copy shareable link with current parameters">Copy Share Link</button>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.85rem; margin-bottom:1rem;">
+          <label>
+            <span style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">
+              {isFactoryRateMode ? 'Target Output Module / Item' : 'Select Gear, Ingot, Meal, or Operation'}
+            </span>
+            <select id="calc-target-item" class="input">
+              {selectableItems.map((it) => (
+                <option value={it.id}>{it.name} ({it.rarity} · Val {it.baseValue})</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span style="display:block; font-size:0.76rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">
+              {isFactoryRateMode ? 'Desired Output / Minute' : 'Desired Craft Quantity'}
+            </span>
+            <input id="calc-rate" class="input" type="number" inputmode="decimal" min="0.1" max="100000" step="any" value={defaultRate} />
+            <span id="calc-clamp-hint" style="display:none; margin-top:0.25rem; font-size:0.72rem; color:#fbbf24;"></span>
+          </label>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-pill">
+            <span>{isFactoryRateMode ? 'Target Output / Min' : 'Target Craft Qty'}</span>
+            <strong id="out-gross" style="color:var(--emerald);">
+              {isFactoryRateMode ? `${defaultRate}/min` : `${defaultRate}×`}
+            </strong>
+          </div>
+          <div class="stat-pill">
+            <span>{isFactoryRateMode ? 'Raw Feedstock / Min' : 'Total Raw Base Materials'}</span>
+            <strong id="out-cost">{Math.ceil(ssrRawUnits).toLocaleString('en-US')} units</strong>
+          </div>
+          <div class="stat-pill">
+            <span>{isFactoryRateMode ? '48 MW Reactors Needed' : 'Crafting Stages'}</span>
+            <strong id="out-net" style="color:var(--accent-bright);">
+              {isFactoryRateMode ? `${(ssrPowerKw / 48000).toFixed(2)}× Reactors` : `${ssrStageCount} Steps`}
+            </strong>
+          </div>
+          <div class="stat-pill">
+            <span>{isFactoryRateMode ? 'Total Grid Power & Machines' : 'Est. Crafter Bench Time'}</span>
+            <strong id="out-power" style="color:var(--sky);">{ssrPowerText}</strong>
+          </div>
+        </div>
+
+        <div style="font-size:0.76rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.35rem;">
+          Step-by-Step Dependency Chain
+        </div>
+        <div id="calc-flow-chain" class="flow-chain" aria-live="polite"></div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Material / Stage</th>
+                <th>Rarity</th>
+                <th>{isFactoryRateMode ? 'Throughput / Min' : 'Exact Qty Needed'}</th>
+                <th>{isFactoryRateMode ? 'Exact Machines' : 'Craft Batches'}</th>
+                <th>Station / Unlock Source</th>
+              </tr>
+            </thead>
+            <tbody id="calc-bom-rows">
+              {Array.from(ssrTotals.entries()).map(([id, reqRate]) => {
+                const node = itemMapServer.get(id)!;
+                const craftBatches = Math.ceil(reqRate / (node.outputQty || 1));
+                const machineCnt = ((reqRate / (node.outputQty || 1)) / (60 / (node.craftTimeSec || 4))).toFixed(1);
+                return (
+                  <tr>
+                    <td><strong>{node.name}</strong></td>
+                    <td><span class={`badge rarity-${node.rarity}`}>{node.rarity}</span></td>
+                    <td><strong>{isFactoryRateMode ? `${reqRate.toFixed(1)}/m` : Math.ceil(reqRate).toLocaleString('en-US')}</strong></td>
+                    <td><strong>{isFactoryRateMode ? `${machineCnt}×` : `${craftBatches}×`}</strong></td>
+                    <td style="color:var(--text-dim)">{node.biomeOrSource}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )}
 
   <MonetizationBar game={game} />
 
+  <!-- Community-Sourced Player Pain Points & FAQ -->
+  {game.playerFaqs && game.playerFaqs.length > 0 && (
+    <section class="panel" style="margin-top:1.15rem;">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">SOLVED COMMUNITY QUESTIONS</span>
+          <h2 class="panel-title">{game.title} — Key Formulas, Breakpoints &amp; Common Pitfalls</h2>
+        </div>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap:0.85rem;">
+        {game.playerFaqs.map((faq) => (
+          <div style="padding:0.8rem 0.95rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail);">
+            <h3 style="margin:0 0 0.35rem; font-size:0.92rem; color:var(--text);">{faq.question}</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--text-dim); line-height:1.56;">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {game.introParagraphs && game.introParagraphs.length > 0 && (
-    <section class="card" style="margin-top:1.25rem;">
+    <section class="card" style="margin-top:1.15rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.6rem;">
-        <h2 style="margin:0; font-size:1.08rem;">How {game.title} Calculations &amp; Breakpoints Work</h2>
-        <span class="badge">{game.statusBadge} · Verified {game.releaseLabel}</span>
+        <h2 style="margin:0; font-size:1.06rem;">How {game.title} Calculations &amp; Verification Work</h2>
+        <span class="badge">{game.statusBadge} · {game.releaseLabel}</span>
       </div>
       {game.introParagraphs.map((p) => (
-        <p style="margin:0 0 0.75rem; font-size:0.88rem; color:var(--text-dim); line-height:1.65;">{p}</p>
+        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--text-dim); line-height:1.65;">{p}</p>
       ))}
     </section>
   )}
 
-  <script is:inline define:vars={{ serializedItems, unitSuffix, isEconomyStyle, mwUnitLabel, kwUnitLabel }}>
+  <script is:inline define:vars={{ serializedItems, isFactoryRateMode, mwUnitLabel, kwUnitLabel }}>
     const items = JSON.parse(serializedItems);
     const itemMap = new Map(items.map((i) => [i.id, i]));
     const targetSel = document.getElementById('calc-target-item');
@@ -373,216 +995,304 @@ const schemas = [
         .replace(/'/g, '&#39;');
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const urlItem = params.get('item');
-    const urlRate = params.get('rate');
-    if (urlItem && itemMap.has(urlItem) && targetSel) {
-      targetSel.value = urlItem;
-    }
-    if (urlRate && rateInput && Number.isFinite(parseFloat(urlRate))) {
-      rateInput.value = urlRate;
-    }
-
-    function compute() {
-      const targetId = targetSel.value;
-      const rawInput = parseFloat(rateInput.value);
-      const MIN_RATE = 0.1;
-      const MAX_RATE = 100000;
-      let ratePerMin = Number.isFinite(rawInput) ? rawInput : 1;
-      if (clampHintEl) {
-        if (!Number.isFinite(rawInput) || rawInput < MIN_RATE) {
-          ratePerMin = MIN_RATE;
-          clampHintEl.textContent = 'Minimum quantity is 0.1 (calculating at 0.1).';
-          clampHintEl.style.display = rateInput.value === '' ? 'none' : 'block';
-        } else if (rawInput > MAX_RATE) {
-          ratePerMin = MAX_RATE;
-          clampHintEl.textContent = 'Capped at 100,000 to prevent numeric overflow.';
-          clampHintEl.style.display = 'block';
-        } else {
-          clampHintEl.style.display = 'none';
-        }
+    if (targetSel && rateInput) {
+      const params = new URLSearchParams(window.location.search);
+      const urlItem = params.get('item');
+      const urlRate = params.get('rate');
+      if (urlItem && itemMap.has(urlItem)) {
+        targetSel.value = urlItem;
       }
-      const rootItem = itemMap.get(targetId);
-      if (!rootItem) return;
-
-      // Sync shareable URL query without page reload
-      try {
-        const nextUrl = new URL(window.location.href);
-        nextUrl.searchParams.set('item', targetId);
-        nextUrl.searchParams.set('rate', String(ratePerMin));
-        window.history.replaceState({}, '', nextUrl.toString());
-      } catch {}
-
-      const totals = new Map();
-      const depths = new Map();
-      let totalPowerKw = 0;
-      let totalMachines = 0;
-      let rawCost = 0;
-
-      function renderGlyph(n) {
-        if (n.iconUrl) {
-          return '<img src="' + esc(n.iconUrl) + '" alt="" width="26" height="26" decoding="async" style="width:26px;height:26px;object-fit:contain;border-radius:5px;border:1px solid var(--border);background:var(--surface-2);padding:2px;flex-shrink:0;" />';
-        }
-        const code = esc(n.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase());
-        return '<span class="item-glyph rarity-' + esc(n.rarity) + '">' + code + '</span>';
+      if (urlRate && Number.isFinite(parseFloat(urlRate))) {
+        rateInput.value = urlRate;
       }
 
-      function walk(id, neededPerMin, depth) {
-        if (depth > 16) return;
-        const node = itemMap.get(id);
-        if (!node) return;
-        totals.set(id, (totals.get(id) || 0) + neededPerMin);
-        depths.set(id, Math.max(depths.get(id) || 0, depth));
-        const craftSec = node.craftTimeSec || 4;
-        const outQty = node.outputQty || 1;
-        const batchesPerMin = neededPerMin / outQty;
-        const machines = batchesPerMin / (60 / craftSec);
-        totalMachines += machines;
-        totalPowerKw += machines * (node.powerKw || 0);
-
-        if (node.recipe && node.recipe.length > 0) {
-          node.recipe.forEach((ing) => walk(ing.itemId, batchesPerMin * ing.qty, depth + 1));
-        } else {
-          rawCost += neededPerMin * (node.baseValue || 0);
-        }
-      }
-
-      walk(targetId, ratePerMin, 0);
-      const gross = Math.round(ratePerMin * (rootItem.baseValue || 0));
-      const costRounded = Math.round(rawCost);
-      const net = gross - costRounded;
-
-      grossEl.textContent = gross.toLocaleString('en-US') + unitSuffix;
-      costEl.textContent = costRounded.toLocaleString('en-US') + unitSuffix;
-      netEl.textContent = (net >= 0 ? '+' : '') + net.toLocaleString('en-US') + unitSuffix;
-      powerEl.textContent = !isEconomyStyle && totalPowerKw >= 1000
-        ? (totalPowerKw / 1000).toFixed(1) + mwUnitLabel + totalMachines.toFixed(1) + 'x'
-        : !isEconomyStyle && totalPowerKw > 0
-          ? Math.ceil(totalPowerKw) + kwUnitLabel + totalMachines.toFixed(1) + 'x'
-          : totalMachines.toFixed(1) + (isEconomyStyle ? 'x steps' : 'x stations');
-
-      const ordered = Array.from(totals.entries()).sort((a, b) => (depths.get(b[0]) || 0) - (depths.get(a[0]) || 0));
-      const rateLabel = isEconomyStyle ? ' qty · ' : '/m · ';
-
-      flowEl.innerHTML = ordered
-        .map(([id, req], idx) => {
-          const n = itemMap.get(id);
-          const machines = ((req / (n.outputQty || 1)) / (60 / (n.craftTimeSec || 4))).toFixed(1);
-          const arrow = idx < ordered.length - 1 ? '<span class="flow-arrow">──▶</span>' : '';
-          return (
-            '<div class="flow-node">' +
-            renderGlyph(n) +
-            '<div><strong style="display:block;font-size:0.8rem">' + esc(n.name) + '</strong>' +
-            '<span style="font-size:0.72rem;color:var(--text-dim)">' + req.toFixed(1) + rateLabel + machines + 'x ' + esc(n.biomeOrSource) + '</span></div>' +
-            '</div>' + arrow
-          );
-        })
-        .join('');
-
-      bomBody.innerHTML = '';
-      Array.from(totals.entries()).forEach(([id, reqRate]) => {
-        const node = itemMap.get(id);
-        const machines = ((reqRate / (node.outputQty || 1)) / (60 / (node.craftTimeSec || 4))).toFixed(1);
-        const tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td><span class="item-cell">' + renderGlyph(node) + '<strong>' + esc(node.name) + '</strong></span></td>' +
-          '<td><span class="badge rarity-' + esc(node.rarity) + '">' + esc(node.rarity) + '</span></td>' +
-          '<td><strong>' + reqRate.toFixed(1) + '</strong>' + (isEconomyStyle ? '' : ' / min') + '</td>' +
-          '<td><strong>' + machines + 'x</strong></td>' +
-          '<td style="color:var(--text-dim)">' + esc(node.biomeOrSource) + '</td>';
-        bomBody.appendChild(tr);
-      });
-    }
-
-    document.querySelectorAll('.rate-preset').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        rateInput.value = btn.getAttribute('data-rate') || '1';
-        compute();
-      });
-    });
-    targetSel.addEventListener('change', compute);
-    rateInput.addEventListener('input', compute);
-    compute();
-
-    const copyBtn = document.getElementById('calc-copy-link');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(window.location.href).then(() => {
-            copyBtn.textContent = 'Copied!';
-            setTimeout(() => { copyBtn.textContent = 'Copy Share Link'; }, 1800);
-          }).catch(() => {});
-        }
-      });
-    }
-
-    // Marvel Rivals dynamic programming USD Lattice Pack Optimizer
-    const mrNeedEl = document.getElementById('mr-need');
-    const mrHaveEl = document.getElementById('mr-have');
-    if (mrNeedEl && mrHaveEl) {
-      const PACKS = [
-        { lat: 11680, cents: 9999, label: '11,680 Pack' },
-        { lat: 5680, cents: 4999, label: '5,680 Pack' },
-        { lat: 2180, cents: 1999, label: '2,180 Pack' },
-        { lat: 1000, cents: 999, label: '1,000 Pack' },
-        { lat: 500, cents: 499, label: '500 Pack' },
-        { lat: 100, cents: 99, label: '100 Pack' },
-      ];
-      function solvePacks(shortfall) {
-        if (shortfall <= 0) return { cents: 0, totalLat: 0, text: '0 Packs Needed' };
-        let prefix11680 = 0;
-        let rem = shortfall;
-        if (rem > 25000) {
-          prefix11680 = Math.floor((rem - 15000) / 11680);
-          rem -= prefix11680 * 11680;
-        }
-        const maxCap = rem + 11680;
-        const dp = new Array(maxCap + 1).fill(Infinity);
-        const choice = new Array(maxCap + 1).fill(-1);
-        dp[0] = 0;
-        for (let v = 0; v <= rem; v++) {
-          if (dp[v] === Infinity) continue;
-          for (let i = 0; i < PACKS.length; i++) {
-            const nv = Math.min(maxCap, v + PACKS[i].lat);
-            if (dp[v] + PACKS[i].cents < dp[nv]) {
-              dp[nv] = dp[v] + PACKS[i].cents;
-              choice[nv] = v * 10 + i;
-            }
+      function compute() {
+        const targetId = targetSel.value;
+        const rawInput = parseFloat(rateInput.value);
+        const MIN_RATE = 0.1;
+        const MAX_RATE = 100000;
+        let qty = Number.isFinite(rawInput) ? rawInput : 1;
+        if (clampHintEl) {
+          if (!Number.isFinite(rawInput) || rawInput < MIN_RATE) {
+            qty = MIN_RATE;
+            clampHintEl.textContent = 'Minimum value is 0.1.';
+            clampHintEl.style.display = rateInput.value === '' ? 'none' : 'block';
+          } else if (rawInput > MAX_RATE) {
+            qty = MAX_RATE;
+            clampHintEl.textContent = 'Capped at 100,000.';
+            clampHintEl.style.display = 'block';
+          } else {
+            clampHintEl.style.display = 'none';
           }
         }
-        let bestV = rem;
-        for (let v = rem; v <= maxCap; v++) {
-          if (dp[v] < dp[bestV]) bestV = v;
+        const rootItem = itemMap.get(targetId);
+        if (!rootItem) return;
+
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set('item', targetId);
+          nextUrl.searchParams.set('rate', String(qty));
+          window.history.replaceState({}, '', nextUrl.toString());
+        } catch {}
+
+        const totals = new Map();
+        const depths = new Map();
+        let totalPowerKw = 0;
+        let totalMachines = 0;
+        let rawUnits = 0;
+        let benchSec = 0;
+
+        function walk(id, needed, depth) {
+          if (depth > 16) return;
+          const node = itemMap.get(id);
+          if (!node) return;
+          totals.set(id, (totals.get(id) || 0) + needed);
+          depths.set(id, Math.max(depths.get(id) || 0, depth));
+
+          const craftSec = node.craftTimeSec || 4;
+          const outQty = node.outputQty || 1;
+          const batches = needed / outQty;
+          const machines = batches / (60 / craftSec);
+          totalMachines += machines;
+          totalPowerKw += machines * (node.powerKw || 0);
+
+          if (node.recipe && node.recipe.length > 0) {
+            benchSec += batches * craftSec;
+            node.recipe.forEach((ing) => walk(ing.itemId, batches * ing.qty, depth + 1));
+          } else {
+            rawUnits += needed;
+          }
         }
-        const counts = [0, 0, 0, 0, 0, 0];
-        let cur = bestV;
-        let guard = 0;
-        while (cur > 0 && choice[cur] !== -1 && guard++ < 500) {
-          const idx = choice[cur] % 10;
-          const prev = Math.floor(choice[cur] / 10);
-          counts[idx]++;
-          cur = prev;
+
+        walk(targetId, qty, 0);
+
+        if (grossEl) grossEl.textContent = isFactoryRateMode ? `${qty}/min` : `${qty}×`;
+        if (costEl) costEl.textContent = `${Math.ceil(rawUnits).toLocaleString('en-US')} units`;
+        if (netEl) {
+          netEl.textContent = isFactoryRateMode
+            ? `${(totalPowerKw / 48000).toFixed(2)}× Reactors`
+            : `${totals.size} Steps`;
         }
-        counts[0] += prefix11680;
-        const totalLat = counts.reduce((s, c, i) => s + c * PACKS[i].lat, 0);
-        const totalCents = counts.reduce((s, c, i) => s + c * PACKS[i].cents, 0);
-        const parts = [];
-        counts.forEach((c, i) => { if (c > 0) parts.push(c + '× ' + PACKS[i].label); });
-        return { cents: totalCents, totalLat, text: parts.join(' + ') || '0 Packs' };
+        if (powerEl) {
+          powerEl.textContent = isFactoryRateMode
+            ? totalPowerKw >= 1000
+              ? `${(totalPowerKw / 1000).toFixed(1)}${mwUnitLabel}${totalMachines.toFixed(1)}×`
+              : `${Math.ceil(totalPowerKw)}${kwUnitLabel}${totalMachines.toFixed(1)}×`
+            : benchSec >= 60
+              ? `${(benchSec / 60).toFixed(1)} min work`
+              : `${Math.ceil(benchSec)} sec work`;
+        }
+
+        const ordered = Array.from(totals.entries()).sort((a, b) => (depths.get(b[0]) || 0) - (depths.get(a[0]) || 0));
+        if (flowEl) {
+          flowEl.innerHTML = ordered
+            .map(([id, req], idx) => {
+              const node = itemMap.get(id);
+              const batches = Math.ceil(req / (node.outputQty || 1));
+              const mac = ((req / (node.outputQty || 1)) / (60 / (node.craftTimeSec || 4))).toFixed(1);
+              const code = node.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+              const arrow = idx < ordered.length - 1 ? '<span class="flow-arrow">→</span>' : '';
+              const visual = node.iconUrl
+                ? `<img src="${esc(node.iconUrl)}" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain;border-radius:6px;background:var(--surface-2);padding:2px;border:1px solid var(--border);flex-shrink:0;" />`
+                : `<span class="item-glyph rarity-${esc(node.rarity)}">${esc(node.icon || code)}</span>`;
+              const subText = isFactoryRateMode
+                ? `${req.toFixed(1)}/m · ${mac}× ${esc(node.biomeOrSource)}`
+                : `${Math.ceil(req)} qty (${batches}× batch) · ${esc(node.biomeOrSource)}`;
+              return `
+                <div class="flow-node">
+                  ${visual}
+                  <div class="flow-node-meta">
+                    <strong>${esc(node.name)}</strong>
+                    <span>${subText}</span>
+                  </div>
+                </div>
+                ${arrow}
+              `;
+            })
+            .join('');
+        }
+
+        const rowsByDepth = Array.from(totals.entries()).sort((a, b) => (depths.get(a[0]) || 0) - (depths.get(b[0]) || 0));
+        if (bomBody) {
+          bomBody.innerHTML = rowsByDepth
+            .map(([id, req]) => {
+              const node = itemMap.get(id);
+              const batches = Math.ceil(req / (node.outputQty || 1));
+              const mac = ((req / (node.outputQty || 1)) / (60 / (node.craftTimeSec || 4))).toFixed(1);
+              const code = node.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+              const visual = node.iconUrl
+                ? `<img src="${esc(node.iconUrl)}" alt="" width="24" height="24" style="width:24px;height:24px;object-fit:contain;border-radius:5px;background:var(--surface-2);padding:2px;border:1px solid var(--border);flex-shrink:0;" />`
+                : `<span class="item-glyph rarity-${esc(node.rarity)}">${esc(node.icon || code)}</span>`;
+              return `
+                <tr>
+                  <td><span class="item-cell">${visual}<strong>${esc(node.name)}</strong></span></td>
+                  <td><span class="badge rarity-${esc(node.rarity)}">${esc(node.rarity)}</span></td>
+                  <td><strong>${isFactoryRateMode ? `${req.toFixed(1)}/m` : Math.ceil(req).toLocaleString('en-US')}</strong></td>
+                  <td><strong>${isFactoryRateMode ? `${mac}×` : `${batches}×`}</strong></td>
+                  <td style="color:var(--text-dim)">${esc(node.biomeOrSource)}</td>
+                </tr>
+              `;
+            })
+            .join('');
+        }
       }
+
+      targetSel.addEventListener('change', compute);
+      rateInput.addEventListener('input', compute);
+      document.querySelectorAll('.rate-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          rateInput.value = btn.getAttribute('data-rate') || '1';
+          compute();
+        });
+      });
+
+      const copyBtn = document.getElementById('calc-copy-link');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+        } catch {}
+      });
+
+      compute();
+    }
+
+    // --- We March as One Dedicated Counter Simulator ---
+    const wmaoEnemy = document.getElementById('wmao-enemy');
+    const wmaoKing = document.getElementById('wmao-king');
+    const wmaoInputs = Array.from(document.querySelectorAll('.wmao-unit-inp'));
+    if (wmaoEnemy && wmaoInputs.length > 0) {
+      const UNITS = {
+        circle:   { cost: 1,    hp: 10,   dps: 5.71,   mult: { diamond: 1.0,  hexagon: 0.3, square: 1.0,  mixed: 1.0 } },
+        square:   { cost: 3,    hp: 28,   dps: 6.67,   mult: { diamond: 1.5,  hexagon: 0.5, square: 1.0,  mixed: 1.1 } },
+        triangle: { cost: 3,    hp: 12,   dps: 2.83,   mult: { diamond: 0.55, hexagon: 0.3, square: 1.75, mixed: 1.2 } },
+        diamond:  { cost: 5,    hp: 40,   dps: 9.57,   mult: { diamond: 1.0,  hexagon: 0.3, square: 0.35, mixed: 1.25 } },
+        pentagon: { cost: 300,  hp: 200,  dps: 12.0,   mult: { diamond: 0.9,  hexagon: 0.5, square: 1.3,  mixed: 1.6 } },
+        hexagon:  { cost: 300,  hp: 1800, dps: 11.67,  mult: { diamond: 1.1,  hexagon: 1.0, square: 1.2,  mixed: 1.2 } },
+        kite:     { cost: 300,  hp: 800,  dps: 50.0,   mult: { diamond: 1.1,  hexagon: 0.3, square: 0.35, mixed: 1.3 } },
+        chevron:  { cost: 1000, hp: 2400, dps: 190.48, mult: { diamond: 1.0,  hexagon: 1.8, square: 1.2,  mixed: 1.35 } },
+      };
+      function updateWmao() {
+        const enemy = wmaoEnemy.value || 'diamond';
+        const kingOn = wmaoKing && wmaoKing.value === '1';
+        let circleCnt = 0;
+        wmaoInputs.forEach((inp) => {
+          if (inp.getAttribute('data-unit') === 'circle') {
+            circleCnt = Math.max(0, Math.round(parseFloat(inp.value) || 0));
+          }
+        });
+        const kingActive = kingOn && circleCnt > 0;
+        let gold = kingOn ? 160 : 0;
+        let hp = kingActive ? 90 : 0;
+        let effDps = kingActive ? 51.4 : 0;
+        wmaoInputs.forEach((inp) => {
+          const u = UNITS[inp.getAttribute('data-unit')];
+          const cnt = Math.max(0, Math.min(1000, Math.round(parseFloat(inp.value) || 0)));
+          if (!u || cnt <= 0) return;
+          gold += cnt * u.cost;
+          hp += cnt * u.hp;
+          const aura = kingActive ? 1.3 : 1.0;
+          effDps += cnt * u.dps * (u.mult[enemy] || 1.0) * aura;
+        });
+        const estKills = Math.min(200, Math.max(10, Math.round(effDps / 8)));
+        const unitBounty = enemy === 'hexagon' ? 120 : enemy === 'diamond' ? 2.0 : enemy === 'square' ? 1.2 : 0.8;
+        const wipeGold = Math.round(estKills * unitBounty);
+        document.getElementById('wmao-gold').textContent = gold.toLocaleString('en-US') + 'g';
+        document.getElementById('wmao-hp').textContent = hp.toLocaleString('en-US') + ' HP';
+        document.getElementById('wmao-dps').textContent = effDps.toFixed(1) + ' DPS';
+        const vEl = document.getElementById('wmao-verdict');
+        if (kingOn && circleCnt === 0) {
+          vEl.textContent = 'Add ≥1 Circle to Crown King!';
+          vEl.style.color = '#fbbf24';
+        } else if (enemy === 'hexagon' && effDps < 300) {
+          vEl.textContent = 'Add Chevron (1.8x) · +' + wipeGold + 'g Wipe';
+          vEl.style.color = '#fbbf24';
+        } else if (enemy === 'diamond' && hp < 1200) {
+          vEl.textContent = 'Add Squares · +' + wipeGold + 'g Wipe';
+          vEl.style.color = '#fbbf24';
+        } else {
+          vEl.textContent = 'Strong Counter · +' + wipeGold + 'g Floor';
+          vEl.style.color = 'var(--emerald)';
+        }
+      }
+      wmaoInputs.forEach((i) => i.addEventListener('input', updateWmao));
+      wmaoEnemy.addEventListener('change', updateWmao);
+      wmaoKing?.addEventListener('change', updateWmao);
+      document.querySelectorAll('.wmao-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.getAttribute('data-preset');
+          const map = p === 'anti-hex'
+            ? { circle: 10, square: 15, triangle: 10, diamond: 0, pentagon: 0, hexagon: 2, kite: 0, chevron: 2 }
+            : p === 'king-swarm'
+              ? { circle: 120, square: 25, triangle: 30, diamond: 10, pentagon: 0, hexagon: 0, kite: 0, chevron: 0 }
+              : { circle: 20, square: 60, triangle: 30, diamond: 0, pentagon: 1, hexagon: 1, kite: 0, chevron: 0 };
+          if (p === 'anti-hex') wmaoEnemy.value = 'hexagon';
+          else if (p === 'anti-cav') wmaoEnemy.value = 'diamond';
+          wmaoInputs.forEach((inp) => { inp.value = String(map[inp.getAttribute('data-unit')] ?? 0); });
+          updateWmao();
+        });
+      });
+      updateWmao();
+    }
+
+    // --- Marvel Rivals Lattice & Pass Rebate Optimizer ---
+    const mrNeedEl = document.getElementById('mr-need');
+    const mrHaveEl = document.getElementById('mr-have');
+    const mrRebateEl = document.getElementById('mr-pass-rebate');
+    if (mrNeedEl && mrHaveEl) {
+      const PACKS = [
+        { lattice: 11680, cents: 9999, label: '11,680 Pack' },
+        { lattice: 5680, cents: 4999, label: '5,680 Pack' },
+        { lattice: 2180, cents: 1999, label: '2,180 Pack' },
+        { lattice: 1000, cents: 999, label: '1,000 Pack' },
+        { lattice: 500, cents: 499, label: '500 Pack' },
+        { lattice: 100, cents: 99, label: '100 Pack' },
+      ];
       function updateMr() {
         const need = Math.max(0, Math.min(100000, Math.round(parseFloat(mrNeedEl.value) || 0)));
         const have = Math.max(0, Math.min(100000, Math.round(parseFloat(mrHaveEl.value) || 0)));
-        const shortfall = Math.max(0, need - have);
-        const best = solvePacks(shortfall);
-        const usdStr = '$' + (best.cents / 100).toFixed(2) + ' USD';
-        const left = Math.max(0, best.totalLat - shortfall);
+        const rebate = mrRebateEl ? Math.round(parseFloat(mrRebateEl.value) || 0) : 0;
+        const shortfall = Math.max(0, need - have - rebate);
         document.getElementById('mr-shortfall').textContent = shortfall.toLocaleString('en-US') + ' Lattice';
-        document.getElementById('mr-combo').textContent = best.text;
+        if (shortfall === 0) {
+          document.getElementById('mr-combo').textContent = '0 Packs Needed';
+          document.getElementById('mr-usd').textContent = '$0.00 USD';
+          document.getElementById('mr-leftover').textContent = '+' + (have + rebate - need).toLocaleString('en-US') + ' Units';
+          return;
+        }
+        const maxCap = shortfall + 11680;
+        const dp = new Array(maxCap + 1).fill(Infinity);
+        const choice = new Array(maxCap + 1).fill(-1);
+        dp[0] = 0;
+        for (let v = 0; v <= shortfall; v++) {
+          if (dp[v] === Infinity) continue;
+          for (let i = 0; i < PACKS.length; i++) {
+            const nv = Math.min(maxCap, v + PACKS[i].lattice);
+            const nc = dp[v] + PACKS[i].cents;
+            if (nc < dp[nv]) { dp[nv] = nc; choice[nv] = v * 10 + i; }
+          }
+        }
+        let bestV = shortfall;
+        for (let v = shortfall; v <= maxCap; v++) {
+          if (dp[v] < dp[bestV] || (dp[v] === dp[bestV] && v > bestV)) bestV = v;
+        }
+        const counts = [0, 0, 0, 0, 0, 0];
+        let cur = bestV, g = 0;
+        while (cur > 0 && choice[cur] !== -1 && g++ < 500) {
+          counts[choice[cur] % 10]++;
+          cur = Math.floor(choice[cur] / 10);
+        }
+        const totalL = counts.reduce((s, c, i) => s + c * PACKS[i].lattice, 0);
+        const usdStr = '$' + (dp[bestV] / 100).toFixed(2) + ' USD';
+        const parts = [];
+        counts.forEach((c, i) => { if (c > 0) parts.push(c + '× ' + PACKS[i].label); });
+        document.getElementById('mr-combo').textContent = parts.join(' + ');
         document.getElementById('mr-usd').textContent = usdStr;
-        const inlineUsd = document.getElementById('mr-usd-inline');
-        if (inlineUsd) inlineUsd.textContent = usdStr;
-        document.getElementById('mr-leftover').textContent = '+' + left.toLocaleString('en-US') + ' Lattice';
+        document.getElementById('mr-leftover').textContent = '+' + Math.max(0, totalL - shortfall).toLocaleString('en-US') + ' Lattice';
+        const inl = document.getElementById('mr-usd-inline');
+        if (inl) inl.textContent = usdStr;
       }
       document.querySelectorAll('.mr-preset').forEach((b) => {
         b.addEventListener('click', () => {
@@ -593,10 +1303,11 @@ const schemas = [
       });
       mrNeedEl.addEventListener('input', updateMr);
       mrHaveEl.addEventListener('input', updateMr);
+      mrRebateEl?.addEventListener('change', updateMr);
       updateMr();
     }
 
-    // Hero Clash dynamic programming Red Diamonds UID Top-Up & Split-Pack Optimizer
+    // --- Hero Clash Red Diamonds Split-Pack Optimizer ---
     const hcNeedEl = document.getElementById('hc-need');
     const hcHaveEl = document.getElementById('hc-have');
     if (hcNeedEl && hcHaveEl) {
@@ -623,8 +1334,7 @@ const schemas = [
         const dp = new Array(maxCap + 1).fill(Infinity);
         const packsCnt = new Array(maxCap + 1).fill(Infinity);
         const choice = new Array(maxCap + 1).fill(-1);
-        dp[0] = 0;
-        packsCnt[0] = 0;
+        dp[0] = 0; packsCnt[0] = 0;
         for (let v = 0; v <= rem; v++) {
           if (dp[v] === Infinity) continue;
           for (let i = 0; i < HC_PACKS.length; i++) {
@@ -632,26 +1342,19 @@ const schemas = [
             const nc = dp[v] + HC_PACKS[i][priceKey];
             const np = packsCnt[v] + 1;
             if (nc < dp[nv] || (nc === dp[nv] && np < packsCnt[nv])) {
-              dp[nv] = nc;
-              packsCnt[nv] = np;
-              choice[nv] = v * 16 + i;
+              dp[nv] = nc; packsCnt[nv] = np; choice[nv] = v * 16 + i;
             }
           }
         }
         let bestV = rem;
         for (let v = rem; v <= maxCap; v++) {
-          if (dp[v] < dp[bestV] || (dp[v] === dp[bestV] && (packsCnt[v] < packsCnt[bestV] || (packsCnt[v] === packsCnt[bestV] && v > bestV)))) {
-            bestV = v;
-          }
+          if (dp[v] < dp[bestV] || (dp[v] === dp[bestV] && (packsCnt[v] < packsCnt[bestV] || (packsCnt[v] === packsCnt[bestV] && v > bestV)))) bestV = v;
         }
         const counts = new Array(HC_PACKS.length).fill(0);
-        let cur = bestV;
-        let guard = 0;
+        let cur = bestV, guard = 0;
         while (cur > 0 && choice[cur] !== -1 && guard++ < 600) {
-          const idx = choice[cur] % 16;
-          const prev = Math.floor(choice[cur] / 16);
-          counts[idx]++;
-          cur = prev;
+          counts[choice[cur] % 16]++;
+          cur = Math.floor(choice[cur] / 16);
         }
         counts[1] += prefix10k;
         const totalRd = counts.reduce((s, c, i) => s + c * HC_PACKS[i].rd, 0);
@@ -691,6 +1394,192 @@ const schemas = [
       hcNeedEl.addEventListener('input', updateHc);
       hcHaveEl.addEventListener('input', updateHc);
       updateHc();
+    }
+
+    // --- GTA VI Heist Laundering & Console Gift Card Calculator ---
+    const gtaGross = document.getElementById('gta-gross');
+    const gtaFence = document.getElementById('gta-fence');
+    const gtaCrew = document.getElementById('gta-crew');
+    if (gtaGross && gtaFence && gtaCrew) {
+      function updateGtaHeist() {
+        const gross = Math.max(0, Math.min(50000000, Math.round(parseFloat(gtaGross.value) || 0)));
+        const fPct = parseFloat(gtaFence.value) || 0;
+        const cPct = parseFloat(gtaCrew.value) || 0;
+        const fFee = Math.round(gross * (fPct / 100));
+        const afterFence = gross - fFee;
+        const cFee = Math.round(afterFence * (cPct / 100));
+        const net = afterFence - cFee;
+        document.getElementById('gta-out-gross').textContent = '$' + gross.toLocaleString('en-US');
+        document.getElementById('gta-out-fence').textContent = '-$' + fFee.toLocaleString('en-US') + ' (' + fPct + '%)';
+        document.getElementById('gta-out-crew').textContent = '-$' + cFee.toLocaleString('en-US') + ' (' + cPct + '%)';
+        document.getElementById('gta-out-net').textContent = '$' + net.toLocaleString('en-US') + ' Clean';
+      }
+      document.querySelectorAll('.gta-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          gtaGross.value = b.getAttribute('data-gross') || '165000';
+          gtaFence.value = b.getAttribute('data-fence') || '12';
+          gtaCrew.value = b.getAttribute('data-crew') || '25';
+          updateGtaHeist();
+        });
+      });
+      gtaGross.addEventListener('input', updateGtaHeist);
+      gtaFence.addEventListener('change', updateGtaHeist);
+      gtaCrew.addEventListener('change', updateGtaHeist);
+      updateGtaHeist();
+    }
+
+    const gtaEd = document.getElementById('gta-ed-price');
+    const gtaTax = document.getElementById('gta-tax');
+    if (gtaEd && gtaTax) {
+      const CARDS = [100, 50, 25, 20, 10];
+      function updateGtaWallet() {
+        const base = parseFloat(gtaEd.value) || 69.99;
+        const tax = Math.max(0, Math.min(25, parseFloat(gtaTax.value) || 0));
+        const total = +(base * (1 + tax / 100)).toFixed(2);
+        const needInt = Math.ceil(total);
+        const maxV = needInt + 100;
+        const dp = new Array(maxV + 1).fill(Infinity);
+        const cnt = new Array(maxV + 1).fill(Infinity);
+        const ch = new Array(maxV + 1).fill(-1);
+        dp[0] = 0; cnt[0] = 0;
+        for (let v = 0; v <= needInt; v++) {
+          if (dp[v] === Infinity) continue;
+          for (let i = 0; i < CARDS.length; i++) {
+            const nv = Math.min(maxV, v + CARDS[i]);
+            const nc = dp[v] + CARDS[i];
+            const np = cnt[v] + 1;
+            if (nc < dp[nv] || (nc === dp[nv] && np < cnt[nv])) {
+              dp[nv] = nc; cnt[nv] = np; ch[nv] = v * 8 + i;
+            }
+          }
+        }
+        let best = needInt;
+        for (let v = needInt; v <= maxV; v++) {
+          if (dp[v] < dp[best] || (dp[v] === dp[best] && cnt[v] < cnt[best])) best = v;
+        }
+        const cArr = [0, 0, 0, 0, 0];
+        let cur = best, g = 0;
+        while (cur > 0 && ch[cur] !== -1 && g++ < 50) {
+          cArr[ch[cur] % 8]++;
+          cur = Math.floor(ch[cur] / 8);
+        }
+        const parts = [];
+        cArr.forEach((c, i) => { if (c > 0) parts.push(c + '× $' + CARDS[i]); });
+        const loaded = dp[best];
+        document.getElementById('gta-tax-total').textContent = '$' + total.toFixed(2) + ' USD';
+        document.getElementById('gta-card-combo').textContent = parts.join(' + ');
+        document.getElementById('gta-card-face').textContent = '$' + loaded.toFixed(2) + ' Wallet';
+        document.getElementById('gta-card-left').textContent = '+$' + Math.max(0, loaded - total).toFixed(2) + ' Credit';
+      }
+      gtaEd.addEventListener('change', updateGtaWallet);
+      gtaTax.addEventListener('input', updateGtaWallet);
+      updateGtaWallet();
+    }
+
+    // --- No Asteroids Hardness & Glut Calculator ---
+    const naTool = document.getElementById('na-tool');
+    const naLv = document.getElementById('na-power-lv');
+    const naDino = document.getElementById('na-dino');
+    const naSold = document.getElementById('na-sold');
+    const naHint = document.getElementById('na-lv-hint');
+    if (naTool && naLv && naDino && naSold) {
+      function updateNa() {
+        const base = parseFloat(naTool.value) || 2.0;
+        const rawLv = Math.round(parseFloat(naLv.value) || 0);
+        const lv = Math.max(0, Math.min(20, rawLv));
+        if (naHint) {
+          if (rawLv > 20) {
+            naHint.textContent = 'In-game Hit Power caps at +20 (+100%); clamped to Lv.20.';
+            naHint.style.display = 'block';
+          } else {
+            naHint.style.display = 'none';
+          }
+        }
+        const dino = parseFloat(naDino.value) || 1.0;
+        const sold = Math.max(1, Math.min(50000, Math.round(parseFloat(naSold.value) || 500)));
+        const eff = base * (1 + 0.05 * lv) * dino;
+        document.getElementById('na-eff-power').textContent = eff.toFixed(2) + ' Power';
+        let layer = 'Surface Regolith (<1.20)';
+        if (eff >= 3.0) layer = 'Neutronium Layer (3.00+)';
+        else if (eff >= 2.6) layer = 'Dark Matter Layer (2.60)';
+        else if (eff >= 2.3) layer = 'Asteroid Core (2.30)';
+        else if (eff >= 1.9) layer = 'Basalt Mantle (1.90)';
+        else if (eff >= 1.2) layer = 'Deep Stone (1.20)';
+        document.getElementById('na-max-layer').textContent = layer;
+        const glut = 2250;
+        const mult = Math.max(0.5, 1 / (1 + sold / glut));
+        const unitP = 45 * mult;
+        let totalCash = 0;
+        for (let i = 0; i < sold; i++) {
+          totalCash += 45 * Math.max(0.5, 1 / (1 + i / glut));
+        }
+        document.getElementById('na-unit-price').textContent = '$' + unitP.toFixed(2) + ' / unit';
+        document.getElementById('na-batch-cash').textContent = '$' + Math.round(totalCash).toLocaleString('en-US') + ' USD';
+      }
+      [naTool, naLv, naDino, naSold].forEach((el) => el.addEventListener('input', updateNa));
+      [naTool, naDino].forEach((el) => el.addEventListener('change', updateNa));
+      updateNa();
+    }
+
+    const naUpg = document.getElementById('na-upg-cost');
+    if (naUpg) {
+      function updateNaUpg() {
+        const c = parseFloat(naUpg.value) || 125000;
+        document.getElementById('na-upg-usd').textContent = '$' + c.toLocaleString('en-US') + ' USD';
+        document.getElementById('na-upg-neut').textContent = Math.ceil(c / 45).toLocaleString('en-US') + ' Neutronium';
+        document.getElementById('na-upg-plas').textContent = Math.ceil(c / 26).toLocaleString('en-US') + ' Plasmite';
+        document.getElementById('na-upg-strange').textContent = Math.ceil(c / 1000).toLocaleString('en-US') + ' Strange Matter';
+      }
+      naUpg.addEventListener('change', updateNaUpg);
+      updateNaUpg();
+    }
+
+    // --- Queen's Domain Weapon XP & Umbada Shop Calculator ---
+    const qdType = document.getElementById('qd-wtype');
+    const qdLv = document.getElementById('qd-cur-lv');
+    const qdAm = document.getElementById('qd-amulet');
+    const qdHint = document.getElementById('qd-lv-hint');
+    if (qdType && qdLv && qdAm) {
+      function updateQd() {
+        const opt = qdType.options[qdType.selectedIndex];
+        const t = qdType.value;
+        const isRusted = t.startsWith('rusted');
+        const cap = parseInt(opt?.getAttribute('data-cap') || '10', 10);
+        const powBase = parseFloat(opt?.getAttribute('data-pow') || '16');
+        const rawCur = Math.round(parseFloat(qdLv.value) || 1);
+        const cur = Math.max(1, Math.min(cap, rawCur));
+        if (qdHint) {
+          if (rawCur > cap) {
+            qdHint.textContent = 'Capped at Lv.' + cap + ' for this weapon tier.';
+            qdHint.style.display = 'block';
+          } else {
+            qdHint.style.display = 'none';
+          }
+        }
+        const am = parseFloat(qdAm.value) || 1.0;
+        const remXp = Math.max(0, (cap - cur) * 100);
+        const bonusPct = (cap - 1) * 3;
+        const finalPow = isRusted ? powBase * am : powBase * (1 + bonusPct / 100) * am;
+        document.getElementById('qd-rem-xp').textContent = remXp.toLocaleString('en-US') + ' Damage XP';
+        document.getElementById('qd-bonus-pct').textContent = isRusted ? 'Lv.9 (+24%) → Evolves!' : '+' + bonusPct + '% at Lv.' + cap;
+        document.getElementById('qd-max-pow').textContent = finalPow.toFixed(1) + ' Power';
+        document.getElementById('qd-shop-unlock').textContent = isRusted ? 'Unlocks 10-Coin Clean Variant' : t === 'secret' ? 'Lv.25 Secret Code Cap' : 'Max Standard Scaling';
+      }
+      [qdType, qdLv, qdAm].forEach((el) => el.addEventListener('input', updateQd));
+      [qdType, qdAm].forEach((el) => el.addEventListener('change', updateQd));
+      updateQd();
+    }
+
+    const qdChks = Array.from(document.querySelectorAll('.qd-shop-chk'));
+    if (qdChks.length > 0) {
+      function updateQdCart() {
+        const sum = qdChks.reduce((s, c) => s + (c.checked ? parseInt(c.getAttribute('data-coins') || '0', 10) : 0), 0);
+        document.getElementById('qd-cart-coins').textContent = sum + ' Coins';
+        document.getElementById('qd-cart-fish').textContent = Math.ceil(sum / 22) + '× Gold Fish';
+        document.getElementById('qd-cart-stake').textContent = Math.ceil(sum / 20) + '× Stakes';
+      }
+      qdChks.forEach((c) => c.addEventListener('change', updateQdCart));
+      updateQdCart();
     }
   </script>
 </HubLayout>

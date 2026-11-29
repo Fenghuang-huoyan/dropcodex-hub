@@ -73,6 +73,11 @@ export type GameSeoMeta = {
   quickLookupHeading?: string;
 };
 
+export type PlayerFaqEntry = {
+  question: string;
+  answer: string;
+};
+
 export type GameModule = {
   slug: string;
   title: string;
@@ -90,6 +95,7 @@ export type GameModule = {
   unitSuffix?: string;
   seo?: GameSeoMeta;
   introParagraphs?: string[];
+  playerFaqs?: PlayerFaqEntry[];
   art: {
     header: string;
     hero: string;

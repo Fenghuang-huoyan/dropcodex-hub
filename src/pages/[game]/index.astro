@@ -2,6 +2,7 @@
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
 import MonetizationBar from '../../components/MonetizationBar.astro';
+import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
@@ -17,24 +18,74 @@ interface Props {
 }
 const { game } = Astro.props;
 const seo = game.seo;
-const pageTitle = seo?.overviewTitle ?? `${game.title} Tools, Planner & Database — ${hubConfig.brandName}`;
+const pageTitle = seo?.overviewTitle ?? `${game.title} Companion Workbench, Calculator & Database — ${hubConfig.brandName}`;
 const pageDesc = seo?.overviewDesc ?? game.summary;
 const showMap = game.hasRealMap !== false;
+const lookupHeading = seo?.quickLookupHeading ?? `${game.title} — Verified Codes, Gates & Quick Breakpoints`;
 
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
-    { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
-  ],
+const RARITY_ORDER: Record<string, number> = {
+  Legendary: 5,
+  Epic: 4,
+  Rare: 3,
+  Uncommon: 2,
+  Common: 1,
 };
+const itemMap = new Map(game.items.map((i) => [i.id, i]));
+const sortedItems = [...game.items].sort((a, b) => {
+  const aCraft = a.recipe && a.recipe.length > 0 ? 1 : 0;
+  const bCraft = b.recipe && b.recipe.length > 0 ? 1 : 0;
+  if (aCraft !== bCraft) return bCraft - aCraft;
+  return (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0);
+});
+const categories = Array.from(new Set(game.items.map((i) => i.category)));
+const craftableCount = game.items.filter((i) => i.recipe && i.recipe.length > 0).length;
+
+const primaryToolCta =
+  game.slug === 'we-march-as-one'
+    ? 'Launch 8-Shape Counter & Army Simulator →'
+    : game.slug === 'marvel-rivals'
+      ? 'Open Lattice & BattlePass Optimizer →'
+      : game.slug === 'hero-clash'
+        ? 'Open Red Diamonds Split-Pack Calculator →'
+        : game.slug === 'gta-6'
+          ? 'Open Heist Payout & Gift Card Planner →'
+          : game.slug === 'no-asteroids'
+            ? 'Open Hardness Gate & Glut Calculator →'
+            : game.slug === 'queens-domain'
+              ? 'Open Weapon Evolution XP & Coin Planner →'
+              : `Launch ${seo?.calcCardTitle ?? 'Interactive Calculator'} →`;
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
+    ],
+  },
+];
+
+if (game.playerFaqs && game.playerFaqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: game.playerFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  });
+}
 ---
 <HubLayout
   title={pageTitle}
   description={pageDesc}
   ogImage={game.art.header}
-  jsonLd={breadcrumbLd}
+  jsonLd={schemas}
 >
   <GameHero
     game={game}
@@ -45,46 +96,316 @@ const breadcrumbLd = {
 
   <MonetizationBar game={game} />
 
-  <div class="grid-cards">
-    <div class="card">
-      <span class="badge rarity-Legendary">Core Planner</span>
-      <h3 style="margin:0.55rem 0 0.4rem;">{seo?.calcCardTitle ?? `${game.title} Planner & Calculator`}</h3>
-      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 1rem;">
-        {seo?.calcCardDesc ?? game.summary}
-      </p>
-      <a class="btn" href={`/${game.slug}/calculator/`}>Launch Planner →</a>
-    </div>
-    {showMap && (
-      <div class="card">
-        <span class="badge rarity-Rare">Progress Tracker</span>
-        <h3 style="margin:0.55rem 0 0.4rem;">Interactive Map &amp; Progress Check</h3>
-        <p style="font-size:0.88rem; color:var(--muted); margin:0 0 1rem;">
-          {seo?.mapCardDesc ?? `Filter ${game.mapPins.length} verified coordinates and save completion progress locally in your browser.`}
-        </p>
-        <a class="btn" href={`/${game.slug}/map/`}>Open Interactive Map →</a>
+  <!-- Instant Workbench Command Strip (Zero Empty Nav Shell — Immediate Utility) -->
+  <div class="panel" style="margin-bottom:1.15rem;">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="calc" size={16} />
+          <span>{seo?.calcCardTitle ?? `${game.title} Interactive Workbench`}</span>
+        </h2>
+        <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
+          {seo?.calcCardDesc ?? game.summary}
+        </div>
       </div>
-    )}
-    <div class="card">
-      <span class="badge rarity-Uncommon">Reference Index</span>
-      <h3 style="margin:0.55rem 0 0.4rem;">Filterable Database ({game.items.length} Entries)</h3>
-      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 1rem;">
-        {seo?.dbCardDesc ?? `Search ${game.items.length} indexed entries by category, rarity tier, base value, and unlock source.`}
-      </p>
-      <a class="btn btn-outline" href={`/${game.slug}/database/`}>Browse Database →</a>
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+        <a class="btn" href={`/${game.slug}/calculator/`}>{primaryToolCta}</a>
+        {showMap && (
+          <a class="btn btn-outline" href={`/${game.slug}/map/`}>
+            <Icon name="map" size={14} />
+            <span>Landmark &amp; Zone Tracker ({game.mapPins.length})</span>
+          </a>
+        )}
+        <a class="btn btn-outline" href={game.officialStoreUrl} target="_blank" rel="noopener">
+          Official Store ↗
+        </a>
+      </div>
+    </div>
+    <div class="panel-body" style="padding-top:0.85rem; padding-bottom:0.85rem;">
+      <div class="stat-strip" style="margin-bottom:0;">
+        <div class="stat-pill">
+          <span>Verified Build / Scope</span>
+          <strong style="color:var(--emerald); font-size:0.95rem;">{game.statusBadge}</strong>
+        </div>
+        <div class="stat-pill">
+          <span>Indexed Database Entries</span>
+          <strong style="color:var(--sky);">{game.items.length} Verified Items</strong>
+        </div>
+        <div class="stat-pill">
+          <span>{craftableCount > 0 ? 'Multi-Step Chains / Combos' : 'Reference Tiers'}</span>
+          <strong>{craftableCount > 0 ? `${craftableCount} Interactive Chains` : `${categories.length} Categories`}</strong>
+        </div>
+        <div class="stat-pill">
+          <span>{game.quickCodes && game.quickCodes.length > 0 ? 'Quick Codes & Gates' : 'Solved Player Hurdles'}</span>
+          <strong style="color:var(--accent-bright);">
+            {game.quickCodes && game.quickCodes.length > 0
+              ? `${game.quickCodes.length} Copyable Entries`
+              : `${game.playerFaqs?.length || 3} Core Guides`}
+          </strong>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- First-Fold Quick Codes / Secret Weapon Codes / Altar Gates (With 1-Click Copy) -->
+  {game.quickCodes && game.quickCodes.length > 0 && (
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label="Quick Reference and Codes">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">INSTANT LOOKUP ({game.quickCodes.length})</span>
+          <h2 class="panel-title">{lookupHeading}</h2>
+        </div>
+        <input
+          id="ov-code-search"
+          class="input"
+          type="search"
+          placeholder="Search code, weapon, altar level, or unlock..."
+          aria-label="Filter quick codes and gates"
+          style="max-width:310px; padding:0.32rem 0.65rem; font-size:0.8rem;"
+        />
+      </div>
+      <div class="table-scroll" style="max-height:420px; overflow-y:auto;">
+        <table>
+          <thead style="position:sticky; top:0; z-index:2; background:#0c1018;">
+            <tr>
+              <th>Target / Milestone</th>
+              <th>Type</th>
+              <th>Code / Requirement</th>
+              <th>Location / Tier</th>
+              <th>Verified Effect &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="ov-code-tbody">
+            {game.quickCodes.map((qc) => {
+              const isCopyableCode = qc.type === 'Secret Weapon Code' || qc.type === 'Redeem Gift Code' || qc.type === 'Safe Code';
+              return (
+                <tr data-codehay={`${qc.target} ${qc.type} ${qc.codeOrCombo} ${qc.regionOrUnlock} ${qc.note}`.toLowerCase()}>
+                  <td><strong>{qc.target}</strong></td>
+                  <td><span class="badge rarity-Rare">{qc.type}</span></td>
+                  <td>
+                    <span style="display:inline-flex; align-items:center; gap:0.4rem;">
+                      <code style="color:var(--emerald); font-weight:700; font-size:0.88rem;">{qc.codeOrCombo}</code>
+                      {isCopyableCode && (
+                        <button
+                          type="button"
+                          class="btn btn-xs btn-outline copy-code-btn"
+                          data-copy={qc.codeOrCombo}
+                          style="padding:0.12rem 0.42rem; font-size:0.68rem;"
+                        >
+                          Copy
+                        </button>
+                      )}
+                    </span>
+                  </td>
+                  <td style="font-size:0.82rem;">{qc.regionOrUnlock}</td>
+                  <td style="color:var(--text-dim); font-size:0.81rem;">{qc.note}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <!-- Interactive Category-Scoped Item, Recipe & Stat Explorer Right on the Hub -->
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Interactive Explorer`}>
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="db" size={16} />
+          <span>{game.title} — Complete Item, Stat &amp; Recipe Explorer ({game.items.length})</span>
+        </h2>
+        <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+          Filter by game category or search any item, station, damage value, or ingredient below.
+        </div>
+      </div>
+      <input
+        id="ov-item-search"
+        class="input"
+        type="search"
+        placeholder={`Search within ${game.title}...`}
+        aria-label={`Search ${game.title} items`}
+        style="max-width:260px; padding:0.32rem 0.65rem; font-size:0.8rem;"
+      />
+    </div>
+
+    <div style="padding:0.65rem 1rem; border-bottom:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.35rem;">
+      <button type="button" class="btn btn-xs ov-cat-btn" data-cat="ALL">All ({game.items.length})</button>
+      {categories.map((cat) => {
+        const cnt = game.items.filter((i) => i.category === cat).length;
+        return (
+          <button type="button" class="btn btn-xs btn-outline ov-cat-btn" data-cat={cat}>
+            {cat} ({cnt})
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="table-scroll" style="max-height:540px; overflow-y:auto;">
+      <table>
+        <thead style="position:sticky; top:0; z-index:2; background:#0c1018;">
+          <tr>
+            <th>Entry / Stats</th>
+            <th>Category</th>
+            <th>Rarity</th>
+            <th>Direct Inputs / Formula</th>
+            <th>Station / Unlock Source</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ov-item-tbody">
+          {sortedItems.map((it) => {
+            const code = it.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+            const inputs = (it.recipe || []).map((ing) => {
+              const sub = itemMap.get(ing.itemId);
+              return {
+                qty: ing.qty,
+                name: sub ? sub.name.split('(')[0].trim() : ing.itemId,
+                iconUrl: sub?.iconUrl,
+              };
+            });
+            return (
+              <tr
+                data-cat={it.category}
+                data-hay={`${it.name} ${it.category} ${it.rarity} ${it.biomeOrSource}`.toLowerCase()}
+              >
+                <td>
+                  <span class="item-cell">
+                    {it.iconUrl ? (
+                      <img
+                        src={it.iconUrl}
+                        alt=""
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        style="width:28px;height:28px;object-fit:contain;border-radius:5px;border:1px solid var(--border);background:var(--surface-2);padding:2px;flex-shrink:0;"
+                      />
+                    ) : (
+                      <span class={`item-glyph rarity-${it.rarity}`}>{it.icon || code}</span>
+                    )}
+                    <strong>{it.name}</strong>
+                  </span>
+                </td>
+                <td style="font-size:0.8rem; color:var(--text-dim);">{it.category}</td>
+                <td><span class={`badge rarity-${it.rarity}`}>{it.rarity}</span></td>
+                <td>
+                  {inputs.length > 0 ? (
+                    <div style="display:flex; flex-wrap:wrap; gap:0.28rem;">
+                      {inputs.map((ing) => (
+                        <span style="display:inline-flex; align-items:center; gap:0.22rem; padding:0.12rem 0.4rem; border-radius:4px; background:var(--bg-rail); border:1px solid var(--border); font-size:0.73rem; color:var(--text-dim);">
+                          <strong style="color:var(--text);">{ing.qty}×</strong>
+                          {ing.iconUrl && (
+                            <img src={ing.iconUrl} alt="" width="15" height="15" loading="lazy" style="width:15px;height:15px;object-fit:contain;" />
+                          )}
+                          <span>{ing.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <span style="font-size:0.78rem; color:var(--text-muted);">Base Tier · Val {it.baseValue}</span>
+                  )}
+                </td>
+                <td style="font-size:0.8rem; color:var(--text-dim);">{it.biomeOrSource}</td>
+                <td>
+                  {it.recipe && it.recipe.length > 0 ? (
+                    <a class="btn btn-xs" href={`/${game.slug}/calculator/?item=${it.id}`}>Calc →</a>
+                  ) : (
+                    <a class="btn btn-xs btn-outline" href={`/${game.slug}/calculator/`}>Planner</a>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Community-Sourced Player Pain Points & Solved Questions (FAQ Schema Backed) -->
+  {game.playerFaqs && game.playerFaqs.length > 0 && (
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Most Asked Questions`}>
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">COMMUNITY HURDLES SOLVED</span>
+          <h2 class="panel-title">{game.title} — Most Searched Mechanics &amp; Progression Answers</h2>
+        </div>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:0.9rem;">
+        {game.playerFaqs.map((faq) => (
+          <div style="padding:0.85rem 1rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail);">
+            <h3 style="margin:0 0 0.4rem; font-size:0.94rem; color:var(--text); line-height:1.4;">
+              {faq.question}
+            </h3>
+            <p style="margin:0; font-size:0.83rem; color:var(--text-dim); line-height:1.58;">
+              {faq.answer}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {game.introParagraphs && game.introParagraphs.length > 0 && (
-    <section class="card" style="margin-top:1.25rem;">
+    <section class="card" style="margin-top:0.5rem;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem;">
-        <h2 style="margin:0; font-size:1.12rem;">{game.title} — Mechanics, Formulas &amp; Verification Scope</h2>
+        <h2 style="margin:0; font-size:1.06rem;">{game.title} — Extraction Scope &amp; Formula Reference</h2>
         <span class="badge">{game.statusBadge} · {game.releaseLabel}</span>
       </div>
       {game.introParagraphs.map((para) => (
-        <p style="margin:0 0 0.75rem; font-size:0.9rem; color:var(--text-dim); line-height:1.65;">
+        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--text-dim); line-height:1.65;">
           {para}
         </p>
       ))}
     </section>
   )}
+
+  <script is:inline>
+    const codeSearch = document.getElementById('ov-code-search');
+    const codeRows = Array.from(document.querySelectorAll('#ov-code-tbody tr'));
+    codeSearch?.addEventListener('input', () => {
+      const q = codeSearch.value.trim().toLowerCase();
+      codeRows.forEach((tr) => {
+        tr.style.display = !q || (tr.getAttribute('data-codehay') || '').includes(q) ? '' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.copy-code-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(val);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {}
+      });
+    });
+
+    const catBtns = Array.from(document.querySelectorAll('.ov-cat-btn'));
+    const itemSearch = document.getElementById('ov-item-search');
+    const itemRows = Array.from(document.querySelectorAll('#ov-item-tbody tr'));
+    let curCat = 'ALL';
+
+    function filterOvItems() {
+      const q = itemSearch ? itemSearch.value.trim().toLowerCase() : '';
+      itemRows.forEach((tr) => {
+        const cMatch = curCat === 'ALL' || tr.getAttribute('data-cat') === curCat;
+        const qMatch = !q || (tr.getAttribute('data-hay') || '').includes(q);
+        tr.style.display = cMatch && qMatch ? '' : 'none';
+      });
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        curCat = btn.getAttribute('data-cat') || 'ALL';
+        catBtns.forEach((b) => {
+          if (b === btn) b.classList.remove('btn-outline');
+          else b.classList.add('btn-outline');
+        });
+        filterOvItems();
+      });
+    });
+    itemSearch?.addEventListener('input', filterOvItems);
+  </script>
 </HubLayout>

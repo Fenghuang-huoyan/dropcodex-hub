@@ -36,6 +36,16 @@ export const gta6Module: GameModule = {
     "Console store tip: Because GTA VI launched on PS5 and Xbox Series X|S, players funding digital editions, online currency packs, or console subscriptions can compare discounted PlayStation Network (PSN) and US Xbox digital gift cards through our linked partner deals before redeeming on the official console store.",
     "Data policy: Unverified rumor codes are excluded from our main index. Every entry is labeled by operation category and updated as official Rockstar Games title updates roll out."
 ],
+  playerFaqs: [
+    {
+      question: "How much of a raw heist or robbery take do fences and crew cuts deduct?",
+      answer: "Marked bills and hot jewelry cannot be spent at face value until cleared through Leonida fences or vehicle chop contacts like Moses Watkins. Use the payout planner above to compare raw stolen value against net spendable USD after laundering fees."
+    },
+    {
+      question: "What is the cheapest way to fund GTA VI digital editions or currency on PS5 and Xbox?",
+      answer: "Instead of charging your card at full console store retail, stacking discounted PlayStation Network (PSN) or US Xbox digital gift cards (e.g., $50 + $20 combinations) before redeeming in your console wallet lowers your effective USD cost with instant code delivery."
+    }
+  ],
     art: {
       header: '/images/games/gta-6/header.jpg',
       hero: '/images/games/gta-6/hero.jpg',
@@ -60,13 +70,13 @@ export const gta6Module: GameModule = {
       {
         id: 'untracked-street-coupe',
         icon: '🚗',
-        name: 'WAINK-Cleared Street Coupe',
+        name: 'Untracked Street Coupe (No Tracker)',
         category: 'Stolen Vehicle',
         rarity: 'Common',
         baseValue: 3500,
         craftTimeSec: 8,
         powerKw: 0,
-        biomeOrSource: 'Port Gellhorn (No Tracker)',
+        biomeOrSource: 'Port Gellhorn (Ch.2 Low-Heat Boost)',
       },
       {
         id: 'small-bank-marked-bills',
