@@ -13,6 +13,8 @@ export const noAsteroidsModule: GameModule = {
     summary: '100% client-extracted v1.0.6 mining database (Build #26931893): exact ore prices ($3–$1,000), market glut 0.5x floor thresholds, rock hardness gates (Basalt 1.9 / Core 2.3 / Neutronium 3.0), and mining haul calculators for Drills, Lasers, Plasma Cutters & Orbital Collapsars.',
   hasRealMap: true,
   hasPlayerTrading: false,
+  calcStyle: 'economy',
+  unitSuffix: ' USD',
   seo: {
     "overviewTitle": "No Asteroids v1.0.6 Ore Prices, Market Glut & Hardness Calculator — DropCodex",
     "overviewDesc": "Client-extracted No Asteroids (v1.0.6 Build #26931893) database: all 11 mineral prices, market glut 0.5x decay caps, rock hardness gates, and tool haul calculator.",
