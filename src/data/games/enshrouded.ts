@@ -43,7 +43,7 @@ export const enshroudedModule: GameModule = {
   },
   introParagraphs: [
     "Enshrouded 1.0 Progression & Hotfix #5 (v1.0.1.2) Scope: Launched out of Early Access on October 15, 2026 (with character level cap raised to Lv.50, gear upgrades to Lv.55, and the volcanic Cinder's Cradle endgame biome), Enshrouded gates world exploration behind Flame Altar upgrades from Level 1 through Level 11. Every Flame tier raises Shroud survival duration by +1 minute (5 min → 15 min), grants +1 to all character attributes (up to +10 at Flame Lv.11), and expands maximum active altars (up to 16) alongside minimum sheltered Survivor bed counts (up to 18 Survivors).",
-    "Metallurgy & Blast Furnace Breakpoints: Early metals process in the Blacksmith's Smelter using Charcoal (12 Wood Logs + 3 Dirt → 10 Charcoal at the Charcoal Kiln) — 10 Copper Ore + 10 Charcoal → 10 Copper Bars, 15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars, and 7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars. Unlocking the Blast Furnace (via the Bellows quest in Albaneve Summits' Forge of Obsidia) shifts late-game metallurgy to a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars.",
+    "Metallurgy & Blast Furnace Breakpoints: Early metals process in the Blacksmith's Forge Furnace using Charcoal (12 Wood Logs + 3 Dirt → 10 Charcoal at the Charcoal Kiln) — 10 Copper Ore + 10 Charcoal → 10 Copper Bars, 15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars, and 7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars. Unlocking the Blast Furnace (via the Bellows quest in Albaneve Summits' Forge of Obsidia) shifts late-game metallurgy to a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars.",
     "Traversal & Cinder's Cradle Readiness: Reaching Cinder's Cradle requires Flame Level 10 (60 Sparks, 16 sheltered Survivors, and the Broken Guard of the North Crown from Cromville Throne Room in Veilwater Basin). Because Cinder's Cradle features vertical floating islands linked by Shroud tendrils, crafting the Legendary Ghost Glider (250% range, Speed 25, unlocked at the Scatterbone Sun Temple) and Celestium Pickaxe (Lv.45 Epic: 2 Basalt + 2 Celestium Bars + 2 Gold Bars) dramatically cuts farming and traversal downtime.",
   ],
   art: {
@@ -553,18 +553,18 @@ export const enshroudedModule: GameModule = {
       ],
     },
 
-    // === SMELTER & BLAST FURNACE METAL BARS ===
+    // === FORGE FURNACE & BLAST FURNACE METAL BARS ===
     {
       id: 'en-copper-bar',
       icon: '🧱',
-      name: 'Copper Bar (Batch 10x · Smelter)',
-      category: 'Smelted Ingot',
+      name: 'Copper Bar (Batch 10x · Forge Furnace)',
+      category: 'Refined Ingot',
       rarity: 'Uncommon',
       baseValue: 24,
       outputQty: 10,
       craftTimeSec: 60,
       powerKw: 0,
-      biomeOrSource: 'Smelter (10 Copper Ore + 10 Charcoal → 10 Copper Bars)',
+      biomeOrSource: 'Forge Furnace (10 Copper Ore + 10 Charcoal → 10 Copper Bars)',
       recipe: [
         { itemId: 'en-copper-ore', qty: 10 },
         { itemId: 'en-charcoal', qty: 10 },
@@ -573,14 +573,14 @@ export const enshroudedModule: GameModule = {
     {
       id: 'en-tin-bar',
       icon: '🔩',
-      name: 'Tin Bar (Batch 3x · Smelter)',
-      category: 'Smelted Ingot',
+      name: 'Tin Bar (Batch 3x · Forge Furnace)',
+      category: 'Refined Ingot',
       rarity: 'Rare',
       baseValue: 95,
       outputQty: 3,
       craftTimeSec: 90,
       powerKw: 0,
-      biomeOrSource: 'Smelter (15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars)',
+      biomeOrSource: 'Forge Furnace (15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars)',
       recipe: [
         { itemId: 'en-tin-ore', qty: 15 },
         { itemId: 'en-charcoal', qty: 5 },
@@ -590,14 +590,14 @@ export const enshroudedModule: GameModule = {
     {
       id: 'en-bronze-bar',
       icon: '🥉',
-      name: 'Bronze Bar (Batch 10x · Smelter Alloy)',
-      category: 'Smelted Ingot',
+      name: 'Bronze Bar (Batch 10x · Forge Alloy)',
+      category: 'Refined Ingot',
       rarity: 'Rare',
       baseValue: 65,
       outputQty: 10,
       craftTimeSec: 90,
       powerKw: 0,
-      biomeOrSource: 'Smelter (7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars)',
+      biomeOrSource: 'Forge Furnace (7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars)',
       recipe: [
         { itemId: 'en-copper-bar', qty: 7 },
         { itemId: 'en-tin-bar', qty: 3 },
@@ -607,14 +607,14 @@ export const enshroudedModule: GameModule = {
     {
       id: 'en-iron-bar',
       icon: '⛓️',
-      name: 'Iron Bar (Batch 10x · Smelter)',
-      category: 'Smelted Ingot',
+      name: 'Iron Bar (Batch 10x · Forge Furnace)',
+      category: 'Refined Ingot',
       rarity: 'Rare',
       baseValue: 45,
       outputQty: 10,
       craftTimeSec: 90,
       powerKw: 0,
-      biomeOrSource: 'Smelter (10 Iron Ore + 20 Charcoal → 10) / Blast Furnace (20+40 Coal → 20)',
+      biomeOrSource: 'Forge Furnace (10 Iron Ore + 20 Charcoal → 10) / Blast Furnace (20+40 Coal → 20)',
       recipe: [
         { itemId: 'en-iron-ore', qty: 10 },
         { itemId: 'en-charcoal', qty: 20 },
