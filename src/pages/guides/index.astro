@@ -1,0 +1,95 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { hubConfig } from '../../config/hub.config.mjs';
+import { gamesRegistry } from '../../data/games';
+import { allGameGuides } from '../../data/guides';
+
+const enrichedGuides = allGameGuides
+  .map((guide) => {
+    const game = gamesRegistry.find((g) => g.slug === guide.gameSlug);
+    return game ? { guide, game } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Verified Game Mechanics & Math Strategy Guides — ${hubConfig.brandName}`,
+    url: `${hubConfig.siteUrl}/guides/`,
+    description: 'In-depth progression, ratio math, armor counter, and currency optimization guides verified against game client data tables.',
+  },
+];
+---
+<HubLayout
+  title={`In-Depth Game Strategy & Math Guides (${enrichedGuides.length} Verified Hubs) — ${hubConfig.brandName}`}
+  description={`Read long-form progression roadmaps, worked calculator examples, client-extracted ratio math, and boss unlock guides across all ${enrichedGuides.length} games on ${hubConfig.brandName}.`}
+  jsonLd={schemas}
+>
+  <section class="hero">
+    <span class="eyebrow">Client-Verified Long-Form Editorial</span>
+    <h1>Strategy, Progression &amp; Formula Guides</h1>
+    <p class="subtitle">
+      Every guide pairs directly with an interactive second-screen calculator—explaining the exact client math, worked build examples, and expensive resource traps to avoid.
+    </p>
+  </section>
+
+  <section class="panel" style="margin-top:1.25rem;">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="book" size={16} />
+          <span>All {enrichedGuides.length} Deep-Dive Strategy &amp; Mechanics Guides</span>
+        </h2>
+        <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
+          Zero store-page fluff: every article documents real breakpoints, extracted multipliers, and step-by-step progression plans.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:1rem;">
+        {enrichedGuides.map(({ guide, game }) => (
+          <article class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <a href={`/${game.slug}/guide/`} style="display:block; border-bottom:1px solid var(--border);">
+                <img
+                  src={game.art.header}
+                  alt={game.title}
+                  width="460"
+                  height="215"
+                  loading="lazy"
+                  style="width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
+                />
+              </a>
+              <div style="padding:0.95rem 1.05rem 0.75rem;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.45rem;">
+                  <span class="badge rarity-Epic">{guide.readingMinutes} min read</span>
+                  <span style="font-size:0.72rem; color:var(--text-muted); font-family:monospace;">{game.statusBadge}</span>
+                </div>
+                <h3 style="margin:0 0 0.4rem; font-size:1.05rem; line-height:1.38;">
+                  <a href={`/${game.slug}/guide/`} style="color:var(--text); text-decoration:none;">{guide.title}</a>
+                </h3>
+                <p style="margin:0 0 0.65rem; font-size:0.83rem; color:var(--text-dim); line-height:1.55;">
+                  {guide.metaDescription}
+                </p>
+                <ul style="margin:0; padding-left:1.1rem; font-size:0.79rem; color:var(--text-dim); line-height:1.5; display:grid; gap:0.25rem;">
+                  {guide.executiveSummary.slice(0, 2).map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div style="padding:0.75rem 1.05rem 0.9rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <a class="btn btn-xs" href={`/${game.slug}/guide/`}>Read Full Guide →</a>
+              <a class="btn btn-xs btn-outline" href={`/${game.slug}/calculator/`}>Open Calculator</a>
+              <a class="btn btn-xs btn-outline" href={`/${game.slug}/database/`}>Database ({game.items.length})</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</HubLayout>

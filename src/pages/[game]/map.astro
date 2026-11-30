@@ -6,10 +6,12 @@ import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
 export function getStaticPaths() {
-  return gamesRegistry.map((game) => ({
-    params: { game: game.slug },
-    props: { game },
-  }));
+  return gamesRegistry
+    .filter((game) => game.hasRealMap !== false)
+    .map((game) => ({
+      params: { game: game.slug },
+      props: { game },
+    }));
 }
 
 interface Props {
@@ -72,6 +74,8 @@ const catColor: Record<string, string> = {
             <div class="map-stage-grid"></div>
             {game.mapPins.map((pin) => {
               const dot = catColor[pin.category] ?? '#f59e0b';
+              const shortLabel = pin.title.split('(')[0].split('—')[0].trim();
+              const tx = pin.xPercent <= 20 ? '-8%' : pin.xPercent >= 80 ? '-92%' : '-50%';
               return (
                 <button
                   type="button"
@@ -79,10 +83,10 @@ const catColor: Record<string, string> = {
                   data-pin-id={pin.id}
                   data-pin-cat={pin.category}
                   title={`${pin.title} — ${pin.note}`}
-                  style={`position:absolute; left:${pin.xPercent}%; top:${pin.yPercent}%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:0.35rem; padding:0.3rem 0.62rem; border-radius:999px; border:1.5px solid ${dot}; background:rgba(7,10,15,0.92); color:#fff; font-size:0.74rem; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.8); z-index:3; white-space:nowrap;`}
+                  style={`position:absolute; left:${pin.xPercent}%; top:${pin.yPercent}%; transform:translate(${tx},-50%); display:inline-flex; align-items:center; gap:0.32rem; max-width:175px; padding:0.26rem 0.54rem; border-radius:999px; border:1.5px solid ${dot}; background:rgba(7,10,15,0.93); color:#fff; font-size:0.71rem; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.82); z-index:3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;`}
                 >
-                  <span style={`width:7px; height:7px; border-radius:999px; background:${dot}; box-shadow:0 0 6px ${dot};`}></span>
-                  <span>{pin.title}</span>
+                  <span style={`flex-shrink:0; width:7px; height:7px; border-radius:999px; background:${dot}; box-shadow:0 0 6px ${dot};`}></span>
+                  <span style="overflow:hidden; text-overflow:ellipsis;">{shortLabel}</span>
                 </button>
               );
             })}
@@ -121,6 +125,24 @@ const catColor: Record<string, string> = {
   </div>
 
   <MonetizationBar game={game} />
+
+  <section class="panel" style="margin-top:1.15rem;">
+    <div class="panel-head">
+      <div>
+        <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">OFFLINE-READY BROWSER CHECKLIST</span>
+        <h2 class="panel-title">How {game.title} Landmark Tracking &amp; JSON Progress Backups Work</h2>
+      </div>
+      <a class="btn btn-xs btn-outline" href={`/${game.slug}/guide/`}>Read {game.title} Progression Guide →</a>
+    </div>
+    <div class="panel-body" style="display:grid; gap:0.7rem; font-size:0.86rem; color:var(--text-dim); line-height:1.65;">
+      <p style="margin:0;">
+        Every resource vein, extraction point, boss arena, and upgrade shrine plotted on this <strong>{game.title}</strong> sector tracker saves completion state automatically inside your local browser storage (<code>{storageKey}</code>)—no account login or cloud sign-in required. Click any radar pin on the canvas or check off entries in the right-hand sidebar to dim cleared nodes during your live session.
+      </p>
+      <p style="margin:0;">
+        Switching between a desktop PC, laptop, and phone or Steam Deck? Use <strong>Export .JSON</strong> in the toolbar above to download a lightweight local progress snapshot, and use <strong>Import .JSON</strong> on your second device to restore checked landmarks instantly. Pair this zone checklist with our <a href={`/${game.slug}/calculator/`}>{game.title} Interactive Calculator</a> and <a href={`/${game.slug}/guide/`}>Full Strategy &amp; Formula Guide</a> to plan exact material hauls before heading into boss territories.
+      </p>
+    </div>
+  </section>
 
   <script is:inline define:vars={{ storageKey, pinsJson, gameSlug: game.slug }}>
     const pins = JSON.parse(pinsJson);

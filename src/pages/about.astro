@@ -1,28 +1,74 @@
 ---
 import HubLayout from '../layouts/HubLayout.astro';
 import { hubConfig } from '../config/hub.config.mjs';
+import { gamesRegistry } from '../data/games';
+
+const totalItems = gamesRegistry.reduce((acc, g) => acc + g.items.length, 0);
 ---
-<HubLayout title={`About & Data Verification Method — ${hubConfig.brandName}`} description={`How ${hubConfig.brandName} extracts client game tables, verifies patch formulas, and builds browser calculators.`}>
+<HubLayout
+  title={`About & Data Verification Methodology — ${hubConfig.brandName}`}
+  description={`How ${hubConfig.brandName} extracts Unreal Engine, Unity, OctDat, and ASAR game client tables, verifies live patch math, and builds second-screen browser calculators.`}
+>
   <section class="hero">
-    <span class="eyebrow">Editorial &amp; Engineering Method</span>
-    <h1>About {hubConfig.brandName}</h1>
-    <p class="subtitle">Client-extracted game calculators, progression breakpoints, and searchable databases.</p>
+    <span class="eyebrow">Editorial Mission &amp; Engineering Pipeline</span>
+    <h1>About {hubConfig.brandName} &amp; Verification Methodology</h1>
+    <p class="subtitle">
+      Independent second-screen calculators, client-extracted databases, and worked progression guides built from real game files—never generic store-page rewrites.
+    </p>
   </section>
-  <section class="card" style="margin-top:1.25rem;">
-    <h2>How We Verify Game Data</h2>
-    <p>
-      {hubConfig.brandName} builds fast browser utilities—multi-stage production planners, armor counter calculators, ore glut tables, and season currency planners—directly from verified game client data tables (Unreal Engine IoStore assets, Unity assemblies, OctDats, and ASAR bundles) and dated official patch notes rather than generic AI-rewritten summaries.
+
+  <section class="card" style="margin-top:1.25rem; display:grid; gap:1.1rem; line-height:1.7;">
+    <h2 style="margin:0;">1. Why We Built {hubConfig.brandName}</h2>
+    <p style="margin:0;">
+      Modern factory builders, colony simulations, tactics battlers, and action RPGs hide critical progression math behind vague tooltip adjectives. An in-game description might tell you an ore "loses value if oversold," that a spear unit is "effective against cavalry," or that an elemental turret "requires magic training," while completely omitting the actual formula—whether the market floor is <code>0.50x</code>, whether cavalry takes <code>65%</code> reduced damage against braced shields, or which exact villager class hats can operate that turret.
     </p>
-    <p>
-      Every module displays the exact client build or patch version it was verified against. When a live hotfix changes an in-game value before our next extraction pass, always trust the live game client.
+    <p style="margin:0;">
+      <strong>{hubConfig.brandName}</strong> (<code>{hubConfig.domain}</code>) was built to solve that exact gap on your second monitor, tablet, or phone. Across <strong>{gamesRegistry.length} dedicated game workbenches</strong> and over <strong>{totalItems} indexed items, recipes, and breakpoints</strong>, every calculator and strategy guide on this domain starts from verified client data tables or audited store pricing tiers rather than speculative pre-release rumors or generic filler text.
     </p>
-    <h2>Unofficial Fan Reference &amp; Trademark Disclaimer</h2>
-    <p>
-      {hubConfig.brandName} ({hubConfig.domain}) is an independent fan-operated utility workbench. It is not affiliated with, endorsed by, or sponsored by Valve Corporation, Rockstar Games, Take-Two Interactive, NetEase Games, Marvel, or any individual game studio indexed on this domain. All game titles, icons, and trademarks belong to their respective owners.
+
+    <h2 style="margin:0.4rem 0 0;">2. Four-Engine Client Extraction &amp; Verification Pipeline</h2>
+    <p style="margin:0;">
+      Before publishing a crafting tree, combat simulator, or progression guide, we inspect the underlying data files shipped in playable Steam builds or official patches using engine-appropriate read-only inspection workflows:
     </p>
-    <h2>Editorial Contact</h2>
-    <p>
-      Found a formula change after a patch? Reach us at <a href={`mailto:${hubConfig.editorialEmail}`}>{hubConfig.editorialEmail}</a>.
+    <ul style="margin:0; padding-left:1.35rem; display:grid; gap:0.55rem;">
+      <li>
+        <strong>Unreal Engine 5 IoStore (<code>.utoc</code> / <code>.ucas</code> DataAssets):</strong> Used on titles such as <em>Main Sequence</em> (Build <code>#26148731</code>) to extract exact 60Hz tick crafting durations, 48 MW reactor outputs, and 1:4 enriched smelting yields directly from serialized blueprint tables.
+      </li>
+      <li>
+        <strong>Unity 6 &amp; IL2CPP / Mono Parameter Tables (<code>*_param.bin</code> &amp; ScriptableObjects):</strong> Used on titles such as <em>Warota</em> (Unity <code>6000.2.15f1</code>, Build <code>#25823390</code>), <em>We March as One</em> (Build <code>#26192930</code>), and <em>Queen's Domain</em> (Build <code>#24491318</code>) to verify exact item IDs, recipe pairs, armor damage multipliers, weapon evolution XP thresholds, and boss HP pools.
+      </li>
+      <li>
+        <strong>OctDat &amp; Structured Simulation Scripts:</strong> Used on colony simulations such as <em>Noble Fates</em> (Build <code>#20767119</code>) to cross-check multi-source stove meal comfort durations (<code>+6.25</code> to <code>+25.0</code> comfort) and private room esteem requirements.
+      </li>
+      <li>
+        <strong>Electron ASAR &amp; Patch Diff Auditing:</strong> Used on indie physics and roguelike titles such as <em>No Asteroids</em> (Build <code>#26931893</code> through Update <code>1.0.11</code>) to validate mineral glut pool sizes, rock hardness gates, and co-op cost multipliers against every official Steam patch changelog.
+      </li>
+    </ul>
+
+    <h2 style="margin:0.4rem 0 0;">3. Editorial Standards: Zero Fabricated Codes or Placeholder Pages</h2>
+    <p style="margin:0;">
+      Many gaming sites publish empty "Redeem Codes" pages for single-player games that do not even have a code input system, or leave half-finished tables filled with <code>TBD</code> and question marks. On {hubConfig.brandName}, we enforce three strict editorial guardrails:
+    </p>
+    <ol style="margin:0; padding-left:1.35rem; display:grid; gap:0.5rem;">
+      <li>
+        <strong>Scoped Navigation Per Game:</strong> Interactive map routes (<code>/map/</code>) are generated only when a game has verified spatial zones or landmark checklists, and trading routes (<code>/values/</code>) are generated only for titles with live player-to-player economies. Games without maps or trading never generate thin placeholder pages.
+      </li>
+      <li>
+        <strong>Explicit Build &amp; Patch Attribution:</strong> Every game header displays the exact Steam Build ID or patch number our numbers were checked against. When an upcoming console release (such as <em>Grand Theft Auto VI</em>) has no public game files yet, its hub clearly separates confirmed official Rockstar announcements from clearly labeled baseline payout modeling and console gift-card tax math.
+      </li>
+      <li>
+        <strong>Continuous Patch Monitoring:</strong> Our automated Steam news monitor tracks official patch feeds across all covered games daily so balance changes to crafting costs, hardness gates, or unit damage are audited and updated promptly. When a hotfix lands minutes before our next pass, always treat your live game client as the final authority.
+      </li>
+    </ol>
+
+    <h2 style="margin:0.4rem 0 0;">4. Unofficial Fan Reference &amp; Copyright Transparency</h2>
+    <p style="margin:0;">
+      {hubConfig.brandName} is an independent, fan-operated reference workbench and editorial publication. It is <strong>not</strong> affiliated with, endorsed by, or sponsored by Valve Corporation, Rockstar Games, Take-Two Interactive, NetEase Games, Marvel Games, Keen Games, Xobermon, Odd Meter, Hairy Heart Games, Freshly Baked Games, One or Eight, Team EARTHWARS, dux, or any other studio covered on this website. All game titles, item sprites, store capsules, and trademarks remain the property of their respective owners; full studio credits are maintained in our <a href="/images/games/ATTRIBUTION.txt">Asset Attribution Manifest</a>.
+    </p>
+
+    <h2 style="margin:0.4rem 0 0;">5. Editorial Contact &amp; Corrections</h2>
+    <p style="margin:0;">
+      Spotted a recipe or multiplier changed by a recent Steam hotfix? Send the module URL, build number, and in-game screenshot or value to <a href={`mailto:${hubConfig.editorialEmail}`}>{hubConfig.editorialEmail}</a>, or see our <a href="/contact/">Support &amp; Corrections</a> page for full submission details.
     </p>
   </section>
 </HubLayout>

@@ -753,14 +753,26 @@ tbody tr:hover {
   min-height: 440px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   background: #070a0f;
 }
 .map-stage-inner {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  min-width: 720px;
+  height: 440px;
   transform-origin: center center;
   transition: transform 0.2s ease;
+}
+@media (min-width: 760px) {
+  .map-stage {
+    overflow: hidden;
+  }
+  .map-stage-inner {
+    min-width: 0;
+  }
 }
 .map-stage-img {
   position: absolute;

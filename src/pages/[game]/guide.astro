@@ -1,0 +1,203 @@
+---
+import HubLayout from '../../layouts/HubLayout.astro';
+import GameHero from '../../components/GameHero.astro';
+import MonetizationBar from '../../components/MonetizationBar.astro';
+import Icon from '../../components/Icon.astro';
+import { gamesRegistry, type GameModule } from '../../data/games';
+import { getGuideBySlug, type GameGuide } from '../../data/guides';
+import { hubConfig } from '../../config/hub.config.mjs';
+
+export function getStaticPaths() {
+  return gamesRegistry
+    .map((game) => {
+      const guide = getGuideBySlug(game.slug);
+      return guide
+        ? {
+            params: { game: game.slug },
+            props: { game, guide },
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+}
+
+interface Props {
+  game: GameModule;
+  guide: GameGuide;
+}
+const { game, guide } = Astro.props;
+const showMap = game.hasRealMap !== false;
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Strategy Guides', item: `${hubConfig.siteUrl}/guides/` },
+      { '@type': 'ListItem', position: 3, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
+      { '@type': 'ListItem', position: 4, name: guide.title, item: `${hubConfig.siteUrl}/${game.slug}/guide/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.title,
+    description: guide.metaDescription,
+    datePublished: guide.updatedDate,
+    dateModified: guide.updatedDate,
+    author: {
+      '@type': 'Organization',
+      name: `${hubConfig.brandName} Editorial & Data Engineering`,
+      url: `${hubConfig.siteUrl}/about/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: hubConfig.brandName,
+      url: `${hubConfig.siteUrl}/`,
+    },
+    mainEntityOfPage: `${hubConfig.siteUrl}/${game.slug}/guide/`,
+  },
+];
+---
+<HubLayout
+  title={`${guide.title} — ${hubConfig.brandName}`}
+  description={guide.metaDescription}
+  ogImage={game.art.header}
+  jsonLd={schemas}
+>
+  <GameHero
+    game={game}
+    active="guide"
+    heading={guide.title}
+    subtitle={`${guide.eyebrow} · ${guide.readingMinutes} min read · Verified against ${guide.verifiedAgainst}`}
+  />
+
+  <article style="display:grid; gap:1.15rem;">
+    <!-- Top Executive Takeaways + Jump Links -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">30-SECOND EXECUTIVE SUMMARY</span>
+          <h2 class="panel-title">Key Breakpoints &amp; Verified Takeaways</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a class="btn btn-xs" href={`/${game.slug}/calculator/`}>
+            <Icon name="calc" size={14} />
+            <span>Open {game.title} Calculator →</span>
+          </a>
+          <a class="btn btn-xs btn-outline" href={`/${game.slug}/database/`}>
+            <Icon name="db" size={14} />
+            <span>Item DB ({game.items.length})</span>
+          </a>
+          {showMap && (
+            <a class="btn btn-xs btn-outline" href={`/${game.slug}/map/`}>
+              <Icon name="map" size={14} />
+              <span>Zone Map ({game.mapPins.length})</span>
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="panel-body">
+        <ul style="margin:0 0 0.9rem; padding-left:1.25rem; display:grid; gap:0.45rem; font-size:0.9rem; line-height:1.62; color:var(--text);">
+          {guide.executiveSummary.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+          <span style="font-size:0.76rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; align-self:center; margin-right:0.25rem;">Jump to section:</span>
+          {guide.sections.map((sec) => (
+            <a class="btn btn-xs btn-outline" href={`#${sec.id}`}>{sec.heading}</a>
+          ))}
+          <a class="btn btn-xs btn-outline" href="#common-pitfalls">Common Pitfalls</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Long-Form Editorial Sections -->
+    {guide.sections.map((sec) => (
+      <section id={sec.id} class="card" style="line-height:1.74;">
+        <h2 style="margin:0 0 0.75rem; font-size:1.22rem; color:var(--text);">{sec.heading}</h2>
+        <div style="display:grid; gap:0.85rem; font-size:0.93rem; color:var(--text-dim);">
+          {sec.paragraphs.map((p) => (
+            <p style="margin:0;">{p}</p>
+          ))}
+        </div>
+
+        {sec.bullets && sec.bullets.length > 0 && (
+          <ul style="margin:0.9rem 0 0; padding-left:1.3rem; display:grid; gap:0.4rem; font-size:0.89rem; color:var(--text);">
+            {sec.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        )}
+
+        {sec.table && (
+          <div style="margin-top:1rem;">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--accent-bright); text-transform:uppercase; margin-bottom:0.4rem;">
+              {sec.table.caption}
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    {sec.table.headers.map((th) => (
+                      <th>{th}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, idx) => (
+                        <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </section>
+    ))}
+
+    <!-- Pitfalls & Mistakes to Avoid -->
+    <section id="common-pitfalls" class="panel">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">RESOURCE &amp; PROGRESSION TRAPS</span>
+          <h2 class="panel-title">3 Expensive Mistakes to Avoid in {game.title}</h2>
+        </div>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:0.85rem;">
+        {guide.pitfalls.map((pit, i) => (
+          <div style="padding:0.85rem 1rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail);">
+            <strong style="display:block; color:#fbbf24; font-size:0.88rem; margin-bottom:0.35rem;">
+              Trap #{i + 1}: {pit.title}
+            </strong>
+            <p style="margin:0; font-size:0.84rem; color:var(--text-dim); line-height:1.58;">
+              <strong style="color:var(--emerald);">Fix:</strong> {pit.fix}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+
+  <MonetizationBar game={game} />
+
+  <!-- Companion Tool Callout Footer -->
+  <section class="card" style="margin-top:1.15rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem;">
+    <div>
+      <strong style="display:block; font-size:1rem; margin-bottom:0.2rem;">Ready to plug in your own numbers?</strong>
+      <span style="font-size:0.85rem; color:var(--text-dim);">
+        Test exact craft batches, unit counts, or bundle breakpoints in the interactive {game.title} planner.
+      </span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+      <a class="btn" href={`/${game.slug}/calculator/`}>Launch {game.title} Calculator →</a>
+      <a class="btn btn-outline" href="/guides/">All {gamesRegistry.length} Strategy Guides</a>
+    </div>
+  </section>
+</HubLayout>

@@ -2,19 +2,44 @@
 import HubLayout from '../layouts/HubLayout.astro';
 import { hubConfig } from '../config/hub.config.mjs';
 ---
-<HubLayout title={`Contact — ${hubConfig.brandName}`} description={`Contact the editorial and engineering maintainers of ${hubConfig.brandName} for formula corrections, patch updates, or copyright inquiries.`}>
+<HubLayout
+  title={`Contact & Patch Bug Reports — ${hubConfig.brandName}`}
+  description={`Contact the editorial and engineering maintainers of ${hubConfig.brandName} to report game patch formula changes, item recipe updates, or copyright inquiries.`}
+>
   <section class="hero">
-    <span class="eyebrow">Support &amp; Corrections</span>
+    <span class="eyebrow">Support, Corrections &amp; Compliance</span>
     <h1>Contact {hubConfig.brandName}</h1>
-    <p class="subtitle">Report game patch changes, calculator formula fixes, or compliance inquiries.</p>
+    <p class="subtitle">Direct editorial &amp; engineering contact for patch formula updates, bug reports, and rights-holder inquiries.</p>
   </section>
-  <section class="card" style="margin-top:1.25rem; display:grid; gap:0.85rem; line-height:1.65;">
+
+  <section class="card" style="margin-top:1.25rem; display:grid; gap:1.05rem; line-height:1.7;">
+    <h2 style="margin:0;">1. Direct Editorial &amp; Engineering Desk</h2>
     <p style="margin:0;">
-      For client-build data corrections, recipe or stat updates after a Steam patch, copyright/attribution requests, or advertising inquiries regarding <strong>{hubConfig.domain}</strong>, email our editorial desk directly at:
+      For client-build recipe updates, calculator formula bug reports, copyright or asset attribution requests, or business/advertising inquiries regarding <strong>{hubConfig.domain}</strong>, email our maintenance desk directly at:
       <a href={`mailto:${hubConfig.editorialEmail}`} style="font-weight:700; color:var(--accent-bright); margin-left:0.25rem;">{hubConfig.editorialEmail}</a>.
     </p>
-    <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">
-      <strong>What to include in data bug reports:</strong> Please note the game module URL, the Steam Build ID or patch date shown in your client, and the item or formula value that changed so we can re-verify against the latest build files. Please note that {hubConfig.brandName} is an independent reference site and cannot assist with in-game account recovery, bans, or publisher support tickets.
+    <p style="margin:0; color:var(--text-dim);">
+      We review incoming patch correction emails daily and typically verify and deploy confirmed recipe or stat updates within 24–48 hours.
+    </p>
+
+    <h2 style="margin:0.35rem 0 0;">2. How to Submit a Fast Formula or Recipe Correction</h2>
+    <p style="margin:0;">
+      If a recent Steam hotfix changed an item's crafting cost, rock hardness threshold, unit damage multiplier, or store bundle tier, including these three details helps us re-extract and patch the calculator immediately:
+    </p>
+    <ul style="margin:0; padding-left:1.35rem; display:grid; gap:0.45rem;">
+      <li><strong>Exact Page URL:</strong> e.g. <code>https://dropcodex.com/no-asteroids/calculator/</code> or <code>https://dropcodex.com/warota/database/</code>.</li>
+      <li><strong>Game Version / Steam Build ID:</strong> Check Steam → Properties → Updates for the current Build ID, or note the in-game version string on the title screen.</li>
+      <li><strong>Observed Difference:</strong> State the old value shown on DropCodex alongside the new value displayed in your live game client (an uncropped screenshot of the tooltip or crafting bench is ideal).</li>
+    </ul>
+
+    <h2 style="margin:0.35rem 0 0;">3. Rights-Holder &amp; Studio Requests</h2>
+    <p style="margin:0;">
+      We build {hubConfig.brandName} to help players understand complex mechanics and enjoy the games we cover. If you represent a game studio or publisher and would like us to update official store links, swap press-kit artwork, adjust attribution wording, or remove specific extracted sprites, email <a href={`mailto:${hubConfig.editorialEmail}`}>{hubConfig.editorialEmail}</a> from an official studio domain for priority handling.
+    </p>
+
+    <h2 style="margin:0.35rem 0 0;">4. What We Cannot Assist With</h2>
+    <p style="margin:0;">
+      Because {hubConfig.brandName} is an independent reference publication and not the developer or payment processor of any game indexed here, we <strong>cannot</strong> access player accounts, appeal in-game bans, restore corrupted Steam cloud saves, or issue refunds for purchases made on Steam, PlayStation Store, Xbox Store, or external top-up marketplaces. Please contact the respective game publisher or storefront support directly for account or billing issues.
     </p>
   </section>
 </HubLayout>

@@ -21,7 +21,7 @@ const pageTitle = game.seo?.dbTitle ?? `${game.title} Master Database & Sortable
 const pageDesc = game.seo?.dbDesc ?? game.summary;
 const lookupHeading = game.seo?.quickLookupHeading ?? `${game.title} — Verified Codes, Breakpoints & Reference Gates`;
 
-const CRAFTING_SLUGS = new Set(['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone']);
+const CRAFTING_SLUGS = new Set(['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone', 'warota']);
 const isCraftingGame = CRAFTING_SLUGS.has(game.slug);
 const isUsdValueGame = game.slug === 'gta-6' || game.slug === 'no-asteroids';
 

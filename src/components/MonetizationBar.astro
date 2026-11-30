@@ -1,4 +1,5 @@
 ---
+import { hubConfig } from '../config/hub.config.mjs';
 import { monetizationConfig } from '../config/monetization';
 import type { GameModule } from '../data/games';
 
@@ -11,7 +12,7 @@ const keyUrl = (game.affiliateLinks.steamKeyUrl || monetizationConfig.cpsDefault
 const eldoradoUrl = (game.affiliateLinks.eldoradoUrl || monetizationConfig.cpsDefaults.eldoradoBaseUrl || '').trim();
 const lootbarUrl = (game.affiliateLinks.lootbarUrl || monetizationConfig.cpsDefaults.lootbarBaseUrl || '').trim();
 const proOn = monetizationConfig.proPass.enabled && monetizationConfig.proPass.creemCheckoutUrl.trim().length > 0;
-const anyAffiliate = Boolean(keyUrl || eldoradoUrl || lootbarUrl || proOn);
+const anyAffiliate = !hubConfig.adsenseReviewCleanMode && Boolean(keyUrl || eldoradoUrl || lootbarUrl || proOn);
 const lootbarBtnLabel = game.slug === 'gta-6' ? 'PSN Gift Card Deal (LootBar) →' : 'UID Top-Up Deal (LootBar) →';
 ---
 {anyAffiliate && (

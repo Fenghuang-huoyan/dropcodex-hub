@@ -39,7 +39,7 @@ const sortedItems = [...game.items].sort((a, b) => {
 });
 const categories = Array.from(new Set(game.items.map((i) => i.category)));
 const craftableCount = game.items.filter((i) => i.recipe && i.recipe.length > 0).length;
-const isCraftingHub = ['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone'].includes(game.slug);
+const isCraftingHub = ['main-sequence', 'enshrouded', 'noble-fates', 'below-the-stone', 'warota'].includes(game.slug);
 
 const primaryToolCta =
   game.slug === 'we-march-as-one'
@@ -54,7 +54,9 @@ const primaryToolCta =
             ? 'Open Hardness Gate & Glut Calculator →'
             : game.slug === 'queens-domain'
               ? 'Open Weapon Evolution XP & Coin Planner →'
-              : `Launch ${seo?.calcCardTitle ?? 'Interactive Calculator'} →`;
+              : game.slug === 'warota'
+                ? 'Open 26 Job Hats & Turret Material Planner →'
+                : `Launch ${seo?.calcCardTitle ?? 'Interactive Calculator'} →`;
 
 const schemas: Record<string, unknown>[] = [
   {
@@ -111,6 +113,10 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
         <a class="btn" href={`/${game.slug}/calculator/`}>{primaryToolCta}</a>
+        <a class="btn btn-outline" href={`/${game.slug}/guide/`}>
+          <Icon name="book" size={14} />
+          <span>Deep-Dive Strategy Guide</span>
+        </a>
         {showMap && (
           <a class="btn btn-outline" href={`/${game.slug}/map/`}>
             <Icon name="map" size={14} />

@@ -1,5 +1,16 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/:game/values/", "destination": "/:game/", "permanent": true },
+    { "source": "/marvel-rivals/map/", "destination": "/marvel-rivals/", "permanent": true },
+    { "source": "/gta-6/map/", "destination": "/gta-6/", "permanent": true },
+    { "source": "/we-march-as-one/map/", "destination": "/we-march-as-one/", "permanent": true },
+    { "source": "/hero-clash/map/", "destination": "/hero-clash/", "permanent": true },
+    { "source": "/noble-fates/map/", "destination": "/noble-fates/", "permanent": true },
+    { "source": "/below-the-stone/map/", "destination": "/below-the-stone/", "permanent": true },
+    { "source": "/no-asteroids/map/", "destination": "/no-asteroids/", "permanent": true },
+    { "source": "/warota/map/", "destination": "/warota/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

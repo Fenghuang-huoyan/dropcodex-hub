@@ -2,24 +2,46 @@
 import HubLayout from '../layouts/HubLayout.astro';
 import { hubConfig } from '../config/hub.config.mjs';
 ---
-<HubLayout title={`Terms of Service — ${hubConfig.brandName}`} description={`Terms of Service, fan-content independence notice, and accuracy disclaimers for ${hubConfig.brandName}.`}>
+<HubLayout
+  title={`Terms of Service — ${hubConfig.brandName}`}
+  description={`Terms of Service, acceptable personal use, gameplay accuracy disclaimers, trademark independence, and external link policies for ${hubConfig.brandName}.`}
+>
   <section class="hero">
-    <span class="eyebrow">Legal &amp; Disclaimers</span>
+    <span class="eyebrow">Legal Terms &amp; Usage Scope</span>
     <h1>Terms of Service</h1>
-    <p class="subtitle">Last updated: 28 November 2026 · Independent game utility reference.</p>
+    <p class="subtitle">Last updated: 30 November 2026 · Independent gaming utility &amp; database reference.</p>
   </section>
-  <section class="card" style="margin-top:1.25rem; display:grid; gap:0.9rem; line-height:1.65;">
-    <h2 style="margin:0; font-size:1.1rem;">1. Informational &amp; Personal Use</h2>
+
+  <section class="card" style="margin-top:1.25rem; display:grid; gap:1.05rem; line-height:1.7;">
+    <h2 style="margin:0;">1. Acceptance &amp; Personal Informational Use</h2>
     <p style="margin:0;">
-      All calculators, progression charts, item tables, and interactive maps published on <strong>{hubConfig.brandName}</strong> (<code>{hubConfig.domain}</code>) are provided free of charge on an "as is" basis for personal gameplay planning. Live game updates, hotfixes, or seasonal store rotations can alter crafting intervals, drop tables, or currency pack pricing at any time—always verify final values inside the official game client before committing resources or purchases.
+      By accessing or using <strong>{hubConfig.brandName}</strong> (<code>{hubConfig.domain}</code>), you agree to these Terms of Service. All interactive calculators, crafting dependency trees, interactive zone trackers, item databases, and long-form strategy guides are published free of charge for personal, non-commercial gameplay planning and reference.
     </p>
-    <h2 style="margin:0; font-size:1.1rem;">2. Non-Affiliation &amp; Trademarks</h2>
     <p style="margin:0;">
-      {hubConfig.brandName} is an independent community reference hub and is not affiliated with, endorsed by, or sponsored by Rockstar Games, Take-Two Interactive, NetEase Games, Marvel Games, Valve Corporation, Xobermon, Odd Meter, Hairy Heart Games, dux, or any other game publisher covered on this domain. All game titles, character names, icons, and store artwork remain the property of their respective copyright holders.
+      You may freely share links to specific calculator configurations, quote brief stat excerpts with attribution back to {hubConfig.domain}, and export local map checklist JSON files for personal backup. Automated bulk scraping that degrades site availability or republishing our original written guides and custom calculator code verbatim as a competing website without permission is prohibited.
     </p>
-    <h2 style="margin:0; font-size:1.1rem;">3. External Partner Links</h2>
+
+    <h2 style="margin:0.35rem 0 0;">2. Game Patch Volatility &amp; "As-Is" Accuracy Disclaimer</h2>
     <p style="margin:0;">
-      Certain game modules link to third-party digital gift-card or top-up platforms (such as LootBar) marked with <code>rel="sponsored noopener"</code>. {hubConfig.brandName} does not process payments, store user credentials, or fulfill digital orders; all transactions take place directly on the external platform under its own terms of sale and refund policies.
+      Video games—especially Steam Early Access titles, playable demos, and seasonal live-service games—receive frequent balance patches, server-side tuning updates, and regional store price adjustments. While every module on {hubConfig.brandName} notes the specific Steam Build ID or patch date it was verified against, all calculators and guides are provided strictly on an <strong>"as is" and "as available"</strong> basis without warranties of any kind. Always verify final crafting recipes, currency bundle totals, and sales tax amounts inside your official game client or console checkout screen before committing in-game resources or real-money purchases.
+    </p>
+
+    <h2 style="margin:0.35rem 0 0;">3. Intellectual Property &amp; Non-Affiliation Notice</h2>
+    <p style="margin:0;">
+      {hubConfig.brandName} is an independent community-run publication and is not affiliated with, endorsed by, or sponsored by Valve Corporation, Steam, Rockstar Games, Take-Two Interactive, NetEase Games, Marvel Games, Keen Games, Xobermon, Odd Meter, Hairy Heart Games, Freshly Baked Games, One or Eight, Team EARTHWARS, dux, or any other game developer or publisher referenced on this site.
+    </p>
+    <p style="margin:0;">
+      Original calculator logic, custom UI layouts, procedural diagrams, and original strategy prose on {hubConfig.domain} are copyright © 2026 {hubConfig.brandName}. Game names, character names, official capsule art, and extracted item icons remain the intellectual property of their respective copyright holders and are used solely for nominative identification, educational analysis, and player utility reference. Studio credits are listed at <a href="/images/games/ATTRIBUTION.txt">/images/games/ATTRIBUTION.txt</a>.
+    </p>
+
+    <h2 style="margin:0.35rem 0 0;">4. Third-Party Storefronts &amp; Sponsored Links</h2>
+    <p style="margin:0;">
+      Pages on {hubConfig.domain} may link to official storefronts (such as Steam) as well as third-party digital gift-card or UID recharge marketplaces marked with <code>rel="sponsored noopener"</code>. {hubConfig.brandName} does not sell digital goods, process payments, hold escrow, or control third-party inventory. Any purchase you make on an external site is governed solely by that merchant's terms of sale, refund rules, and customer support.
+    </p>
+
+    <h2 style="margin:0.35rem 0 0;">5. Limitation of Liability &amp; Contact</h2>
+    <p style="margin:0;">
+      To the fullest extent permitted by applicable law, {hubConfig.brandName} and its maintainers shall not be liable for any indirect, incidental, or consequential damages arising from reliance on gameplay calculations, outdated patch values, or third-party websites linked from this domain. Questions regarding these Terms may be directed to <a href={`mailto:${hubConfig.editorialEmail}`}>{hubConfig.editorialEmail}</a>.
     </p>
   </section>
 </HubLayout>

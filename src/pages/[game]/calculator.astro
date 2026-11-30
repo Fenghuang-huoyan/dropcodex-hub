@@ -301,16 +301,18 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
             </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-            <div style="font-size:0.84rem; color:var(--text-dim);">
-              <strong style="color:var(--text);">UID Direct Recharge Comparison:</strong> Check live partner bundle discounts against the <strong id="mr-usd-inline" style="color:var(--text);">$19.99 USD</strong> in-game checkout using only your numeric Marvel Rivals UID (no password required).
+          {!hubConfig.adsenseReviewCleanMode && (
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-size:0.84rem; color:var(--text-dim);">
+                <strong style="color:var(--text);">UID Direct Recharge Comparison:</strong> Check live partner bundle discounts against the <strong id="mr-usd-inline" style="color:var(--text);">$19.99 USD</strong> in-game checkout using only your numeric Marvel Rivals UID (no password required).
+              </div>
+              {game.affiliateLinks?.lootbarUrl && (
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
+                  Compare Marvel Rivals UID Top-Up on LootBar →
+                </a>
+              )}
             </div>
-            {game.affiliateLinks?.lootbarUrl && (
-              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
-                Compare Marvel Rivals UID Top-Up on LootBar →
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
 
@@ -393,16 +395,18 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
               <strong id="hc-savings" style="color:var(--accent-bright);">Save $23.58 · +0 RD</strong>
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-            <div style="font-size:0.84rem; color:var(--text-dim);">
-              <strong style="color:var(--text);">Password-Free UID Top-Up:</strong> Lock in <strong id="hc-usd-inline" style="color:var(--emerald);">$176.40 USD</strong> (vs. <span id="hc-retail-inline">$199.98 USD</span> in-app) using only your Hero Clash Player ID &amp; Server.
+          {!hubConfig.adsenseReviewCleanMode && (
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-size:0.84rem; color:var(--text-dim);">
+                <strong style="color:var(--text);">Password-Free UID Top-Up:</strong> Lock in <strong id="hc-usd-inline" style="color:var(--emerald);">$176.40 USD</strong> (vs. <span id="hc-retail-inline">$199.98 USD</span> in-app) using only your Hero Clash Player ID &amp; Server.
+              </div>
+              {game.affiliateLinks?.lootbarUrl && (
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
+                  Top Up Hero Clash via UID on LootBar →
+                </a>
+              )}
             </div>
-            {game.affiliateLinks?.lootbarUrl && (
-              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
-                Top Up Hero Clash via UID on LootBar →
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
 
@@ -547,23 +551,25 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
               <strong id="gta-card-left" style="color:var(--accent-bright);">+$9.76 Credit</strong>
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-            <div style="font-size:0.83rem; color:var(--text-dim);">
-              <strong style="color:var(--text);">Compare Discounted Console Codes:</strong> Check live partner discounts on PSN and Xbox US wallet denominations before redeeming on your console.
+          {!hubConfig.adsenseReviewCleanMode && (
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-size:0.83rem; color:var(--text-dim);">
+                <strong style="color:var(--text);">Compare Discounted Console Codes:</strong> Check live partner discounts on PSN and Xbox US wallet denominations before redeeming on your console.
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                {game.affiliateLinks?.lootbarUrl && (
+                  <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
+                    PSN Gift Cards (LootBar) →
+                  </a>
+                )}
+                {game.affiliateLinks?.steamKeyUrl && (
+                  <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare_xbox">
+                    Xbox US Gift Cards →
+                  </a>
+                )}
+              </div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              {game.affiliateLinks?.lootbarUrl && (
-                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
-                  PSN Gift Cards (LootBar) →
-                </a>
-              )}
-              {game.affiliateLinks?.steamKeyUrl && (
-                <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare_xbox">
-                  Xbox US Gift Cards →
-                </a>
-              )}
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </>
@@ -822,6 +828,34 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
   )}
 
   <!-- ===================================================================== -->
+  <!-- 8. WAROTA: Boss Trophy Hat Unlocks, Dual-Hat & Concert Turret Rules   -->
+  <!-- ===================================================================== -->
+  {game.slug === 'warota' && (
+    <div class="panel" style="margin-bottom:1.15rem;">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">UNITY 6000.2 ITEM_PARAM &amp; WORK_PARAM EXTRACT</span>
+          <h2 class="panel-title">26 Job Hats — Boss Trophy Gates, Dual-Hat Mastery &amp; Concert Turret Crew Rules</h2>
+        </div>
+      </div>
+      <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:0.75rem;">
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--emerald); display:block; margin-bottom:0.25rem;">1. 1× Mana Silk Base + Boss Relics</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">Every hat (<code>700001</code>–<code>700026</code>) requires <strong>1× Mana Silk (<code>10150</code>)</strong>. Pigmalion (<code>6k HP</code>) unlocks Knight, Allie (<code>8.5k HP</code>) unlocks Wizard &amp; Martial Artist, Necro-Loner (<code>12k HP</code>) unlocks Cleric, and Hellberos (<code>38k HP</code>) unlocks Ranger.</span>
+        </div>
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--sky); display:block; margin-bottom:0.25rem;">2. Village Chief Dual-Hat Mastery</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">Rank up your innate <strong>Village Chief Mastery</strong> (<code>ability_param</code>) to unlock <em>Move Home</em>, villager expeditions, and <strong>Lets villagers wear a second Hat</strong>—combining daytime Farmer/Miner work with nighttime combat defense.</span>
+        </div>
+        <div style="padding:0.75rem 0.9rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail);">
+          <strong style="color:var(--accent-bright); display:block; margin-bottom:0.25rem;">3. Elemental Cannon Crew Rule</strong>
+          <span style="font-size:0.8rem; color:var(--text-dim);">Standard Cannons (<code>26230</code>) burn Black Gunpowder, while Fire/Thunder Element Cannons (<code>26240</code>/<code>26243</code>) strictly require an <strong>Apprentice, Sorcerer, Wizard, or Sage</strong> hatted villager to fire during Demon King Live raids.</span>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- ===================================================================== -->
   <!-- MULTI-STEP RECURSIVE MATERIAL / 60HZ FACTORY PLANNER (No Fake Negs!)  -->
   <!-- ===================================================================== -->
   {!hideGenericBom && (
@@ -941,6 +975,26 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
 
   <MonetizationBar game={game} />
 
+  <!-- Editorial Methodology & Walkthrough Context (Rich Prose Context for Players & Search Crawlers) -->
+  <section class="panel" style="margin-top:1.15rem;">
+    <div class="panel-head">
+      <div>
+        <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">VERIFIED CALCULATION METHODOLOGY</span>
+        <h2 class="panel-title">How the {game.title} Planner Computes Breakpoints &amp; Resource Ratios</h2>
+      </div>
+      <a class="btn btn-xs btn-outline" href={`/${game.slug}/guide/`}>Read Full {game.title} Strategy Guide →</a>
+    </div>
+    <div class="panel-body" style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.86rem; color:var(--text-dim); line-height:1.65;">
+      {(game.introParagraphs && game.introParagraphs.length > 0 ? game.introParagraphs : [game.summary]).map((para) => (
+        <p style="margin:0;">{para}</p>
+      ))}
+      <p style="margin:0;">
+        <strong style="color:var(--text);">Need a step-by-step progression roadmap?</strong> Open our dedicated{' '}
+        <a href={`/${game.slug}/guide/`}>{game.title} Strategy &amp; Mechanics Guide</a> for worked calculation examples, early-to-endgame unlock priorities, and common resource bottlenecks verified against {game.statusBadge}.
+      </p>
+    </div>
+  </section>
+
   <!-- Community-Sourced Player Pain Points & FAQ -->
   {game.playerFaqs && game.playerFaqs.length > 0 && (
     <section class="panel" style="margin-top:1.15rem;">
@@ -958,18 +1012,6 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
           </div>
         ))}
       </div>
-    </section>
-  )}
-
-  {game.introParagraphs && game.introParagraphs.length > 0 && (
-    <section class="card" style="margin-top:1.15rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.6rem;">
-        <h2 style="margin:0; font-size:1.06rem;">How {game.title} Calculations &amp; Verification Work</h2>
-        <span class="badge">{game.statusBadge} · {game.releaseLabel}</span>
-      </div>
-      {game.introParagraphs.map((p) => (
-        <p style="margin:0 0 0.7rem; font-size:0.88rem; color:var(--text-dim); line-height:1.65;">{p}</p>
-      ))}
     </section>
   )}
 

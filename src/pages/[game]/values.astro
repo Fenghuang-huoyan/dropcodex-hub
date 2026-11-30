@@ -6,10 +6,12 @@ import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
 export function getStaticPaths() {
-  return gamesRegistry.map((game) => ({
-    params: { game: game.slug },
-    props: { game },
-  }));
+  return gamesRegistry
+    .filter((game) => Boolean(game.hasPlayerTrading))
+    .map((game) => ({
+      params: { game: game.slug },
+      props: { game },
+    }));
 }
 
 interface Props {

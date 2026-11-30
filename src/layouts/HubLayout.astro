@@ -37,6 +37,13 @@ const omniIndex = [
     badge: 'TOOL',
     href: `/${g.slug}/calculator/`,
   })),
+  ...gamesRegistry.map((g) => ({
+    gameSlug: g.slug,
+    label: `${g.title} — Strategy & Formula Guide`,
+    sub: `${g.statusBadge} · Worked Math & Roadmaps`,
+    badge: 'GUIDE',
+    href: `/${g.slug}/guide/`,
+  })),
   ...gamesRegistry
     .filter((g) => g.hasRealMap !== false)
     .map((g) => ({
@@ -163,6 +170,7 @@ const omniJson = JSON.stringify(omniIndex);
 
           <nav class="topbar-nav" aria-label="Utility Navigation">
             <a href="/">All Hubs</a>
+            <a href="/guides/">Guides</a>
             <a href="/queens-domain/map/">Zone Maps</a>
             <a href="/about/">Method</a>
             <a href="/contact/">Support</a>
@@ -178,6 +186,7 @@ const omniJson = JSON.stringify(omniIndex);
         <div class="footer-inner">
           <div class="footer-links">
             <a href="/">Database Index</a>
+            <a href="/guides/">Strategy Guides</a>
             <a href="/about/">Data &amp; Verification</a>
             <a href="/privacy/">Privacy Policy</a>
             <a href="/terms/">Terms of Service</a>

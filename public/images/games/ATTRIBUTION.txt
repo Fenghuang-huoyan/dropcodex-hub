@@ -1,10 +1,10 @@
 DropCodex Image & Asset Attribution Manifest
-Last updated: 28 November 2026
+Last updated: 30 November 2026
 
 All official game header banners, capsules, screenshots, and unpacked client item sprites hosted under /images/games/<slug>/ belong to their respective copyright holders and are served locally for commentary, gameplay utility reference, and non-hotlinking archival purposes:
 
 1. Main Sequence (/images/games/main-sequence/)
-   - Developer / Publisher: Odd Meter / HypeTrain Digital (Steam AppID 3622250 / Demo 3640620)
+   - Developer / Publisher: Odd Meter / HypeTrain Digital (Steam AppID 2487190 / Demo 3640620)
    - Store capsule & item icons extracted from Main Sequence Demo Build #26148731.
 
 2. Noble Fates (/images/games/noble-fates/)
@@ -16,8 +16,8 @@ All official game header banners, capsules, screenshots, and unpacked client ite
    - Store capsule & geometric unit icons extracted from Demo Build #26192930.
 
 4. No Asteroids (/images/games/no-asteroids/)
-   - Developer / Publisher: Hairy Heart Games (Steam AppID 3826200 / Demo 5527800)
-   - Store capsule & 24 mineral/module icons extracted from Demo v1.0.6 Build #26931893.
+   - Developer / Publisher: Hairy Heart Games (Steam AppID 5527800)
+   - Store capsule & mineral/module icons extracted from Build #26931893 (verified through Update 1.0.11).
 
 5. Below the Stone (/images/games/below-the-stone/)
    - Developer / Publisher: Strollart / Apogee Entertainment (Steam AppID 1170230)
@@ -30,3 +30,19 @@ All official game header banners, capsules, screenshots, and unpacked client ite
 7. Grand Theft Auto VI (/images/games/gta-6/)
    - Developer / Publisher: Rockstar Games / Take-Two Interactive
    - Original DropCodex procedural vector/SVG diagrams (no leaked or unlicensed Rockstar assets).
+
+8. Queen's Domain (/images/games/queens-domain/)
+   - Developer / Publisher: Freshly Baked Games (Steam AppID 1799840 / Demo)
+   - Store capsule & item/weapon sprites extracted from Demo Build #24491318.
+
+9. Enshrouded (/images/games/enshrouded/)
+   - Developer / Publisher: Keen Games GmbH (Steam AppID 1203620)
+   - Official Steam CDN capsule artwork (verified against Update 8 / Patch 0.9.0.1).
+
+10. Hero Clash (/images/games/hero-clash/)
+    - Developer / Publisher: Glaciers Game
+    - Official store banner & currency tier reference visuals.
+
+11. Warota: I Live Next to The Demon King's Castle LOL (/images/games/warota/)
+    - Developer / Publisher: One or Eight / Team EARTHWARS (Steam AppID 2860490 / Demo 5214670)
+    - Official Steam capsule & 84 transparent item/hat PNG sprites extracted from Unity 6000.2.15f1 Demo Build #25823390.

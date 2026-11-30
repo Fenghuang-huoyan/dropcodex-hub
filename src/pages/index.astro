@@ -7,13 +7,17 @@ import { gamesRegistry } from '../data/games';
 const [leadGame, ...otherGames] = gamesRegistry;
 
 const TOPUP_SLUGS = new Set(['marvel-rivals', 'hero-clash', 'gta-6']);
-const RPG_SLUGS = new Set(['queens-domain', 'enshrouded']);
+const RPG_SLUGS = new Set(['queens-domain', 'enshrouded', 'warota']);
 
 function getGamePillar(slug: string): 'sim' | 'topup' | 'rpg' {
   if (TOPUP_SLUGS.has(slug)) return 'topup';
   if (RPG_SLUGS.has(slug)) return 'rpg';
   return 'sim';
 }
+
+const simCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'sim').length;
+const rpgCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'rpg').length;
+const topupCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'topup').length;
 
 function getPrimaryToolLabel(slug: string): string {
   switch (slug) {
@@ -37,6 +41,8 @@ function getPrimaryToolLabel(slug: string): string {
       return 'Weapon XP & 26 Secret Codes';
     case 'enshrouded':
       return 'Blast Furnace & Flame Lv.11';
+    case 'warota':
+      return '26 Hats & Turret Planner';
     default:
       return 'Open Calculator';
   }
@@ -160,9 +166,9 @@ const homeSchemas = [
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.38rem; align-items:center;">
         <button class="btn btn-xs hub-pillar-btn" type="button" data-pillar="ALL">All ({gamesRegistry.length})</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="sim">Unpacked Sim &amp; Strategy (5)</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="rpg">Action RPG &amp; Codes (2)</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="topup">Top-Up &amp; Bundle Math (3)</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="sim">Unpacked Sim &amp; Strategy ({simCount})</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="rpg">Action RPG &amp; Automation ({rpgCount})</button>
+        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="topup">Top-Up &amp; Bundle Math ({topupCount})</button>
         <input
           id="hub-game-search"
           class="input"
@@ -226,6 +232,7 @@ const homeSchemas = [
               <div style="padding:0.7rem 1rem 0.9rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem;">
                 <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
                   <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)} →</a>
+                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guide</a>
                   <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Full Hub ({g.items.length})</a>
                   {g.hasRealMap !== false && (
                     <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map ({g.mapPins.length})</a>

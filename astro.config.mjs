@@ -10,6 +10,7 @@ const NO_MAP_SLUGS = new Set([
   'noble-fates',
   'below-the-stone',
   'no-asteroids',
+  'warota',
 ]);
 const TRADING_SLUGS = new Set([]); // Only enable /values/ in sitemap for games with live player trading
 
@@ -30,7 +31,7 @@ export default defineConfig({
         return true;
       },
       serialize: (item) => {
-        item.lastmod = new Date('2026-11-29T00:00:00Z').toISOString();
+        item.lastmod = new Date('2026-11-30T00:00:00Z').toISOString();
         return item;
       },
     }),

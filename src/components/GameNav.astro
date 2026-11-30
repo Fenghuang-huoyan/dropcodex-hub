@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 
 interface Props {
   game: GameModule;
-  active: 'overview' | 'calculator' | 'map' | 'database' | 'values';
+  active: 'overview' | 'calculator' | 'map' | 'database' | 'values' | 'guide';
 }
 const { game, active } = Astro.props;
 const showMap = game.hasRealMap !== false;
@@ -24,7 +24,9 @@ const calcTabLabel =
               ? 'Weapon XP & Coin'
               : game.slug === 'no-asteroids'
                 ? 'Hardness & Glut'
-                : 'Crafting Planner';
+                : game.slug === 'warota'
+                  ? 'Hat & Turret Calc'
+                  : 'Crafting Planner';
 ---
 <nav class="tool-tabs" aria-label={`${game.title} tools`}>
   <a class:list={['tool-tab', active === 'overview' && 'active']} href={`/${game.slug}/`}>
@@ -34,6 +36,10 @@ const calcTabLabel =
   <a class:list={['tool-tab', active === 'calculator' && 'active']} href={`/${game.slug}/calculator/`}>
     <Icon name="calc" size={15} />
     <span>{calcTabLabel}</span>
+  </a>
+  <a class:list={['tool-tab', active === 'guide' && 'active']} href={`/${game.slug}/guide/`}>
+    <Icon name="book" size={15} />
+    <span>Strategy Guide</span>
   </a>
   {showMap && (
     <a class:list={['tool-tab', active === 'map' && 'active']} href={`/${game.slug}/map/`}>
