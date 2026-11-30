@@ -65,7 +65,10 @@ export const warotaModule: GameModule = {
     "hero": "/images/games/warota/hero.jpg",
     "mapBg": "/images/games/warota/map-bg.jpg"
   },
-  "affiliateLinks": {},
+  "affiliateLinks": {
+    "lootbarUrl": "https://www.lootbar.com/game-key/?aff_short=dropcodex",
+    "steamKeyUrl": "https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex"
+  },
   "items": [
     {
       "id": "wr-500",

@@ -57,7 +57,10 @@ export const belowTheStoneModule: GameModule = {
       hero: '/images/games/below-the-stone/hero.jpg',
       mapBg: '/images/games/below-the-stone/map-bg.jpg',
     },
-    affiliateLinks: { steamKeyUrl: '' },
+    affiliateLinks: {
+      lootbarUrl: 'https://www.lootbar.com/game-key/?aff_short=dropcodex',
+      steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+    },
     items: [
       {
         id: 'bts-coal',

@@ -69,7 +69,10 @@ export const queensDomainModule: GameModule = {
     hero: '/images/games/queens-domain/hero.jpg',
     mapBg: '/images/games/queens-domain/map-bg.webp',
   },
-  affiliateLinks: {},
+  affiliateLinks: {
+    lootbarUrl: 'https://www.lootbar.com/game-key/?aff_short=dropcodex',
+    steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+  },
   items: [
     // === BASE XP & COIN FEEDSTOCKS ===
     {

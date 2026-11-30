@@ -13,14 +13,32 @@ const eldoradoUrl = (game.affiliateLinks.eldoradoUrl || monetizationConfig.cpsDe
 const lootbarUrl = (game.affiliateLinks.lootbarUrl || monetizationConfig.cpsDefaults.lootbarBaseUrl || '').trim();
 const proOn = monetizationConfig.proPass.enabled && monetizationConfig.proPass.creemCheckoutUrl.trim().length > 0;
 const anyAffiliate = !hubConfig.adsenseReviewCleanMode && Boolean(keyUrl || eldoradoUrl || lootbarUrl || proOn);
-const lootbarBtnLabel = game.slug === 'gta-6' ? 'PSN Gift Card Deal (LootBar) →' : 'UID Top-Up Deal (LootBar) →';
+const isUidTopUp = game.slug === 'marvel-rivals' || game.slug === 'hero-clash';
+const isGta = game.slug === 'gta-6';
+const isEnshrouded = game.slug === 'enshrouded';
+const barHeading =
+  isUidTopUp || isGta
+    ? `${game.title} — Recharge & Gift Card Deals`
+    : isEnshrouded
+      ? `${game.title} — Discounted PC Steam Key Deal`
+      : 'PC Gaming — Steam Keys & Game Pass Deals';
+const lootbarBtnLabel = isGta
+  ? 'PSN Gift Card Deal (LootBar) →'
+  : isUidTopUp
+    ? 'UID Top-Up Deal (LootBar) →'
+    : isEnshrouded
+      ? 'Enshrouded Steam Key Deal (LootBar) →'
+      : 'PC Steam Key Store (LootBar) →';
+const secondaryBtnLabel = isGta
+  ? 'Xbox Gift Card Deal →'
+  : 'PC Game Pass Ultimate Deal →';
 ---
 {anyAffiliate && (
   <section class="card" style="margin: 1.25rem 0;" aria-label="Partner Resources & Deals" data-affiliate-zone="monetization_bar" data-game-slug={game.slug}>
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
       <div style="min-width:0; flex:1;">
         <span class="badge" style="margin-bottom:0.35rem;">{game.priceLabel}</span>
-        <h3 style="margin:0 0 0.25rem; font-size:1rem;">{game.title} — Recharge &amp; Gift Card Deals</h3>
+        <h3 style="margin:0 0 0.25rem; font-size:1rem;">{barHeading}</h3>
         <p style="margin:0; font-size:0.82rem; color:var(--muted);">
           {monetizationConfig.disclosure}
         </p>
@@ -28,7 +46,7 @@ const lootbarBtnLabel = game.slug === 'gta-6' ? 'PSN Gift Card Deal (LootBar) �
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
         {keyUrl && (
           <a class="btn btn-outline" href={keyUrl} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement="monetization_bar_secondary">
-            {game.slug === 'gta-6' ? 'Xbox Gift Card Deal →' : 'Compare Steam Key Deal →'}
+            {secondaryBtnLabel}
           </a>
         )}
         {eldoradoUrl && (

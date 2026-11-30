@@ -74,7 +74,10 @@ export const noAsteroidsModule: GameModule = {
       hero: '/images/games/no-asteroids/hero.jpg',
       mapBg: '/images/games/no-asteroids/map-bg.webp',
     },
-    affiliateLinks: {},
+    affiliateLinks: {
+      lootbarUrl: 'https://www.lootbar.com/game-key/?aff_short=dropcodex',
+      steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+    },
     items: [
       // === 11 EXTRACTED ORES & MINERALS ===
       {

@@ -65,7 +65,10 @@ export const enshroudedModule: GameModule = {
     hero: '/images/games/enshrouded/hero.jpg',
     mapBg: '/images/games/enshrouded/map-bg.jpg',
   },
-  affiliateLinks: {},
+  affiliateLinks: {
+    lootbarUrl: 'https://www.lootbar.com/game-key/enshrouded?aff_short=dropcodex',
+    steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+  },
   items: [
     // === RAW BIOME RESOURCES & GATHERABLES ===
     {

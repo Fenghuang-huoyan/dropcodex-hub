@@ -55,7 +55,8 @@ export const mainSequenceModule: GameModule = {
       "mapBg": "/images/games/main-sequence/map-bg.jpg"
     },
     "affiliateLinks": {
-      "steamKeyUrl": ""
+      "lootbarUrl": "https://www.lootbar.com/game-key/?aff_short=dropcodex",
+      "steamKeyUrl": "https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex"
     },
     "items": [
       {

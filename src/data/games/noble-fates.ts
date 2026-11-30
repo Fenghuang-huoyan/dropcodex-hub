@@ -62,7 +62,10 @@ export const nobleFatesModule: GameModule = {
       hero: '/images/games/noble-fates/hero.jpg',
       mapBg: '/images/games/noble-fates/map-bg.jpg',
     },
-    affiliateLinks: { steamKeyUrl: '' },
+    affiliateLinks: {
+      lootbarUrl: 'https://www.lootbar.com/game-key/?aff_short=dropcodex',
+      steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+    },
     items: [
       {
         id: 'nf-wood',
