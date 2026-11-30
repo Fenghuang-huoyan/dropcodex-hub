@@ -306,7 +306,7 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
               <strong style="color:var(--text);">UID Direct Recharge Comparison:</strong> Check live partner bundle discounts against the <strong id="mr-usd-inline" style="color:var(--text);">$19.99 USD</strong> in-game checkout using only your numeric Marvel Rivals UID (no password required).
             </div>
             {game.affiliateLinks?.lootbarUrl && (
-              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
                 Compare Marvel Rivals UID Top-Up on LootBar →
               </a>
             )}
@@ -398,7 +398,7 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
               <strong style="color:var(--text);">Password-Free UID Top-Up:</strong> Lock in <strong id="hc-usd-inline" style="color:var(--emerald);">$176.40 USD</strong> (vs. <span id="hc-retail-inline">$199.98 USD</span> in-app) using only your Hero Clash Player ID &amp; Server.
             </div>
             {game.affiliateLinks?.lootbarUrl && (
-              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+              <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
                 Top Up Hero Clash via UID on LootBar →
               </a>
             )}
@@ -553,12 +553,12 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
               {game.affiliateLinks?.lootbarUrl && (
-                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored">
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
                   PSN Gift Cards (LootBar) →
                 </a>
               )}
               {game.affiliateLinks?.steamKeyUrl && (
-                <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored">
+                <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare_xbox">
                   Xbox US Gift Cards →
                 </a>
               )}
