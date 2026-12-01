@@ -38,7 +38,9 @@ const valueColHeader =
             ? 'Gold / Unit Val'
             : game.slug === 'queens-domain'
               ? 'Power / Coin Val'
-              : 'Base Value';
+              : game.slug === 'dungeonbound'
+                ? 'Stat Score'
+                : 'Base Value';
 
 const specColHeader = isCraftingGame
   ? game.slug === 'main-sequence'
@@ -48,7 +50,9 @@ const specColHeader = isCraftingGame
     ? 'Unlock & Role Tier'
     : game.slug === 'queens-domain'
       ? 'Evolution / Scaling'
-      : 'Breakdown / Formula';
+      : game.slug === 'dungeonbound'
+        ? 'Forge / Slot Rule'
+        : 'Breakdown / Formula';
 
 const sourceColHeader = isCraftingGame
   ? 'Station & Biome Source'
@@ -58,7 +62,9 @@ const sourceColHeader = isCraftingGame
       ? 'Store Tier & Bonus Rule'
       : game.slug === 'we-march-as-one'
         ? 'Skill Tree & Counter Rule'
-        : 'Location & Unlock Rule';
+        : game.slug === 'dungeonbound'
+          ? 'Set Tags, Stats & Unlock'
+          : 'Location & Unlock Rule';
 
 const searchPlaceholder = isCraftingGame
   ? `Search ${game.title} item, recipe input, rarity, or station...`

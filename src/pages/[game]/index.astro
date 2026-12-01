@@ -143,12 +143,23 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
           <strong>{craftableCount > 0 ? `${craftableCount} Interactive Chains` : `${categories.length} Categories`}</strong>
         </div>
         <div class="stat-pill">
-          <span>{game.quickCodes && game.quickCodes.length > 0 ? 'Quick Codes & Gates' : 'Solved Player Hurdles'}</span>
-          <strong style="color:var(--accent-bright);">
-            {game.quickCodes && game.quickCodes.length > 0
-              ? `${game.quickCodes.length} Copyable Entries`
-              : `${game.playerFaqs?.length || 3} Core Guides`}
-          </strong>
+          {(() => {
+            const copyableTypes = new Set(['Secret Weapon Code', 'Redeem Gift Code', 'Safe Code', 'Keypad / Door', 'PS5 / Xbox Cheat']);
+            const copyableCount = (game.quickCodes ?? []).filter((qc) => copyableTypes.has(qc.type)).length;
+            const hasQuick = Boolean(game.quickCodes && game.quickCodes.length > 0);
+            return (
+              <>
+                <span>{hasQuick ? (copyableCount > 0 ? 'Quick Codes & Gates' : 'Unlocks & Core Rules') : 'Solved Player Hurdles'}</span>
+                <strong style="color:var(--accent-bright);">
+                  {hasQuick
+                    ? copyableCount > 0
+                      ? `${game.quickCodes!.length} Copyable Entries`
+                      : `${game.quickCodes!.length} Verified Unlocks & Rules`
+                    : `${game.playerFaqs?.length || 3} Core Guides`}
+                </strong>
+              </>
+            );
+          })()}
         </div>
       </div>
     </div>

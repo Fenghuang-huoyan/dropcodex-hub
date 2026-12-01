@@ -248,4 +248,88 @@ export const guidesPart2: GameGuide[] = [
       }
     ]
   },
+  {
+    gameSlug: 'dungeonbound',
+    title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Secret Unlocks Guide (v1.0.22)',
+    metaDescription: 'Client-extracted Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
+    eyebrow: 'CLIENT CODE AUDIT · ITEMFORGE.GD & QUESTS.JSON',
+    updatedDate: '2026-12-01',
+    verifiedAgainst: 'Godot 4.7.2 Build #26936414 · Patch v1.0.22 (The Kidd & Co-op Forge)',
+    readingMinutes: 8,
+    executiveSummary: [
+      'Fusion Slot Order Costs 25% Stats: In ItemForge.make_fused(), Lead Slot A retains 100% of its stats while Trail Slot B transfers exactly 75% (FUSE_BONUS_SHARE = 0.75). Always put your highest-stat stat-stick in Lead Slot A.',
+      'Twin Triggers & Shared Clocks: Fusing two timed items with different effects merges them onto a single clock running at (Clock_A + Clock_B) × 0.5s; matching on-hit statuses multiply chance and average stacks by 1.25x (FUSE_FACTOR).',
+      '3-Tag Cap & [4 / 6 / 8] Set Tiers: Every fused item keeps at most 3 unique set tags (Lead tags take priority). Reaching 4, 6, or 8 total tag counts across equipped gear unlocks Tier 1–3 set multipliers.',
+      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones in quests.json to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
+    ],
+    sections: [
+      {
+        id: 'fusion-forge-exact-formulas',
+        heading: '1. Exact Fusion Forge Math: Why Lead vs. Trail Slot Order Matters',
+        paragraphs: [
+          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. Inside the client script game/scripts/data/item_forge.gd, the function ItemForge.make_fused(a, b) defines const FUSE_BONUS_SHARE = 0.75. For every integer stat (bonus_hp, bonus_atk, bonus_armor, bonus_thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
+          'Worked Example: Suppose you fuse Titan’s Breastplate (+234 Max HP, +60 Block) with a utility Rare chest (+30 Max HP, +20 Block, timed heal trigger). Placing Titan’s Breastplate in Lead Slot A yields round(234 + 30 × 0.75) = 257 Max HP and round(60 + 20 × 0.75) = 75 Block. Reversing the two slots drops your result to round(30 + 234 × 0.75) = 206 Max HP and round(20 + 60 × 0.75) = 65 Block—costing you 51 Max HP and 10 Block from the exact same two items!',
+          'Trigger & Tag Inheritance Rules: Beyond raw stats, Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger migrates into trigger2 (unless both triggers are identical, in which case their effect amounts add together cleanly). When both parents use timed triggers with different effects or unequal cooldowns, _join_base_clock() averages their intervals via max(1.0s, (Clock_A + Clock_B) × 0.5) seconds. Finally, the fused item inherits up to 3 unique set tags (reading Lead Slot A’s tags first, then Trail Slot B’s), takes max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and rolls a hidden 10% chance for +1 Multicast (20% on Colossal Mega Anvils).'
+        ],
+        bullets: [
+          'Same On-Hit Status (FUSE_FACTOR = 1.25): Merging two Burn or two Poison weapons sets chance to min(100%, max(Chance_A, Chance_B) × 1.25) and stacks to ceil((Stacks_A + Stacks_B) / 2 × 1.25).',
+          'Rarity-Up Anvil (RARITY_UP_RATIO = 1.25): Upgrading an item’s rarity tier multiplies scalable stats by 1.25x without consuming a second parent item.',
+          'Blessing Shrine (BLESS_SHARE = 0.10): Grants +10% to flat stats or rolls a 25% chance to add a 20% on-hit status (Burn, Poison, Bleed, Freeze, or Vulnerable) scaling up to 10 stacks on deep floors.',
+          'Curse Altar (CURSE_STAT_SHARE = 0.50): Grants a massive +50% stat share (plus +15% per climb floor) paired with one randomized bane—high risk, massive Tempo spike.'
+        ]
+      },
+      {
+        id: 'sixteen-set-bonuses-table',
+        heading: '2. All 16 Extracted Set Bonuses & [4 / 6 / 8] Breakpoint Tiers',
+        paragraphs: [
+          'Client script game/scripts/data/set_bonuses.gd defines const SET_TIERS = [4, 6, 8]. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
+        ],
+        table: {
+          caption: 'Extracted SetBonuses.DESCRIPTIONS (4 / 6 / 8 Tag Breakpoints)',
+          headers: ['Set Tag', 'Tier 1 Base Effect (Scales at 4 / 6 / 8 Pieces)', 'Best Hero & Build Synergy'],
+          rows: [
+            ['Lightning', '+8% Multi Trigger', 'Rogue dual-wield, Mage burst, and timed trigger engines'],
+            ['Vampiric', '+2 Dmg, +5% of base Dmg, +10% Lifesteal', 'Sustain bruisers, Sanguine Rapier, and deep endless climbs'],
+            ['Holy', '25% of your healing also smites your foe, +4% Luck', 'Paladin & The King Regen/Heal-to-Damage conversion builds'],
+            ['Dragon / Demon', 'Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit', 'Restricted elite/boss drop tags for high-crit burst boards'],
+            ['Metal / Earth', 'Metal: +8% Block Chance (+5 Block & 2 Resilient in Roguelike) · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen heal', 'Joshua (Warrior) & Paladin unbreakable Block/Thorns walls'],
+            ['Fire / Poison / Frost', '+10% chance to inflict Burn / Poison / Freeze on hit', 'Alchemist status stacking & unlocking The Kidd (6 statuses)'],
+            ['Undead / Haunted', 'Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror on hit, +3% vs Terrified', 'Max-HP Thorns tanks & Pumpkin Head Terror boards'],
+            ['Arcane / Wind / Beast', 'Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd', 'Archer tempo volleys & Draft Arena speed-control openers'],
+            ['Neutral', '+1 Dmg, +10 Max HP, +1 Block, +3% of base Dmg, Max HP and Block', 'Flexible hybrid tag on rings, utility gear & Prospector’s Kit']
+          ]
+        }
+      },
+      {
+        id: 'quest-weapons-and-secret-heroes',
+        heading: '3. Unlocking All 9 Hidden Quest Weapons, The Kidd (v1.0.22) & Jerry',
+        paragraphs: [
+          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone in game/data/quests.json. Prioritize fusing 15 items across early runs to unlock Emberbreaker (fuse_15), inflicting 500 cumulative statuses to unlock Venom Claw (septic_reaver / inflict_500), and killing 500 enemies for Sanguine Rapier (kill_500). Deeper milestones unlock Bear Claw (ursine_ripper, 2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (gildmarch_scepter, clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (stormbound_sabre, curse 15 items). For Perfection (item_lv10 → Bedrock Axe / foundation_cleaver), hoard Legendary Prism of Ascension gems (2% roll chance in GemDB.roll) alongside anvil upgrades on a single carry weapon.',
+          'To unlock Patch v1.0.22’s jester hero The Kidd in a single run, pick Rogue or Alchemist and assemble six distinct status sources before a tanky Act 2/3 boss: Poison (Jade gem or Poison dagger), Burn (Fire Opal or Torch/Fire wand), Bleed (Bloodstone or Bleed blade), Freeze (Frost ring/wand), Vulnerable (Curse/Blessing roll or heavy mace), and Slow/Blind/Stun. The moment six unique status icons tick on the same enemy in one battle, The Kidd unlocks permanently along with his Deck of Cards starter and Hex rupture pool.'
+        ]
+      },
+      {
+        id: 'draft-arena-and-socket-gems',
+        heading: '4. Socket Gem Odds (GemDB) & Draft Arena / Co-op Forge Strategy',
+        paragraphs: [
+          'Every gem drop first rolls two independent jackpot checks inside GemDB.roll(): a 2% chance for Prism of Ascension (+1 permanent item level) and a 3% chance for Echo Crystal (+1 Multicast). Note that since Patch v1.0.18, Echo Chime gains +1 Multicast every 2 levels and forging no longer stacks duplicate Echo Chime multicasts—making natural Echo Crystals and the 10%/20% forge multicast roll even more valuable.',
+          'In daily Draft Arena (v1.0.18–v1.0.22), save at least one of your three shared rerolls for Floor 2+ four-choice draft picks or Draft Shrines rather than burning all three on the hero screen. In Co-op Runs, coordinate tags before entering the Co-op Forge (v1.0.21+): because every player’s submitted item returns forged with the rest of the party’s pieces, feeding complementary status triggers without exceeding the 3-tag ceiling creates absurdly dense endgame boards.'
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: 'Placing your high-stat Legendary in Trail Slot B instead of Lead Slot A at the Forge',
+        fix: 'Trail Slot B loses 25% of all base stats (FUSE_BONUS_SHARE = 0.75). Always put the biggest stat-stick in Lead Slot A and the utility trigger piece in Trail Slot B.'
+      },
+      {
+        title: 'Trying to stack Echo Chime Multicast via repeated forging',
+        fix: 'Patch v1.0.18 disabled forging multicast stacking on Echo Chime (it now scales +1 Multicast every 2 item levels instead). Use Prism of Ascension gems or anvil upgrades to level it.'
+      },
+      {
+        title: 'Diluting fused items across 5+ random set tags',
+        fix: 'Fused items cap at 3 unique set tags (inheriting Lead Slot A tags first). Plan around tight 4-piece and 6-piece set breakpoints like Lightning + Vampiric or Metal + Earth.'
+      }
+    ]
+  },
 ];

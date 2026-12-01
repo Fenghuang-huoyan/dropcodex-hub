@@ -47,6 +47,8 @@ export type QuickCodeEntry = {
     | 'Keypad / Door'
     | 'PS5 / Xbox Cheat'
     | 'Progression Gate'
+    | 'Quest Unlock'
+    | 'Forge / Gem Rule'
     | 'Scanner Tier'
     | 'Secret Weapon Code'
     | 'Redeem Gift Code'

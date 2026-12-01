@@ -3,6 +3,7 @@ import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
 import MonetizationBar from '../../components/MonetizationBar.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
+import { dungeonboundFusePool } from '../../data/games/dungeonbound';
 import { hubConfig } from '../../config/hub.config.mjs';
 
 export function getStaticPaths() {
@@ -25,7 +26,9 @@ const hideGenericBom =
   game.slug === 'we-march-as-one' ||
   game.slug === 'gta-6' ||
   game.slug === 'queens-domain' ||
-  game.slug === 'no-asteroids';
+  game.slug === 'no-asteroids' ||
+  game.slug === 'dungeonbound';
+const serializedDbPool = game.slug === 'dungeonbound' ? JSON.stringify(dungeonboundFusePool) : '[]';
 
 const mwUnitLabel = isFactoryRateMode ? ' MW · ' : '';
 const kwUnitLabel = isFactoryRateMode ? ' kW · ' : '';
@@ -973,6 +976,116 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
     </div>
   )}
 
+  {game.slug === 'dungeonbound' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">CLIENT ITEMFORGE.GD EXTRACT · FUSE_BONUS_SHARE = 0.75</span>
+            <h2 class="panel-title">Dual-Slot Fusion Forge Simulator (Lead 100% vs. Trail 75% Order Solver)</h2>
+            <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+              Compare exact Lead (Slot A) + Trail (Slot B) stat rounding, merged trigger clocks, 1.25x status scaling, and 3-tag inheritance before forging.
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <button type="button" id="db-swap-btn" class="btn btn-xs">⇄ Swap Lead &amp; Trail Order</button>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:0.85rem; margin-bottom:1rem;">
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--emerald); margin-bottom:0.3rem; text-transform:uppercase;">Lead Slot A (Retains 100% Stats + Priority Tags)</span>
+              <select id="db-lead-sel" class="input">
+                {dungeonboundFusePool.map((it, idx) => (
+                  <option value={it.id} selected={idx === 0}>
+                    {it.name} ({it.rarity} {it.slot} · +{it.atk} Dmg / +{it.hp} HP / +{it.armor} Blk)
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--sky); margin-bottom:0.3rem; text-transform:uppercase;">Trail Slot B (Transfers 75% Stats + Secondary Trigger)</span>
+              <select id="db-trail-sel" class="input">
+                {dungeonboundFusePool.map((it, idx) => (
+                  <option value={it.id} selected={idx === 1}>
+                    {it.name} ({it.rarity} {it.slot} · +{it.atk} Dmg / +{it.hp} HP / +{it.armor} Blk)
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Optional Shrine / Anvil Modifier</span>
+              <select id="db-shrine-mod" class="input">
+                <option value="none">Standard Fusion Forge Only (1.00x)</option>
+                <option value="rarity">Rarity-Up Anvil Applied After (+25% · 1.25x)</option>
+                <option value="bless">Blessing Shrine Flat Stat Boon (+10% · 1.10x)</option>
+                <option value="curse">Curse Altar Floor 1 Stat Share (+50% · 1.50x + 1 Bane)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="stat-strip" style="margin-bottom:0.9rem;">
+            <div class="stat-pill">
+              <span>Fused Attack &amp; Crit</span>
+              <strong id="db-out-atk" style="color:var(--accent-bright);">+0 Dmg · 0% Crit</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Fused Max HP &amp; Block</span>
+              <strong id="db-out-def" style="color:var(--emerald);">+0 HP · +0 Block</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Inherited Set Tags (Max 3)</span>
+              <strong id="db-out-tags" style="color:var(--sky);">Neutral</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Order Delta vs. Reversed</span>
+              <strong id="db-out-delta">Optimal Slot Order</strong>
+            </div>
+          </div>
+
+          <div id="db-out-notes" style="padding:0.75rem 0.95rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); font-size:0.83rem; color:var(--text-dim);">
+            Select any two extracted Dungeonbound items above to preview exact ItemForge.make_fused() rounding, trigger merging, and tag priority.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">EXTRACTED SET_BONUSES.GD · SET_TIERS = [4, 6, 8]</span>
+            <h2 class="panel-title">All 16 Set Tag Breakpoints &amp; Shrine Multiplier Reference</h2>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Set Tag</th>
+                <th>Breakpoints</th>
+                <th>Extracted Tier 1 Bonus (Scales at 4 / 6 / 8 Pieces)</th>
+                <th>Key Forge &amp; Hero Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>⚡ Lightning</strong></td><td>4 / 6 / 8</td><td>+8% Multi Trigger</td><td style="color:var(--text-dim);">Top DPS multiplier for Rogue dual-wield &amp; fast timed triggers.</td></tr>
+              <tr><td><strong>🩸 Vampiric</strong></td><td>4 / 6 / 8</td><td>+2 Dmg, +5% base Dmg, +10% Lifesteal</td><td style="color:var(--text-dim);">Pairs with Sanguine Rapier (500-kill quest) for sustain climbs.</td></tr>
+              <tr><td><strong>✨ Holy</strong></td><td>4 / 6 / 8</td><td>25% of healing smites foe, +4% Luck</td><td style="color:var(--text-dim);">Converts Paladin &amp; Regen stacks into direct bypass smite damage.</td></tr>
+              <tr><td><strong>🐉 Dragon / 😈 Demon</strong></td><td>4 / 6 / 8</td><td>Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit</td><td style="color:var(--text-dim);">Restricted elite/boss drop tags; keep in Lead Slot A to preserve tag.</td></tr>
+              <tr><td><strong>🛡️ Metal / 🪨 Earth</strong></td><td>4 / 6 / 8</td><td>Metal: +5 Block, +20% base Block, 2 Resilient · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen</td><td style="color:var(--text-dim);">Core tank engine for Joshua (Warrior) &amp; Paladin Thorns scaling.</td></tr>
+              <tr><td><strong>🔥 Fire / 🧪 Poison / ❄️ Frost</strong></td><td>4 / 6 / 8</td><td>+10% chance on hit to inflict Burn / Poison / Freeze</td><td style="color:var(--text-dim);">Combine all three + Bleed/Vulnerable/Slow in 1 battle to unlock The Kidd!</td></tr>
+              <tr><td><strong>💀 Undead / 🎃 Haunted</strong></td><td>4 / 6 / 8</td><td>Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror, +3% vs Terrified</td><td style="color:var(--text-dim);">Undead converts Titan’s Breastplate HP directly into flat Thorns.</td></tr>
+              <tr><td><strong>🔮 Arcane / 🌪️ Wind / 🐾 Beast</strong></td><td>4 / 6 / 8</td><td>Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd</td><td style="color:var(--text-dim);">Speed &amp; Dodge tempo sets for Archer &amp; Mage school builds.</td></tr>
+              <tr><td><strong>⚖️ Neutral</strong></td><td>4 / 6 / 8</td><td>+1 Dmg, +10 Max HP, +1 Block, +3% of base Dmg, Max HP &amp; Block</td><td style="color:var(--text-dim);">Balanced hybrid set on rings, utility tools &amp; Prospector’s Kit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
   <MonetizationBar game={game} />
 
   <!-- Editorial Methodology & Walkthrough Context (Rich Prose Context for Players & Search Crawlers) -->
@@ -1015,7 +1128,7 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
     </section>
   )}
 
-  <script is:inline define:vars={{ serializedItems, isFactoryRateMode, mwUnitLabel, kwUnitLabel }}>
+  <script is:inline define:vars={{ serializedItems, serializedDbPool, isFactoryRateMode, mwUnitLabel, kwUnitLabel }}>
     const items = JSON.parse(serializedItems);
     const itemMap = new Map(items.map((i) => [i.id, i]));
     const targetSel = document.getElementById('calc-target-item');
@@ -1622,6 +1735,88 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
       }
       qdChks.forEach((c) => c.addEventListener('change', updateQdCart));
       updateQdCart();
+    }
+
+    // --- Dungeonbound Dual-Slot Fusion Forge Simulator (ItemForge.make_fused) ---
+    const dbLeadSel = document.getElementById('db-lead-sel');
+    const dbTrailSel = document.getElementById('db-trail-sel');
+    const dbShrineSel = document.getElementById('db-shrine-mod');
+    const dbSwapBtn = document.getElementById('db-swap-btn');
+    if (dbLeadSel && dbTrailSel && dbShrineSel) {
+      const dbPool = JSON.parse(serializedDbPool || '[]');
+      const dbById = new Map(dbPool.map((x) => [x.id, x]));
+
+      function simFuse(a, b, mod) {
+        const mult = mod === 'rarity' ? 1.25 : mod === 'bless' ? 1.1 : mod === 'curse' ? 1.5 : 1.0;
+        const atk = Math.round((a.atk + b.atk * 0.75) * mult);
+        const hp = Math.round((a.hp + b.hp * 0.75) * mult);
+        const armor = Math.round((a.armor + b.armor * 0.75) * mult);
+        const crit = Math.min(100, (a.crit + b.crit * 0.75) * (mod === 'bless' ? 1.05 : 1.0));
+        const multi = Math.min(100, a.multi + b.multi * 0.75);
+        const speed = Math.round((a.speed + b.speed * 0.75) * 10) / 10;
+        const tags = [];
+        for (const t of [...(a.tags || []), ...(b.tags || [])]) {
+          if (!tags.includes(t) && tags.length < 3) tags.push(t);
+        }
+        let statusNote = 'No on-hit status merge';
+        if (a.status && a.status === b.status) {
+          const ch = Math.min(100, Math.max(a.statusChance, b.statusChance) * 1.25).toFixed(0);
+          const st = Math.max(a.statusStacks, Math.ceil(((a.statusStacks + b.statusStacks) / 2) * 1.25));
+          statusNote = `Twin ${a.status} x1.25 boost → ${ch}% chance (${st} stacks)`;
+        } else if (a.status || b.status) {
+          const parts = [a.status ? `${a.statusChance}% ${a.status}` : '', b.status ? `${b.statusChance}% ${b.status}` : ''].filter(Boolean);
+          statusNote = `Carries on-hit: ${parts.join(' + ')}`;
+        }
+        let clockNote = 'Passive / On-Attack';
+        if (a.clock > 0 && b.clock > 0) {
+          if (a.trigger !== b.trigger || Math.abs(a.clock - b.clock) > 0.001) {
+            const mergedClock = Math.max(1.0, Math.round(((a.clock + b.clock) * 0.5) * 100) / 100);
+            clockNote = `Shared Timed Clock: ${mergedClock.toFixed(2)}s`;
+          } else {
+            clockNote = `Stacked Timed Trigger: ${a.clock.toFixed(2)}s`;
+          }
+        } else if (a.clock > 0 || b.clock > 0) {
+          clockNote = `Timed Trigger: ${(a.clock || b.clock).toFixed(2)}s`;
+        }
+        return { atk, hp, armor, crit, multi, speed, tags, statusNote, clockNote };
+      }
+
+      function updateDbForge() {
+        const a = dbById.get(dbLeadSel.value) || dbPool[0];
+        const b = dbById.get(dbTrailSel.value) || dbPool[1] || dbPool[0];
+        if (!a || !b) return;
+        const mod = dbShrineSel.value;
+        const cur = simFuse(a, b, mod);
+        const rev = simFuse(b, a, mod);
+        document.getElementById('db-out-atk').textContent = `+${cur.atk} Dmg · ${cur.crit.toFixed(1)}% Crit`;
+        document.getElementById('db-out-def').textContent = `+${cur.hp} HP · +${cur.armor} Block`;
+        document.getElementById('db-out-tags').textContent = cur.tags.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' / ') || 'Neutral';
+
+        const dAtk = cur.atk - rev.atk;
+        const dHp = cur.hp - rev.hp;
+        const dArm = cur.armor - rev.armor;
+        const deltaEl = document.getElementById('db-out-delta');
+        if (dAtk > 0 || (dAtk === 0 && dHp + dArm * 3 >= 0)) {
+          deltaEl.textContent = `Optimal (+${Math.max(0, dAtk)} Dmg, +${Math.max(0, dHp)} HP vs. Swap)`;
+          deltaEl.style.color = 'var(--emerald)';
+        } else {
+          deltaEl.textContent = `Suboptimal (${dAtk} Dmg, ${dHp} HP — Click Swap!)`;
+          deltaEl.style.color = 'var(--accent-bright)';
+        }
+        document.getElementById('db-out-notes').textContent =
+          `Fused Result: ${b.name.split(' ')[0]} ${a.name} | Speed: ${cur.speed >= 0 ? '+' : ''}${cur.speed} · Multi: ${cur.multi.toFixed(1)}% | ${cur.clockNote} | ${cur.statusNote} | +10% Forge Roll for +1 Multicast.`;
+      }
+
+      [dbLeadSel, dbTrailSel, dbShrineSel].forEach((el) => el.addEventListener('change', updateDbForge));
+      if (dbSwapBtn) {
+        dbSwapBtn.addEventListener('click', () => {
+          const tmp = dbLeadSel.value;
+          dbLeadSel.value = dbTrailSel.value;
+          dbTrailSel.value = tmp;
+          updateDbForge();
+        });
+      }
+      updateDbForge();
     }
   </script>
 </HubLayout>

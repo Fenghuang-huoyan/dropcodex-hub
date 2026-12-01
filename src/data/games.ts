@@ -12,6 +12,7 @@ import { queensDomainModule } from './games/queens-domain';
 import { heroClashModule } from './games/hero-clash';
 import { enshroudedModule } from './games/enshrouded';
 import { warotaModule } from './games/warota';
+import { dungeonboundModule } from './games/dungeonbound';
 
 export const gamesRegistry: GameModule[] = [
   mainSequenceModule,
@@ -25,6 +26,7 @@ export const gamesRegistry: GameModule[] = [
   heroClashModule,
   enshroudedModule,
   warotaModule,
+  dungeonboundModule,
 ];
 
 export function getGameBySlug(slug: string): GameModule | undefined {
