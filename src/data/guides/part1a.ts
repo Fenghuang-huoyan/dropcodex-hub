@@ -258,17 +258,17 @@ export const guidesPart1A: GameGuide[] = [
   },
   {
     gameSlug: 'no-asteroids',
-    title: 'No Asteroids Update 1.0.11 Mining & Glut Guide: Hardness Breakpoints, Neutronium Cash & Custom Asteroids',
-    metaDescription: 'Complete No Asteroids v1.0.11 strategy guide (Build #26931893 extract): exact Hit Power hardness gates, 1/(1+sold/glut) market decay math, why Neutronium beats Antimatter, and co-op/custom asteroid rules.',
-    eyebrow: 'Update 1.0.11 Verified · ASAR Build #26931893',
-    updatedDate: '2026-11-30',
-    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.11',
-    readingMinutes: 10,
+    title: 'No Asteroids Update 1.0.12 Mining & Glut Guide: Year 2+ Minerals, Hardness Breakpoints & Selective Selling',
+    metaDescription: 'Complete No Asteroids v1.0.12 strategy guide (Build #26931893 extract): Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, exact Hit Power hardness gates, 1/(1+sold/glut) selective selling math, and co-op/custom asteroid rules.',
+    eyebrow: 'Update 1.0.12 Verified · ASAR Build #26931893',
+    updatedDate: '2026-12-01',
+    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.12',
+    readingMinutes: 11,
     executiveSummary: [
       'Rock strata enforce strict Effective Hit Power gates: Deep Stone (1.20), Basalt (1.90), Core (2.30), Dark Matter (2.60), Neutronium (3.00), and Strange Matter (10,000,000 bypass weapon required).',
-      'Every mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—Neutronium ($45, 2,250 glut cap, zero oxygen drain) is the undisputed mid-to-late cash king.',
+      'Every Year-1 mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—combining Update 1.0.12 selective mineral selling with Neutronium ($45, 2,250 glut cap) maximizes bulk cash without saturation.',
       'Upgrade Mineral Scanner to Level 6 (90m radius) early to flip the internal "finds: true" flag, revealing all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
-      'Update 1.0.11 buffs first drone Power upgrades, enables Crew Bot Lance/Slicer/Missile Swarm usage, adds New Game+ after impact, and fixes post-shift ore save rollbacks without altering solo base prices.'
+      'Update 1.0.12 introduces Bismuth, Uranium, and Diamond plus 3 new rock layers on Year 2+ generated asteroids, extends NG+ through Year 16, adds per-drone toggles & ship computer admin year replay, and fixes co-op contract black screens.'
     ],
     sections: [
       {
@@ -280,7 +280,7 @@ export const guidesPart1A: GameGuide[] = [
           'Once you purchase the $42,000 Mining Laser (2.00 base), Basalt melts natively (2.00 ≥ 1.90), Asteroid Core (2.30) opens at just Hit Power Level 3 (2.00 × 1.15 = 2.30), Dark Matter (2.60) opens at Level 6 (2.60), and Neutronium (3.00) opens at Level 10 (or immediately upon buying the $125,000 Plasma Cutter with 3.00 native base power). Strange Matter ($1,000/unit) sits behind an immunity gate of 10,000,000—never waste Hit Power upgrades trying to laser it; unlock Orbital Strike ($300k), Missile Swarm ($600k, 0.5x bypass), or the $1.2M Core Lance / Slicer / Collapsar instead.'
         ],
         table: {
-          caption: 'Extracted Stratum Hardness Gates & Minimum Tool Breakpoints (Patch 1.0.11 Verified)',
+          caption: 'Extracted Year-1 Stratum Hardness Gates & Minimum Tool Breakpoints (Patch 1.0.12 Verified)',
           headers: ['Rock / Deposit Layer', 'Hardness Gate', 'Minimum Tool + Skill (No Dinos)', 'With Dinos Set (1.10x Multiplier)'],
           rows: [
             ['Surface Regolith & Space Ice', '0.80', 'Starter Sledgehammer (0.90) Lv.0', 'Sledgehammer Lv.0 (0.99)'],
@@ -295,10 +295,10 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'market-glut-formula',
-        heading: '2. Market Glut Math: Why Neutronium Crushes Antimatter for Bulk Cash',
+        heading: '2. Market Glut Math & Update 1.0.12 Selective Mineral Selling',
         paragraphs: [
-          'Every shift, players dump 600 units of Gold or Antimatter into the cargo chute and wonder why their cash per unit suddenly plunges toward half price. Inside the unpacked market controller, each of the 11 minerals maintains an independent glut pool capacity (glut). As you sell units across shifts, unit price follows Multiplier = max(0.50, 1 / (1 + sold / glut)). Once sold equals glut, your unit price hits the hard 0.50x floor.',
-          'Look closely at the extracted glut pools: Space Ice = 2,500, Meteoric Iron = 1,600, Gold / Space Crystal / Plasmite = 1,000 each, Dark Matter & Antimatter = 800 each, and Neutronium = 2,250! Although Antimatter carries a flashy higher sticker price than Neutronium ($45), Antimatter has a tiny 800-unit glut pool and drains suit oxygen/hazards faster during deep extraction. Neutronium’s massive 2,250-unit glut capacity lets you haul over 1,500 units while holding strong unit margins—making Neutronium + Ship Hold Compactor (added in Patch 1.0.8) the fastest route to funding your $1.2M Core Lance or Collapsar.'
+          'Every shift, players dump 600 units of Gold or Antimatter into the cargo chute and wonder why their cash per unit suddenly plunges toward half price. Inside the unpacked market controller, each of the 11 Year-1 minerals maintains an independent glut pool capacity (glut). As you sell units across shifts, unit price follows Multiplier = max(0.50, 1 / (1 + sold / glut)). Once sold equals glut, your unit price hits the hard 0.50x floor.',
+          'Look closely at the extracted glut pools: Space Ice = 2,500, Meteoric Iron = 1,600, Gold / Space Crystal / Plasmite = 1,000 each, Dark Matter & Antimatter = 800 each, and Neutronium = 2,250! Although Antimatter carries a flashy higher sticker price than Neutronium ($45), Antimatter has a tiny 800-unit glut pool and drains suit oxygen/hazards faster during deep extraction. With Update 1.0.12 adding partial mineral selling (letting you choose exact quantities of each mineral to sell rather than liquidating an entire stack at once), you can hold back excess Gold, Crystal, or Antimatter before crushing their margin—while Neutronium’s massive 2,250-unit glut pool plus the Ship Hold Compactor (1.0.8) remains the cleanest route to funding your $1.2M Core Lance or Collapsar.'
         ]
       },
       {
@@ -310,25 +310,30 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'coop-hardmode-and-updates',
-        heading: '4. Patches 1.0.8–1.0.11: Co-op Pricing, Drone Buffs & Custom Asteroids (rock.json)',
+        heading: '4. Patches 1.0.8–1.0.12: Year 2+ Minerals, Year 16 NG+, Co-op & Custom Asteroids',
         paragraphs: [
           'If you play multiplayer co-op, note how workshop math shifts: shared-gear co-op pays 90% ore value and increases Laser, Plasma Cutter, and Missile Swarm purchase prices by +50% for 2 players or +100% for 3–8 players—unless the host toggles Personal Co-op Gear in lobby settings to retain solo prices while sharing bank cash. Hard Mode campaigns similarly reduce ore spawn density by ~25%, pay 90% ore value, and add +50% to orbital ship weapons.',
-          'Recent updates through Patch 1.0.11 (Nov 30, 2026) significantly buffed automation and replayability: the first mining drone Power upgrade now yields bonus ore per strike, upgraded digging drones fly faster, AI crew bots can finally fire Missile Swarm, Core Lance, and Slicer, Strange Matter is protected from vanishing when the ship hold is full (1.0.10), and Custom Asteroids Beta (1.0.9) lets you import GLB/OBJ/STL meshes and configure up to 16 custom mineral layers inside rock.json with separate saves and Steam Leaderboard support.'
+          'Update 1.0.12 (Dec 1, 2026) is the largest post-launch endgame expansion so far: asteroids freshly generated from Year 2 onward now spawn three new minerals—Bismuth, Uranium, and Diamond—alongside three new rock layers and more varied cave networks (existing save asteroids keep their original layout). New Game+ now stretches five additional years through Year 16 with larger asteroids, while the ship’s computer adds new programs, desktop customization, secrets, and Administrator access to replay already-reached campaign years. Quality-of-life upgrades include toggling individual drone types, choosing how much of each mineral to sell, playing custom music from a local folder, separate saves per Steam account on the same PC, letting the Slicer fire even with no target in range, later low-air warnings on larger tanks, and a critical co-op fix eliminating black screens/stuck menus when a crew completes a contract while the host is aboard.',
+          'Earlier updates 1.0.8–1.0.11 also buffed automation and modding: the first mining drone Power upgrade grants bonus ore per strike, upgraded digging drones fly faster, AI crew bots wield Missile Swarm, Core Lance, and Slicer, Strange Matter is protected when the ship hold is full (1.0.10), and Custom Asteroids Beta (1.0.9) supports importing GLB/OBJ/STL meshes with up to 16 custom materials inside rock.json plus collapsible Steam Leaderboards.'
         ]
       },
       {
         id: 'ninety-day-mission-timeline',
-        heading: '5. Optimal 90-Day Solo Campaign Timeline (Sledgehammer to Collapsar)',
+        heading: '5. Optimal 90-Day Solo Campaign Timeline (Year 1 to Year 16 NG+)',
         paragraphs: [
-          'Days 1–12: Buy the $2,000 Rotary Drill on Day 2, clear Deep Stone Iron & Ice within glut limits, and push Mineral Scanner straight to Level 6 (90m) to grab the $15,000 Core Safe and Dinos artifact pieces. Days 13–32: Purchase the $42,000 Mining Laser (2.00 base), level Hit Power to +6 (cracking Basalt, Core, and Dark Matter natively), and unlock the Ship Hold Compactor plus your first upgraded Mining Drone (now buffed with bonus ore in Update 1.0.11).',
-          'Days 33–60: Upgrade to the $125,000 Plasma Cutter (3.00 base) to farm bulk Neutronium ($45, 2,250 glut cap) at peak margin without oxygen drain. Days 61–90: Fund Orbital Strike ($300k) followed by Core Lance, Slicer, or Collapsar ($1.2M), harvest Strange Matter ($1,000) safely from the Singularity Core, smash the asteroid before Day 90, and roll your clear directly into Update 1.0.11 New Game+ leaderboards!'
+          'Days 1–12: Buy the $2,000 Rotary Drill on Day 2, clear Deep Stone Iron & Ice within glut limits, and push Mineral Scanner straight to Level 6 (90m) to grab the $15,000 Core Safe and Dinos artifact pieces. Days 13–32: Purchase the $42,000 Mining Laser (2.00 base), level Hit Power to +6 (cracking Basalt, Core, and Dark Matter natively), and unlock the Ship Hold Compactor plus your first upgraded Mining Drone (buffed with bonus ore in 1.0.11 and individually toggleable in 1.0.12).',
+          'Days 33–60: Upgrade to the $125,000 Plasma Cutter (3.00 base) to farm bulk Neutronium ($45, 2,250 glut cap) while metering secondary mineral sales with Update 1.0.12 selective selling. Days 61–90: Fund Orbital Strike ($300k) followed by Core Lance, Slicer (now free-firing without a target lock in 1.0.12), or Collapsar ($1.2M), harvest Strange Matter ($1,000) from the Singularity Core, smash Year 1 before Day 90, and roll straight into Year 2+ asteroids to explore Bismuth, Uranium, Diamond, three new rock layers, and NG+ progression all the way through Year 16!'
         ]
       }
     ],
     pitfalls: [
       {
-        title: 'Tunnel-visioning a single high-tier ore well past its 0.50x Glut floor',
-        fix: 'Once you sell ~600–800 units of Crystal, Plasmite, or Antimatter, rotate your route into Neutronium (2,250 glut pool) so every cargo slot earns near-peak margin.'
+        title: 'Dumping an entire ore stack past its 0.50x Glut floor instead of selective selling',
+        fix: 'Use Update 1.0.12 partial mineral selling to cap Crystal, Plasmite, or Antimatter sales before hitting saturation, and rotate bulk cash routes into Neutronium (2,250 glut pool).'
+      },
+      {
+        title: 'Expecting Bismuth, Uranium, or Diamond to appear on an existing Year-1 save asteroid',
+        fix: 'Update 1.0.12 preserves the layout of already-generated asteroids; finish your current run or advance to a freshly generated Year 2+ NG+ asteroid (or replay reached years via ship computer admin access) to mine the three new minerals and rock layers.'
       },
       {
         title: 'Leaving Personal Co-op Gear off in casual 4-player lobbies',

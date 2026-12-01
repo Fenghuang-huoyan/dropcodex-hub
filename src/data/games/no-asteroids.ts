@@ -4,57 +4,57 @@ export const noAsteroidsModule: GameModule = {
     slug: 'no-asteroids',
     title: 'No Asteroids',
     steamAppId: 5527800,
-    statusBadge: 'v1.0.11 VERIFIED · BUILD #26931893',
-    releaseLabel: 'ASAR Client Extract · Patch 1.0.11 Verified',
-    engine: '11 Ores, Market Glut & 20+ Tools/Modules',
+    statusBadge: 'v1.0.12 VERIFIED · BUILD #26931893',
+    releaseLabel: 'ASAR Client Extract · Patch 1.0.12 Verified',
+    engine: '11 Year-1 Ores + 3 Year-2+ Minerals & 20+ Tools',
     genre: 'Asteroid Mining · Physics Sim',
     officialStoreUrl: 'https://store.steampowered.com/app/5527800/No_Asteroids/',
     priceLabel: '$7.99 ($6.39 -20% Launch) · Free Demo',
-    summary: 'Patch 1.0.11 verified mining database (Build #26931893 client extract): exact ore prices ($3–$1,000), market glut 0.5x floor thresholds, rock hardness gates (Basalt 1.9 / Core 2.3 / Neutronium 3.0), 1.0.11 drone/bot buffs, and mining haul calculators for Drills, Lasers, Plasma Cutters & Orbital Collapsars.',
+    summary: 'Patch 1.0.12 verified mining database (Build #26931893 Year-1 extract + Update 1.0.12): Year 2+ Bismuth, Uranium & Diamond update, NG+ through Year 16, selective mineral selling to dodge Market Glut 0.5x decay, per-drone toggles, rock hardness gates (Basalt 1.9 / Core 2.3 / Neutronium 3.0), and haul calculators.',
   hasRealMap: false,
   hasPlayerTrading: false,
   calcStyle: 'economy',
   unitSuffix: ' USD',
   seo: {
-    "overviewTitle": "No Asteroids v1.0.11 Ore Prices, Market Glut & Hardness Calculator — DropCodex",
-    "overviewDesc": "Verified for No Asteroids Update 1.0.11 (Build #26931893 extract): all 11 mineral prices, market glut 0.5x decay caps, rock hardness gates, 1.0.11 drone/bot buffs, and tool haul calculator.",
-    "calcTitle": "No Asteroids v1.0.11 Mining Haul, Tool Cost & Upgrade Calculator — DropCodex",
-    "calcDesc": "Verified for Update 1.0.11: calculate exact Space Crystal, Plasmite, Neutronium, and Antimatter hauls needed for Lasers, Plasma Cutters, Drones, and Collapsars.",
-    "calcHeading": "No Asteroids v1.0.11 — Ore Haul & Upgrade Planner",
+    "overviewTitle": "No Asteroids v1.0.12 Ore Prices, New Minerals, Market Glut & Calculator — DropCodex",
+    "overviewDesc": "Verified for No Asteroids Update 1.0.12 (Build #26931893 extract): Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, all 11 Year-1 ore prices, selective selling Market Glut math, rock hardness gates, and haul calculator.",
+    "calcTitle": "No Asteroids v1.0.12 Mining Haul, Tool Cost & Upgrade Calculator — DropCodex",
+    "calcDesc": "Verified for Update 1.0.12: calculate exact Space Crystal, Plasmite, Neutronium, and Antimatter hauls needed for Lasers, Plasma Cutters, Drones, and Collapsars with selective selling glut awareness.",
+    "calcHeading": "No Asteroids v1.0.12 — Ore Haul & Upgrade Planner",
     "calcCardTitle": "Ore Haul & Tool Upgrade Calculator",
-    "calcCardDesc": "Compute exact mineral hauls required to afford Drills, Mining Lasers ($42k), Plasma Cutters ($125k), and Orbital Collapsars ($1.2M) — Update 1.0.11 verified.",
-    "dbTitle": "No Asteroids v1.0.11 Mineral Glut Caps, Hardness Gates & Tool DB — DropCodex",
-    "dbDesc": "Verified for Update 1.0.11 (Build #26931893): 11 minerals ($3–$1,000), market glut thresholds, Basalt/Core/Neutronium hardness gates, and 36 artifact radar unlocks.",
-    "dbCardDesc": "Search all 11 extracted minerals, glut caps, handheld tools, autonomous drones, and orbital ship guns (Patch 1.0.11 verified).",
+    "calcCardDesc": "Compute exact mineral hauls required to afford Drills, Mining Lasers ($42k), Plasma Cutters ($125k), and Orbital Collapsars ($1.2M) — Update 1.0.12 verified.",
+    "dbTitle": "No Asteroids v1.0.12 Mineral Glut Caps, Hardness Gates & Tool DB — DropCodex",
+    "dbDesc": "Verified for Update 1.0.12 (Build #26931893): 11 extracted Year-1 minerals ($3–$1,000), Year 2+ Bismuth/Uranium/Diamond notes, glut thresholds, hardness gates, and 36 artifact radar unlocks.",
+    "dbCardDesc": "Search all 11 extracted Year-1 minerals, glut caps, handheld tools, autonomous drones, and orbital ship guns (Patch 1.0.12 verified).",
     "mapTitle": "No Asteroids Layer Depth, Hardness Gates & Core Vault Map — DropCodex",
     "mapDesc": "Interactive asteroid cross-section from Regolith to Singularity Core with exact Power gates and artifact room depths.",
     "mapCardDesc": "Track all 5 asteroid depth strata from Regolith down to the $15,000 Core Safe and Strange Matter.",
-    "valuesTitle": "No Asteroids v1.0.11 Mineral Cash Efficiency Benchmarks — DropCodex",
-    "valuesDesc": "Extracted base prices and market glut pool capacities across all 11 minerals (Update 1.0.11 verified).",
-    "quickLookupHeading": "Verified Rock Layer Hardness Gates, Patch 1.0.11 & Scanner Breakpoints"
+    "valuesTitle": "No Asteroids v1.0.12 Mineral Cash Efficiency Benchmarks — DropCodex",
+    "valuesDesc": "Extracted Year-1 base prices and market glut pool capacities across all 11 minerals (Update 1.0.12 verified).",
+    "quickLookupHeading": "Verified Rock Layer Hardness Gates, Patch 1.0.12 & Scanner Breakpoints"
 },
   introParagraphs: [
-    "Extracted directly from the No Asteroids client bundle (Steam Build #26931893, commit 69a3a934e) and audited through official Update 1.0.11 (including 1.0.9 Custom Asteroids Beta & Co-op), this workbench documents the hidden market glut formula and exact rock layer hardness thresholds governing your 90-day mission.",
-    "Patch 1.0.11–1.0.8 Balance, Custom Asteroids & Save Audit (Nov 30, 2026): Official Steam Update 1.0.11 (Smoother Mining & Co-op Fixes) leaves all 11 base mineral prices ($3–$1,000), hardness gates, and solo workshop costs unchanged while adding bonus ore on the first mining drone Power upgrade, faster travel for upgraded digging drones, Missile Swarm/Lance/Slicer support for crew bots, New Game+ after an asteroid impact (plus restarting the current year from the sector), individual HUD toggles, and a critical Save Hotfix preventing lost post-shift ore or multi-day campaign rollbacks. Update 1.0.9 introduced Custom Asteroids Beta (Mods → New asteroid with GLB/GLTF/OBJ/STL imports, 4 starter asteroids, rock.json supporting up to 16 custom materials/hardness/layers via Mods folder + README.txt, separate saves), Steam Leaderboards (solo, 2–4 and 5–8 player co-op clears, best shift, and arcade games), and smoother co-op guest Lance/Slicer responsiveness; Updates 1.0.8 & 1.0.10 added Ship Hold Compactor support, full-hold Strange Matter protection, Suit Customization, Photo Mode, and copying main-campaign gear into Workshop asteroids.",
-    "Market Glut formula: Every mineral has a hidden shift glut pool (Space Ice 2,500, Meteoric Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter/Antimatter 800, and Neutronium 2,250). Selling past that pool decays unit payout via 1 / (1 + sold / glut) down to a 0.50x floor. Because Neutronium ($45) has nearly triple the glut cap of Antimatter (2,250 vs. 800) and never drains suit oxygen, it is the strongest mid-to-late bulk cash mineral once you reach 3.0 Hit Power.",
+    "Extracted directly from the No Asteroids client bundle (Steam Build #26931893, commit 69a3a934e) and audited through official Update 1.0.12 (New Minerals, Year 16 NG+ & Selective Mineral Selling), this workbench documents the hidden market glut formula and exact Year-1 rock layer hardness thresholds governing your 90-day mission.",
+    "Patch 1.0.12–1.0.8 Audit (Dec 1, 2026): Official Steam Update 1.0.12 (New Minerals, More Years & Co-op Fixes) adds Bismuth, Uranium, and Diamond plus three new rock layers and more varied caves on asteroids generated from Year 2 onward (existing save asteroids keep their current layout; Year-1 extracted values below remain valid while Year-2+ mineral base numbers await a fresh client extract). It also expands New Game+ by five more years through Year 16 with larger asteroids, adds new ship computer programs/desktop customization/secrets (with Administrator access letting you replay already-reached campaign years), lets you toggle individual drone types and choose exact quantities of each mineral to sell, adds custom folder soundtracks (headphones & solo ship), separates saves per Steam account on the same PC, lets the Slicer fire without a target in range, and fixes co-op host-aboard contract black screens/guest totals, core-metal bot pathing, fallen stairs furniture, Photo Mode/avatar cropping, H-key HUD default, later low-air warnings on larger tanks, and collapsible leaderboards. Earlier updates 1.0.8–1.0.11 added first mining drone Power bonus ore, faster digging drones, crew bot Lance/Slicer/Missile Swarm support, post-shift Save Hotfix, Custom Asteroids Beta (Mods → New asteroid with GLB/GLTF/OBJ/STL + rock.json up to 16 custom materials), Steam Leaderboards, Ship Hold Compactor, and full-hold Strange Matter protection.",
+    "Market Glut formula & Patch 1.0.12 Selective Selling: Every Year-1 mineral has a hidden shift glut pool (Space Ice 2,500, Meteoric Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter/Antimatter 800, and Neutronium 2,250). Selling past that pool decays unit payout via 1 / (1 + sold / glut) down to a 0.50x floor. Because Update 1.0.12 now lets you choose how much of each mineral to sell instead of dumping an entire hold at once, you can meter sales beneath each glut threshold—while Neutronium ($45, 2,250 cap, zero oxygen drain) remains the strongest Year-1 bulk cash mineral once you reach 3.0 Hit Power.",
     "Hardness breakpoints (+5% Power per skill level, +10% global multiplier from the Dinos artifact set): Deep Stone requires 1.20 Power (Drill 1.30 native), Basalt requires 1.90 (Laser 2.00 native or Drill +10 Power), Core requires 2.30, Dark Matter 2.60, Neutronium 3.00 (Plasma Cutter 3.00 native), and Strange Matter ($1,000, gate 1e7) requires Core Lance, Slicer, Orbital Strike, or Collapsar."
 ],
   playerFaqs: [
     {
-      question: "What changed in No Asteroids Update 1.0.11 for mining, drones, co-op, and saves?",
-      answer: "Update 1.0.11 did not alter base mineral prices ($3–$1,000), rock hardness gates, or solo tool costs, so all haul math below remains current. Key gameplay changes include bonus ore from the first mining drone Power upgrade, faster travel for upgraded digging drones, crew bots able to use Missile Swarm, Lance, and Slicer, New Game+ after an asteroid impact, individual HUD toggles, and a Save Hotfix fixing lost post-shift ore and multi-day campaign rollbacks."
+      question: "What changed in No Asteroids Update 1.0.12 (Bismuth, Uranium, Diamond & Year 16 NG+)?",
+      answer: "Update 1.0.12 adds three new minerals (Bismuth, Uranium, and Diamond), three new rock layers, and more varied caves on asteroids generated from Year 2 onward—asteroids already generated in existing saves keep their current layout. NG+ now extends five more years through Year 16 with larger asteroids, ship computer Administrator access lets you replay reached campaign years, and new controls let you toggle individual drone types and choose exact quantities of each mineral to sell (ideal for avoiding Market Glut penalties). Co-op fixes resolve black screens/stuck menus when crews complete a contract while the host is aboard, fix guest contract totals, allow the Slicer to fire without a target in range, and separate saves across Steam accounts on the same PC. All 11 Year-1 extracted mineral prices ($3–$1,000) and tool costs below remain intact."
     },
     {
       question: "How do Custom Asteroids (rock.json) and Steam Leaderboards work since Update 1.0.9?",
-      answer: "Open Mods → New asteroid to start from one of four included asteroids or import a GLB, GLTF, OBJ, or STL 3D model, then open the Mods folder for rock.json and README.txt. Inside rock.json you can define up to 16 custom materials with custom textures, colors, hardness values, layers, and mineral deposits. Custom asteroids keep separate saves from your main campaign, and Update 1.0.10 added copying your main-campaign tools, upgrades, drones, and ship weapons into Workshop asteroids. Steam Leaderboards on the title screen track solo completion day/time, 2–4 and 5–8 player co-op clears, best solo shift, ship arcade games, and per-NG+ year rankings."
+      answer: "Open Mods → New asteroid to start from one of four included asteroids or import a GLB, GLTF, OBJ, or STL 3D model, then open the Mods folder for rock.json and README.txt. Inside rock.json you can define up to 16 custom materials with custom textures, colors, hardness values, layers, and mineral deposits. Custom asteroids keep separate saves from your main campaign, and Update 1.0.10 added copying your main-campaign tools, upgrades, drones, and ship weapons into Workshop asteroids. Steam Leaderboards on the title screen (collapsible and starting closed since 1.0.12) track solo completion day/time, 2–4 and 5–8 player co-op clears, best solo shift, ship arcade games, and per-NG+ year rankings."
     },
     {
-      question: "How do Co-op and Hard Mode affect ore payouts and Laser or Plasma Cutter prices?",
-      answer: "In shared-gear co-op, ore sales pay 90% of normal value while Laser, Plasma Cutter, and Missile Swarm costs increase by +50% for 2-player crews and +100% for 3+ players (hosts can enable Personal Co-op Gear to keep solo tool prices while sharing money). New Hard Mode campaigns spawn roughly 25% less ore, pay 90% ore income, and raise ship-gun prices by +50%. Update 1.0.8 extended the Compactor to the ship hold, 1.0.9 improved co-op guest Lance/Slicer responsiveness and fixed the Overtime achievement for guests, and 1.0.10 fixed losing Strange Matter when the hold is full."
+      question: "How do Co-op, Hard Mode, and Update 1.0.11–1.0.12 drone/bot changes work?",
+      answer: "In shared-gear co-op, ore sales pay 90% of normal value while Laser, Plasma Cutter, and Missile Swarm costs increase by +50% for 2-player crews and +100% for 3+ players (hosts can enable Personal Co-op Gear to keep solo tool prices while sharing money). Hard Mode campaigns spawn roughly 25% less ore, pay 90% ore income, and raise ship-gun prices by +50%. Update 1.0.11 added bonus ore on the first mining drone Power upgrade, faster digging drones, crew bot Lance/Slicer/Swarm usage, and a post-shift Save Hotfix; Update 1.0.12 added individual drone toggles, fixed mining bots getting stuck at core metal, and fixed co-op contract black screens when the host is aboard."
     },
     {
       question: "Why did my Gold or Antimatter payout suddenly drop toward 50%?",
-      answer: "Every mineral has a hidden Market Glut pool (Space Ice 2,500, Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter & Antimatter 800, Neutronium 2,250). Selling beyond that cap decays payout via 1 / (1 + sold / glut) down to a 0.50x floor. Rotate into Neutronium ($45, 2,250 cap) for bulk cash without saturation."
+      answer: "Every mineral has a hidden Market Glut pool (Space Ice 2,500, Iron 1,600, Gold/Crystal/Plasmite 1,000, Dark Matter & Antimatter 800, Neutronium 2,250). Selling beyond that cap decays payout via 1 / (1 + sold / glut) down to a 0.50x floor. Use Update 1.0.12's partial mineral selling to cap single-mineral sales before saturation, and rotate into Neutronium ($45, 2,250 cap) for Year-1 bulk cash."
     },
     {
       question: "How many Hit Power upgrades do I need to break Basalt, Core, and Neutronium?",
@@ -342,7 +342,7 @@ export const noAsteroidsModule: GameModule = {
         outputQty: 1,
         craftTimeSec: 6,
         powerKw: 1.3,
-        biomeOrSource: 'Unlocks Day 14 · 24m Scan Range (+3m/lvl) · Swarm Upgrade Adds +3 Drones · v1.0.11 1st Power Upgrade Grants Bonus Ore',
+        biomeOrSource: 'Unlocks Day 14 · 24m Scan Range (+3m/lvl) · Swarm Upgrade Adds +3 Drones · v1.0.11 1st Power Upgrade Bonus Ore · v1.0.12 Per-Drone Toggle',
         recipe: [
           { itemId: 'na-ore-crystal', qty: 800 },
           { itemId: 'na-ore-gold', qty: 800 },
@@ -471,7 +471,8 @@ export const noAsteroidsModule: GameModule = {
       { target: 'Neutronium Veins', regionOrUnlock: 'Hardness Gate >= 3.00', codeOrCombo: 'Plasma Cutter (3.0) or Laser +10 Power', type: 'Progression Gate', note: 'Highest non-glut bulk cash source (2,250 glut threshold vs 800 on Antimatter).' },
       { target: 'Strange Matter', regionOrUnlock: 'Hardness Gate 10,000,000', codeOrCombo: 'Lance / Slicer / Orbital Strike / Collapsar', type: 'Scanner Tier', note: 'Hardcoded immunity to standard tools; Missile Swarm deals 0.5x bypass.' },
       { target: 'All 36 Artifacts Radar', regionOrUnlock: 'Mineral Scanner Lv.6', codeOrCombo: 'Base $300 x 2.3^Lvl (90m + Finds)', type: 'Scanner Tier', note: 'Completing Sets grants permanent perks: Dinos +10% Power, Lost&Found +10% Cargo, Depths +5% Ore Price.' },
-      { target: 'Patch 1.0.11 & Co-op Scaling', regionOrUnlock: 'Update 1.0.11 Verified', codeOrCombo: 'Shared Co-op: +50% (2P) / +100% (3+P) Tool Cost', type: 'Progression Gate', note: '1.0.11 keeps all base ore prices intact; adds bonus ore on 1st drone Power upgrade, bot Lance/Slicer/Swarm usage & post-shift Save Hotfix.' },
-      { target: 'Custom Asteroids (1.0.9+)', regionOrUnlock: 'Mods -> New asteroid', codeOrCombo: 'GLB/GLTF/OBJ/STL + rock.json (Up to 16 Materials)', type: 'Progression Gate', note: 'Separate saves from main campaign; edit rock.json for custom hardness & layers (README.txt in Mods folder), or copy main gear into Workshop asteroids (1.0.10+).' },
+      { target: 'Patch 1.0.12 New Content', regionOrUnlock: 'Year 2+ Asteroids & Year 16 NG+', codeOrCombo: 'Bismuth, Uranium, Diamond + 3 New Layers + Selective Selling', type: 'Progression Gate', note: 'New minerals/layers spawn only on asteroids generated from Year 2 onward (existing saves keep layout); adds per-drone toggles, admin year replay & co-op contract fix.' },
+      { target: 'Patch 1.0.11 & Co-op Scaling', regionOrUnlock: 'Update 1.0.11–1.0.12 Verified', codeOrCombo: 'Shared Co-op: +50% (2P) / +100% (3+P) Tool Cost', type: 'Progression Gate', note: 'Year-1 base ore prices intact; 1.0.11 added 1st drone Power bonus ore, bot Lance/Slicer/Swarm & Save Hotfix; 1.0.12 fixed host-aboard contract black screen & Slicer free-fire.' },
+      { target: 'Custom Asteroids (1.0.9+)', regionOrUnlock: 'Mods -> New asteroid', codeOrCombo: 'GLB/GLTF/OBJ/STL + rock.json (Up to 16 Materials)', type: 'Progression Gate', note: 'Separate saves from main campaign (and per Steam account since 1.0.12); edit rock.json for custom hardness & layers (README.txt in Mods folder), or copy main gear (1.0.10+).' },
     ],
   };
