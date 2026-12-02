@@ -258,17 +258,17 @@ export const guidesPart1A: GameGuide[] = [
   },
   {
     gameSlug: 'no-asteroids',
-    title: 'No Asteroids Update 1.0.12 Mining & Glut Guide: Year 2+ Minerals, Hardness Breakpoints & Selective Selling',
-    metaDescription: 'Complete No Asteroids v1.0.12 strategy guide (Build #26931893 extract): Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, exact Hit Power hardness gates, 1/(1+sold/glut) selective selling math, and co-op/custom asteroid rules.',
-    eyebrow: 'Update 1.0.12 Verified · ASAR Build #26931893',
-    updatedDate: '2026-12-01',
-    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.12',
+    title: 'No Asteroids v1.0.13 Mining & Glut Guide: Save/HUD Hotfix, Year 2+ Minerals & Selective Selling',
+    metaDescription: 'Complete No Asteroids Hotfix 1.0.13 strategy guide (Build #26931893 extract): 1.0.13 multi-account save & HUD restoration, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
+    eyebrow: 'Hotfix 1.0.13 Verified · ASAR Build #26931893',
+    updatedDate: '2026-12-02',
+    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.13',
     readingMinutes: 11,
     executiveSummary: [
       'Rock strata enforce strict Effective Hit Power gates: Deep Stone (1.20), Basalt (1.90), Core (2.30), Dark Matter (2.60), Neutronium (3.00), and Strange Matter (10,000,000 bypass weapon required).',
       'Every Year-1 mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—combining Update 1.0.12 selective mineral selling with Neutronium ($45, 2,250 glut cap) maximizes bulk cash without saturation.',
       'Upgrade Mineral Scanner to Level 6 (90m radius) early to flip the internal "finds: true" flag, revealing all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
-      'Update 1.0.12 introduces Bismuth, Uranium, and Diamond plus 3 new rock layers on Year 2+ generated asteroids, extends NG+ through Year 16, adds per-drone toggles & ship computer admin year replay, and fixes co-op contract black screens.'
+      'Hotfix 1.0.13 restores campaigns that looked missing after 1.0.12’s multi-account split and brings back disappeared HUDs, building on Update 1.0.12’s Year 2+ Bismuth/Uranium/Diamond, Year 16 NG+, and per-drone toggles.'
     ],
     sections: [
       {
@@ -310,10 +310,10 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'coop-hardmode-and-updates',
-        heading: '4. Patches 1.0.8–1.0.12: Year 2+ Minerals, Year 16 NG+, Co-op & Custom Asteroids',
+        heading: '4. Patches 1.0.8–1.0.13: Save/HUD Hotfix, Year 2+ Minerals, Year 16 NG+ & Co-op',
         paragraphs: [
           'If you play multiplayer co-op, note how workshop math shifts: shared-gear co-op pays 90% ore value and increases Laser, Plasma Cutter, and Missile Swarm purchase prices by +50% for 2 players or +100% for 3–8 players—unless the host toggles Personal Co-op Gear in lobby settings to retain solo prices while sharing bank cash. Hard Mode campaigns similarly reduce ore spawn density by ~25%, pay 90% ore value, and add +50% to orbital ship weapons.',
-          'Update 1.0.12 (Dec 1, 2026) is the largest post-launch endgame expansion so far: asteroids freshly generated from Year 2 onward now spawn three new minerals—Bismuth, Uranium, and Diamond—alongside three new rock layers and more varied cave networks (existing save asteroids keep their original layout). New Game+ now stretches five additional years through Year 16 with larger asteroids, while the ship’s computer adds new programs, desktop customization, secrets, and Administrator access to replay already-reached campaign years. Quality-of-life upgrades include toggling individual drone types, choosing how much of each mineral to sell, playing custom music from a local folder, separate saves per Steam account on the same PC, letting the Slicer fire even with no target in range, later low-air warnings on larger tanks, and a critical co-op fix eliminating black screens/stuck menus when a crew completes a contract while the host is aboard.',
+          'Hotfix 1.0.13 (Dec 2, 2026) immediately repairs two regressions introduced by 1.0.12: on computers shared across multiple Steam accounts, 1.0.12 occasionally assigned existing campaign saves to the wrong account (showing New Game instead of Continue even though the save remained safe on disk)—1.0.13 hands the save back to the active account automatically, restores the HUD on keyboards/devices where it stayed stuck hidden (re-enabling Show HUD by default), and moves future patches onto a Steam beta branch first. Update 1.0.12 (Dec 1, 2026) expanded endgame progression: asteroids freshly generated from Year 2 onward spawn Bismuth, Uranium, and Diamond alongside three new rock layers and more varied caves (existing save asteroids keep their original layout), NG+ extends through Year 16, the ship’s computer adds Administrator access to replay reached years, and QoL controls let you toggle individual drone types, choose exact mineral quantities to sell, fire the Slicer without a target lock, and complete co-op contracts with the host aboard without black screens.',
           'Earlier updates 1.0.8–1.0.11 also buffed automation and modding: the first mining drone Power upgrade grants bonus ore per strike, upgraded digging drones fly faster, AI crew bots wield Missile Swarm, Core Lance, and Slicer, Strange Matter is protected when the ship hold is full (1.0.10), and Custom Asteroids Beta (1.0.9) supports importing GLB/OBJ/STL meshes with up to 16 custom materials inside rock.json plus collapsible Steam Leaderboards.'
         ]
       },

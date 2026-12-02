@@ -259,17 +259,17 @@ export const guidesPart1B: GameGuide[] = [
   },
   {
     gameSlug: 'enshrouded',
-    title: 'Enshrouded Update 8 Progression Guide: Blast Furnace Steel Ratios, Flame Altar Lv.11 & Glider Mobility',
-    metaDescription: 'Complete Enshrouded Update 8 (Patch 0.9.0.1) strategy guide: Blast Furnace Coal/Iron/Steel batch math, Flame Altar Shroud resistance rushing, Ghost Glider & Grappling Hook routing, and co-op crafting.',
-    eyebrow: 'Update 8 / Patch 0.9.0.1 Verified · Embervale Survival RPG',
-    updatedDate: '2026-11-30',
-    verifiedAgainst: 'Enshrouded Update 8 (Patch 0.9.0.1) Crafting, Altar & Biome Tables',
-    readingMinutes: 10,
+    title: 'Enshrouded 1.0 Patch #2 (v1.0.2.2) Guide: Blast Furnace Celestium Ratios, Flame Lv.11 & 100/1000 Stack QoL',
+    metaDescription: 'Complete Enshrouded v1.0.2.2 (Patch #2 + Hotfix #6) strategy guide: 20:40 Blast Furnace Steel/Gold/Celestium batch math, Flame Altar Lv.1–11 progression, Patch 1.0.2.0 stack buffs, and Ghost Glider routing.',
+    eyebrow: '1.0 Patch #2 · Hotfix #6 (v1.0.2.2) Verified',
+    updatedDate: '2026-12-02',
+    verifiedAgainst: 'Enshrouded 1.0 Patch #2 (v1.0.2.0) & Hotfix #6 (v1.0.2.2 · Build 1313305) + 2027 Roadmap',
+    readingMinutes: 11,
     executiveSummary: [
-      'Strengthening the Flame Altar is your true level cap: never waste hours farming lateral armor sets in a low-tier biome if one Boss head unlocks the next Shroud Passage resistance tier.',
-      'High-tier Smelter and Blast Furnace chains consume massive Charcoal/Coal per Bronze, Iron, and Steel ingot—build dual Kilns + dual Furnaces in parallel to cut real-world wait times by 50%.',
-      'Craft the upgraded Glider and Grappling Hook Pull perks before maxing weapons: vertical tower-gliding skips 70% of deadly Shroud valley timer drain across Revelwood, Nomad Highlands, and Albaneve.',
-      'Place Fast-Travel Flame Altars outside major mine shafts (Tin, Lapislazuli, Iron, Coal) so ore respawns every session reset without a 6-minute run through Shroud fog.'
+      'Strengthening the Flame Altar (Levels 1–11) is your true progression spine: Flame Lv.10 (Crown of Sorrow + 60 Sparks + 16 Survivors) unlocks Cinder’s Cradle, while Lv.11 hits +10 all attributes and 15m Shroud timer.',
+      'Blast Furnace alloys run on a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars—run dual Blast Furnaces beside Magic Chests to halve wait times.',
+      'Patch #2 (v1.0.2.0–1.0.2.2) boosts food ingredient stacks from 20 → 100, terrain materials to 1,000, and grenades to 100, lets Basalt count as generic stone, and lets Placeable Gem Forges pull Archaic Essence from Magic Chests.',
+      'Pair Ghost Glider (250% range) + Updraft with pocket Fast-Travel Flame Altars parked outside Coal, Gold, and Celestium veins to skip 70% of deadly Shroud valley timer drain.'
     ],
     sections: [
       {
@@ -290,14 +290,15 @@ export const guidesPart1B: GameGuide[] = [
           'Use our Enshrouded Crafting & Blast Furnace Planner before every mining run to compute the exact Wood Log, Dirt, Coal, Tin, Copper, and Iron stack totals for your entire squad batch in one trip—preventing the classic mistake of returning from Kindlewastes with 120 ore and realizing you are 180 Charcoal short.'
         ],
         table: {
-          caption: 'Embervale Biome & Metallurgy Progression Roadmap (Update 8 Verified)',
-          headers: ['Biome Region', 'Ancient Spire Priority', 'Key Workshop / Smelting Bottleneck', 'Top Mobility / Utility Unlock'],
+          caption: 'Embervale to Cinder’s Cradle Metallurgy Roadmap (1.0 Patch #2 · v1.0.2.2 Verified)',
+          headers: ['Biome Region', 'Flame / Spire Gate', 'Key Workshop / Smelting Bottleneck', 'Top Mobility / Patch #2 Unlock'],
           rows: [
-            ['Springlands', 'Springlands Spire', 'Wood Logs + Dirt → Charcoal Kiln + Copper', 'Grappling Hook + Starter Glider + Magic Chests'],
-            ['Revelwood', 'Revelwood Spire', 'Copper + Clay + Forest Amber', 'Improved Glider + Carpenter & Mason Stations'],
-            ['Nomad Highlands', 'Highlands Spire', 'Tin + Copper (Bronze Ratio: high Tin/Charcoal)', 'Advanced Glider + Kettle / Stove Food Buffs'],
-            ['Kindlewastes', 'Kindlewastes Spire', 'Iron Ore + Saffron + Lapislazuli + Sulfur', 'Ghost Glider (250% Range!) + Iron Pickaxe'],
-            ['Albaneve Summits', 'Summits Spire', 'Coal + Blast Furnace High-Heat Alloys & Warmth', 'Updraft + Frost Resistance Gear & Endgame Tier']
+            ['Springlands', 'Flame Lv.1–2 · Spire', 'Wood Logs + Dirt → Charcoal Kiln + Salt', 'Grappling Hook + Magic Chests (100 Food Stack!)'],
+            ['Revelwood', 'Flame Lv.3 · Spire', 'Copper Ore + Flax → Linen/Fabric', 'Advanced Glider + Carpenter & Loom Stations'],
+            ['Nomad Highlands', 'Flame Lv.4–5 · Spire', 'Tin + Copper (Bronze Alloy) & Ammonia Gland', 'Extraordinary Glider + Tanning Station Leather'],
+            ['Kindlewastes', 'Flame Lv.5–6 · Spire', 'Iron Ore + Saffron + Lapislazuli + Sulfur', 'Ghost Glider (250% Range!) + Laboratory Nitrate'],
+            ['Albaneve Summits', 'Flame Lv.6–8 · Spire', 'Coal + Blast Furnace (20 Ore + 40 Coal) & Silver', 'Blast Furnace Bellows + Gem of Necromancy (1.0.2.0)'],
+            ['Veilwater & Cinder’s Cradle', 'Flame Lv.9–11 Endgame', 'Gold + Celestium Bars + Basalt (1,000 Stack)', 'Celestium Pickaxe (Lv.45) + Vorgoth Lv.11 Max']
           ]
         }
       },
@@ -319,9 +320,10 @@ export const guidesPart1B: GameGuide[] = [
       },
       {
         id: 'magic-chest-logistics',
-        heading: '5. Co-op Server Logistics: Upgrading Every Crate to Magic Chests',
+        heading: '5. Magic Chest Logistics, Patch #2 QoL (v1.0.2.2) & 2027 Roadmap',
         paragraphs: [
-          'Never store Coal, Ingots, Twigs, Linen, or Shroud Spores inside plain brown storage chests past Hour 3. Upgrade your resource chests to blue Magic Chests (crafted via Shroud Spores + Coins/Nails at the Carpenter) immediately: every survivor workstation inside the Flame Altar perimeter pulls ingredients directly out of Magic Chests automatically, saving hours of inventory tetris.'
+          'Never store Coal, Ingots, Twigs, Linen, or Shroud Spores inside plain brown storage chests past Hour 3. Upgrade your resource chests to blue/purple Magic Chests immediately: every survivor workstation—and as of Patch #2 (v1.0.2.0), Placeable Gem Forges pulling Archaic Essence—reads ingredients straight out of Magic Chests automatically across your Flame Altar perimeter.',
+          'Patch #2 (v1.0.2.0) and client Hotfix #6 (v1.0.2.2, Build 1313305) dramatically reduce chest clutter: food ingredients now stack to 100 (up from 20), grenades stack to 100, and all terrain materials stack uniformly to 1,000, while volcanic Basalt now counts as generic stone in crafting recipes and Lupa’s Scalper crafts at the Huntress. Combat tweaks remove life/mana/stamina leech triggers from Radiant Aura, Counterstrike, and Retaliate, tune Blizzard tick rate and Pillar of Flames burn DoT, and add 4 new Scavenger variants (including 2 mini-bosses) plus fishing-exclusive weapons with an accessibility QTE timer toggle. Finally, PC players can copy/move character and world saves between Steam Cloud and local folders in-menu, convert creator-approved Shared Adventures into personal saves, and look ahead to Keen Games’ 6-million-player 2027 Roadmap featuring player-created adventures, cosmetic packs like Winter Hearth, and new biome expansions.'
         ]
       }
     ],

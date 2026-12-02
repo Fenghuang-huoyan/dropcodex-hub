@@ -4,49 +4,57 @@ export const enshroudedModule: GameModule = {
   slug: 'enshrouded',
   title: 'Enshrouded',
   steamAppId: 1203620,
-  statusBadge: 'v1.0.1.2 · FLAME LV.1–11 VERIFIED',
-  releaseLabel: '1.0 Full Release (Oct 15, 2026) · Hotfix #5',
+  statusBadge: 'v1.0.2.2 · PATCH #2 & FLAME LV.11',
+  releaseLabel: '1.0 Patch #2 · Hotfix #6 (v1.0.2.2)',
   engine: 'Blast Furnace, Flame Lv.11 & Glider Chains',
   genre: 'Survival Action RPG · Crafting & Flame Planner',
   officialStoreUrl: 'https://store.steampowered.com/app/1203620/Enshrouded/',
-  priceLabel: '$39.99 · Steam 1.0 (24k+ Peak CCU)',
+  priceLabel: '$39.99 · Steam 1.0 (6M+ Players · 24k+ CCU)',
   summary:
-    "Multi-source verified Enshrouded v1.0.1.2 workbench: recursively calculate raw ore, Coal, Charcoal, Linen, and Leather for Blast Furnace bars (Steel, Silver, Gold, Celestium), Ghost Glider, Large Backpack, plus full Flame Altar Level 2–11 upgrade gates and Embervale to Cinder's Cradle biome checklist.",
+    "Multi-source verified Enshrouded v1.0.2.2 (Patch #2 + Hotfix #6) workbench: recursively calculate raw ore, Coal, Charcoal, Linen, and Leather for Blast Furnace bars (Steel, Silver, Gold, Celestium), Ghost Glider, Large Backpack, plus Patch 1.0.2.0 stack-size buffs (100 food / 1,000 terrain), Flame Altar Level 2–11 gates, and Cinder's Cradle map checklist.",
   hasRealMap: true,
   hasPlayerTrading: false,
   calcStyle: 'economy',
   unitSuffix: ' pts',
   seo: {
-    overviewTitle: "Enshrouded 1.0 Crafting Calculator, Flame Lv.11 Guide & Blast Furnace DB — DropCodex",
+    overviewTitle: "Enshrouded v1.0.2.2 Crafting Calculator, Patch #2 Changes & Flame Lv.11 DB — DropCodex",
     overviewDesc:
-      "Enshrouded v1.0.1.2 survival planner: recursive Blast Furnace recipes (Celestium, Steel, Gold, Bronze Bars), Ghost Glider & Celestium Pickaxe math, Flame Altar Level 2–11 requirements, and Cinder's Cradle map tracker.",
-    calcTitle: "Enshrouded 1.0 Crafting, Blast Furnace & Glider Resource Calculator — DropCodex",
+      "Enshrouded v1.0.2.2 (Patch #2 + Hotfix #6) survival planner: recursive Blast Furnace recipes (Celestium, Steel, Gold, Bronze Bars), 100/1,000 stack-cap QoL, Flame Altar Level 2–11 requirements, and Cinder's Cradle map tracker.",
+    calcTitle: "Enshrouded v1.0.2.2 Crafting, Blast Furnace & Glider Resource Calculator — DropCodex",
     calcDesc:
-      "Calculate exact raw Copper, Tin, Iron, Silver, Gold, Celestium Ore, Coal, Charcoal, Flax, and Salt totals for Enshrouded 1.0 gliders, backpacks, shields, and Blast Furnace bars.",
-    calcHeading: 'Enshrouded v1.0.1.2 — Crafting & Blast Furnace Resource Planner',
+      "Calculate exact raw Copper, Tin, Iron, Silver, Gold, Celestium Ore, Coal, Charcoal, Flax, and Salt totals for Enshrouded v1.0.2.2 gliders, backpacks, shields, and Blast Furnace bars.",
+    calcHeading: 'Enshrouded v1.0.2.2 — Crafting & Blast Furnace Resource Planner',
     calcCardTitle: 'Crafting & Blast Furnace Planner',
     calcCardDesc:
-      'Recursively break down multi-step Enshrouded 1.0 recipes (Ghost Glider, Celestium Pickaxe, Shield of Light, Blast Furnace ingots) into exact raw farm totals.',
-    dbTitle: "Enshrouded 1.0 All Flame Levels (2–11), Blast Furnace Bars & Recipe DB — DropCodex",
+      'Recursively break down multi-step Enshrouded v1.0.2.2 recipes (Ghost Glider, Celestium Pickaxe, Shield of Light, Blast Furnace ingots) into exact raw farm totals.',
+    dbTitle: "Enshrouded v1.0.2.2 All Flame Levels (2–11), Blast Furnace Bars & Recipe DB — DropCodex",
     dbDesc:
-      "Verified Enshrouded v1.0.1.2 database: complete Flame Altar Level 2–11 upgrade table (Sparks, Boss Trophies, Survivors), Blast Furnace ratios, Laboratory alchemy, and Cinder's Cradle endgame gear.",
+      "Verified Enshrouded v1.0.2.2 database: complete Flame Altar Level 2–11 upgrade table (Sparks, Boss Trophies, Survivors), Blast Furnace ratios, Patch #2 Basalt/Gem Forge rules, and Cinder's Cradle endgame gear.",
     dbCardDesc:
-      "Filter all Flame Level 2–11 upgrade gates, Blast Furnace ingots (Steel/Gold/Celestium), Laboratory oils, and glider recipes.",
-    mapTitle: "Enshrouded 1.0 Embervale, Veilwater Basin & Cinder's Cradle Map Tracker — DropCodex",
+      "Filter all Flame Level 2–11 upgrade gates, Blast Furnace ingots (Steel/Gold/Celestium), Laboratory oils, and glider recipes (v1.0.2.2 verified).",
+    mapTitle: "Enshrouded v1.0.2.2 Embervale, Veilwater Basin & Cinder's Cradle Map Tracker — DropCodex",
     mapDesc:
-      "Interactive Enshrouded 1.0 biome progression checklist covering all 7 Embervale regions, Ancient Spires, Forge of Obsidia Blast Furnace Bellows, and Cinder's Cradle boss landmarks.",
+      "Interactive Enshrouded v1.0.2.2 biome progression checklist covering all 7 Embervale regions, Ancient Spires, Forge of Obsidia Blast Furnace Bellows, and Cinder's Cradle boss landmarks.",
     mapCardDesc:
       "Track Ancient Spires, Flame Boss trophies, Blast Furnace Bellows, and Cinder's Cradle floating island milestones locally.",
-    valuesTitle: 'Enshrouded 1.0 Material & Endgame Gear Tier Benchmarks — DropCodex',
-    valuesDesc: 'Tier benchmarks for Enshrouded 1.0 endgame ingots, traversal gear, and Cinder’s Cradle equipment.',
-    quickLookupHeading: 'Complete Flame Altar Level 2–11 Upgrade Gates (v1.0.1.2 Verified)',
+    valuesTitle: 'Enshrouded v1.0.2.2 Material & Endgame Gear Tier Benchmarks — DropCodex',
+    valuesDesc: 'Tier benchmarks for Enshrouded v1.0.2.2 endgame ingots, traversal gear, and Cinder’s Cradle equipment.',
+    quickLookupHeading: 'Complete Flame Altar Level 2–11 Upgrade Gates & Patch #2 Notes (v1.0.2.2)',
   },
   introParagraphs: [
-    "Enshrouded 1.0 Progression & Hotfix #5 (v1.0.1.2) Scope: Launched out of Early Access on October 15, 2026 (with character level cap raised to Lv.50, gear upgrades to Lv.55, and the volcanic Cinder's Cradle endgame biome), Enshrouded gates world exploration behind Flame Altar upgrades from Level 1 through Level 11. Every Flame tier raises Shroud survival duration by +1 minute (5 min → 15 min), grants +1 to all character attributes (up to +10 at Flame Lv.11), and expands maximum active altars (up to 16) alongside minimum sheltered Survivor bed counts (up to 18 Survivors).",
-    "Metallurgy & Blast Furnace Breakpoints: Early metals process in the Blacksmith's Forge Furnace using Charcoal (12 Wood Logs + 3 Dirt → 10 Charcoal at the Charcoal Kiln) — 10 Copper Ore + 10 Charcoal → 10 Copper Bars, 15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars, and 7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars. Unlocking the Blast Furnace (via the Bellows quest in Albaneve Summits' Forge of Obsidia) shifts late-game metallurgy to a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars.",
-    "Traversal & Cinder's Cradle Readiness: Reaching Cinder's Cradle requires Flame Level 10 (60 Sparks, 16 sheltered Survivors, and the Broken Guard of the North Crown from Cromville Throne Room in Veilwater Basin). Because Cinder's Cradle features vertical floating islands linked by Shroud tendrils, crafting the Legendary Ghost Glider (250% range, Speed 25, unlocked at the Scatterbone Sun Temple) and Celestium Pickaxe (Lv.45 Epic: 2 Basalt + 2 Celestium Bars + 2 Gold Bars) dramatically cuts farming and traversal downtime.",
+    "Enshrouded 1.0 Progression, Patch #2 (v1.0.2.0) & Hotfix #6 (v1.0.2.2) Scope: Crossing 6 million players alongside the 2027 Roadmap announcement, Enshrouded 1.0 (character Lv.50 cap, gear Lv.55, Cinder's Cradle endgame biome) gates world exploration behind Flame Altar upgrades from Level 1 through Level 11 (+1 minute Shroud timer per tier up to 15 min, +10 all attributes, 16 altars, and 18 sheltered Survivors). Patch #2 (v1.0.2.0, Build 1313305) delivers massive storage and crafting QoL—raising food ingredient stacks from 20 → 100, grenade stacks to 100, and all terrain materials to 1,000, letting Basalt count as generic stone in recipes, enabling Placeable Gem Forges to pull Archaic Essence straight from Magic Chests, moving Lupa's Scalper to the Huntress, adding the Gem of Necromancy in Albaneve Hollow Halls, adding fishing-exclusive weapons (with an optional QTE timer toggle), and letting Shared Adventures be saved locally—followed by client-only Hotfix #6 (v1.0.2.2) fixing Traditional/Simplified Chinese UI time-unit crashes.",
+    "Metallurgy & Blast Furnace Breakpoints (Unchanged in v1.0.2.2): Early metals process in the Blacksmith's Forge Furnace using Charcoal (12 Wood Logs + 3 Dirt → 10 Charcoal at the Charcoal Kiln) — 10 Copper Ore + 10 Charcoal → 10 Copper Bars, 15 Tin Ore + 5 Charcoal + 2 Wood Acid → 3 Tin Bars, and 7 Copper Bars + 3 Tin Bars + 10 Charcoal → 10 Bronze Bars. Unlocking the Blast Furnace (via the Bellows quest in Albaneve Summits' Forge of Obsidia) shifts late-game metallurgy to a clean 20 Ore + 40 Coal → 20 Bars batch ratio for Iron, Steel, Silver, Gold, and v1.0 Celestium Bars.",
+    "Traversal, Cinder's Cradle & 2027 Roadmap: Reaching Cinder's Cradle requires Flame Level 10 (60 Sparks, 16 sheltered Survivors, and the Broken Guard of the North Crown from Cromville Throne Room in Veilwater Basin—note Patch 1.0.2.0 also fixed several recipes previously mis-gated at Flame Lv.9 instead of Lv.10). Crafting the Legendary Ghost Glider (250% range, Speed 25) and Celestium Pickaxe (Lv.45 Epic: 2 Basalt + 2 Celestium Bars + 2 Gold Bars) cuts volcanic island farming dramatically, while Keen Games' 2027 Roadmap confirms ongoing free content updates, player-created adventures, cosmetic vanity packs (starting with the 80+ item Winter Hearth pack), and new biome expansions.",
   ],
   playerFaqs: [
+    {
+      question: "What changed in Enshrouded Patch #2 (v1.0.2.0) and Hotfix #6 (v1.0.2.2)?",
+      answer: "Patch #2 (v1.0.2.0, Build 1313305) leaves all Blast Furnace ingot and glider recipes unchanged while upgrading inventory and base logistics: food ingredient stacks increased from 20 → 100, grenades stack to 100, all terrain materials stack to 1,000, Basalt now counts as generic stone in crafting recipes, Placeable Gem Forges pull Archaic Essence directly from Magic Chests, Lupa's Scalper moved from Blacksmith to Huntress, Albaneve Hollow Halls gained the Gem of Necromancy drop, fishing gained an exclusive weapon set + QTE timer accessibility toggle, Shared Adventures can be saved as personal local saves (with in-menu Steam Cloud ↔ Local save copying on PC), and 4 new Scavenger enemies (including 2 mini-bosses) arrived. Hotfix #6 (v1.0.2.2) is a client-only crash fix for Chinese UI time units."
+    },
+    {
+      question: "What is in the Enshrouded 2027 Roadmap and Winter Hearth Vanity Pack?",
+      answer: "Celebrating 6 million players, Keen Games announced a three-pillar 2027 Roadmap: free gameplay updates (headlined by 2027 player-created adventure tools and top community feature requests), optional cosmetic vanity packs for builders/outfits (starting with the Winter Hearth pack adding 80+ holiday furniture pieces, rugs, festive foods, outfits, and a new pet), and major paid expansions set in brand-new regions beyond Embervale."
+    },
     {
       question: "How do you unlock the Blast Furnace for Steel, Gold, and Celestium Bars?",
       answer: "Complete the Bellows quest inside the Forge of Obsidia in Albaneve Summits. Once placed at the Blacksmith, the Blast Furnace smelts Iron, Steel, Silver, Gold, and v1.0 Celestium Bars at a clean 20 Ore + 40 Coal → 20 Bars batch ratio."
@@ -371,13 +379,13 @@ export const enshroudedModule: GameModule = {
     {
       id: 'en-basalt',
       icon: '🌋',
-      name: 'Basalt (v1.0 Volcanic Stone)',
+      name: 'Basalt (v1.0 Volcanic Stone · Counts as Generic Stone in v1.0.2.0+)',
       category: 'Raw Mineral',
       rarity: 'Epic',
       baseValue: 30,
       craftTimeSec: 5,
       powerKw: 0,
-      biomeOrSource: "Volcanic Basalt Formations in Cinder's Cradle",
+      biomeOrSource: "Volcanic Basalt Formations in Cinder's Cradle (Stacks to 1,000; counts as any stone since Patch #2)",
     },
 
     // === KILN, TEXTILE, TANNING & LABORATORY INTERMEDIATES ===
@@ -1081,6 +1089,13 @@ export const enshroudedModule: GameModule = {
       codeOrCombo: "20 Sparks + Vorgoth's Bound Essence & Eye",
       type: 'Progression Gate',
       note: 'Also requires 10 Celestium Bars, 15 Moonstone, 20 Diamond Dust, 15 Ember Carapace (pushes back heavy Miasma).',
+    },
+    {
+      target: 'Patch #2 & Hotfix #6 (v1.0.2.2)',
+      regionOrUnlock: 'Stack Caps & Crafting QoL',
+      codeOrCombo: '100 Food / 100 Grenades / 1,000 Terrain + Gem Forge Magic Chest',
+      type: 'Progression Gate',
+      note: 'Basalt counts as generic stone; Albaneve Hollow Halls drops Gem of Necromancy; Shared Adventures usable as local saves; 6M players & 2027 Roadmap.',
     },
   ],
 };
