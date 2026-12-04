@@ -46,6 +46,10 @@ export const marvelRivalsModule: GameModule = {
       answer: "Completing all pages of the 990 Lattice Luxury BattlePass refunds 600 Lattice + 600 Units (1,200 total cosmetic value). While the 600 returned Lattice leaves a net 390 Lattice (~$3.99) gap toward next season's pass, the combined 1,200 return exceeds the 990 entry cost before counting all included skins."
     },
     {
+      question: "What is the Pop & Win x Store Combo Deal in the December 3 2026 patch?",
+      answer: "Version 20261203 (live 3 Dec 2026, 09:00 UTC, no downtime) adds a Combo Deal to this week's rotation (4 Dec 02:00 UTC to 1 Jan 2027 02:00 UTC): the two Pop & Win costumes (Storm - Sapphire Storm and Magik - Amethyst Abyss) and the two direct-purchase Store bundles (Human Torch - Chronal Flare and Star-Lord - Game-Lord) are linked. Once you win either Pop & Win costume you unlock 50% off any purchase of the two Combo Deal Store bundles, and if you already paid full price for part of a bundle you can claim a 50% Units rebate on that amount from the bundle page. The currency maths on this page is unchanged: Lattice still converts 1:1 into Units, so check which pack breakpoint covers the discounted bundle before you top up.",
+    },
+    {
       question: "What is the cheapest way to buy a 2,200 Unit Legendary Hero Bundle?",
       answer: "Never buy 2,180 ($19.99) + 100 ($0.99) = $20.98 if you haven't checked your Heroic Achievements tab—claiming just 20 free Units from any starter achievement lets a single 2,180 Lattice pack unlock the full 2,200 Legendary bundle cleanly, and UID direct top-ups shave additional regional savings off the $19.99 pack."
     }

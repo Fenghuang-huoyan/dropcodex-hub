@@ -39,6 +39,10 @@ export const warotaModule: GameModule = {
     "Village Chief Dual-Hat Mastery & Concert Turret Crew: Leveling your innate Village Chief mastery in ability_param unlocks global villager work speed, 'Move Home' relocation, villager expeditions, and the game-changing passive 'Lets villagers wear a second Hat'—allowing a single villager to combine gathering efficiency by day with Knight/Wizard raid defense at night. During Demon King Live raids, note that standard Cannons (26230) require Black Gunpowder, whereas Fire/Ice/Thunder Element Cannons (26240–26243) require a villager wearing a Mage-line hat (Apprentice, Sorcerer, Wizard, or Sage) to operate!"
   ],
   "playerFaqs": [
+      {
+        "question": "What changed in Warota Ver.0.3.7.3 (3 Dec 2026)?",
+        "answer": "Ver.0.3.7.3 adds a reward for completing Platina's Photo Card collection, a Wooden Planter flower bed (flowers grown in it can be harvested by Farmers), tweaks villager and monster behaviour, adds LOD support for some monsters, merges off-screen dropped items over a wider range and optimises calculations. Bug fixes include Blacksmiths prioritising Furnace tasks lower, villagers failing to return from expeditions, party members not attacking, water release degrading performance, and a missing Photo Card after defeating King Pig. The patch notes list no change to Job Hat recipes, Boss stats or Goddess Blessings, but the tables on this site were extracted from Demo Build #25823390, so treat in-game numbers as the final authority.",
+      },
     {
       "question": "How do you unlock villagers wearing two Hats at the same time in Warota?",
       "answer": "Dual-hat equipping is unlocked through the player's innate Village Chief Mastery tree (ability_param). As you rank up Village Chief Mastery alongside village expansion, you unlock 'Move Home', villager expeditions, and the capstone perk 'Lets villagers wear a second Hat'—letting every resident pair a production hat (Farmer, Miner, Blacksmith) with a combat hat (Knight, Wizard, Cleric)."
