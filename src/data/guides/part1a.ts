@@ -3,11 +3,11 @@ import type { GameGuide } from './types';
 export const guidesPart1A: GameGuide[] = [
   {
     gameSlug: 'main-sequence',
-    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Biotech Loops',
-    metaDescription: 'Complete Main Sequence production engineering guide (UE5 Build #26148731): master 60Hz belt ratios, 200% yield 1:4 enriched smelting, 48 MW fusion reactor sizing, and closed-loop Xeno Biotech.',
-    eyebrow: 'UE5 Build #26148731 · Orbital Factory Engineering',
-    updatedDate: '2026-11-30',
-    verifiedAgainst: 'Main Sequence Demo UE5 IoStore DataAssets (Build #26148731)',
+    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Patch 0.1.0.114',
+    metaDescription: 'Complete Main Sequence production engineering guide (UE5 Build #26148731 + Patch 0.1.0.114): master 60Hz belt ratios, 200% yield 1:4 enriched smelting, 48 MW fusion reactor sizing, and closed-loop Xeno Biotech.',
+    eyebrow: 'Patch 0.1.0.114 Verified · UE5 Build #26148731',
+    updatedDate: '2026-12-05',
+    verifiedAgainst: 'Main Sequence Demo UE5 IoStore DataAssets (Build #26148731) + Steam Patches 0.1.0.113–0.1.0.114',
     readingMinutes: 9,
     executiveSummary: [
       'Switching raw ore lines to 1:4 Enriched Smelting doubles ingot output per mined node (200% ore efficiency) while cutting orbital extractor power draw by nearly 38% per finished plate.',
@@ -22,7 +22,7 @@ export const guidesPart1A: GameGuide[] = [
         paragraphs: [
           'Every extractor, smelter, chemical wash vat, and orbital assembler in Main Sequence advances its internal progress bar on a fixed 60Hz simulation step extracted from the Unreal Engine 5 IoStore blueprint tables (Build #26148731). Unlike casual builders that round cycle times on screen, Main Sequence enforces exact tick completion before ejecting items onto logistics rails. If a recipe specifies a 4.0-second cycle with an output quantity of 1, a single machine produces exactly 15.0 units per minute at 100% uptime.',
           'Most mid-game factory stalls happen not because a player misread the recipe ingredients, but because inserter transfer latency or belt lane saturation leaves a machine idle for 6 to 12 ticks every cycle. A 10-tick ejection delay on a fast 2.0-second recipe silently shaves 8.3% off real throughput, starving every high-tier circuit and hull plate assembler downstream. When planning a 60-unit-per-minute bus in our 60Hz Ratio Calculator, treat exact integer ratios as the theoretical floor and build one spare upstream smelter per eight machines whenever two ingredients share a split manifold.',
-          'Direct-insertion pairs outperform long manifold buses for high-volume intermediates such as copper wire, iron rods, and enriched mineral dust. Placing one crusher directly nose-to-tail into two enriched furnaces eliminates rail contention completely and keeps frame times rock steady as your orbital station scales past several hundred active structures.'
+          'Direct-insertion pairs outperform long manifold buses for high-volume intermediates such as copper wire, iron rods, and enriched mineral dust. Placing one crusher directly nose-to-tail into two enriched furnaces eliminates rail contention completely and keeps frame times rock steady as your orbital station scales past several hundred active structures. Patches 0.1.0.113–0.1.0.114 (Dec 2–4, 2026) further added conveyor belt item actor pooling, fixed slow-motion assembler animations on long recipes, enabled remote Dock editing from the Fleet Overview, and optimized ship collision checks to eliminate large-station lag.'
         ],
         bullets: [
           'Formula: Items/min per machine = (60 ÷ craftTimeSec) × outputQty.',
@@ -258,17 +258,17 @@ export const guidesPart1A: GameGuide[] = [
   },
   {
     gameSlug: 'no-asteroids',
-    title: 'No Asteroids v1.0.13 Mining & Glut Guide: Save/HUD Hotfix, Year 2+ Minerals & Selective Selling',
-    metaDescription: 'Complete No Asteroids Hotfix 1.0.13 strategy guide (Build #26931893 extract): 1.0.13 multi-account save & HUD restoration, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
-    eyebrow: 'Hotfix 1.0.13 Verified · ASAR Build #26931893',
-    updatedDate: '2026-12-02',
-    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.13',
-    readingMinutes: 11,
+    title: 'No Asteroids v1.0.15 Mining & Glut Guide: Ship Guns, Heavy Charges, Year 2+ Minerals & Selective Selling',
+    metaDescription: 'Complete No Asteroids Update 1.0.15 strategy guide (Build #26931893 extract): dual-trigger/auto-fire ship guns, heavy explosive charges, 1.0.14 cleaning drone & NG+ early unlocks, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
+    eyebrow: 'Update 1.0.15 Verified · ASAR Build #26931893',
+    updatedDate: '2026-12-05',
+    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.15',
+    readingMinutes: 12,
     executiveSummary: [
       'Rock strata enforce strict Effective Hit Power gates: Deep Stone (1.20), Basalt (1.90), Core (2.30), Dark Matter (2.60), Neutronium (3.00), and Strange Matter (10,000,000 bypass weapon required).',
       'Every Year-1 mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—combining Update 1.0.12 selective mineral selling with Neutronium ($45, 2,250 glut cap) maximizes bulk cash without saturation.',
       'Upgrade Mineral Scanner to Level 6 (90m radius) early to flip the internal "finds: true" flag, revealing all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
-      'Hotfix 1.0.13 restores campaigns that looked missing after 1.0.12’s multi-account split and brings back disappeared HUDs, building on Update 1.0.12’s Year 2+ Bismuth/Uranium/Diamond, Year 16 NG+, and per-drone toggles.'
+      'Updates 1.0.14–1.0.15 add dual-trigger/auto-fire/independent ship guns (draining gunner battery per shot), a Heavy Explosive Charge with free between-shift stock refills, jetpack asteroid fragment pushing, Union Cleaning Drone, Day-1 NG+ gear access, and Year 11+ NG+ cash growth.'
     ],
     sections: [
       {
@@ -310,11 +310,11 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'coop-hardmode-and-updates',
-        heading: '4. Patches 1.0.8–1.0.13: Save/HUD Hotfix, Year 2+ Minerals, Year 16 NG+ & Co-op',
+        heading: '4. Patches 1.0.8–1.0.15: Ship Guns, Heavy Charges, Cleaning Drone & Year 16 NG+',
         paragraphs: [
           'If you play multiplayer co-op, note how workshop math shifts: shared-gear co-op pays 90% ore value and increases Laser, Plasma Cutter, and Missile Swarm purchase prices by +50% for 2 players or +100% for 3–8 players—unless the host toggles Personal Co-op Gear in lobby settings to retain solo prices while sharing bank cash. Hard Mode campaigns similarly reduce ore spawn density by ~25%, pay 90% ore value, and add +50% to orbital ship weapons.',
-          'Hotfix 1.0.13 (Dec 2, 2026) immediately repairs two regressions introduced by 1.0.12: on computers shared across multiple Steam accounts, 1.0.12 occasionally assigned existing campaign saves to the wrong account (showing New Game instead of Continue even though the save remained safe on disk)—1.0.13 hands the save back to the active account automatically, restores the HUD on keyboards/devices where it stayed stuck hidden (re-enabling Show HUD by default), and moves future patches onto a Steam beta branch first. Update 1.0.12 (Dec 1, 2026) expanded endgame progression: asteroids freshly generated from Year 2 onward spawn Bismuth, Uranium, and Diamond alongside three new rock layers and more varied caves (existing save asteroids keep their original layout), NG+ extends through Year 16, the ship’s computer adds Administrator access to replay reached years, and QoL controls let you toggle individual drone types, choose exact mineral quantities to sell, fire the Slicer without a target lock, and complete co-op contracts with the host aboard without black screens.',
-          'Earlier updates 1.0.8–1.0.11 also buffed automation and modding: the first mining drone Power upgrade grants bonus ore per strike, upgraded digging drones fly faster, AI crew bots wield Missile Swarm, Core Lance, and Slicer, Strange Matter is protected when the ship hold is full (1.0.10), and Custom Asteroids Beta (1.0.9) supports importing GLB/OBJ/STL meshes with up to 16 custom materials inside rock.json plus collapsible Steam Leaderboards.'
+          'Update 1.0.15 (Dec 4, 2026) and Update 1.0.14 (Dec 2, 2026) dramatically expand ship-board support and demolition: Update 1.0.14 introduced manual gunner-seat ship gun aiming (powered by ship batteries + solar panel upgrades in solo), a Union-terminal Cleaning Drone for the ship and lander, deposit-directed Mining Drones, Custom Ship Guns (including the Arc Caster), Asteroid Timelapses, and Day-1 NG+ access for equipment unlocked on later Year-1 days. Update 1.0.15 lets you bind ship weapons to either trigger, automatic fire, or independent targeting (switching between simultaneous and sequential fire while draining the gunner battery per shot), introduces a new Heavy Explosive Charge with stock/per-charge upgrades, earlier basic charge unlocks, and partial free refills between shifts, adds jetpack fragment pushing + boosters, an equipment wheel with 2 quick actions, temporary tool bonuses from resting in bed, custom hand-tool mods + per-save mod selection (co-op uses the host’s Workshop mods), and continued NG+ cash reward growth past Year 11.',
+          'Hotfix 1.0.13 (Dec 1, 2026) repaired two regressions from 1.0.12—automatically returning misplaced saves to the active local Steam account and restoring hidden HUDs while staging future updates on a beta branch first. Update 1.0.12 added Bismuth, Uranium, and Diamond plus three rock layers on newly generated Year 2+ asteroids (existing saves keep their layout), extended NG+ through Year 16, added ship computer Administrator year replay, per-drone toggles, selective mineral quantity selling, Slicer free-fire, and host-aboard co-op contract fixes—building on 1.0.8–1.0.11 drone power bonuses, bot Lance/Slicer/Swarm usage, Custom Asteroids Beta (rock.json), and full-hold Strange Matter protection.'
         ]
       },
       {

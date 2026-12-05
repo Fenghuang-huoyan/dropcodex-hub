@@ -4,25 +4,25 @@ export const mainSequenceModule: GameModule = {
     "slug": "main-sequence",
     "title": "Main Sequence",
     "steamAppId": 2487190,
-    "statusBadge": "EA BUILD #26097974 · VERIFIED",
-    "releaseLabel": "UE5 Client Extract · Nov 2026",
+    "statusBadge": "EA PATCH 0.1.0.114 · BUILD #26097974 VERIFIED",
+    "releaseLabel": "UE5 Client Extract · Patch 0.1.0.114 Verified",
     "engine": "74 Verified Items & MW Loads",
     "genre": "Factory Automation · Space Sim",
     "officialStoreUrl": "https://store.steampowered.com/app/2487190/Main_Sequence/",
     "priceLabel": "$19.99 · Free Demo on Steam",
-    "summary": "100% client-extracted production database (Build #26097974): calculate exact Refinery, Enrichment Chamber & Advanced Assembler ratios, multi-yield batches, and MW/kW reactor loads across all 74 items & 10 orbital sectors.",
+    "summary": "100% client-extracted production database (Build #26097974 + Patches 0.1.0.113–0.1.0.114 verified): calculate exact Refinery, Enrichment Chamber & Advanced Assembler ratios, multi-yield batches, and MW/kW reactor loads across all 74 items & 10 orbital sectors.",
   hasRealMap: true,
   hasPlayerTrading: false,
   seo: {
-    "overviewTitle": "Main Sequence Orbital Factory Calculator, 74 Items & MW Database — DropCodex",
-    "overviewDesc": "Client-extracted Main Sequence (Build #26097974) 60Hz production calculator, 2x enriched plate ratios, reactor MW loads, and 10 orbital sectors.",
-    "calcTitle": "Main Sequence 60Hz Production Ratio & Reactor MW Calculator — DropCodex",
-    "calcDesc": "Compute exact Refinery, Enrichment Chamber, and Assembler machine counts, 2x enriched yields, and MW power draw for all 74 Main Sequence items.",
-    "calcHeading": "Main Sequence — 60Hz Production & MW Planner",
+    "overviewTitle": "Main Sequence Patch 0.1.0.114 Factory Calculator, 74 Items & MW DB — DropCodex",
+    "overviewDesc": "Client-extracted Main Sequence (Build #26097974 + Patch 0.1.0.114 verified) 60Hz production calculator, 2x enriched plate ratios, reactor MW loads, and 10 orbital sectors.",
+    "calcTitle": "Main Sequence 60Hz Production Ratio & Reactor MW Calculator (0.1.0.114) — DropCodex",
+    "calcDesc": "Compute exact Refinery, Enrichment Chamber, and Assembler machine counts, 2x enriched yields, and MW power draw for all 74 Main Sequence items (Patch 0.1.0.114 verified).",
+    "calcHeading": "Main Sequence Patch 0.1.0.114 — 60Hz Production & MW Planner",
     "calcCardTitle": "60Hz Orbital Ratio & MW Calculator",
-    "calcCardDesc": "Solve multi-tier Refinery, Enrichment Chamber, and Growth Chamber ratios with exact MW power draw.",
+    "calcCardDesc": "Solve multi-tier Refinery, Enrichment Chamber, and Growth Chamber ratios with exact MW power draw (Patch 0.1.0.114 verified).",
     "dbTitle": "Main Sequence Item & Recipe Database (74 Extracted Assets) — DropCodex",
-    "dbDesc": "Search all 74 client-extracted Main Sequence ores, enriched plates, circuits, fuels, and exosuit modules.",
+    "dbDesc": "Search all 74 client-extracted Main Sequence ores, enriched plates, circuits, fuels, and exosuit modules (Patch 0.1.0.114 verified).",
     "dbCardDesc": "Browse all 74 extracted UE5 DataAssets with exact cycle times, batch yields, and facility MW draw.",
     "mapTitle": "Main Sequence Orbital Sector Map & Resource Coordinates — DropCodex",
     "mapDesc": "Interactive orbital sector map with 10 verified resource belts, deuterium vents, and save-state checklist.",
@@ -31,11 +31,16 @@ export const mainSequenceModule: GameModule = {
     "valuesDesc": "Reference output values for endgame Simulation Matrices, Exosuits, and Warp Fuel assemblies."
 },
   introParagraphs: [
-    "All 74 items, 63 production recipes, and 10 orbital resource belts in this Main Sequence workbench were extracted directly from the Unreal Engine 5 IoStore client archive (Early Access Build #26097974). Every crafting cycle is normalized to 60Hz tick throughput so your Refinery, Chemical Plant, and Assembler counts stay balanced without belt starvation.",
+    "All 74 items, 63 production recipes, and 10 orbital resource belts in this Main Sequence workbench were extracted directly from the Unreal Engine 5 IoStore client archive (Early Access Build #26097974) and audited through Steam Patches 0.1.0.113–0.1.0.114. Every crafting cycle is normalized to 60Hz tick throughput so your Refinery, Chemical Plant, and Assembler counts stay balanced without belt starvation.",
+    "Patches 0.1.0.113–0.1.0.114 Audit (Dec 2–4, 2026): Patch 0.1.0.114 optimizes ship collision check performance to eliminate severe lag around large orbital stations caused by missing colliders added in 0.1.0.113. Patch 0.1.0.113 also improved conveyor belt and assembler performance (adding conveyor item actor pooling and fixing slow-motion assembler animations on long recipes), staggered station/ship laser turret updates, enabled remote Dock editing from the Fleet Overview, and fixed sorting container output stalls and mining laser mesh flickering—without altering any of the 74 item crafting times or MW draw constants below.",
     "Key extracted optimization: Standard Smelting converts raw Cobalt, Nickel, or Titanium Ore at a 1:1 ratio in Refineries, whereas routing ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore) feeding 4 Refineries (1 Enriched Ore → 3 Plates) doubles total plate output (200% / 2x yield) at a clean 36 MW combined load.",
     "Power figures reflect exact extracted MegawattsStat active facility draw (Refinery 4.5 MW, Assembler 6.0 MW, Growth Chamber 6.0 MW, Science Lab 12.0 MW, Enrichment Chamber 18.0 MW, Supercomputer 18.0 MW) while personal Armoury gear crafts at 0 MW grid load."
 ],
   playerFaqs: [
+    {
+      question: "What changed in Main Sequence Patches 0.1.0.113 and 0.1.0.114?",
+      answer: "Patch 0.1.0.114 (Dec 4, 2026) improves ship collision check performance to resolve severe lag near large stations caused by missing colliders introduced in Patch 0.1.0.113. Patch 0.1.0.113 (Dec 2, 2026) added conveyor belt item actor pooling, sped up belts and assemblers (fixing slow-motion animations on long recipes), staggered station/laser turret updates, unlocked remote Dock configuration editing from the Fleet Overview, and fixed containers stalling after sorting, ship collision bounce direction, mining laser mesh flicker, and overflowing remote dock UI lists. All 74 recipe cycle times and MW loads remain unchanged."
+    },
     {
       question: "How does Enriched Smelting double your plate output per raw ore?",
       answer: "Standard smelting runs 1:1 in Refineries. Routing raw Titanium, Nickel, or Cobalt through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) converts 120 Raw Ore/min into 240 Plates/min—a clean 1:4 machine ratio for 200% ore yield."
