@@ -13,6 +13,8 @@ import { heroClashModule } from './games/hero-clash';
 import { enshroudedModule } from './games/enshrouded';
 import { warotaModule } from './games/warota';
 import { dungeonboundModule } from './games/dungeonbound';
+import { ageOfSpiritsModule } from './games/age-of-spirits';
+import { hordeOfDistractionModule } from './games/horde-of-distraction';
 
 export const gamesRegistry: GameModule[] = [
   mainSequenceModule,
@@ -27,6 +29,8 @@ export const gamesRegistry: GameModule[] = [
   enshroudedModule,
   warotaModule,
   dungeonboundModule,
+  ageOfSpiritsModule,
+  hordeOfDistractionModule,
 ];
 
 export function getGameBySlug(slug: string): GameModule | undefined {

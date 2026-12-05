@@ -23,6 +23,8 @@ const isFactoryRateMode = game.slug === 'main-sequence';
 const hideGenericBom =
   game.slug === 'marvel-rivals' ||
   game.slug === 'hero-clash' ||
+  game.slug === 'age-of-spirits' ||
+  game.slug === 'horde-of-distraction' ||
   game.slug === 'we-march-as-one' ||
   game.slug === 'gta-6' ||
   game.slug === 'queens-domain' ||
@@ -438,6 +440,322 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
               <tr><td><strong>4,999 + 200 Pack</strong></td><td>5,199 RD</td><td>$49.99</td><td style="color:var(--emerald);">$44.10</td><td>11.8% off · 117.9 RD/$</td></tr>
               <tr><td><strong>9,999 + 400 Pack (Best Rate!)</strong></td><td><strong>10,399 RD</strong></td><td>$99.99</td><td style="color:var(--emerald);"><strong>$88.20</strong></td><td style="color:var(--accent-bright);"><strong>11.8% off · 117.9 RD/$ (Buy 2× = $176.40!)</strong></td></tr>
               <tr><td><strong>19,999 + 800 Pack</strong></td><td>20,799 RD</td><td>$199.99</td><td>$186.00</td><td style="color:var(--text-dim);">7.0% off · 111.8 RD/$ ($9.60 pricier than 2× 9,999)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
+  {game.slug === 'age-of-spirits' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">LOGIN TOP-UP · 13 LIVE PACKS</span>
+            <h2 class="panel-title">Age of Spirits — Spirit Credit &amp; Any-Pack Savings Optimizer</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Official In-App ($0.99–$99.99) vs. International Server Login Top-Up ($0.84–$83.70) · 15.2%–16.3% Discount Math
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button class="btn btn-xs btn-outline aos-preset" type="button" data-aos-need="999" data-aos-have="0">Starter (999 SC)</button>
+            <button class="btn btn-xs btn-outline aos-preset" type="button" data-aos-need="2999" data-aos-have="0">Event Tier (2,999 SC)</button>
+            <button class="btn btn-xs btn-outline aos-preset" type="button" data-aos-need="4999" data-aos-have="0">Shaman Push (4,999 SC)</button>
+            <button class="btn btn-xs btn-outline aos-preset" type="button" data-aos-need="9999" data-aos-have="0">Full Cap (9,999 SC)</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.85rem; margin-bottom:0.95rem;">
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Target Spirit Credits Needed</span>
+              <input id="aos-need" class="input" type="number" min="100" max="200000" step="100" value="4999" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Current Spirit Credits Owned</span>
+              <input id="aos-have" class="input" type="number" min="0" max="200000" step="100" value="0" />
+            </label>
+          </div>
+          <div class="stat-strip" style="margin-bottom:0.85rem;">
+            <div class="stat-pill">
+              <span>Optimal Spirit Credit Combo</span>
+              <strong id="aos-combo" style="color:var(--sky);">1× 4,999 SC Pack</strong>
+            </div>
+            <div class="stat-pill">
+              <span>In-App Store Retail</span>
+              <strong id="aos-retail">$49.99 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Discounted Login Top-Up</span>
+              <strong id="aos-usd" style="color:var(--emerald);">$41.85 USD</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Net Saved &amp; Unit Yield</span>
+              <strong id="aos-savings" style="color:var(--accent-bright);">Save $8.14 · 119.45 SC/$</strong>
+            </div>
+          </div>
+          <div style="padding:0.75rem 0.95rem; border-radius:8px; background:rgba(245, 158, 11, 0.08); border:1px solid rgba(245, 158, 11, 0.35); margin-bottom:0.85rem; font-size:0.82rem; color:var(--text-dim);">
+            <strong style="color:var(--accent-bright);">Login Top-Up Safety Notice:</strong> Age of Spirits is fulfilled via <strong>Login Top-Up</strong> (Leyi or Facebook account, password, and Character Name on International Servers), <strong>not UID-only</strong>. Switch to a dedicated temporary password before checkout, log out of the game during processing, and rotate your password immediately afterward.
+          </div>
+          {!hubConfig.adsenseReviewCleanMode && (
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-size:0.84rem; color:var(--text-dim);">
+                <strong style="color:var(--text);">16.3% Savings Check:</strong> Pay <strong id="aos-usd-inline" style="color:var(--emerald);">$41.85 USD</strong> instead of <span id="aos-retail-inline">$49.99 USD</span> retail on International Server bundles.
+              </div>
+              {game.affiliateLinks?.lootbarUrl && (
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
+                  Compare Age of Spirits Packs on LootBar →
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <h2 class="panel-title">All 13 Age of Spirits SKUs — Spirit Credits &amp; Any-Pack Rates</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pack / Voucher Tier</th>
+                <th>Type</th>
+                <th>Retail Price</th>
+                <th>LootBar Price</th>
+                <th>Savings &amp; Unit Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$9.99</td><td style="color:var(--emerald);">$8.37</td><td>16.2% off (-$1.62) · 119.35 SC/$</td></tr>
+              <tr><td><strong>1,999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$19.99</td><td style="color:var(--emerald);">$16.74</td><td>16.3% off (-$3.25) · 119.41 SC/$</td></tr>
+              <tr><td><strong>2,999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$29.99</td><td style="color:var(--emerald);">$25.11</td><td>16.3% off (-$4.88) · 119.43 SC/$</td></tr>
+              <tr><td><strong>3,999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$39.99</td><td style="color:var(--emerald);">$33.48</td><td>16.3% off (-$6.51) · 119.44 SC/$</td></tr>
+              <tr><td><strong>4,999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$49.99</td><td style="color:var(--emerald);">$41.85</td><td>16.3% off (-$8.14) · 119.45 SC/$</td></tr>
+              <tr><td><strong>9,999 Spirit Credit</strong></td><td>Spirit Credit</td><td>$99.99</td><td style="color:var(--emerald);"><strong>$83.70</strong></td><td style="color:var(--accent-bright);"><strong>16.3% off (-$16.29) · Peak 119.46 SC/$</strong></td></tr>
+              <tr><td><strong>Any 0.99 Pack</strong></td><td>Direct Voucher</td><td>$0.99</td><td style="color:var(--emerald);">$0.84</td><td>15.2% off (-$0.15) · Micro Offers</td></tr>
+              <tr><td><strong>Any 4.99 Pack</strong></td><td>Direct Voucher</td><td>$4.99</td><td style="color:var(--emerald);">$4.19</td><td>16.0% off (-$0.80) · Monthly Passes</td></tr>
+              <tr><td><strong>Any 19.99 Pack</strong></td><td>Direct Voucher</td><td>$19.99</td><td style="color:var(--emerald);">$16.74</td><td>16.3% off (-$3.25) · Direct Bundle</td></tr>
+              <tr><td><strong>Any 29.99 Pack</strong></td><td>Direct Voucher</td><td>$29.99</td><td style="color:var(--emerald);">$25.11</td><td>16.3% off (-$4.88) · Direct Bundle</td></tr>
+              <tr><td><strong>Any 39.99 Pack</strong></td><td>Direct Voucher</td><td>$39.99</td><td style="color:var(--emerald);">$33.48</td><td>16.3% off (-$6.51) · Direct Bundle</td></tr>
+              <tr><td><strong>Any 49.99 Pack</strong></td><td>Direct Voucher</td><td>$49.99</td><td style="color:var(--emerald);">$41.85</td><td>16.3% off (-$8.14) · Direct Bundle</td></tr>
+              <tr><td><strong>Any 99.99 Pack</strong></td><td>Direct Voucher</td><td>$99.99</td><td style="color:var(--emerald);">$83.70</td><td>16.3% off (-$16.29) · Direct Bundle</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
+  {game.slug === 'horde-of-distraction' && (
+    <>
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <div>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">UNITY 6000.0 EXTRACT · 19 NODES</span>
+            <h2 class="panel-title">Horde of Distraction — Skill Tree Gold &amp; Build Simulator</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Uses Exact UpgradeNodeData ManualCosts + AutoCostMulStep Scaling (1,712,547 Gold Full Demo Cap)
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button class="btn btn-xs btn-outline hod-preset" type="button" data-hod-preset="looting">Early Looting Rush</button>
+            <button class="btn btn-xs btn-outline hod-preset" type="button" data-hod-preset="lightning">Chain Lightning Core</button>
+            <button class="btn btn-xs btn-outline hod-preset" type="button" data-hod-preset="pyro">Pyromancer Burn</button>
+            <button class="btn btn-xs btn-outline hod-preset" type="button" data-hod-preset="max">Max All 19 Nodes (1.71M)</button>
+            <button class="btn btn-xs btn-outline hod-preset" type="button" data-hod-preset="reset">Reset Lv0</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="hod-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:0.65rem; margin-bottom:1rem;">
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Might (Dmg · Max 8)</span><span id="hod-v-damage_0">Lv 3 · +4 Dmg</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="8" value="3" data-node="damage_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Vitality (HP · Max 9)</span><span id="hod-v-health_0">Lv 1 · ×2 HP</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="9" value="1" data-node="health_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Haste (Speed · Max 4)</span><span id="hod-v-speed_0">Lv 1 · ×1.5 Spd</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="1" data-node="speed_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Looting (Gear · Max 1)</span><span id="hod-v-unlockEquipment">Lv 1 · Unlocked</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="1" value="1" data-node="unlockEquipment" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Armourer (Max 8)</span><span id="hod-v-armor_0">Lv 0 · ×1</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="8" value="0" data-node="armor_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Shieldmastery (Max 8)</span><span id="hod-v-block_0">Lv 0 · ×1</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="8" value="0" data-node="block_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Bloodlust (Vamp · Max 5)</span><span id="hod-v-vamp_0">Lv 0 · ×1</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="5" value="0" data-node="vamp_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Reach (Radius · Max 5)</span><span id="hod-v-radius_0">Lv 0 · ×1</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="5" value="0" data-node="radius_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Mobilization (Init · Max 4)</span><span id="hod-v-initMobCount_0">Lv 0 · 1× Init</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="0" data-node="initMobCount_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Legion (MaxMob · Max 3)</span><span id="hod-v-maxMobCount_0">Lv 0 · ×1 Cap</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="3" value="0" data-node="maxMobCount_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Infestation (Spawn · Max 7)</span><span id="hod-v-spawnRate_0">Lv 0 · ×1 Rate</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="7" value="0" data-node="spawnRate_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Chain Lightning (Max 1)</span><span id="hod-v-unlockChainLightning">Lv 1 · Unlocked</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="1" value="1" data-node="unlockChainLightning" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Charged Atmos. (Max 7)</span><span id="hod-v-lightning_chance_0">Lv 2 · 20%</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="7" value="2" data-node="lightning_chance_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Short Circuit (Max 4)</span><span id="hod-v-lightning_damage_0">Lv 1 · 0.5×</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="1" data-node="lightning_damage_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Arc Extension (Max 4)</span><span id="hod-v-lightning_targets_0">Lv 1 · 3 Jumps</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="1" data-node="lightning_targets_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Pyromancer (Max 1)</span><span id="hod-v-unlockFireWall">Lv 0 · Locked</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="1" value="0" data-node="unlockFireWall" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Spont. Ignition (Max 4)</span><span id="hod-v-firewall_chance_0">Lv 0 · 5%</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="0" data-node="firewall_chance_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Sustained Burn (Max 3)</span><span id="hod-v-firewall_damage_0">Lv 0 · 1×</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="3" value="0" data-node="firewall_damage_0" />
+            </div>
+            <div>
+              <label style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:700; color:var(--text-dim); margin-bottom:0.2rem;">
+                <span>Fire Front (Length · Max 4)</span><span id="hod-v-firewall_distance_0">Lv 0 · 3 Len</span>
+              </label>
+              <input class="input hod-node" type="range" min="0" max="4" value="0" data-node="firewall_distance_0" />
+            </div>
+          </div>
+
+          <div class="stat-strip" style="margin-bottom:0.85rem;">
+            <div class="stat-pill">
+              <span>Total Skill Tree Gold</span>
+              <strong id="hod-total-gold" style="color:var(--accent-bright);">43,605 Gold</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Demon Boss Kills Needed (50k/kill)</span>
+              <strong id="hod-boss-kills" style="color:var(--emerald);">1× Demon Kills</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Base DPS &amp; Proc Factor</span>
+              <strong id="hod-dps-est" style="color:var(--sky);">7.8× Base (6.0 Hit×Spd)</strong>
+            </div>
+            <div class="stat-pill">
+              <span>Tree Completion</span>
+              <strong id="hod-pct">2.5% of 1.71M Cap</strong>
+            </div>
+          </div>
+          <div id="hod-prereq-note" style="font-size:0.82rem; color:var(--text-dim); padding:0.7rem 0.9rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:0.85rem;">
+            Prerequisites auto-enforced from client tree (Might Lv3 → Chain Lightning, Haste Lv3 → Pyromancer, Vitality Lv1 → Looting).
+          </div>
+          {!hubConfig.adsenseReviewCleanMode && (
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
+              <div style="font-size:0.84rem; color:var(--text-dim);">
+                <strong style="color:var(--text);">Horde of Distraction ($4.98 Launch):</strong> Grab PC game deals or Xbox Game Pass &amp; Wallet top-ups with partner code <code style="color:var(--emerald);">dropcodex</code>.
+              </div>
+              {game.affiliateLinks?.lootbarUrl && (
+                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
+                  Browse PC Game Keys on LootBar →
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:1.15rem;">
+        <div class="panel-head">
+          <h2 class="panel-title">All 19 Extracted Skill Tree Nodes — Client Costs &amp; AutoCost Scaling</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Node Name</th>
+                <th>Max Lv</th>
+                <th>Prerequisite</th>
+                <th>Scaling Values (Lv0 → Max)</th>
+                <th>Total Gold Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Might</strong></td><td>8</td><td>None (Root)</td><td>1 → 2 → 3 → 4 → 5 → 7 → 10 → 15 → 20 Dmg</td><td>161,320</td></tr>
+              <tr><td><strong>Vitality</strong></td><td>9</td><td>Might Lv1</td><td>1× → 2× → 3× → 5× → 7× → 8× → 10× → 12× → 20× → 40× HP</td><td>33,945</td></tr>
+              <tr><td><strong>Haste</strong></td><td>4</td><td>Might Lv1</td><td>1.0× → 1.5× → 1.65× → 1.8× → 2.0× Attack Speed</td><td>24,190</td></tr>
+              <tr><td><strong>Reach</strong></td><td>5</td><td>Haste Lv1</td><td>1.0× → 1.05× → 1.07× → 1.09× → 1.12× → 1.15× Radius</td><td>13,800</td></tr>
+              <tr><td><strong>Looting</strong></td><td>1</td><td>Vitality Lv1</td><td>Unlocks Enemy Equipment Drops</td><td style="color:var(--emerald);">200</td></tr>
+              <tr><td><strong>Armourer</strong></td><td>8</td><td>Looting Lv1</td><td>1.0× → 1.8× (Lv3) → 9.68× Armor (×1.4/lv, ×2.2 Cost)</td><td>141,224</td></tr>
+              <tr><td><strong>Shieldmastery</strong></td><td>8</td><td>Looting Lv1</td><td>1.0× → 2.4× (Lv4) → 9.22× Block (×1.4/lv, ×1.8 Cost)</td><td>138,518</td></tr>
+              <tr><td><strong>Bloodlust</strong></td><td>5</td><td>Looting Lv1</td><td>1.0× → 2.5× → 3.5× → 5.0× → 8.0× → 15.0× Vampirism</td><td>128,450</td></tr>
+              <tr><td><strong>Mobilization</strong></td><td>4</td><td>Reach Lv1</td><td>1 → 2 → 3 → 4 → 6 Initial Mobs</td><td>9,600</td></tr>
+              <tr><td><strong>Legion</strong></td><td>3</td><td>Mobilization Lv1</td><td>1× → 2× → 3× → 5× Max Mob Limit</td><td>8,900</td></tr>
+              <tr><td><strong>Infestation</strong></td><td>7</td><td>Mobilization Lv1</td><td>1× → 2× → 3× → 4× → 5× → 7× → 10× → 20× Spawn Rate</td><td>79,400</td></tr>
+              <tr><td><strong>Chain Lightning</strong></td><td>1</td><td>Might Lv3</td><td>Unlocks Chain Lightning Skill Branch</td><td>3,000</td></tr>
+              <tr><td><strong>Charged Atmosphere</strong></td><td>7</td><td>Chain Lightning Lv1</td><td>5% → 10% → 20% → 30% → 40% → 50% → 60% → 70%</td><td style="color:var(--accent-bright);"><strong>410,000</strong></td></tr>
+              <tr><td><strong>Short Circuit</strong></td><td>4</td><td>Chain Lightning Lv1</td><td>0.25× → 0.5× → 1.0× → 1.5× → 2.0× Base Dmg (×2 Cost)</td><td>60,000</td></tr>
+              <tr><td><strong>Arc Extension</strong></td><td>4</td><td>Chain Lightning Lv1</td><td>2 → 3 → 4 → 5 → 6 Targets (+1/lv, ×2 Cost)</td><td>60,000</td></tr>
+              <tr><td><strong>Pyromancer</strong></td><td>1</td><td>Haste Lv3</td><td>Unlocks Fire Wall Skill Branch</td><td>10,000</td></tr>
+              <tr><td><strong>Spontaneous Ignition</strong></td><td>4</td><td>Pyromancer Lv1</td><td>5% → 10% → 30% → 50% → 70% (+20%/lv, ×2 Cost)</td><td>150,000</td></tr>
+              <tr><td><strong>Sustained Burn</strong></td><td>3</td><td>Pyromancer Lv1</td><td>1.0× → 2.0× → 3.0× → 4.0× Base Dmg (×3 Cost)</td><td>130,000</td></tr>
+              <tr><td><strong>Fire Front</strong></td><td>4</td><td>Pyromancer Lv1</td><td>3 → 4 → 6 → 8 → 10 Distance (+2/lv, ×2 Cost)</td><td>150,000</td></tr>
             </tbody>
           </table>
         </div>
@@ -1817,6 +2135,182 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
         });
       }
       updateDbForge();
+    }
+
+    // --- Age of Spirits Split-Pack Optimizer ---
+    const aosNeedEl = document.getElementById('aos-need');
+    const aosHaveEl = document.getElementById('aos-have');
+    if (aosNeedEl && aosHaveEl) {
+      const AOS_PACKS = [
+        { sc: 9999, costCents: 8370, retailCents: 9999, label: '9,999 SC Pack' },
+        { sc: 4999, costCents: 4185, retailCents: 4999, label: '4,999 SC Pack' },
+        { sc: 3999, costCents: 3348, retailCents: 3999, label: '3,999 SC Pack' },
+        { sc: 2999, costCents: 2511, retailCents: 2999, label: '2,999 SC Pack' },
+        { sc: 1999, costCents: 1674, retailCents: 1999, label: '1,999 SC Pack' },
+        { sc: 999, costCents: 837, retailCents: 999, label: '999 SC Pack' },
+      ];
+      function solveAos(shortfall) {
+        if (shortfall <= 0) return { cost: 0, retail: 0, totalSc: 0, text: '0 Packs Needed' };
+        let prefix9k = 0;
+        let rem = shortfall;
+        if (rem > 25000) {
+          prefix9k = Math.floor((rem - 15000) / 9999);
+          rem -= prefix9k * 9999;
+        }
+        const maxCap = rem + 9999;
+        const dp = new Array(maxCap + 1).fill(Infinity);
+        const cnts = new Array(maxCap + 1).fill(Infinity);
+        const prev = new Array(maxCap + 1).fill(-1);
+        dp[0] = 0; cnts[0] = 0;
+        for (let v = 0; v <= rem; v++) {
+          if (dp[v] === Infinity) continue;
+          for (let i = 0; i < AOS_PACKS.length; i++) {
+            const nv = Math.min(maxCap, v + AOS_PACKS[i].sc);
+            const nc = dp[v] + AOS_PACKS[i].costCents;
+            const np = cnts[v] + 1;
+            if (nc < dp[nv] || (nc === dp[nv] && np < cnts[nv])) {
+              dp[nv] = nc; cnts[nv] = np; prev[nv] = v * 8 + i;
+            }
+          }
+        }
+        let bestV = rem;
+        for (let v = rem; v <= maxCap; v++) {
+          if (dp[v] < dp[bestV] || (dp[v] === dp[bestV] && (cnts[v] < cnts[bestV] || (cnts[v] === cnts[bestV] && v > bestV)))) bestV = v;
+        }
+        const counts = new Array(AOS_PACKS.length).fill(0);
+        let cur = bestV, guard = 0;
+        while (cur > 0 && prev[cur] !== -1 && guard++ < 600) {
+          counts[prev[cur] % 8]++;
+          cur = Math.floor(prev[cur] / 8);
+        }
+        counts[0] += prefix9k;
+        const totalSc = counts.reduce((s, c, i) => s + c * AOS_PACKS[i].sc, 0);
+        const totalCost = counts.reduce((s, c, i) => s + c * AOS_PACKS[i].costCents, 0);
+        const totalRetail = counts.reduce((s, c, i) => s + c * AOS_PACKS[i].retailCents, 0);
+        const parts = [];
+        counts.forEach((c, i) => { if (c > 0) parts.push(c + '× ' + AOS_PACKS[i].label); });
+        return { cost: totalCost, retail: totalRetail, totalSc, text: parts.join(' + ') || '0 Packs' };
+      }
+      function updateAos() {
+        const need = Math.max(0, Math.min(200000, Math.round(parseFloat(aosNeedEl.value) || 0)));
+        const have = Math.max(0, Math.min(200000, Math.round(parseFloat(aosHaveEl.value) || 0)));
+        const shortfall = Math.max(0, need - have);
+        const best = solveAos(shortfall);
+        const saved = Math.max(0, best.retail - best.cost);
+        const rate = best.cost > 0 ? (best.totalSc / (best.cost / 100)).toFixed(2) : '0.00';
+        const usdStr = '$' + (best.cost / 100).toFixed(2) + ' USD';
+        const retStr = '$' + (best.retail / 100).toFixed(2) + ' USD';
+        document.getElementById('aos-combo').textContent = best.text;
+        document.getElementById('aos-retail').textContent = retStr;
+        document.getElementById('aos-usd').textContent = usdStr;
+        document.getElementById('aos-savings').textContent = 'Save $' + (saved / 100).toFixed(2) + ' · ' + rate + ' SC/$';
+        const iu = document.getElementById('aos-usd-inline');
+        const ir = document.getElementById('aos-retail-inline');
+        if (iu) iu.textContent = usdStr;
+        if (ir) ir.textContent = retStr;
+      }
+      document.querySelectorAll('.aos-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          aosNeedEl.value = b.getAttribute('data-aos-need') || '4999';
+          aosHaveEl.value = b.getAttribute('data-aos-have') || '0';
+          updateAos();
+        });
+      });
+      aosNeedEl.addEventListener('input', updateAos);
+      aosHaveEl.addEventListener('input', updateAos);
+      updateAos();
+    }
+
+    // --- Horde of Distraction 19-Node Skill Tree Gold & Build Simulator ---
+    const hodInputs = document.querySelectorAll('.hod-node');
+    if (hodInputs.length > 0) {
+      const HOD_TREE = {
+        damage_0: { max: 8, prereq: null, reqLv: 0, vals: [1,2,3,4,5,7,10,15,20], costs: [0,20,300,2000,4000,15000,20000,40000,80000], fmt: (v) => '+' + v + ' Dmg' },
+        health_0: { max: 9, prereq: 'damage_0', reqLv: 1, vals: [1,2,3,5,7,8,10,12,20,40], costs: [0,45,100,300,1000,1500,3000,4000,8000,16000], fmt: (v) => '×' + v + ' HP' },
+        speed_0: { max: 4, prereq: 'damage_0', reqLv: 1, vals: [1,1.5,1.65,1.8,2], costs: [0,40,150,9000,15000], fmt: (v) => '×' + v + ' Spd' },
+        unlockEquipment: { max: 1, prereq: 'health_0', reqLv: 1, vals: [0,1], costs: [0,200], fmt: (v) => v ? 'Unlocked' : 'Locked' },
+        armor_0: { max: 8, prereq: 'unlockEquipment', reqLv: 1, vals: [1,1.1,1.2,1.8,2.52,3.53,4.94,6.91,9.68], costs: [0,300,450,1500,3300,7260,15972,35138,77304], fmt: (v) => '×' + v },
+        block_0: { max: 8, prereq: 'unlockEquipment', reqLv: 1, vals: [1,1.2,1.6,2,2.4,3.36,4.70,6.59,9.22], costs: [0,300,1000,3000,6000,10800,19440,34992,62986], fmt: (v) => '×' + v },
+        vamp_0: { max: 5, prereq: 'unlockEquipment', reqLv: 1, vals: [1,2.5,3.5,5,8,15], costs: [0,450,2000,16000,30000,80000], fmt: (v) => '×' + v },
+        radius_0: { max: 5, prereq: 'speed_0', reqLv: 1, vals: [1,1.05,1.07,1.09,1.12,1.15], costs: [0,300,900,1800,3600,7200], fmt: (v) => '×' + v },
+        initMobCount_0: { max: 4, prereq: 'radius_0', reqLv: 1, vals: [1,2,3,4,6], costs: [0,200,400,2000,7000], fmt: (v) => v + '× Init' },
+        maxMobCount_0: { max: 3, prereq: 'initMobCount_0', reqLv: 1, vals: [1,2,3,5], costs: [0,300,600,8000], fmt: (v) => '×' + v + ' Cap' },
+        spawnRate_0: { max: 7, prereq: 'initMobCount_0', reqLv: 1, vals: [1,2,3,4,5,7,10,20], costs: [0,300,600,1500,3000,8000,16000,50000], fmt: (v) => '×' + v + ' Rate' },
+        unlockChainLightning: { max: 1, prereq: 'damage_0', reqLv: 3, vals: [0,1], costs: [0,3000], fmt: (v) => v ? 'Unlocked' : 'Locked' },
+        lightning_chance_0: { max: 7, prereq: 'unlockChainLightning', reqLv: 1, vals: [0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7], costs: [0,10000,20000,40000,60000,70000,90000,120000], fmt: (v) => Math.round(v*100) + '%' },
+        lightning_damage_0: { max: 4, prereq: 'unlockChainLightning', reqLv: 1, vals: [0.25,0.5,1,1.5,2], costs: [0,4000,8000,16000,32000], fmt: (v) => v + '×' },
+        lightning_targets_0: { max: 4, prereq: 'unlockChainLightning', reqLv: 1, vals: [2,3,4,5,6], costs: [0,4000,8000,16000,32000], fmt: (v) => v + ' Jumps' },
+        unlockFireWall: { max: 1, prereq: 'speed_0', reqLv: 3, vals: [0,1], costs: [0,10000], fmt: (v) => v ? 'Unlocked' : 'Locked' },
+        firewall_chance_0: { max: 4, prereq: 'unlockFireWall', reqLv: 1, vals: [0.05,0.1,0.3,0.5,0.7], costs: [0,10000,20000,40000,80000], fmt: (v) => Math.round(v*100) + '%' },
+        firewall_damage_0: { max: 3, prereq: 'unlockFireWall', reqLv: 1, vals: [1,2,3,4], costs: [0,10000,30000,90000], fmt: (v) => v + '×' },
+        firewall_distance_0: { max: 4, prereq: 'unlockFireWall', reqLv: 1, vals: [3,4,6,8,10], costs: [0,10000,20000,40000,80000], fmt: (v) => v + ' Len' },
+      };
+      const elByNode = {};
+      hodInputs.forEach((el) => { elByNode[el.getAttribute('data-node')] = el; });
+
+      function enforceHodPrereqs() {
+        for (let pass = 0; pass < 4; pass++) {
+          Object.keys(HOD_TREE).forEach((k) => {
+            const lv = parseInt(elByNode[k]?.value || '0', 10);
+            if (lv > 0 && HOD_TREE[k].prereq) {
+              const pKey = HOD_TREE[k].prereq;
+              const pEl = elByNode[pKey];
+              if (pEl && parseInt(pEl.value || '0', 10) < HOD_TREE[k].reqLv) {
+                pEl.value = String(HOD_TREE[k].reqLv);
+              }
+            }
+          });
+        }
+      }
+
+      function updateHod() {
+        enforceHodPrereqs();
+        let totalGold = 0;
+        const lvMap = {};
+        Object.keys(HOD_TREE).forEach((k) => {
+          const def = HOD_TREE[k];
+          const lv = Math.max(0, Math.min(def.max, parseInt(elByNode[k]?.value || '0', 10)));
+          lvMap[k] = lv;
+          for (let i = 1; i <= lv; i++) totalGold += def.costs[i];
+          const lbl = document.getElementById('hod-v-' + k);
+          if (lbl) lbl.textContent = 'Lv ' + lv + ' · ' + def.fmt(def.vals[lv]);
+        });
+        const dmg = HOD_TREE.damage_0.vals[lvMap.damage_0];
+        const spd = HOD_TREE.speed_0.vals[lvMap.speed_0];
+        const clDps = lvMap.unlockChainLightning
+          ? HOD_TREE.lightning_chance_0.vals[lvMap.lightning_chance_0] * HOD_TREE.lightning_damage_0.vals[lvMap.lightning_damage_0] * HOD_TREE.lightning_targets_0.vals[lvMap.lightning_targets_0]
+          : 0;
+        const fwDps = lvMap.unlockFireWall
+          ? HOD_TREE.firewall_chance_0.vals[lvMap.firewall_chance_0] * HOD_TREE.firewall_damage_0.vals[lvMap.firewall_damage_0]
+          : 0;
+        const baseDps = dmg * spd;
+        const effDps = baseDps * (1 + clDps + fwDps);
+        document.getElementById('hod-total-gold').textContent = totalGold.toLocaleString('en-US') + ' Gold';
+        document.getElementById('hod-boss-kills').textContent = Math.max(0, Math.ceil(totalGold / 50000)).toLocaleString('en-US') + '× Demon Kills';
+        document.getElementById('hod-dps-est').textContent = effDps.toFixed(1) + '× Base (' + baseDps.toFixed(1) + ' Hit×Spd)';
+        document.getElementById('hod-pct').textContent = ((totalGold / 1712547) * 100).toFixed(1) + '% of 1.71M Cap';
+      }
+
+      document.querySelectorAll('.hod-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = b.getAttribute('data-hod-preset');
+          Object.keys(HOD_TREE).forEach((k) => { if (elByNode[k]) elByNode[k].value = '0'; });
+          if (p === 'looting') {
+            elByNode.damage_0.value = '3'; elByNode.health_0.value = '2'; elByNode.speed_0.value = '1'; elByNode.unlockEquipment.value = '1'; elByNode.armor_0.value = '1';
+          } else if (p === 'lightning') {
+            elByNode.damage_0.value = '6'; elByNode.speed_0.value = '2'; elByNode.unlockEquipment.value = '1'; elByNode.unlockChainLightning.value = '1';
+            elByNode.lightning_chance_0.value = '5'; elByNode.lightning_damage_0.value = '4'; elByNode.lightning_targets_0.value = '4';
+          } else if (p === 'pyro') {
+            elByNode.damage_0.value = '6'; elByNode.speed_0.value = '4'; elByNode.unlockEquipment.value = '1'; elByNode.unlockFireWall.value = '1';
+            elByNode.firewall_chance_0.value = '4'; elByNode.firewall_damage_0.value = '3'; elByNode.firewall_distance_0.value = '4';
+          } else if (p === 'max') {
+            Object.keys(HOD_TREE).forEach((k) => { if (elByNode[k]) elByNode[k].value = String(HOD_TREE[k].max); });
+          }
+          updateHod();
+        });
+      });
+      hodInputs.forEach((el) => el.addEventListener('input', updateHod));
+      updateHod();
     }
   </script>
 </HubLayout>

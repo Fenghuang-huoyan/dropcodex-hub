@@ -332,4 +332,160 @@ export const guidesPart2: GameGuide[] = [
       }
     ]
   },
+  {
+    gameSlug: 'age-of-spirits',
+    title: 'Age of Spirits Strategy, Spirit Credit Math, Any-Pack Selection & Login Top-Up Security Guide',
+    metaDescription:
+      'Complete Age of Spirits progression and top-up efficiency guide: compare all 6 Spirit Credit denominations and 7 Any-Pack USD bundles (15.2%–16.3% off), avoid fake redeem code traps, and follow Login Top-Up password hygiene.',
+    eyebrow: 'Live Storefront Rate Audit & Tribal Progression',
+    updatedDate: '2026-12-06',
+    verifiedAgainst: 'LootBar Age of Spirits Catalog (13 SKUs) & Google Play leyi.ageofspirits',
+    readingMinutes: 6,
+    executiveSummary: [
+      'Every Spirit Credit pack from 999 SC ($8.37 vs. $9.99) to 9,999 SC ($83.70 vs. $99.99) delivers 16.2%–16.3% off retail and yields between 119.35 and 119.46 Spirit Credits per USD—less than 0.1% spread between smallest and largest batches.',
+      'For sub-$10 in-game offers, Any $0.99 Pack ($0.84) and Any $4.99 Pack ($4.19) beat holding idle Spirit Credits because you avoid paying for unused currency remainder.',
+      'Unlike UID-only recharge titles, Age of Spirits currently runs on Login Top-Up (Leyi or Facebook login, password, and Character Name on International Servers), making temporary-password rotation mandatory before and after checkout.',
+      'Verified December 2026 audit confirms zero active public gift/redeem codes exist for Age of Spirits yet—ignore recycled code farms listing unrelated LeyiGames titles.'
+    ],
+    sections: [
+      {
+        id: 'pack-math',
+        heading: '1. Spirit Credit Unit Efficiency & Direct Any-Pack Math',
+        paragraphs: [
+          'Players who spend inside LeyiGames’ tribal strategy RPG Age of Spirits face two distinct purchase channels: buying convertible Spirit Credits (ranging from 999 SC to 9,999 SC) or purchasing direct "Any $X Pack" fulfillment vouchers covering $0.99 through $99.99 bundles. Because App Store and Google Play retail checkouts bill full dollar tiers while International Server storefronts discount every SKU into a tight 15.2%–16.3% savings corridor, picking the right denomination is mostly about preventing stranded leftover balance rather than chasing a deep whale-tier bonus.',
+          'Looking closely at the 6 Spirit Credit tiers reveals a remarkably flat curve. The entry 999 SC tier costs $8.37 against $9.99 retail ($1.62 saved, or 119.35 SC per USD). Stepping up to 1,999 SC ($16.74), 2,999 SC ($25.11), 3,999 SC ($33.48), and 4,999 SC ($41.85) trims the cost to exactly 16.3% off across the board, while the 9,999 SC flagship costs $83.70 against $99.99 retail ($16.29 saved, peaking at 119.46 SC per USD). That difference of 0.11 SC per dollar between the $8.37 pack and the $83.70 pack means you never need to force a $99.99 purchase purely for bonus efficiency. Instead, use exact combinations—such as 1× 1,999 SC + 1× 999 SC ($25.11 total) or a single 2,999 SC pack ($25.11)—to land directly on the target event threshold.'
+        ],
+        table: {
+          caption: 'All 13 Live Age of Spirits Storefront SKUs (Official Retail vs. International Login Top-Up)',
+          headers: ['Tier / Voucher', 'Official Retail', 'LootBar Price', 'USD Saved', 'Discount & Rate'],
+          rows: [
+            ['999 Spirit Credit', '$9.99', '$8.37', '$1.62', '16.2% off · 119.35 SC/$'],
+            ['1,999 Spirit Credit', '$19.99', '$16.74', '$3.25', '16.3% off · 119.41 SC/$'],
+            ['2,999 Spirit Credit', '$29.99', '$25.11', '$4.88', '16.3% off · 119.43 SC/$'],
+            ['3,999 Spirit Credit', '$39.99', '$33.48', '$6.51', '16.3% off · 119.44 SC/$'],
+            ['4,999 Spirit Credit', '$49.99', '$41.85', '$8.14', '16.3% off · 119.45 SC/$'],
+            ['9,999 Spirit Credit', '$99.99', '$83.70', '$16.29', '16.3% off · 119.46 SC/$'],
+            ['Any $0.99 Pack', '$0.99', '$0.84', '$0.15', '15.2% off · Direct Bundle'],
+            ['Any $4.99 Pack', '$4.99', '$4.19', '$0.80', '16.0% off · Monthly Pass'],
+            ['Any $19.99 Pack', '$19.99', '$16.74', '$3.25', '16.3% off · Direct Bundle'],
+            ['Any $29.99 Pack', '$29.99', '$25.11', '$4.88', '16.3% off · Direct Bundle'],
+            ['Any $39.99 Pack', '$39.99', '$33.48', '$6.51', '16.3% off · Direct Bundle'],
+            ['Any $49.99 Pack', '$49.99', '$41.85', '$8.14', '16.3% off · Direct Bundle'],
+            ['Any $99.99 Pack', '$99.99', '$83.70', '$16.29', '16.3% off · Direct Bundle']
+          ]
+        }
+      },
+      {
+        id: 'tribe-progression',
+        heading: '2. Early-Game Hearth-Fire, Shaman Capture & Budget Priorities',
+        paragraphs: [
+          'Age of Spirits opens with a settlement survival loop centered around keeping the tribal Hearth-Fire burning while expanding worker queues across timber camps, crystal veins, and wilderness hunting routes. Spending impulsively on raw summon scrolls during Week 1 usually stalls account power because under-leveled Hearth-Fire and warehouse caps bottleneck both villager stamina and building upgrades. Your best return on the first $5–$25 comes from unlocking permanent builder utility and sustained daily income passes—which map cleanly to Any $0.99 Pack ($0.84) and Any $4.99 Pack ($4.19) before reserving $16.74–$41.85 bundles for limited Shaman capture events.',
+          'Once your tribe transitions from survival micromanagement into Shaman recruitment and alliance skirmishes, bundle discipline becomes even more important. Hostile Shamans defeated on expedition nodes and summoned banners require steady crystal and gear investment to scale into mid-game rallies. Pair daily crystal gathering timers with targeted event top-ups only when guaranteed milestone thresholds sit within reach rather than pulling blindly on standard pools.'
+        ],
+        bullets: [
+          'Starter Budget ($4.19–$8.37): Use Any $4.99 Pack ($4.19) on permanent queue/monthly value cards before dipping into the 999 SC tier ($8.37).',
+          'Mid-Spend Event Threshold ($25.11–$41.85): Compare in-game bundle prices first; if the limited event box costs $29.99, Any $29.99 Pack ($25.11) and 2,999 SC ($25.11) tie identically on dollar cost.',
+          'Zero-Surplus Rule: Never jump from a $41.85 spend to $83.70 "for a better ratio"—because 9,999 SC only improves efficiency by 0.01% over 4,999 SC ($41.85).'
+        ]
+      },
+      {
+        id: 'login-security',
+        heading: '3. Login Top-Up Security Protocol & Verified Redeem Code Status',
+        paragraphs: [
+          'Transparency matters when comparing third-party storefronts against official app stores. Unlike pure UID-only games where you paste a numeric player ID, Age of Spirits fulfills International Server orders through Login Top-Up requiring your Leyi account or Facebook login email, password, and exact Character Name. If you prefer zero credential handling at any price, purchase directly via Google Play or the Apple App Store and treat the calculator as an App Store budget tracker.',
+          'If you do choose discounted Login Top-Up fulfillment to save 16.3%, mitigate credential risk strictly: bind a dedicated Leyi email instead of your primary personal Facebook if possible, set a brand-new unique temporary password before placing the order, stay completely logged out of the game client while the order processes, confirm your exact server Character Name twice, and immediately rotate back to a fresh unique password once your packs arrive. Finally, keep expectations grounded on freebies: as of December 2026, Age of Spirits has zero verified public redeem codes—any site claiming secret "AOS777" or "SPIRITS999" strings is serving unverified SEO filler.'
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: 'Assuming Age of Spirits supports password-free UID top-ups',
+        fix: 'It uses Login Top-Up on International Servers. Switch to a temporary password before checkout, log out during fulfillment, and change passwords afterward—or stick to Play Store / App Store direct checkout.'
+      },
+      {
+        title: 'Overbuying 9,999 Spirit Credits expecting a steep whale-tier bonus',
+        fix: 'Every tier from 1,999 SC to 9,999 SC sits at an identical 16.3% discount (119.41 to 119.46 SC/$). Buy only the exact Spirit Credits or Any-Pack voucher your event requires.'
+      },
+      {
+        title: 'Wasting time entering fake "AOS666 / AOS999" redeem codes',
+        fix: 'Verified checks show 0 active public gift codes as of December 2026. Watch official in-game notices rather than third-party generator lists.'
+      }
+    ]
+  },
+  {
+    gameSlug: 'horde-of-distraction',
+    title: 'Horde of Distraction Skill Tree Math, Secret Cow Crown, Affix Caps & Boss Guide',
+    metaDescription:
+      'Extracted directly from Horde of Distraction Unity 6000.0.31f1 Demo binaries: full 19-node skill tree Gold table (1,712,547g cap), Cow Crown Secret Cow Level trigger, +10% Coin Damage cap, Rarity tables, and Demon Boss mechanics.',
+    eyebrow: 'Unity 6000.0 Binary Extract & Progression Math',
+    updatedDate: '2026-12-06',
+    verifiedAgainst: 'Horde of Distraction Demo (AppID 4407700) Assembly-CSharp.dll & data.unity3d',
+    readingMinutes: 8,
+    executiveSummary: [
+      'Unpacking UpgradeNodeData across all 19 nodes confirms a total full-tree budget of 1,712,547 Gold, driven by exponential AutoCostMulStep formulas (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',
+      'Rush Looting (200 Gold, gated behind Might Lv1 + Vitality Lv1) in your opening runs—unlocking equipment drops triggers a fixed 7-item starter drop sequence covering Boots, Belt, Gloves, Cuirass, Shield, and Helmet.',
+      'PlayerStats.GetCoinBasedDamageBoost clamps the Gilded / of Greed coin-hoarding affix at a hard +10% ceiling (`Min(..., 1.1)`), capping value at 2,000–10,000 banked Gold.',
+      'Merging two Quest Pieces creates the Cow Crown helmet (`IsCowCrown`); entering any run with it equipped activates the Secret Cow Level sequence and spawns Secret Cow enemies (`140 HP, 900 Gold, 100% equipment drop chance`).'
+    ],
+    sections: [
+      {
+        id: 'skill-tree-math',
+        heading: '1. Complete 19-Node Skill Tree Cost Curve (1,712,547 Gold Total)',
+        paragraphs: [
+          'Horde of Distraction hides an aggressive late-game cost cliff inside `UpgradeNodeData.GetCostForLevel`. While early base stats follow hand-tuned arrays (`ManualCosts`), seven crucial scaling nodes—Armourer, Shieldmastery, Short Circuit, Arc Extension, Spontaneous Ignition, Sustained Burn, and Fire Front—switch to exponential multipliers (`lastManualCost * AutoCostMulStep`) once you push past their opening manual tiers. Combined across all 19 nodes, maxing the entire tree requires 1,712,547 Gold.',
+          'The optimal progression path ignores expensive passive defenses early and sprints directly down the center spine: Might Lv1 (20g) -> Vitality Lv1 (45g) -> Looting (200g) unlocks item drops immediately in your first minute of play, with an extracted `Initial Drop Sequence Config` guaranteeing balanced starter slots rather than duplicate junk. From there, leveling Might to Lv3 unlocks Chain Lightning (3,000g unlock), while Haste Lv3 unlocks Pyromancer (10,000g unlock). Notice how top-heavy elemental scaling is: maxing Charged Atmosphere alone costs 410,000 Gold (70% trigger rate), and the three Fire Wall sub-nodes demand 430,000 Gold combined—more than all Might, Vitality, Haste, Reach, Mobilization, Legion, and Infestation levels put together.'
+        ],
+        table: {
+          caption: 'Key Skill Tree Milestones, Prerequisite Gates & Total Max-Out Gold Costs',
+          headers: ['Node Name', 'Max Lv', 'Prerequisite', 'Value Curve (Lv0 → Max)', 'Total Gold'],
+          rows: [
+            ['Might (Damage)', '8', 'None', '1 → 2 → 3 → 4 → 5 → 7 → 10 → 15 → 20 Dmg', '161,320g'],
+            ['Vitality (Max HP)', '9', 'Might Lv1', '1× → 2× → 3× → 5× → 10× → 20× → 40× HP', '33,945g'],
+            ['Haste (Attack Speed)', '4', 'Might Lv1', '1.0× → 1.5× → 1.65× → 1.8× → 2.0× Speed', '24,190g'],
+            ['Looting (Gear Unlock)', '1', 'Vitality Lv1', 'Enables all 6 equipment drop slots', '200g'],
+            ['Armourer / Shieldmastery', '8 / 8', 'Looting Lv1', 'Up to 9.68× Armor / 9.22× Block (×1.4/lv)', '141,224g / 138,518g'],
+            ['Bloodlust (Vampirism)', '5', 'Looting Lv1', '1.0× → 2.5× → 3.5× → 5.0× → 8.0× → 15.0×', '128,450g'],
+            ['Chain Lightning Branch', '1+7+4+4', 'Might Lv3', 'Up to 70% Chance · 2.0× Dmg · 6 Jumps', '533,000g (full)'],
+            ['Pyromancer Fire Wall', '1+4+3+4', 'Haste Lv3', 'Up to 70% Chance · 4.0× Dmg · 10 Length', '440,000g (full)'],
+            ['Spawn Trio (Mob/Legion/Rate)', '4+3+7', 'Reach Lv1', '6 Init · 5× Max Cap · 20× Spawn Speed', '97,900g (full)']
+          ]
+        }
+      },
+      {
+        id: 'affixes-rarity-cap',
+        heading: '2. Equipment Rarity Multipliers, Affix Slots & The +10% Coin Damage Cap',
+        paragraphs: [
+          'Every piece of equipment (Belt `+15 HP`, Boots `×1.10 Speed`, Cuirass `+10 Armor`, Gloves `+0.75 Attack Speed`, Helmet `+4% Crit`, Shield `+5% Block`) scales against `Rarity Config` multipliers from Rarity 0 (`0.9×` stat, `0.5×` sell price) through Rarity 5 (`1.4×` stat, `16×` sell price). Crucially, `AffixCounts` equals zero for Rarities 0 through 3—meaning only Tier 4 (1 affix) and Tier 5 (2 affixes) gear rolls secondary stat mods such as `Deadly / of Precision` (+2%–10% Crit), `Twin / of Echoes` (+5%–10% Double Hit), `Reaper’s / of Execution` (+0.5%–2% Execute), or `Blazing / of Flames` (+2%–4% Burn).',
+          'Disassembling `PlayerStats.GetCoinBasedDamageBoost` uncovers one of the biggest economy myths for players stacking `Gilded / of Greed` gear (`stat_Coin based damage boost`, rolling `0.1%–0.5%` damage per 100 Gold held): the method ends with `Mathf.Min(..., 1.1f)`. Because 1.10 multiplier equals a strict +10% damage ceiling, carrying 100,000 unspent Gold gives zero extra damage over carrying 2,000 Gold on a 0.5% roll (or 10,000 Gold on a minimum 0.1% roll). Always invest excess coins immediately into Might, Haste, or Infestation instead of hoarding dead cash.'
+        ],
+        bullets: [
+          'Talents XP Formula: `PlayerLevelConfig` requires `RoundToInt(350 * 1.5^(level - 2))` XP per level—meaning Lv2 costs 350 XP, Lv3 costs 525 XP (unlocking Celestial Hunter), and Lv6 costs 1,772 XP (unlocking Damage Reduction).',
+          'Damage Reduction & Luck Branches: Talent branches cap at 5 picks (`0..4`): Double Hit reaches +20%, Critical hits +30%, Luck adds +9% Chest spawn, Celestial Hunter adds +20% Buff mob spawn, and Flat Resist adds +6 flat mitigation.',
+          'Hit-Triggered Gold: `PlayerStats.IncrementHitCount` pays out gold bonuses every 100 hits rather than per kill, rewarding high Haste + Arc Extension + Double Hit attack density.'
+        ]
+      },
+      {
+        id: 'demon-boss-cow-level',
+        heading: '3. Demon Boss Mechanics (9,000 HP) & Secret Cow Level Sequence',
+        paragraphs: [
+          'In Act 1 (`mobSpawn_Act 1`), enemy tiers escalate automatically by run damage progress: Level 1 Imps unlock immediately at `0.0093%`, Level 2 Skeletons (`140 HP, 900 Gold`) arrive at `0.25%`, and tanky Level 3 Fat Demons (`3,000 HP, 300 Dmg, 3,000 Gold, 20% Rarity 4–5 drop`) begin spawning at `3.33%` before the `boss_Demon` triggers at the 216,000 `BossDamageLimit`.',
+          'Once Demon Boss spawns with `9,000 HP` and `5,000 XP`, watch two mechanics closely: it cycles teleport anchors every `8.0s ± 3.0s` while dropping 5 persistent damage zones (`100 DPS` plus `10% Max HP/s` drain) and charges a `3.5s` AoE slam (radius `5.0`, cooldown `5.0s`) dealing `80% of your Current HP` on impact. Bringing Bloodlust (Vampirism) and high Haste melts those phases cleanly for a `50,000 Gold` payday and 3 guaranteed Tier-5 drops. Finally, to unlock the Secret Cow Level (`StartSecretCowLevelSequence`), merge two Quest Pieces (`EquipmentType 7` and `8`) in your inventory into the Cow Crown helmet, equip it before pressing Start, clear the halted screen wave, slay the lone 150 HP Secret Cow, and click the center portal—trading the Crown (auto-replaced by your best stored helmet) for a dense pack of 140 HP Secret Cows dropping 900 Gold, 800 XP, and 100% gear loot each.'
+        ]
+      }
+    ],
+    pitfalls: [
+      {
+        title: 'Hoarding 50,000+ Gold for Gilded / of Greed damage scaling',
+        fix: 'GetCoinBasedDamageBoost is hard-capped at +10% (1.1x). Keep 2,000–10,000 Gold at most depending on your roll and spend every remaining coin on skill tree power.'
+      },
+      {
+        title: 'Running the Secret Cow Level before backing up a good Helmet in Inventory',
+        fix: 'Activating the center portal calls RemoveEquipmentPermanently on the Cow Crown and runs EquipBestHelmetFromInventory—keep a spare Crit Helmet in your bag beforehand.'
+      },
+      {
+        title: 'Buying defensive armour nodes before Looting & Infestation spawn scaling',
+        fix: 'Armourer (141,224g) and Shieldmastery (138,518g) scale slowly without drops. Unlock Vitality Lv1 -> Looting (200g) -> Might Lv3 -> Chain Lightning + Infestation first to multiply Gold per minute.'
+      }
+    ]
+  },
 ];
