@@ -164,5 +164,34 @@ export const gta6Module: GameModule = {
       { name: 'Exotic Export Tier Benchmark ($68k)', icon: '🏎️', score: 68000, demand: 9, rarity: 'Epic', trend: 'Stable' },
       { name: 'High-End Batch Conversion ($25k)', icon: '💎', score: 25000, demand: 8, rarity: 'Rare', trend: 'Stable' },
     ],
-    quickCodes: [],
+    quickCodes: [
+      {
+        target: 'Moses Watkins Chop Garage',
+        regionOrUnlock: 'Port Gellhorn (Chapter 2)',
+        codeOrCombo: 'Untracked Coupes & Sedans Only',
+        type: 'Progression Gate',
+        note: 'Clears low-heat stolen street coupes ($3,500 raw -> $6,400 clean); factory GPS luxury cars are rejected until Ch.3.',
+      },
+      {
+        target: 'Yasmani High-Rate Fence',
+        regionOrUnlock: 'Little Cuba, Vice City',
+        codeOrCombo: '3x Pawn Lots or 3x Bank Bundles',
+        type: 'Progression Gate',
+        note: 'Batch-launders 3x Unfenced Jewelry Lots ($9,800 net) and 3x Small Branch Marked Bills ($48,500 net) with reduced fence cut.',
+      },
+      {
+        target: 'Randy Balsero Dock Export',
+        regionOrUnlock: 'Balsero Waterfront (Chapter 3)',
+        codeOrCombo: 'Exotic Supercar Export ($68,000)',
+        type: 'Progression Gate',
+        note: 'Unlocks transponder stripping and high-value exotic vehicle container exports at $68,000 clean payout per delivery.',
+      },
+      {
+        target: 'Armored Vault Briefcase Strike',
+        regionOrUnlock: 'Leonida Metro (Chapter 4)',
+        codeOrCombo: 'Full Crew Split ($165,000 Base)',
+        type: 'Progression Gate',
+        note: 'Endgame multi-stage vault operation; requires dye-pack jammers and clean getaway swap before crew share distribution.',
+      },
+    ],
   };
