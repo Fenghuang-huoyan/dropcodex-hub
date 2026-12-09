@@ -48,6 +48,11 @@ export const hordeOfDistractionModule: GameModule = {
   ],
   playerFaqs: [
     {
+      question: 'What changed in Horde of Distraction Patch 1.0.2 (8 Dec 2026)?',
+      answer:
+        'Patch 1.0.2 confirms an upcoming update for carrying progress over between acts and fixes several high-impact mechanics: Endless Mode gold/damage integer overflow past ~2.1 billion is fixed; Challenge Tavern prices now scale from gold earned in the current Challenge rather than Act progress; the stats panel now displays damage bonuses from current-gold affixes (`Gilded / of Greed`), while multiplier affix tooltips show net bonus percentages (e.g., `+9% damage` instead of `109%`); Legendary shield reforging no longer consumes Forge materials without rerolling stats; Mage’s Mana Shield fully absorbs incoming hits while mana holds; Rogue boss damage math, Act 2 first Chaos Challenge sandstorm boss spawn, and the Golden Skeleton achievement are all repaired.',
+    },
+    {
       question: 'How much total Gold does it take to max all 19 skill tree nodes in Horde of Distraction?',
       answer:
         'Combining every ManualCosts tier with the exact IL exponential tail (`lastManualCost * AutoCostMulStep`) totals 1,712,547 Gold across all 19 nodes. Reaching Looting (Lv1), Chain Lightning unlock (Lv1), and Pyromancer unlock (Lv1) takes far less early investment if you delay Lv6–8 nodes like Armourer (Lv8 alone costs 77,304g) and Charged Atmosphere Lv7 (120,000g).',

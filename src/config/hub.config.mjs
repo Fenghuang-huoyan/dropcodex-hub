@@ -15,5 +15,5 @@ export const hubConfig = {
    * Set to `true` right before submitting a Google AdSense site review to hide all
    * affiliate/top-up outbound CTAs across the entire site; flip back to `false` once approved.
    */
-  adsenseReviewCleanMode: false,
+  adsenseReviewCleanMode: true,
 };

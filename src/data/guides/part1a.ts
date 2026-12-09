@@ -258,17 +258,17 @@ export const guidesPart1A: GameGuide[] = [
   },
   {
     gameSlug: 'no-asteroids',
-    title: 'No Asteroids v1.0.15 Mining & Glut Guide: Ship Guns, Heavy Charges, Year 2+ Minerals & Selective Selling',
-    metaDescription: 'Complete No Asteroids Update 1.0.15 strategy guide (Build #26931893 extract): dual-trigger/auto-fire ship guns, heavy explosive charges, 1.0.14 cleaning drone & NG+ early unlocks, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
-    eyebrow: 'Update 1.0.15 Verified · ASAR Build #26931893',
-    updatedDate: '2026-12-05',
-    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.15',
+    title: 'No Asteroids v1.0.16 Mining & Glut Guide: Ship Flight, Gravity Gun, Black Hole, Year 2+ Minerals & Selective Selling',
+    metaDescription: 'Complete No Asteroids Update 1.0.16 strategy guide (Build #26931893 extract): ship flight thrusters, Gravity Gun, Black Hole, Driller Drone, 75% Cargo Insurance, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
+    eyebrow: 'Update 1.0.16 Verified · ASAR Build #26931893',
+    updatedDate: '2026-12-09',
+    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.16',
     readingMinutes: 12,
     executiveSummary: [
       'Rock strata enforce strict Effective Hit Power gates: Deep Stone (1.20), Basalt (1.90), Core (2.30), Dark Matter (2.60), Neutronium (3.00), and Strange Matter (10,000,000 bypass weapon required).',
       'Every Year-1 mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—combining Update 1.0.12 selective mineral selling with Neutronium ($45, 2,250 glut cap) maximizes bulk cash without saturation.',
       'Upgrade Mineral Scanner to Level 6 (90m radius) early to flip the internal "finds: true" flag, revealing all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
-      'Updates 1.0.14–1.0.15 add dual-trigger/auto-fire/independent ship guns (draining gunner battery per shot), a Heavy Explosive Charge with free between-shift stock refills, jetpack asteroid fragment pushing, Union Cleaning Drone, Day-1 NG+ gear access, and Year 11+ NG+ cash growth.'
+      'Updates 1.0.14–1.0.16 add gunner-post ship flight thrusters, Gravity Gun, Black Hole, Driller Drone, gunner Ship Scanner, up to 75% Cargo Insurance, Lv.6 Solar Panels, dual-trigger/auto ship guns, Heavy Explosive Charges, Union Cleaning Drone, and Year 11+ NG+ cash growth.'
     ],
     sections: [
       {
@@ -310,10 +310,10 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'coop-hardmode-and-updates',
-        heading: '4. Patches 1.0.8–1.0.15: Ship Guns, Heavy Charges, Cleaning Drone & Year 16 NG+',
+        heading: '4. Patches 1.0.8–1.0.16: Ship Flight, Gravity Gun, Black Hole, Ship Guns & Year 16 NG+',
         paragraphs: [
           'If you play multiplayer co-op, note how workshop math shifts: shared-gear co-op pays 90% ore value and increases Laser, Plasma Cutter, and Missile Swarm purchase prices by +50% for 2 players or +100% for 3–8 players—unless the host toggles Personal Co-op Gear in lobby settings to retain solo prices while sharing bank cash. Hard Mode campaigns similarly reduce ore spawn density by ~25%, pay 90% ore value, and add +50% to orbital ship weapons.',
-          'Update 1.0.15 (Dec 4, 2026) and Update 1.0.14 (Dec 2, 2026) dramatically expand ship-board support and demolition: Update 1.0.14 introduced manual gunner-seat ship gun aiming (powered by ship batteries + solar panel upgrades in solo), a Union-terminal Cleaning Drone for the ship and lander, deposit-directed Mining Drones, Custom Ship Guns (including the Arc Caster), Asteroid Timelapses, and Day-1 NG+ access for equipment unlocked on later Year-1 days. Update 1.0.15 lets you bind ship weapons to either trigger, automatic fire, or independent targeting (switching between simultaneous and sequential fire while draining the gunner battery per shot), introduces a new Heavy Explosive Charge with stock/per-charge upgrades, earlier basic charge unlocks, and partial free refills between shifts, adds jetpack fragment pushing + boosters, an equipment wheel with 2 quick actions, temporary tool bonuses from resting in bed, custom hand-tool mods + per-save mod selection (co-op uses the host’s Workshop mods), and continued NG+ cash reward growth past Year 11.',
+          'Update 1.0.16 (Dec 9, 2026) adds maneuvering thrusters so you can fly the ship from the gunner’s post toward asteroid poles (solo or co-op), introduces the Gravity Gun, Black Hole, Driller Drone, and gunner-post Ship Scanner (survey/filter/mark deposits or toggle all minerals), gives each ship gun its own battery while preserving daily cargo when returning to the gunner’s post, adds Precision Fire ore-capture upgrades, Lv.6 Solar Panels, Cargo Insurance covering up to 75% of lander cargo on blackout, single-pass Cleaning Drone washing/restoring with separate foam and paint tanks, and direct lander asteroid contract selection. Update 1.0.15 (Dec 4) and Update 1.0.14 (Dec 2) added dual-trigger/auto/independent ship weapon controls, Heavy Explosive Charges with partial free shift refills, jetpack fragment pushing + boosters, an equipment wheel with 2 quick actions, bed-rest tool bonuses, Day-1 NG+ access for late Year-1 gear, and continued NG+ cash growth past Year 11.',
           'Hotfix 1.0.13 (Dec 1, 2026) repaired two regressions from 1.0.12—automatically returning misplaced saves to the active local Steam account and restoring hidden HUDs while staging future updates on a beta branch first. Update 1.0.12 added Bismuth, Uranium, and Diamond plus three rock layers on newly generated Year 2+ asteroids (existing saves keep their layout), extended NG+ through Year 16, added ship computer Administrator year replay, per-drone toggles, selective mineral quantity selling, Slicer free-fire, and host-aboard co-op contract fixes—building on 1.0.8–1.0.11 drone power bonuses, bot Lance/Slicer/Swarm usage, Custom Asteroids Beta (rock.json), and full-hold Strange Matter protection.'
         ]
       },
