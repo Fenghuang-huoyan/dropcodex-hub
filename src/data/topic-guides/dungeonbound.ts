@@ -1,0 +1,210 @@
+import type { TopicGuide } from './types';
+
+export const dungeonboundTopics: TopicGuide[] = [
+  {
+    gameSlug: 'dungeonbound',
+    topicSlug: 'tier-list',
+    targetQuery: 'dungeonbound tier list',
+    evidenceSource: "US Google Autocomplete Top-4 ('dungeonbound tier list') & 'best characters'",
+    title: 'Dungeonbound Tier List (v1.0.22) — Best Heroes, Hidden Characters & S-Tier Items',
+    h1: 'Dungeonbound Hero & Item Tier List (Verified v1.0.22 Meta)',
+    metaDescription:
+      'Complete Dungeonbound v1.0.22 tier list ranking every starter and secret hero (including how to unlock The Kidd and Jerry), plus S-Tier Mega Forge lead weapons and multicast triggers.',
+    updatedDate: '2026-12-10',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (items.json & quests.json)',
+    quickAnswerTitle: 'S-Tier Meta Snapshot — Who Climbs Past Act 3 Most Reliably?',
+    quickAnswerSummary:
+      'In Dungeonbound v1.0.22, turn-1 Sweep Speed and Armor/Sustain consistency dictate Act 3+ survival. Paladin/Knight Smite & Thorns archetypes sit solidly in S-Tier for effortless clears, while unlocked specialists like The Kidd dominate high-roll crit/economy runs once you master Mega Forge lead-slot ordering.',
+    quickAnswerBullets: [
+      'S-Tier Heroes (Highest Win Consistency): Paladin (Smite + Armor sustain) & Knight (Heavy Block / Thorns / Squire’s Shortsword scaling).',
+      'A-Tier Heroes (Explosive Ceiling): Mage (Mana-Multicast Echo Chime chains), Alchemist (potion-weapon fusion specialist), & Secret Jester The Kidd (Hex rupture + Deck of Cards).',
+      'B-Tier / High-Skill Heroes: Thief / Archer & Secret Rival Jerry (unlocked after defeating 25 Jerry encounters; require tighter Act 1–2 armor/economy discipline).',
+    ],
+    cheatSheetHeading: 'Dungeonbound Character Tier List & Exact Secret Hero Unlock Conditions',
+    cheatSheetColumns: ['Hero / Class', 'Tier & Best Archetype', 'How to Unlock / Core Strength'],
+    cheatSheetRows: [
+      {
+        item: 'Paladin',
+        locationOrCombo: 'S-Tier · Smite + Radiant Sustain',
+        effectOrRequirement: 'Starter / Early Roster · Forgiving Act 1 defense that scales Squire’s Shortsword & Smite procs into Act 3.',
+      },
+      {
+        item: 'Knight',
+        locationOrCombo: 'S-Tier · Thorns & Heavy Block Wall',
+        effectOrRequirement: 'Starter Roster · Converts stacked flat Armor into lethal reflected damage against rapid-hitting bosses.',
+      },
+      {
+        item: 'Mage',
+        locationOrCombo: 'A-Tier · Multicast & Burn/Shock Loops',
+        effectOrRequirement: 'Core Roster · Snowballs violently once high-speed triggers sit at index #1 of your inventory sweep lap.',
+      },
+      {
+        item: 'Alchemist',
+        locationOrCombo: 'A-Tier · Potion-Weapon Fusion & Toxic Scaling',
+        effectOrRequirement: 'Core Roster · Stacks dual on-hit statuses at 1.25x FUSE_FACTOR for rapid Poison/Burn melts.',
+      },
+      {
+        item: 'The Kidd (Secret Jester Hero)',
+        locationOrCombo: 'A-Tier · Hex Rupture & Multi-Status Burst',
+        effectOrRequirement: 'Unlock: Inflict 6 distinct status effects in 1 battle (v1.0.22) · Starts with Deck of Cards; Hex ruptures when enemy HP <= Hex stacks.',
+      },
+      {
+        item: 'Jerry (Secret Rival Hero)',
+        locationOrCombo: 'B+ Tier · Rival Specialist & High-Roll Synergy',
+        effectOrRequirement: 'Unlock: Defeat 25 Jerry rival encounters on PvE climbs (v1.0.14+) · High ceiling once early Block merges stabilize.',
+      },
+      {
+        item: 'Thief / Rogue',
+        locationOrCombo: 'B-Tier · Bleed, Poison & Gold Economy',
+        effectOrRequirement: 'Unlock Sanguine Rapier (500 total enemy kills) first so Vampiric Bleed lifesteal carries Act 2–3.',
+      },
+    ],
+    sections: [
+      {
+        id: 'why-speed-and-lead-slot-define-tiers',
+        heading: '1. Why Speed & Mega Forge Lead Slot Matter More Than Raw Attack',
+        paragraphs: [
+          'Unlike static autobattlers where every item fires on independent cooldown timers, Dungeonbound resolves combat as a sequential sweep lap around your inventory grid, while extracted client script item_forge.gd applies a strict 100% Lead Slot + 75% Secondary Slot stat merge rule (FUSE_BONUS_SHARE = 0.75) and keeps active triggers preferentially from the largest lead piece.',
+          'That means an S-Tier hero or S-Tier item is whichever setup lets you (a) win turn-1 initiative via high Speed, and (b) place a 3-to-4-item Mega Forged weapon in the very first sweep tile so it activates earliest on every lap.',
+        ],
+      },
+      {
+        id: 's-tier-items-to-never-pass',
+        heading: '2. S-Tier Items & Triggers to Instant-Pick in v1.0.22',
+        paragraphs: [
+          'Across all classes, four item families consistently outperform their shop cost in Build #26936414:',
+        ],
+        bullets: [
+          "Squire's Shortsword + Echo Chime: Even after post-launch balance tuning, pairing Smite scaling with multicast Echo Chime triggers melts elite health bars.",
+          'Sanguine Rapier (500 Kills Quest Unlock): Premier Vampiric Bleed + lifesteal anchor (`Butcher` milestone in `quests.json`) that makes duelist boards unkillable.',
+          'Pumpkin Head & Demon Knight Burn Pieces: Passive Burn ticks bypass flat enemy block and shred high-HP Act 3 bosses while you turtle.',
+          'High-Speed Boots / Initiative Charms: Raising your board speed threshold prevents enemy stun/debuff laps from firing first.',
+        ],
+      },
+      {
+        id: 'unlocking-hidden-heroes-and-weapons',
+        heading: '3. Unlocking Secret Heroes (The Kidd & Jerry) and 9 Hidden Quest Weapons',
+        paragraphs: [
+          'Extracted client file game/data/quests.json defines exact permanent unlock triggers: inflict 6 different status effects in a single battle (e.g., Poison + Burn + Bleed + Freeze + Vulnerable + Stun/Blind via status gems) to unlock jester hero The Kidd (v1.0.22, starting with Deck of Cards and Hex rupture), and defeat 25 Jerry rival encounters across PvE climbs to unlock Jerry. Meanwhile, key hidden weapons unlock permanently via cumulative milestones: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items). Test any 100% Lead + 75% Trail merge in our Mega Forge Fusion Simulator!',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who is the best beginner character in Dungeonbound?',
+        answer:
+          'Knight and Paladin are the strongest, most consistent heroes for clearing Act 3 consistently because early Armor, Block, and Smite sustain forgive bad shop RNG in Acts 1 and 2.',
+      },
+      {
+        question: 'How does Mega Forge decide which active ability survives a fusion?',
+        answer:
+          'Core stats (HP, Attack, Armor, Speed, Crit) combine at 100% Lead + 75% Secondary share, while active abilities do not infinitely stack—the forge prioritizes triggers from the largest/lead slot item (up to 2 triggers). Always put your desired trigger weapon in Lead Slot A.',
+      },
+      {
+        question: 'How do you unlock The Kidd and Jerry in Dungeonbound?',
+        answer:
+          'To unlock The Kidd (Patch v1.0.22), inflict 6 distinct status effects on an enemy within a single battle using multi-status weapons or socket gems (Fire Opal, Jade, Bloodstone). To unlock Jerry (v1.0.14+), defeat 25 Jerry rival encounters during PvE climbs.',
+      },
+    ],
+  },
+  {
+    gameSlug: 'dungeonbound',
+    topicSlug: 'best-builds',
+    targetQuery: 'dungeonbound best build',
+    evidenceSource: "US Google Autocomplete Top-9 ('dungeonbound best build')",
+    title: "Dungeonbound Best Builds Guide — Smite Shortsword, Vampiric Bleed & Thorns Grid Layouts",
+    h1: "4 Best Builds in Dungeonbound (v1.0.22 Grid Sweep & Mega Forge Blueprints)",
+    metaDescription:
+      "Master the 4 highest-win-rate Dungeonbound builds: Squire's Shortsword Smite Multicast, Vampiric Bleed & Rupture, Thorns Heavy Block, and Demon Knight Burn—with exact Sweep Grid placement rules.",
+    updatedDate: '2026-12-10',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (item_forge.gd & set_bonuses.gd)',
+    quickAnswerTitle: 'Golden Rule of Every Winning Dungeonbound Build',
+    quickAnswerSummary:
+      'Combat triggers sequentially around your inventory sweep path. Always place your #1 Mega-Forged carry weapon or Speed/Multicast primer on the FIRST tile of the sweep lap, and NEVER drop your desired active trigger into Slot B during fusion if Slot A is larger!',
+    quickAnswerBullets: [
+      "1. Squire's Shortsword + Smite + Echo Chime: Best all-around burst build for fast Act 3 boss kills.",
+      '2. Vampiric Bleed & Sanguine Rapier: Best scaling DoT + lifesteal sustain build against massive HP pools.',
+      '3. Thorns + Heavy Block Fortress: Best safe AFK climb build—stack [4/6/8] defense set breakpoints and let bosses kill themselves.',
+      '4. Demon Knight Burn / Incremental Multicast: Best magic/status cascade build using Pumpkin Head & rapid mana triggers.',
+    ],
+    cheatSheetHeading: 'Top 4 Meta Builds — Core Items, Set Breakpoints & Lead Forge Slot',
+    cheatSheetColumns: ['Build Archetype', 'Must-Buy Core Items', 'Mega Forge & Grid Sweep Priority'],
+    cheatSheetRows: [
+      {
+        item: "1. Squire's Shortsword Smite",
+        locationOrCombo: "Squire's Shortsword + Echo Chime + Smite Tomes",
+        effectOrRequirement: 'Keep Shortsword trigger as Lead Slot A; place Echo Chime immediately feeding it at the start of the sweep lap.',
+      },
+      {
+        item: '2. Vampiric Bleed & Rupture',
+        locationOrCombo: 'Sanguine Rapier + Rupture Daggers + Speed Gear',
+        effectOrRequirement: 'Fuse flat Speed + Crit sub-items into Rapier (75% stat transfer) so Bleed stacks apply before enemy turn 1.',
+      },
+      {
+        item: '3. Thorns & Heavy Block Tank',
+        locationOrCombo: 'Tower Shields + Spiked Plate + [6/8] Armor Set',
+        effectOrRequirement: 'Put Block/Armor generators on tiles 1–2 of the sweep path so shields are up before fast enemies strike.',
+      },
+      {
+        item: '4. Demon Knight Burn / Mage Cascade',
+        locationOrCombo: 'Pumpkin Head + Cinder Blade / Mana Orbs',
+        effectOrRequirement: 'Double-status synergies get a 1.25x effectiveness edge; chain low-cooldown triggers across adjacent sweep slots.',
+      },
+    ],
+    sections: [
+      {
+        id: 'build-1-smite-shortsword',
+        heading: "1. Squire's Shortsword + Smite Multicast Build (Fastest Act 3 Clears)",
+        paragraphs: [
+          "If you want explosive single-hit numbers without complicated early pivoting, start Paladin or Knight and lock onto Squire's Shortsword early. Its Smite synergy scales multiplicatively whenever you duplicate activations through multicast support pieces like Echo Chime.",
+          'When visiting the Mega Forge, feed high-Attack and high-Speed donor weapons into the secondary slots (which transfer 75% of their raw stats under FUSE_BONUS_SHARE while preserving your primary trigger). Position the finished blade at the opening corner of your inventory sweep path so every lap opens with a massive Smite proc.',
+        ],
+      },
+      {
+        id: 'build-2-vampiric-bleed',
+        heading: '2. Vampiric Bleed & Sanguine Rapier Build (Boss-Melting Sustain)',
+        paragraphs: [
+          'Flat weapon damage can stall out against heavily armored late-floor guardians, which is where Vampiric Bleed and Rupture shine. Because Bleed ticks bypass flat block and scale exponentially with application frequency, pairing Sanguine Rapier (or fast multi-hit daggers) with lifesteal converts your offense directly into healing.',
+          'Prioritize Speed above all else in Act 2 shops: out-speeding the enemy ensures your first sweep lap stacks Bleed and tops up your HP buffer before incoming boss cleaves land.',
+        ],
+      },
+      {
+        id: 'build-3-thorns-block',
+        heading: '3. Thorns & Heavy Block Build (Safest High-Win-Rate Climb)',
+        paragraphs: [
+          'When shop RNG denies you offensive weapons in Act 1, pivot immediately into Heavy Block + Thorns. Check set_bonuses.gd [4/6/8] breakpoints in our Database—hitting the 6-piece armor/thorn threshold turns multi-hit enemies into free wins.',
+          'Sweep order tip: never bury your main Block-generating shield at the tail end of your grid lap! Put your shield on Tile #1 so your Block barrier establishes at the start of combat rather than after you already ate unmitigated turn-1 hits.',
+        ],
+      },
+      {
+        id: 'mega-forge-mistakes',
+        heading: '4. Three Mega Forge Mistakes That Ruin Winning Runs',
+        paragraphs: [
+          'Before merging 3 or 4 items in Act 3, verify these three extracted item_forge.gd rules (or simulate the exact merge in our Dungeonbound Calculator):',
+        ],
+        bullets: [
+          'Mistake #1 — Wrong Lead Slot Order: Swapping Slot A and Slot B wastes 25% of your best base stat stick! Always put the highest-stat/desired-trigger piece in Lead Slot A (100%) and smaller stat sticks in Slot B (75%).',
+          'Mistake #2 — Overwriting Active Abilities: Remember active triggers do NOT stack endlessly; the forge keeps up to 2 triggers favoring the largest piece.',
+          'Mistake #3 — Ruining Attack Clock Speed: Merged weapon cooldown follows max(1.0s, (A + B) / 2)—fusing a sluggish 3.2s hammer onto a crisp 1.0s rapier slows its cycle to 2.1s!',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where should I place my strongest weapon on the Dungeonbound grid?',
+        answer:
+          'At the very beginning of the inventory sweep path (unless an immediately preceding tile grants an instant damage/multicast buff to the next item), maximizing how early and how often it fires each fight.',
+      },
+      {
+        question: 'Do all item abilities combine when you fuse 4 items in the Mega Forge?',
+        answer:
+          'No! Raw stats (HP, Attack, Armor, Speed, Crit) stack at 100% Lead + 75% Secondary, but only select active abilities (up to 2 triggers from the largest/lead item) carry over.',
+      },
+      {
+        question: 'What is the easiest build to beat Act 3 for the first time?',
+        answer:
+          'Thorns + Heavy Block on Knight or Smite Squire’s Shortsword on Paladin offer the highest margin for error.',
+      },
+    ],
+  },
+];

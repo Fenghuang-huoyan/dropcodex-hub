@@ -3,46 +3,48 @@ import HubLayout from '../layouts/HubLayout.astro';
 import Icon from '../components/Icon.astro';
 import { hubConfig } from '../config/hub.config.mjs';
 import { gamesRegistry } from '../data/games';
+import { allTopicGuides, getTopicGuidesByGame } from '../data/topic-guides';
 
-const [leadGame, ...otherGames] = gamesRegistry;
+// Data-driven spotlight order: prioritize proven organic search winners & active 2026 releases
+const PRIMARY_FOCUS_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'warota', 'no-asteroids', 'marvel-rivals'];
+const leadGame = gamesRegistry.find((g) => g.slug === 'queens-domain') ?? gamesRegistry[0];
+const sideSpotlightSlugs = ['dungeonbound', 'enshrouded', 'warota'];
+const sideSpotlightGames = sideSpotlightSlugs
+  .map((s) => gamesRegistry.find((g) => g.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-const TOPUP_SLUGS = new Set(['marvel-rivals', 'hero-clash', 'gta-6']);
-const RPG_SLUGS = new Set(['queens-domain', 'enshrouded', 'warota']);
+const primaryWorkbenches = PRIMARY_FOCUS_SLUGS
+  .map((s) => gamesRegistry.find((g) => g.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-function getGamePillar(slug: string): 'sim' | 'topup' | 'rpg' {
-  if (TOPUP_SLUGS.has(slug)) return 'topup';
-  if (RPG_SLUGS.has(slug)) return 'rpg';
-  return 'sim';
-}
-
-const simCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'sim').length;
-const rpgCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'rpg').length;
-const topupCount = gamesRegistry.filter((g) => getGamePillar(g.slug) === 'topup').length;
+const archivedWorkbenches = gamesRegistry.filter((g) => !PRIMARY_FOCUS_SLUGS.includes(g.slug));
 
 function getPrimaryToolLabel(slug: string): string {
   switch (slug) {
+    case 'queens-domain':
+      return 'Weapon XP & 26 Secret Codes';
+    case 'dungeonbound':
+      return 'Mega Forge 100%+75% Sim';
+    case 'enshrouded':
+      return 'Blast Furnace & Flame Lv.11';
+    case 'warota':
+      return '26 Hats & Turret Planner';
+    case 'no-asteroids':
+      return 'Hardness & Glut Calculator';
+    case 'marvel-rivals':
+      return 'Lattice & Pass Optimizer';
     case 'main-sequence':
       return '60Hz Ratio & MW Planner';
     case 'we-march-as-one':
       return '8-Shape Counter Simulator';
     case 'noble-fates':
       return 'Gear Ore & Meal Comfort';
-    case 'no-asteroids':
-      return 'Hardness & Glut Calculator';
     case 'below-the-stone':
       return 'Delver Ore & Coal Planner';
-    case 'marvel-rivals':
-      return 'Lattice & Pass Optimizer';
     case 'hero-clash':
       return 'Red Diamonds Split-Pack';
     case 'gta-6':
-      return 'Payout & Gift Card Math';
-    case 'queens-domain':
-      return 'Weapon XP & 26 Secret Codes';
-    case 'enshrouded':
-      return 'Blast Furnace & Flame Lv.11';
-    case 'warota':
-      return '26 Hats & Turret Planner';
+      return 'Payout & Console Math';
     default:
       return 'Open Calculator';
   }
@@ -51,8 +53,7 @@ function getPrimaryToolLabel(slug: string): string {
 const totalItems = gamesRegistry.reduce((s, g) => s + g.items.length, 0);
 const totalQuickCodes = gamesRegistry.reduce((s, g) => s + (g.quickCodes?.length || 0), 0);
 const totalFaqs = gamesRegistry.reduce((s, g) => s + (g.playerFaqs?.length || 0), 0);
-const recentModules = [...gamesRegistry].reverse().slice(0, 5);
-const tickerHeadline = recentModules.slice(0, 3).map((g) => `${g.title} (${g.statusBadge})`).join(' · ');
+const leadTopics = getTopicGuidesByGame(leadGame.slug);
 
 const homeSchemas = [
   {
@@ -72,26 +73,26 @@ const homeSchemas = [
 ];
 ---
 <HubLayout
-  title={`${hubConfig.brandName} — Second-Screen Game Calculators, Unpacked Databases & Top-Up Optimizers`}
-  description={hubConfig.tagline}
+  title={`${hubConfig.brandName} — Verified Game Walkthrough Guides, Unpacked Databases & Calculators`}
+  description="Pinpoint puzzle solutions, weapon evolution trees, tier lists, and client-extracted calculators for Queen's Domain, Dungeonbound, Enshrouded, Warota, and more."
+  ogImage={leadGame.art.hero}
   jsonLd={homeSchemas}
 >
-  <!-- Live Patch & Extraction Status Ticker -->
-  <div class="live-ticker">
-    <div>
+  <!-- Brand H1 Banner (Restores Primary Domain H1 Ownership Instead of Hardcoding a Low-Traffic Game) -->
+  <div class="live-ticker" style="flex-wrap:wrap; gap:0.5rem;">
+    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
       <span class="ticker-pulse"></span>
-      <strong>VERIFIED WORKBENCHES:</strong>
-      <span style="color:var(--text-dim); margin-left:0.35rem;">
-        {tickerHeadline}
-      </span>
+      <h1 style="margin:0; font-size:0.95rem; font-weight:800; letter-spacing:0.01em;">
+        DropCodex — Game Walkthrough Guides, Unpacked Databases &amp; Second-Screen Calculators
+      </h1>
     </div>
     <div style="color:var(--text-dim); font-family:monospace; font-size:0.75rem;">
-      {gamesRegistry.length} Dedicated Hubs · {totalItems} Indexed Entries · {totalQuickCodes + totalFaqs} Codes &amp; Breakpoints
+      {allTopicGuides.length} Pinpoint Guides · {totalItems} Verified Items · {totalQuickCodes + totalFaqs} Codes &amp; Breakpoints
     </div>
   </div>
 
-  <!-- Spotlight Bento Grid (Lead Workbench + Top Featured Hubs) -->
-  <section class="bento-grid" aria-label="Featured Game Workbenches">
+  <!-- Spotlight Bento Grid: Proven Search Leader (Queen's Domain) + Active Breakout Hubs -->
+  <section class="bento-grid" aria-label="Featured Game Hubs">
     <div class="bento-lead">
       <img
         class="bento-lead-img"
@@ -104,140 +105,163 @@ const homeSchemas = [
       />
       <div class="bento-lead-shade"></div>
       <div class="bento-lead-body">
-        <span class="badge rarity-Legendary" style="margin-bottom:0.45rem;">{leadGame.statusBadge}</span>
-        <h1 style="margin:0 0 0.3rem; font-size:1.72rem;">{leadGame.title} — 60Hz Factory &amp; Reactor MW Planner</h1>
-        <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.86rem; max-width:580px;">
-          Client-extracted UE5 DataAssets: 1:4 Enriched Smelting (200% ore yield), closed-loop Xeno Biotech math, exact 48 MW reactor counts &amp; orbital sector coordinates.
+        <span class="badge rarity-Legendary" style="margin-bottom:0.45rem;">#1 TRENDING RPG · {leadGame.statusBadge}</span>
+        <h2 style="margin:0 0 0.35rem; font-size:1.65rem; color:#fff;">
+          {leadGame.title} — All Weapon Evolutions, Trident Keys, Pandora Blade &amp; Puzzle Guides
+        </h2>
+        <p style="margin:0 0 0.8rem; color:var(--text-dim); font-size:0.86rem; max-width:620px;">
+          Complete v1.0 walkthrough cluster: Isle of Neasied Crypt Pandora Blade (Lv.100), all 5 reusable Trident Keys, Record of Sin right-to-left Book Puzzle, 26 Lv.25 secret weapon codes, and True Holy Sword Akunra evolution tree.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <a class="btn" href={`/${leadGame.slug}/calculator/`}>
-            <Icon name="calc" size={14} />
-            <span>Open 60Hz Calculator</span>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.55rem;">
+          {leadTopics.map((tp) => (
+            <a class="btn btn-xs" href={`/${tp.gameSlug}/guides/${tp.topicSlug}/`}>
+              <span>{tp.topicSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →</span>
+            </a>
+          ))}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/calculator/`}>
+            <Icon name="calc" size={13} />
+            <span>Weapon XP &amp; Umbada Calculator</span>
           </a>
-          <a class="btn btn-outline" href={`/${leadGame.slug}/`}>
-            <Icon name="grid" size={14} />
-            <span>Full Game Hub</span>
+          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/map/`}>
+            <Icon name="map" size={13} />
+            <span>31 Warp Crystal Map</span>
           </a>
-          <a class="btn btn-outline" href={`/${leadGame.slug}/map/`}>
-            <Icon name="map" size={14} />
-            <span>Orbital Map ({leadGame.mapPins.length})</span>
+          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/`}>
+            <span>All 26 Secret Weapon Passwords</span>
           </a>
         </div>
       </div>
     </div>
 
     <div class="bento-side">
-      {[
-        gamesRegistry.find((g) => g.slug === 'queens-domain')!,
-        gamesRegistry.find((g) => g.slug === 'marvel-rivals')!,
-        gamesRegistry.find((g) => g.slug === 'we-march-as-one')!,
-        gamesRegistry.find((g) => g.slug === 'noble-fates')!,
-      ].filter(Boolean).map((g) => (
-        <div class="bento-tile">
-          <img class="bento-tile-img" src={g.art.header} alt={g.title} width="460" height="215" loading="lazy" />
-          <div class="bento-tile-shade"></div>
-          <div class="bento-tile-content">
-            <span class="badge rarity-Rare" style="margin-bottom:0.28rem;">{g.statusBadge}</span>
-            <strong style="display:block; font-size:1.02rem; margin-bottom:0.42rem;">{g.title}</strong>
-            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-              <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Hub</a>
-              {g.hasRealMap !== false && (
-                <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map</a>
-              )}
+      {sideSpotlightGames.map((g) => {
+        const gTopics = getTopicGuidesByGame(g.slug).slice(0, 2);
+        return (
+          <div class="bento-tile">
+            <img class="bento-tile-img" src={g.art.header} alt={g.title} width="460" height="215" loading="lazy" />
+            <div class="bento-tile-shade"></div>
+            <div class="bento-tile-content">
+              <span class="badge rarity-Rare" style="margin-bottom:0.25rem;">{g.statusBadge}</span>
+              <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">{g.title}</strong>
+              <div style="display:flex; flex-wrap:wrap; gap:0.32rem;">
+                {gTopics.map((tp) => (
+                  <a class="btn btn-xs" href={`/${tp.gameSlug}/guides/${tp.topicSlug}/`}>
+                    {tp.topicSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
+                  </a>
+                ))}
+                <a class="btn btn-xs btn-outline" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
+                <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Hub</a>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </section>
 
-  <!-- Purpose-Built Game Directory (Zero Cross-Game Clutter — Scoped Per Game) -->
-  <section class="panel" style="margin-bottom:1.25rem;" aria-label="All Game Companion Hubs">
+  <!-- Direct Crawl & Player Entry: Pinpoint Search Walkthroughs & Meta Guides -->
+  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Trending Player Walkthroughs and Tier Lists">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="book" size={16} />
+          <span>Most-Searched Walkthrough Solutions, Puzzle Orders &amp; Tier Lists</span>
+        </h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          One dedicated page per high-friction roadblock—direct answers above the fold backed by client data tables.
+        </div>
+      </div>
+      <a class="btn btn-xs btn-outline" href="/guides/">All Guides →</a>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
+        {allTopicGuides.map((tg) => {
+          const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
+          return (
+            <a
+              href={`/${tg.gameSlug}/guides/${tg.topicSlug}/`}
+              class="card"
+              style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:var(--text); padding:0.95rem 1.05rem;"
+            >
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.4rem;">
+                  <span class="badge rarity-Epic">{g?.title ?? tg.gameSlug}</span>
+                  <span style="font-size:0.7rem; color:var(--text-muted); font-family:monospace;">{tg.updatedDate}</span>
+                </div>
+                <h3 style="margin:0 0 0.35rem; font-size:0.98rem; line-height:1.36;">{tg.h1}</h3>
+                <p style="margin:0; font-size:0.8rem; color:var(--text-dim); line-height:1.5;">
+                  {tg.quickAnswerSummary.slice(0, 128)}...
+                </p>
+              </div>
+              <div style="margin-top:0.65rem; font-size:0.78rem; font-weight:700; color:var(--accent-bright);">
+                Read Instant Solution →
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Flagship Workbenches (Focused Core Roster) -->
+  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Active Game Workbenches">
     <div class="panel-head">
       <div>
         <h2 class="panel-title">
           <Icon name="grid" size={16} />
-          <span>Choose Your Game Workbench ({gamesRegistry.length} Dedicated Hubs)</span>
+          <span>Active Flagship Game Hubs ({primaryWorkbenches.length} Core Titles)</span>
         </h2>
         <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          Every hub is strictly scoped to a single game's hidden mechanics, client-extracted math, or store bundle breakpoints.
+          Deeply maintained databases, patch-synced calculators, and multi-page walkthrough clusters.
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.38rem; align-items:center;">
-        <button class="btn btn-xs hub-pillar-btn" type="button" data-pillar="ALL">All ({gamesRegistry.length})</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="sim">Unpacked Sim &amp; Strategy ({simCount})</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="rpg">Action RPG &amp; Automation ({rpgCount})</button>
-        <button class="btn btn-xs btn-outline hub-pillar-btn" type="button" data-pillar="topup">Top-Up &amp; Bundle Math ({topupCount})</button>
-        <input
-          id="hub-game-search"
-          class="input"
-          type="search"
-          placeholder="Find game or mechanic..."
-          aria-label="Filter game hubs"
-          style="width:185px; padding:0.28rem 0.6rem; font-size:0.78rem;"
-        />
-      </div>
     </div>
-
     <div class="panel-body">
-      <div
-        id="hub-directory-grid"
-        style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:1rem;"
-      >
-        {gamesRegistry.map((g) => {
-          const pillar = getGamePillar(g.slug);
-          const pillarBadge =
-            pillar === 'topup'
-              ? { label: 'Store & Bundle Optimizer', cls: 'rarity-Legendary' }
-              : pillar === 'rpg'
-                ? { label: 'RPG Progression & Codes', cls: 'rarity-Epic' }
-                : { label: 'Client-Extracted Math', cls: 'rarity-Rare' };
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:1rem;">
+        {primaryWorkbenches.map((g) => {
+          const gTopics = getTopicGuidesByGame(g.slug);
           return (
             <article
-              class="card hub-game-card"
-              data-pillar={pillar}
-              data-hay={`${g.title} ${g.genre} ${g.engine} ${g.summary}`.toLowerCase()}
+              class="card"
               style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;"
             >
               <div>
-                <a href={`/${g.slug}/`} style="display:block; position:relative; overflow:hidden; border-bottom:1px solid var(--border);">
+                <a href={`/${g.slug}/`} style="display:block; border-bottom:1px solid var(--border);">
                   <img
-                    class="bento-tile-img"
                     src={g.art.header}
                     alt={g.title}
                     width="460"
                     height="215"
                     loading="lazy"
-                    style="position:static; width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
+                    style="width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
                   />
                 </a>
                 <div style="padding:0.9rem 1rem 0.65rem;">
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.4rem;">
-                    <span class={`badge ${pillarBadge.cls}`}>{pillarBadge.label}</span>
-                    <span style="font-size:0.7rem; color:var(--text-muted); font-family:monospace;">{g.statusBadge}</span>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.35rem;">
+                    <span class="badge rarity-Rare">{g.statusBadge}</span>
+                    {gTopics.length > 0 && (
+                      <span style="font-size:0.72rem; color:var(--accent-bright); font-weight:700;">
+                        +{gTopics.length} Topic Guides
+                      </span>
+                    )}
                   </div>
-                  <h3 style="margin:0 0 0.25rem; font-size:1.08rem;">
+                  <h3 style="margin:0 0 0.25rem; font-size:1.06rem;">
                     <a href={`/${g.slug}/`} style="color:var(--text); text-decoration:none;">{g.title}</a>
                   </h3>
-                  <div style="font-size:0.75rem; color:var(--accent-bright); font-weight:600; margin-bottom:0.45rem;">
-                    {g.genre} · {g.engine}
-                  </div>
-                  <p style="margin:0; font-size:0.82rem; color:var(--text-dim); line-height:1.5;">
+                  <p style="margin:0; font-size:0.81rem; color:var(--text-dim); line-height:1.5;">
                     {g.summary}
                   </p>
                 </div>
               </div>
-
-              <div style="padding:0.7rem 1rem 0.9rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem;">
-                <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                  <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)} →</a>
-                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guide</a>
-                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Full Hub ({g.items.length})</a>
-                  {g.hasRealMap !== false && (
-                    <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map ({g.mapPins.length})</a>
-                  )}
-                </div>
+              <div style="padding:0.7rem 1rem 0.85rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.35rem;">
+                <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)} →</a>
+                <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guides</a>
+                <a class="btn btn-xs btn-outline" href={`/${g.slug}/database/`}>DB ({g.items.length})</a>
+                {g.hasRealMap !== false && (
+                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map</a>
+                )}
               </div>
             </article>
           );
@@ -246,80 +270,32 @@ const homeSchemas = [
     </div>
   </section>
 
-  <!-- Bottom Split: Live Patch Audit Log & Second-Screen Verification Standards -->
-  <section class="data-split" aria-label="Patch Changelog and Verification Standards">
-    <div class="panel">
-      <div class="panel-head">
-        <h2 class="panel-title">
-          <Icon name="bolt" size={15} />
-          <span>Recent Patch &amp; Client Extraction Updates</span>
-        </h2>
-      </div>
-      <ul class="changelog-list">
-        {recentModules.map((g) => (
-          <li>
-            <div class="changelog-date">{g.releaseLabel.toUpperCase()} · {g.statusBadge}</div>
-            <a href={`/${g.slug}/`} style="display:block; margin:0.15rem 0; color:var(--text); text-decoration:none;">
-              <strong>{g.title} — {g.engine}</strong>
-            </a>
-            <span style="color:var(--text-dim);">{g.summary}</span>
-          </li>
+  <!-- Secondary / Archived Companion Calculators (Preserves All Indexed URLs Without Stealing Above-the-Fold Equity) -->
+  <details class="panel" style="margin-bottom:1.25rem;">
+    <summary class="panel-head" style="cursor:pointer; list-style:none;">
+      <span class="panel-title">
+        <Icon name="db" size={15} />
+        <span>More Indexed Companion Calculators &amp; Reference Tables ({archivedWorkbenches.length} Titles — Click to Expand)</span>
+      </span>
+    </summary>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:0.75rem;">
+        {archivedWorkbenches.map((g) => (
+          <div class="card" style="padding:0.75rem 0.9rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.45rem;">
+            <div>
+              <strong style="display:block; font-size:0.94rem;">
+                <a href={`/${g.slug}/`} style="color:var(--text); text-decoration:none;">{g.title}</a>
+              </strong>
+              <span style="font-size:0.74rem; color:var(--text-dim);">{g.releaseLabel} · {g.items.length} entries</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+              <a class="btn btn-xs btn-outline" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
+              <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guide</a>
+              <a class="btn btn-xs btn-outline" href={`/${g.slug}/database/`}>DB</a>
+            </div>
+          </div>
         ))}
-      </ul>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <h2 class="panel-title">
-          <Icon name="db" size={15} />
-          <span>Why Players Keep DropCodex Open on Second Screen</span>
-        </h2>
-      </div>
-      <div class="panel-body" style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.84rem; color:var(--text-dim); line-height:1.58;">
-        <div>
-          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">1. Unpacked Hidden Numbers Over Generic Fluff</strong>
-          We extract underlying UE5 IoStore DataAssets, Unity MonoBehaviours, and OctDat tables to expose hidden armor multipliers, market glut decay floors, and exact tick rates that in-game tooltips hide.
-        </div>
-        <div>
-          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">2. Game-Scoped Tools Built for Real Bottlenecks</strong>
-          Factory games get 60Hz MW planners; tactics games get counter-DPS squad simulators; action RPGs get weapon XP evolution &amp; secret code vaults; live-service titles get split-pack USD optimizers.
-        </div>
-        <div>
-          <strong style="color:var(--text); display:block; margin-bottom:0.15rem;">3. Fast, Dark-Mode Native &amp; Zero Intrusive Popups</strong>
-          Designed for late-night dual-monitor, mobile, and Steam Deck sessions with instant client-side filtering, shareable URLs, and patch-verified badges.
-        </div>
       </div>
     </div>
-  </section>
-
-  <script is:inline>
-    const pillarBtns = Array.from(document.querySelectorAll('.hub-pillar-btn'));
-    const searchInput = document.getElementById('hub-game-search');
-    const gameCards = Array.from(document.querySelectorAll('.hub-game-card'));
-    let activePillar = 'ALL';
-
-    function applyHubFilter() {
-      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
-      gameCards.forEach((card) => {
-        const pMatch = activePillar === 'ALL' || card.getAttribute('data-pillar') === activePillar;
-        const qMatch = !q || (card.getAttribute('data-hay') || '').includes(q);
-        card.style.display = pMatch && qMatch ? 'flex' : 'none';
-      });
-    }
-
-    pillarBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activePillar = btn.getAttribute('data-pillar') || 'ALL';
-        pillarBtns.forEach((b) => {
-          if (b === btn) {
-            b.classList.remove('btn-outline');
-          } else {
-            b.classList.add('btn-outline');
-          }
-        });
-        applyHubFilter();
-      });
-    });
-    searchInput?.addEventListener('input', applyHubFilter);
-  </script>
+  </details>
 </HubLayout>

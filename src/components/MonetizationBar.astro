@@ -9,29 +9,35 @@ interface Props {
 const { game } = Astro.props;
 
 const keyUrl = (game.affiliateLinks.steamKeyUrl || monetizationConfig.cpsDefaults.fanaticalBaseUrl || '').trim();
-const eldoradoUrl = (game.affiliateLinks.eldoradoUrl || monetizationConfig.cpsDefaults.eldoradoBaseUrl || '').trim();
 const lootbarUrl = (game.affiliateLinks.lootbarUrl || monetizationConfig.cpsDefaults.lootbarBaseUrl || '').trim();
 const proOn = monetizationConfig.proPass.enabled && monetizationConfig.proPass.creemCheckoutUrl.trim().length > 0;
-const anyAffiliate = !hubConfig.adsenseReviewCleanMode && Boolean(keyUrl || eldoradoUrl || lootbarUrl || proOn);
-const isUidTopUp = game.slug === 'marvel-rivals' || game.slug === 'hero-clash';
+const anyAffiliate = !hubConfig.adsenseReviewCleanMode && Boolean(keyUrl || lootbarUrl || proOn);
+
+const isUidTopUp = game.slug === 'marvel-rivals' || game.slug === 'hero-clash' || game.slug === 'age-of-spirits';
 const isGta = game.slug === 'gta-6';
 const isEnshrouded = game.slug === 'enshrouded';
+
+const primaryPartner = lootbarUrl.includes('u7buy.') ? 'u7buy' : 'lootbar';
+const secondaryPartner = keyUrl.includes('u7buy.') ? 'u7buy' : 'lootbar';
+
 const barHeading =
   isUidTopUp || isGta
-    ? `${game.title} — Recharge & Gift Card Deals`
+    ? `${game.title} — Verified Top-Up & Console Balance Deals`
     : isEnshrouded
-      ? `${game.title} — Discounted PC Steam Key Deal`
-      : 'PC Gaming — Steam Keys & Game Pass Deals';
-const lootbarBtnLabel = isGta
-  ? 'PSN Gift Card Deal (LootBar) →'
+      ? `${game.title} — Discounted PC Steam Key & Game Pass`
+      : 'PC & Console Gaming — Steam Keys & Balance Top-Up';
+
+const primaryBtnLabel = isGta
+  ? 'PSN Wallet Top-Up Deal (U7BUY) →'
   : isUidTopUp
-    ? 'UID Top-Up Deal (LootBar) →'
+    ? 'Direct Recharge Deal (LootBar) →'
     : isEnshrouded
       ? 'Enshrouded Steam Key Deal (LootBar) →'
       : 'PC Steam Key Store (LootBar) →';
+
 const secondaryBtnLabel = isGta
-  ? 'Xbox Gift Card Deal →'
-  : 'PC Game Pass Ultimate Deal →';
+  ? 'Xbox Balance Top-Up (U7BUY) →'
+  : 'Xbox & PC Game Pass Top-Up (U7BUY) →';
 ---
 {anyAffiliate && (
   <section class="card" style="margin: 1.25rem 0;" aria-label="Partner Resources & Deals" data-affiliate-zone="monetization_bar" data-game-slug={game.slug}>
@@ -45,18 +51,13 @@ const secondaryBtnLabel = isGta
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
         {keyUrl && (
-          <a class="btn btn-outline" href={keyUrl} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement="monetization_bar_secondary">
+          <a class="btn btn-outline" href={keyUrl} target="_blank" rel="sponsored noopener" data-aff-partner={secondaryPartner} data-aff-placement="monetization_bar_secondary">
             {secondaryBtnLabel}
           </a>
         )}
-        {eldoradoUrl && (
-          <a class="btn" href={eldoradoUrl} target="_blank" rel="sponsored noopener" data-aff-partner="eldorado" data-aff-placement="monetization_bar">
-            Live Market (Eldorado) →
-          </a>
-        )}
         {lootbarUrl && (
-          <a class="btn" href={lootbarUrl} target="_blank" rel="sponsored noopener" data-aff-partner="lootbar" data-aff-placement="monetization_bar">
-            {lootbarBtnLabel}
+          <a class="btn" href={lootbarUrl} target="_blank" rel="sponsored noopener" data-aff-partner={primaryPartner} data-aff-placement="monetization_bar">
+            {primaryBtnLabel}
           </a>
         )}
         {proOn && (

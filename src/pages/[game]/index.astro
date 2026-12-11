@@ -4,6 +4,7 @@ import GameHero from '../../components/GameHero.astro';
 import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
+import { getTopicGuidesByGame } from '../../data/topic-guides';
 import { hubConfig } from '../../config/hub.config.mjs';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ interface Props {
   game: GameModule;
 }
 const { game } = Astro.props;
+const topicGuides = getTopicGuidesByGame(game.slug);
 const seo = game.seo;
 const pageTitle = seo?.overviewTitle ?? `${game.title} Companion Workbench, Calculator & Database — ${hubConfig.brandName}`;
 const pageDesc = seo?.overviewDesc ?? game.summary;
@@ -98,6 +100,36 @@ if (game.playerFaqs && game.playerFaqs.length > 0) {
   />
 
   <MonetizationBar game={game} />
+
+  {topicGuides.length > 0 && (
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Pinpoint Walkthrough Guides`}>
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">
+            <Icon name="book" size={16} />
+            <span>{game.title} — Most-Searched Walkthroughs, Keys &amp; Puzzle Solutions ({topicGuides.length})</span>
+          </h2>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:0.85rem;">
+          {topicGuides.map((tg) => (
+            <a
+              href={`/${game.slug}/guides/${tg.topicSlug}/`}
+              class="card"
+              style="display:block; text-decoration:none; color:var(--text); padding:0.85rem 0.95rem;"
+            >
+              <span class="badge rarity-Legendary" style="margin-bottom:0.32rem;">Walkthrough</span>
+              <strong style="display:block; font-size:0.94rem; line-height:1.36; margin-bottom:0.3rem;">{tg.h1}</strong>
+              <span style="font-size:0.79rem; color:var(--text-dim); line-height:1.48; display:block;">
+                {tg.quickAnswerSummary.slice(0, 115)}...
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Instant Workbench Command Strip (Zero Empty Nav Shell — Immediate Utility) -->
   <div class="panel" style="margin-bottom:1.15rem;">

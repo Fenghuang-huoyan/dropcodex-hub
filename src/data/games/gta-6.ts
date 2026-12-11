@@ -56,8 +56,8 @@ export const gta6Module: GameModule = {
       mapBg: '/images/games/gta-6/map-bg.jpg',
     },
     affiliateLinks: {
-      lootbarUrl: 'https://www.lootbar.com/gift-card/playstation-gift-card?aff_short=dropcodex',
-      steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-gift-card-us?aff_short=dropcodex',
+      lootbarUrl: 'https://www.u7buy.com/playstation/top-up?referral-code=IoX8zaUp',
+      steamKeyUrl: 'https://www.u7buy.com/xbox/top-up?referral-code=IoX8zaUp',
     },
     items: [
       {

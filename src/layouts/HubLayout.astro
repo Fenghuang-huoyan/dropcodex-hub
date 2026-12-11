@@ -12,7 +12,7 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description, ogImage = '/images/games/main-sequence/header.jpg', noindex = false, jsonLd } = Astro.props;
+const { title, description, ogImage = '/images/games/queens-domain/header.jpg', noindex = false, jsonLd } = Astro.props;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, hubConfig.siteUrl).href;
@@ -25,65 +25,14 @@ const adsenseClient = monetizationConfig.ads.adsense.enabled
 const currentSlug = pathname.split('/').filter(Boolean)[0] || '';
 const activeGame = gamesRegistry.find((g) => g.slug === currentSlug);
 const omniPlaceholder = activeGame
-  ? `Search ${activeGame.title} items, codes, or tools...`
-  : 'Jump to any game workbench, item, recipe, or code...';
+  ? `Search ${activeGame.title} guides, items, codes, or tools...`
+  : 'Jump to any game guide, calculator, item, or code...';
 
-// Build omnibox search index (only index real maps; prioritize current game in client JS)
-const omniIndex = [
-  ...gamesRegistry.map((g) => ({
-    gameSlug: g.slug,
-    label: `${g.title} — ${g.seo?.calcCardTitle ?? 'Interactive Calculator'}`,
-    sub: g.genre,
-    badge: 'TOOL',
-    href: `/${g.slug}/calculator/`,
-  })),
-  ...gamesRegistry.map((g) => ({
-    gameSlug: g.slug,
-    label: `${g.title} — Strategy & Formula Guide`,
-    sub: `${g.statusBadge} · Worked Math & Roadmaps`,
-    badge: 'GUIDE',
-    href: `/${g.slug}/guide/`,
-  })),
-  ...gamesRegistry
-    .filter((g) => g.hasRealMap !== false)
-    .map((g) => ({
-      gameSlug: g.slug,
-      label: `${g.title} — Zone & Landmark Map`,
-      sub: `${g.mapPins.length} verified landmarks`,
-      badge: 'MAP',
-      href: `/${g.slug}/map/`,
-    })),
-  ...gamesRegistry.flatMap((g) =>
-    g.items.map((it) => ({
-      gameSlug: g.slug,
-      label: it.name,
-      sub: `${g.title} · ${it.biomeOrSource}`,
-      badge: it.rarity.toUpperCase(),
-      href: it.recipe ? `/${g.slug}/calculator/?item=${it.id}` : `/${g.slug}/`,
-    }))
-  ),
-  ...gamesRegistry
-    .filter((g) => g.hasRealMap !== false)
-    .flatMap((g) =>
-      g.mapPins.map((p) => ({
-        gameSlug: g.slug,
-        label: p.title,
-        sub: `${g.title} Map · (${p.xPercent}, ${p.yPercent})`,
-        badge: p.category.toUpperCase(),
-        href: `/${g.slug}/map/`,
-      }))
-    ),
-  ...gamesRegistry.flatMap((g) =>
-    (g.quickCodes || []).map((qc) => ({
-      gameSlug: g.slug,
-      label: `${qc.target} → ${qc.codeOrCombo}`,
-      sub: `${g.title} · ${qc.regionOrUnlock}`,
-      badge: qc.type.toUpperCase(),
-      href: `/${g.slug}/`,
-    }))
-  ),
-];
-const omniJson = JSON.stringify(omniIndex);
+// Hub-level pages show top featured games in rail; game-scoped pages strictly isolate links to activeGame (zero cross-game keyword/equity dilution)
+const FEATURED_RAIL_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'warota', 'no-asteroids', 'marvel-rivals'];
+const railGames = activeGame
+  ? [activeGame]
+  : FEATURED_RAIL_SLUGS.map((s) => gamesRegistry.find((g) => g.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 ---
 <!doctype html>
 <html lang="en">
@@ -127,31 +76,48 @@ const omniJson = JSON.stringify(omniIndex);
     )}
   </head>
   <body>
-    <!-- Maxroll-style Left Game Switcher Rail -->
-    <aside class="app-rail" aria-label="Game Switcher">
+    <aside class="app-rail" aria-label="Navigation Rail">
       <a class="rail-logo" href="/" title={`${hubConfig.brandName} Home`}>DC</a>
       <span class="rail-divider"></span>
-      <a class:list={['rail-item', pathname === '/' && 'active']} href="/" title="All Games & Live Database">
+      <a class:list={['rail-item', pathname === '/' && 'active']} href="/" title="All Game Hubs">
         <Icon name="grid" size={18} />
       </a>
-      {gamesRegistry.map((g) => {
-        const isCurrent = pathname.startsWith(`/${g.slug}/`);
-        return (
-          <a class:list={['rail-item', isCurrent && 'active']} href={`/${g.slug}/`} title={`${g.title} Workbench`}>
-            <img src={g.art.header} alt={g.title} width="88" height="88" loading="lazy" />
+      {activeGame ? (
+        <>
+          <a class:list={['rail-item', pathname === `/${activeGame.slug}/` && 'active']} href={`/${activeGame.slug}/`} title={`${activeGame.title} Overview`}>
+            <img src={activeGame.art.header} alt={activeGame.title} width="88" height="88" loading="lazy" />
             <span class="rail-dot"></span>
           </a>
-        );
-      })}
+          <a class:list={['rail-item', pathname.startsWith(`/${activeGame.slug}/calculator`) && 'active']} href={`/${activeGame.slug}/calculator/`} title={`${activeGame.title} Calculator`}>
+            <Icon name="calc" size={17} />
+          </a>
+          <a class:list={['rail-item', (pathname.startsWith(`/${activeGame.slug}/guide`)) && 'active']} href={`/${activeGame.slug}/guide/`} title={`${activeGame.title} Strategy Guides`}>
+            <Icon name="book" size={17} />
+          </a>
+          {activeGame.hasRealMap !== false && (
+            <a class:list={['rail-item', pathname.startsWith(`/${activeGame.slug}/map`) && 'active']} href={`/${activeGame.slug}/map/`} title={`${activeGame.title} Map`}>
+              <Icon name="map" size={17} />
+            </a>
+          )}
+          <a class:list={['rail-item', pathname.startsWith(`/${activeGame.slug}/database`) && 'active']} href={`/${activeGame.slug}/database/`} title={`${activeGame.title} Database`}>
+            <Icon name="db" size={17} />
+          </a>
+        </>
+      ) : (
+        railGames.map((g) => (
+          <a class="rail-item" href={`/${g.slug}/`} title={`${g.title} Hub`}>
+            <img src={g.art.header} alt={g.title} width="88" height="88" loading="lazy" />
+          </a>
+        ))
+      )}
     </aside>
 
     <div class="app-shell">
-      <!-- Global Command Topbar with Game-Scoped Omnibox -->
       <header class="app-topbar">
         <div class="topbar-inner">
           <a class="topbar-brand" href="/">
             <span>{hubConfig.brandName}</span>
-            <span class="topbar-tag">DB &amp; Planners</span>
+            <span class="topbar-tag">Guides &amp; DB</span>
           </a>
 
           <div class="omnibox">
@@ -169,11 +135,22 @@ const omniJson = JSON.stringify(omniIndex);
           </div>
 
           <nav class="topbar-nav" aria-label="Utility Navigation">
-            <a href="/">All Hubs</a>
-            <a href="/guides/">Guides</a>
-            <a href="/queens-domain/map/">Zone Maps</a>
-            <a href="/about/">Method</a>
-            <a href="/contact/">Support</a>
+            {activeGame ? (
+              <>
+                <a href={`/${activeGame.slug}/`}>{activeGame.title}</a>
+                <a href={`/${activeGame.slug}/calculator/`}>Calculator</a>
+                <a href={`/${activeGame.slug}/guide/`}>Guides</a>
+                {activeGame.hasRealMap !== false && <a href={`/${activeGame.slug}/map/`}>Map</a>}
+                <a href="/">All Games</a>
+              </>
+            ) : (
+              <>
+                <a href="/">All Hubs</a>
+                <a href="/guides/">Guides</a>
+                <a href="/about/">Method</a>
+                <a href="/contact/">Support</a>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -200,19 +177,45 @@ const omniJson = JSON.stringify(omniIndex);
       </footer>
     </div>
 
-    <script is:inline define:vars={{ omniJson }}>
-      const entries = JSON.parse(omniJson);
+    <script is:inline>
+      let cachedEntries = null;
+      let loadingPromise = null;
       const box = document.getElementById('global-omnibox');
       const drop = document.getElementById('global-omni-results');
 
-      function renderOmni(q) {
+      function escHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function ensureSearchIndex() {
+        if (cachedEntries) return Promise.resolve(cachedEntries);
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = fetch('/search-index.json')
+          .then((r) => (r.ok ? r.json() : []))
+          .then((data) => {
+            cachedEntries = Array.isArray(data) ? data : [];
+            return cachedEntries;
+          })
+          .catch(() => {
+            cachedEntries = [];
+            return cachedEntries;
+          });
+        return loadingPromise;
+      }
+
+      async function renderOmni(q) {
         if (!drop) return;
-        const term = q.trim().toLowerCase();
+        const term = (q || '').trim().toLowerCase();
         if (!term) {
           drop.classList.remove('open');
           drop.innerHTML = '';
           return;
         }
+        const entries = await ensureSearchIndex();
         const activeSeg = window.location.pathname.split('/').filter(Boolean)[0] || '';
         const matched = entries.filter(
           (e) => e.label.toLowerCase().includes(term) || e.sub.toLowerCase().includes(term)
@@ -225,19 +228,19 @@ const omniJson = JSON.stringify(omniIndex);
         const hits = matched.slice(0, 8);
 
         if (hits.length === 0) {
-          drop.innerHTML = '<div class="omni-row"><span style="color:var(--text-muted)">No matching items or nodes</span></div>';
+          drop.innerHTML = '<div class="omni-row"><span style="color:var(--text-muted)">No matching guides or items</span></div>';
         } else {
           drop.innerHTML = hits
             .map(
               (h) =>
                 '<a class="omni-row" href="' +
-                h.href +
+                escHtml(h.href) +
                 '"><span><strong style="display:block">' +
-                h.label +
+                escHtml(h.label) +
                 '</strong><span style="font-size:0.74rem;color:var(--text-dim)">' +
-                h.sub +
+                escHtml(h.sub) +
                 '</span></span><span class="badge">' +
-                h.badge +
+                escHtml(h.badge) +
                 '</span></a>'
             )
             .join('');
@@ -246,10 +249,11 @@ const omniJson = JSON.stringify(omniIndex);
       }
 
       if (box) {
-        box.addEventListener('input', () => renderOmni(box.value));
         box.addEventListener('focus', () => {
+          ensureSearchIndex();
           if (box.value.trim()) renderOmni(box.value);
         });
+        box.addEventListener('input', () => renderOmni(box.value));
       }
       document.addEventListener('click', (e) => {
         if (drop && box && !box.contains(e.target) && !drop.contains(e.target)) {
@@ -272,8 +276,8 @@ const omniJson = JSON.stringify(omniIndex);
         const href = a.href || '';
         let partner = a.getAttribute('data-aff-partner') || '';
         if (!partner) {
-          if (href.includes('lootbar.')) partner = 'lootbar';
-          else if (href.includes('eldorado.')) partner = 'eldorado';
+          if (href.includes('u7buy.')) partner = 'u7buy';
+          else if (href.includes('lootbar.')) partner = 'lootbar';
         }
         if (partner && typeof window.gtag === 'function') {
           const seg = window.location.pathname.split('/').filter(Boolean)[0] || 'home';

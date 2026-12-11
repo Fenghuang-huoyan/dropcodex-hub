@@ -5,6 +5,7 @@ import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { getGuideBySlug, type GameGuide } from '../../data/guides';
+import { getTopicGuidesByGame } from '../../data/topic-guides';
 import { hubConfig } from '../../config/hub.config.mjs';
 
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ interface Props {
   guide: GameGuide;
 }
 const { game, guide } = Astro.props;
+const topicGuides = getTopicGuidesByGame(game.slug);
 const showMap = game.hasRealMap !== false;
 
 const schemas: Record<string, unknown>[] = [
@@ -74,6 +76,30 @@ const schemas: Record<string, unknown>[] = [
   />
 
   <article style="display:grid; gap:1.15rem;">
+    {topicGuides.length > 0 && (
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">
+            <Icon name="bolt" size={16} />
+            <span>Dedicated {game.title} Puzzle, Key &amp; Build Guides ({topicGuides.length})</span>
+          </h2>
+        </div>
+        <div class="panel-body">
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:0.75rem;">
+            {topicGuides.map((tg) => (
+              <a
+                href={`/${game.slug}/guides/${tg.topicSlug}/`}
+                class="card"
+                style="display:block; text-decoration:none; color:var(--text); padding:0.8rem 0.9rem;"
+              >
+                <strong style="display:block; font-size:0.9rem; line-height:1.35; margin-bottom:0.25rem; color:var(--accent-bright);">{tg.h1} →</strong>
+                <span style="font-size:0.78rem; color:var(--text-dim); line-height:1.45; display:block;">{tg.metaDescription.slice(0, 100)}...</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
     <!-- Top Executive Takeaways + Jump Links -->
     <div class="panel">
       <div class="panel-head">

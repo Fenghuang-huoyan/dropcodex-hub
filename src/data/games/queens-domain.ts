@@ -71,7 +71,7 @@ export const queensDomainModule: GameModule = {
   },
   affiliateLinks: {
     lootbarUrl: 'https://www.lootbar.com/game-key/?aff_short=dropcodex',
-    steamKeyUrl: 'https://www.lootbar.com/gift-card/xbox-game-pass?aff_short=dropcodex',
+    steamKeyUrl: 'https://www.u7buy.com/xbox/top-up?referral-code=IoX8zaUp',
   },
   items: [
     // === BASE XP & COIN FEEDSTOCKS ===

@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import { hubConfig } from '../../config/hub.config.mjs';
 import { gamesRegistry } from '../../data/games';
 import { allGameGuides } from '../../data/guides';
+import { allTopicGuides } from '../../data/topic-guides';
 
 const enrichedGuides = allGameGuides
   .map((guide) => {
@@ -33,6 +34,35 @@ const schemas = [
     <p class="subtitle">
       Every guide pairs directly with an interactive second-screen calculator—explaining the exact client math, worked build examples, and expensive resource traps to avoid.
     </p>
+  </section>
+
+  <section class="panel" style="margin-top:1.25rem;">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="bolt" size={16} />
+          <span>Pinpoint Walkthroughs, Key Locations &amp; Meta Tier Lists ({allTopicGuides.length})</span>
+        </h2>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
+        {allTopicGuides.map((tg) => {
+          const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
+          return (
+            <a
+              href={`/${tg.gameSlug}/guides/${tg.topicSlug}/`}
+              class="card"
+              style="display:block; text-decoration:none; color:var(--text); padding:0.9rem 1rem;"
+            >
+              <span class="badge rarity-Legendary" style="margin-bottom:0.35rem;">{g?.title ?? tg.gameSlug}</span>
+              <h3 style="margin:0 0 0.35rem; font-size:0.98rem; line-height:1.36;">{tg.h1}</h3>
+              <p style="margin:0; font-size:0.81rem; color:var(--text-dim); line-height:1.5;">{tg.metaDescription}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
   </section>
 
   <section class="panel" style="margin-top:1.25rem;">

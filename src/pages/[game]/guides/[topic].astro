@@ -1,0 +1,246 @@
+---
+import HubLayout from '../../../layouts/HubLayout.astro';
+import MonetizationBar from '../../../components/MonetizationBar.astro';
+import Icon from '../../../components/Icon.astro';
+import { gamesRegistry, type GameModule } from '../../../data/games';
+import { allTopicGuides, getTopicGuidesByGame, type TopicGuide } from '../../../data/topic-guides';
+import { hubConfig } from '../../../config/hub.config.mjs';
+
+export function getStaticPaths() {
+  return allTopicGuides
+    .map((topic) => {
+      const game = gamesRegistry.find((g) => g.slug === topic.gameSlug);
+      return game
+        ? {
+            params: { game: game.slug, topic: topic.topicSlug },
+            props: { game, topic },
+          }
+        : null;
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+}
+
+interface Props {
+  game: GameModule;
+  topic: TopicGuide;
+}
+const { game, topic } = Astro.props;
+const siblingTopics = getTopicGuidesByGame(game.slug).filter((t) => t.topicSlug !== topic.topicSlug);
+
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
+      { '@type': 'ListItem', position: 3, name: `${game.title} Guides`, item: `${hubConfig.siteUrl}/${game.slug}/guide/` },
+      { '@type': 'ListItem', position: 4, name: topic.h1, item: `${hubConfig.siteUrl}/${game.slug}/guides/${topic.topicSlug}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: topic.h1,
+    description: topic.metaDescription,
+    datePublished: topic.updatedDate,
+    dateModified: topic.updatedDate,
+    author: {
+      '@type': 'Organization',
+      name: `${hubConfig.brandName} Data & Walkthrough Team`,
+      url: `${hubConfig.siteUrl}/about/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: hubConfig.brandName,
+      url: `${hubConfig.siteUrl}/`,
+    },
+    mainEntityOfPage: `${hubConfig.siteUrl}/${game.slug}/guides/${topic.topicSlug}/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: topic.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.answer,
+      },
+    })),
+  },
+];
+---
+<HubLayout
+  title={`${topic.title} — ${hubConfig.brandName}`}
+  description={topic.metaDescription}
+  ogImage={game.art.header}
+  jsonLd={schemas}
+>
+  <!-- Compact Non-Template Breadcrumb & Search-Exact Header (Zero Giant Banner Waste) -->
+  <nav aria-label="Breadcrumb" style="font-size:0.78rem; color:var(--text-dim); margin-bottom:0.75rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.38rem;">
+    <a href="/" style="color:var(--text-dim); text-decoration:none;">Home</a>
+    <span>/</span>
+    <a href={`/${game.slug}/`} style="color:var(--accent-bright); text-decoration:none; font-weight:600;">{game.title}</a>
+    <span>/</span>
+    <a href={`/${game.slug}/guide/`} style="color:var(--text-dim); text-decoration:none;">Guides</a>
+    <span>/</span>
+    <span style="color:var(--text);">{topic.topicSlug.replace(/-/g, ' ')}</span>
+  </nav>
+
+  <header style="margin-bottom:1.15rem; padding-bottom:0.95rem; border-bottom:1px solid var(--border);">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+      <span class="badge rarity-Legendary">{game.title} Walkthrough</span>
+      <span style="font-size:0.74rem; color:var(--text-muted); font-family:monospace;">
+        Verified: {topic.verifiedAgainst} · Updated {topic.updatedDate}
+      </span>
+    </div>
+    <h1 style="margin:0 0 0.45rem; font-size:clamp(1.35rem, 2.5vw, 1.9rem); line-height:1.25;">
+      {topic.h1}
+    </h1>
+    <p style="margin:0; font-size:0.92rem; color:var(--text-dim); line-height:1.58; max-width:840px;">
+      {topic.metaDescription}
+    </p>
+  </header>
+
+  <!-- Above-the-Fold 3-Second Direct Answer Card -->
+  <section
+    class="panel"
+    aria-label="Quick Answer"
+    style="margin-bottom:1.25rem; border-color:var(--accent); background:linear-gradient(180deg, rgba(56,189,248,0.09) 0%, var(--bg-panel) 100%);"
+  >
+    <div class="panel-head" style="border-bottom-color:rgba(56,189,248,0.22);">
+      <h2 class="panel-title" style="color:var(--accent-bright);">
+        <Icon name="bolt" size={16} />
+        <span>{topic.quickAnswerTitle}</span>
+      </h2>
+    </div>
+    <div class="panel-body">
+      <p style="margin:0 0 0.75rem; font-size:0.93rem; line-height:1.62; color:var(--text);">
+        <strong>{topic.quickAnswerSummary}</strong>
+      </p>
+      <ul style="margin:0; padding-left:1.2rem; display:grid; gap:0.42rem; font-size:0.87rem; line-height:1.55; color:var(--text-dim);">
+        {topic.quickAnswerBullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Structured Reference Cheat Sheet Table -->
+  <section class="panel" style="margin-bottom:1.25rem;" aria-label={topic.cheatSheetHeading}>
+    <div class="panel-head">
+      <h2 class="panel-title">
+        <Icon name="db" size={16} />
+        <span>{topic.cheatSheetHeading}</span>
+      </h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{topic.cheatSheetColumns[0]}</th>
+            <th>{topic.cheatSheetColumns[1]}</th>
+            <th>{topic.cheatSheetColumns[2]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {topic.cheatSheetRows.map((row) => (
+            <tr>
+              <td><strong>{row.item}</strong></td>
+              <td style="color:var(--accent-bright);">{row.locationOrCombo}</td>
+              <td style="color:var(--text-dim);">{row.effectOrRequirement}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <MonetizationBar game={game} />
+
+  <!-- Step-by-Step Walkthrough Sections -->
+  <article style="display:grid; gap:1.15rem; margin-bottom:1.35rem;">
+    {topic.sections.map((sec) => (
+      <section id={sec.id} class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" style="font-size:1.05rem;">{sec.heading}</h2>
+        </div>
+        <div class="panel-body" style="display:grid; gap:0.75rem; font-size:0.9rem; line-height:1.68; color:var(--text-dim);">
+          {sec.paragraphs.map((p) => (
+            <p style="margin:0;">{p}</p>
+          ))}
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul style="margin:0.15rem 0 0; padding-left:1.2rem; display:grid; gap:0.38rem; color:var(--text);">
+              {sec.bullets.map((bl) => (
+                <li>{bl}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))}
+  </article>
+
+  <!-- Targeted FAQ Block -->
+  <section class="panel" style="margin-bottom:1.35rem;" aria-label="Frequently Asked Questions">
+    <div class="panel-head">
+      <h2 class="panel-title">
+        <Icon name="book" size={16} />
+        <span>{game.title} — Common Questions on This Topic</span>
+      </h2>
+    </div>
+    <div class="panel-body" style="display:grid; gap:0.85rem;">
+      {topic.faqs.map((f) => (
+        <div style="padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+          <h3 style="margin:0 0 0.3rem; font-size:0.95rem; color:var(--text);">{f.question}</h3>
+          <p style="margin:0; font-size:0.86rem; line-height:1.6; color:var(--text-dim);">{f.answer}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Same-Game Topical Authority Cluster (Zero Unrelated Cross-Game Leakage) -->
+  <section class="panel" aria-label={`More ${game.title} Guides and Tools`}>
+    <div class="panel-head">
+      <h2 class="panel-title">
+        <Icon name="grid" size={16} />
+        <span>More {game.title} Walkthroughs &amp; Interactive Tools</span>
+      </h2>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap:0.85rem; margin-bottom:0.9rem;">
+        {siblingTopics.map((st) => (
+          <a
+            href={`/${game.slug}/guides/${st.topicSlug}/`}
+            class="card"
+            style="display:block; text-decoration:none; color:var(--text); padding:0.85rem 0.95rem;"
+          >
+            <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">{game.title} Guide</span>
+            <strong style="display:block; font-size:0.92rem; line-height:1.38; margin-bottom:0.3rem;">{st.h1}</strong>
+            <span style="font-size:0.78rem; color:var(--text-dim); line-height:1.45; display:block;">
+              {st.metaDescription.slice(0, 105)}...
+            </span>
+          </a>
+        ))}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <a class="btn" href={`/${game.slug}/calculator/`}>
+          <Icon name="calc" size={14} />
+          <span>Open {game.title} Calculator</span>
+        </a>
+        <a class="btn btn-outline" href={`/${game.slug}/`}>
+          <span>{game.title} Overview &amp; Codes</span>
+        </a>
+        <a class="btn btn-outline" href={`/${game.slug}/database/`}>
+          <span>Full Item Database ({game.items.length})</span>
+        </a>
+        {game.hasRealMap !== false && (
+          <a class="btn btn-outline" href={`/${game.slug}/map/`}>
+            <span>Interactive Map ({game.mapPins.length})</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+</HubLayout>
