@@ -40,6 +40,7 @@ const GLOBAL_LATEST_ISO = (() => {
     'src/pages/guides/index.astro',
     'src/data/topic-guides/queens-domain.ts',
     'src/data/topic-guides/dungeonbound.ts',
+    'src/data/topic-guides/enshrouded.ts',
     'src/data/games/enshrouded.ts',
   ];
   return latestMtimeIso(candidates);

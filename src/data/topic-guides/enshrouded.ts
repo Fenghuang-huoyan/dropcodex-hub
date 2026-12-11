@@ -176,4 +176,196 @@ export const enshroudedTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'enshrouded',
+    topicSlug: 'how-to-get-gems-and-fish-scales',
+    targetQuery: 'enshrouded how to get gems',
+    evidenceSource: "US Google Autocomplete ('enshrouded how to get gems', 'best gems', 'how to get fish scales')",
+    title: 'Enshrouded 1.0 Gems, Lv.50 Gem Forge & Fish Scales Farming Guide',
+    h1: 'How to Get Gems, Use Lv.50 Gem Forges & Farm Fish Scales in Enshrouded 1.0',
+    metaDescription:
+      'Complete Enshrouded v1.0.2.4 weapon Gems & Fish Scales guide: unlocking Gem Forges, Veilwater Night Sanctum Lv.50 Gem Forge, best gems (Gem of Necromancy), and crafting Fish Scales via Captain Melville Fontane.',
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0.2.4 (Patch #2) · Gem Forge Magic Chest QoL, Gem of Necromancy & Fisher NPC',
+    quickAnswerTitle: '30-Second Answer — Weapon Gems, Lv.50 Gem Forge & Fish Scales',
+    quickAnswerSummary:
+      'In Enshrouded 1.0, Weapon Gems drop from elite Fell/Hollow/Vukah enemies and fishing after starting the Alchemist’s "Finding and Using a Gem Forge" quest; slot and upgrade them with biome Archaic Essence up to the max Lv.50 Gem Forge inside the Veilwater Basin Night Sanctum (northeast of Veilwater Spire past Lacemaker Pond, opened at night with a Flame Spark). For Fish Scales, rescue the Fisher survivor (Captain Melville Fontane), catch fish like Specklefin, and craft Fish Scales at the Fisher station using fish + Gold Coins.',
+    quickAnswerBullets: [
+      'How to Get & Slot Weapon Gems: Farm elite mobs, bosses, Hollow Halls (Albaneve drops Gem of Necromancy!), and fishing catches; socket them into slotted weapons (Legendary weapons roll a 100% guaranteed Gem Slot) at any world Gem Forge using Archaic Essence.',
+      'Max Lv.50 Gem Forge Location (Veilwater Basin): Glide northeast of Veilwater Ancient Spire past Lacemaker Pond into the northern Shroud Night Sanctum—bring a Flame Spark at night to unseal the Lv.45–50 Gem Forge (reads Archaic Essence straight from base Magic Chests since Patch #2!).',
+      'How to Get Fish Scales Fast: Awaken the Fisher NPC (Captain Melville Fontane), craft a Fishing Rod + Bait, catch common fish (such as Specklefin), and convert fish + Gold Coins into bulk Fish Scales at Fontane’s crafting menu.',
+    ],
+    cheatSheetHeading: 'Enshrouded 1.0 Gem Forges, Top Weapon Gems & Fish Scale Crafting Cheat Sheet',
+    cheatSheetColumns: ['System / Item', 'Exact Location or NPC Source', 'Upgrade Cap, Fuel & Patch #2 Rule'],
+    cheatSheetRows: [
+      {
+        item: 'Starter Gem Forge Unlock',
+        locationOrCombo: 'Alchemist Quest: "Finding and Using a Gem Forge"',
+        effectOrRequirement: 'Introduces weapon Gem socketing & Archaic Essence salvaging/upgrading in Springlands.',
+      },
+      {
+        item: 'Max Lv.50 Gem Forge (Veilwater)',
+        locationOrCombo: 'Northern Veilwater Night Sanctum (NE of Spire / Lacemaker Pond)',
+        effectOrRequirement: 'Enter at night with 1 Flame Spark; upgrades gems to Lv.45–50 using Archaic Essence VI (reads base Magic Chests in v1.0.2.0+!).',
+      },
+      {
+        item: 'Gem of Necromancy & Best Gems',
+        locationOrCombo: 'Albaneve Summits Hollow Halls & Endgame Elites',
+        effectOrRequirement: 'Summon/proc weapon modifiers; always slot into Legendary weapons (100% guaranteed Gem Slot).',
+      },
+      {
+        item: 'Fisher Survivor (Melville Fontane)',
+        locationOrCombo: 'Wake of the Water / 1.0 Survivor Rescue Quest',
+        effectOrRequirement: 'Unlocks Fishing Rods, specialized baits, Filleting/Fish Scale conversion, and aquatic combat consumables.',
+      },
+      {
+        item: 'Fish Scales (Crafting Material)',
+        locationOrCombo: 'Fisher NPC Station (Caught Fish like Specklefin + Gold Coins)',
+        effectOrRequirement: 'Required for 1.0 mid-to-endgame wands, shields, armor sets, and high-tier angler bait loops.',
+      },
+    ],
+    sections: [
+      {
+        id: 'how-to-get-gems-and-lv50-veilwater-forge',
+        heading: '1. How to Farm Weapon Gems & Reach the Max Lv.50 Gem Forge',
+        paragraphs: [
+          'Weapon Gems act as active combat enchantments—adding bleed bursts, elemental shockwaves, life-leech procs, or undead summons (like the Gem of Necromancy verified in Albaneve Hollow Halls since Patch #2). Once you trigger Alchemist Balthazar’s starter Gem Forge quest in Springlands, elite Fell commanders, Vukah chiefs, Scavenger bosses, and Hollow Halls chests begin populating your gem pouch.',
+          'Each biome’s Gem Forge enforces a level ceiling tied to regional Archaic Essence tiers. To max your endgame weapons at Level 50, travel to Veilwater Basin, glide northeast from the Veilwater Spire past Lacemaker Pond into the northern Shroud, and enter the Night Sanctum after nightfall carrying a Flame Spark. Huge Patch #2 QoL bonus: Gem Forges now pull Archaic Essence directly from your base Magic Chests, so you no longer lose materials carrying stacks through lethal Shroud.',
+        ],
+      },
+      {
+        id: 'best-gems-to-upgrade-first',
+        heading: '2. Best Gems to Prioritize in Enshrouded 1.0',
+        paragraphs: [
+          'Because high-tier Archaic Essence VI takes time to farm, never waste max upgrades on purple/blue weapons that might lack slots or get replaced in two levels. Save your Lv.45–50 upgrades strictly for Lv.45–55 Legendary weapons (which always roll a Gem Slot):',
+        ],
+        bullets: [
+          'Battlemage / Wand Users: Prioritize elemental detonation, multishot-synergy, or summoning gems (such as Gem of Necromancy from Albaneve Hollow Halls) to draw aggro off you while kiting.',
+          'Melee / Tank Builds: Slot crit-bleed, stun/stagger, or sustain-oriented gems that trigger repeatedly during fast sword or daggers combos.',
+          'Ranged Bow Snipers: Focus on burst/critical execution gems that amplify opening headshot multipliers.',
+        ],
+      },
+      {
+        id: 'how-to-get-fish-scales-fast',
+        heading: '3. How to Get Fish Scales Without Endless RNG Grinding',
+        paragraphs: [
+          'Players stuck searching riverbanks for raw "Fish Scale" ground pickups are looking in the wrong place—Fish Scales are processed through the 1.0 fishing artisan loop. Rescue Captain Melville Fontane (the Fisher survivor) and place him at your base first.',
+          'Craft a Fishing Rod and starter bait, head to calm water pools across Springlands, Revelwood, or Veilwater Basin to reel in common catches like Specklefin, and then open Captain Melville Fontane’s crafting window. There, you convert caught fish plus Gold Coins directly into reliable batches of Fish Scales for wands, shields, and upgraded tackle.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where is the Level 50 Gem Forge in Enshrouded 1.0?',
+        answer:
+          'Inside the Night Sanctum in northern Veilwater Basin (northeast of Veilwater Ancient Spire past Lacemaker Pond). Travel there at night carrying a Flame Spark to unseal the door.',
+      },
+      {
+        question: 'Do I have to carry Archaic Essence in my backpack to use a world Gem Forge?',
+        answer:
+          'Not anymore! Since Patch #2 (v1.0.2.0+), world Gem Forges automatically read Archaic Essence stored inside Magic Chests at your Flame Altar bases.',
+      },
+      {
+        question: 'How do you craft Fish Scales in Enshrouded?',
+        answer:
+          'Rescue the Fisher NPC (Captain Melville Fontane), catch fish such as Specklefin using a Fishing Rod, and craft Fish Scales at Fontane’s station using caught fish and Gold Coins.',
+      },
+    ],
+  },
+  {
+    gameSlug: 'enshrouded',
+    topicSlug: 'best-class-wands-glider-base-locations',
+    targetQuery: 'enshrouded best class',
+    evidenceSource: "US Google Autocomplete ('enshrouded best class / best wands / best glider / best base locations 2026')",
+    title: 'Enshrouded 1.0 Meta Guide — Best Class, Best Wands, Ghost Glider & Base Locations',
+    h1: 'Enshrouded 1.0 Best Class Builds, Top Wands, Ghost Glider Recipe & Best Base Locations',
+    metaDescription:
+      'Dominate Enshrouded v1.0.2.4: #1 Battlemage Wand build (212-point skill tree), best wands (Candlelight & Darya’s Remorse), 250%-range Ghost Glider recipe, and top 4 base locations from Woodgard to Polaris Falls.',
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0.2.4 (Patch #2 + Hotfix #8 Shroud Beam Crit & Stormshield Parry Fixes)',
+    quickAnswerTitle: '30-Second 1.0 Meta Picks — Best Class, Wand, Glider & Base Spot',
+    quickAnswerSummary:
+      'In Enshrouded 1.0 (212 max skill points), Battlemage / Wand Wizard sits at #1 S-Tier solo & co-op thanks to zero-mana ranged kiting, percentage health-leech on the Candlelight Wand (plus Darya’s Remorse & Ritual Tempest), and Hotfix #8 fixing Shroud Beam crits. For traversal, nothing beats the Legendary Ghost Glider (250% Range, Speed 25, unlocked at Scatterbone Sun Temple + Updraft skill). For bases, claim Woodgard (Springlands) early for free pre-built comfort and add a northern Albaneve / Polaris Falls outpost at endgame.',
+    quickAnswerBullets: [
+      '#1 Best Class Archetype (Battlemage / Wizard): Combine Wand Master, Arcane Proliferation, Water Aura, Blink, and Updraft—deals relentless elemental DPS with zero arrow/mana crafting upkeep.',
+      'Best Wands in 1.0: Candlelight Wand (BiS Fire + built-in % health leech), Darya’s Remorse (Cinder’s Cradle / Darya’s Daycamp Lv.46 Shroud crit & 30% extra-bolt wand), and Ritual Tempest / Blizzard Wand (Shock/Frost stagger control).',
+      'Best Glider (Ghost Glider · 250% Range / 25 Speed): Unlock at Kindlewastes Scatterbone Sun Temple and craft at Carpenter using 3 Shroud Wood + 2 Fabric + 4 Enshrouded Oil + 1 Sulfur + 1 String.',
+      'Best Base Locations (2026): Woodgard (best early pre-built farm & comfort), Fort Kelvin (best walled town restoration), Nomad Highlands Plateau (central glide hub), and Polaris Falls / Albaneve cliffside (endgame ore hub).',
+    ],
+    cheatSheetHeading: 'Enshrouded 1.0 Meta Tier Summary — Classes, Wands, Gliders & Base Hubs',
+    cheatSheetColumns: ['Category', 'Top-Tier Meta Choice', 'Exact Key Stat, Recipe or Biome Advantage'],
+    cheatSheetRows: [
+      {
+        item: 'S-Tier Class (Solo & Co-Op)',
+        locationOrCombo: 'Battlemage / Wand + Staff Hybrid',
+        effectOrRequirement: 'Zero ammo cost, ranged kiting safety, Water Aura + % life-leech sustain, and Hotfix #8 Shroud Beam crit scaling.',
+      },
+      {
+        item: 'S-Tier Co-Op Frontline / Sniper',
+        locationOrCombo: 'Heavy Shield Tank & High-Ground Ranger',
+        effectOrRequirement: 'Hotfix #8 restored Parry power to dropped Stormshields; Rangers melt bosses from high ledges with Explosive Arrows.',
+      },
+      {
+        item: 'Best-in-Slot Wand (#1 Overall)',
+        locationOrCombo: 'Candlelight Wand (Fire) & Darya’s Remorse',
+        effectOrRequirement: 'Candlelight rolls % health-leech + multishot fire burst; Darya’s Remorse (Cinder’s Cradle / Darya’s Daycamp) delivers Lv.46 Shroud crit & 30% extra-bolt procs.',
+      },
+      {
+        item: 'Best Glider in Game (Legendary)',
+        locationOrCombo: 'Ghost Glider (250% Range · Speed 25)',
+        effectOrRequirement: 'Scatterbone Sun Temple unlock → Carpenter: 3 Shroud Wood + 2 Fabric + 4 Oil + 1 Sulfur + 1 String (+ Updraft skill).',
+      },
+      {
+        item: 'Best Early/Main Base Location',
+        locationOrCombo: 'Woodgard (Springlands) or Fort Kelvin',
+        effectOrRequirement: 'Pre-built stone/wood halls for instant Rested Comfort buff, flat courtyard for 18-survivor workshops, and free crops.',
+      },
+      {
+        item: 'Best Late-Game Outpost Location',
+        locationOrCombo: 'Nomad Plateau & Polaris Falls (Albaneve Edge)',
+        effectOrRequirement: 'High-elevation glide launchpads cutting travel time to Silver, Gold, Coal, and Cinder’s Cradle Celestium seams.',
+      },
+    ],
+    sections: [
+      {
+        id: 'best-class-and-wands-in-enshrouded-1-0',
+        heading: '1. Why Battlemage + Candlelight Wand Dominates Enshrouded 1.0',
+        paragraphs: [
+          'Enshrouded uses an open 212-point skill web rather than locked character classes, allowing cheap Rune respecs at any Flame Altar. Across Hollow Halls gauntlets and Veilwater / Cinder’s Cradle bosses, the Battlemage (Wand + Staff + Blink/Updraft) outperforms pure melee solo because wands consume zero mana or arrows while firing on the move.',
+          'Hunt down the Candlelight Wand for fire-weak undead/Fell (its percentage health-leech keeps your HP topped without chugging potions) and carry Darya’s Remorse or a Frost/Shock backup wand (Blizzard Wand / Ritual Tempest) so elemental resistances never wall your damage. Note that Hotfix #8 (v1.0.2.4) also fixed Shroud Beam failing to trigger critical hits and restored missing Parry stats on dropped Stormshields, buffing both Battle-Wizards and Sword-and-Board Tanks.',
+        ],
+      },
+      {
+        id: 'best-glider-ghost-glider-exact-recipe',
+        heading: '2. Best Glider: Ghost Glider Stats (250% Range) & Exact Crafting Recipe',
+        paragraphs: [
+          'The Legendary Ghost Glider (250% Range, Speed 25) completely outclasses the Extraordinary Glider (200% Range, Speed 20). Unlock its schematic inside the Kindlewastes Sun Temple south of Scatterbone (many veterans altar-hop east early to snag the chest ahead of schedule), then craft it at the Carpenter using 3 Shroud Wood + 2 Fabric + 4 Enshrouded Oil + 1 Sulfur + 1 String (calculate raw Flax, Coal, and Spore sub-totals in our Enshrouded Calculator). Always pair it with the Updraft skill node for mid-air altitude boosts.',
+        ],
+      },
+      {
+        id: 'best-base-locations-2026',
+        heading: '3. Top 4 Base Locations (Renovation Comfort vs. Endgame Altitude)',
+        paragraphs: [
+          'Because your Flame Altar cap expands up to 16 Altars by Flame Level 11, you never need to cram everything into one plot. Put your main 18-survivor crafting mansion in Woodgard (Springlands) or Fort Kelvin—claiming intact roofs, stone walls, and hearths gives you a massive Rested stamina duration bonus hours before you unlock endgame carpentry blocks. Then reserve your remaining Flame Altars as high-altitude glide towers on Nomad Highlands plateaus, Polaris Falls / Albaneve ridges, and outside Veilwater / Cinder’s Cradle ore mines.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the best class for solo play in Enshrouded 1.0?',
+        answer:
+          'Battlemage (Wand + Staff magic hybrid with Blink, Water Aura, Updraft, and a life-leech wand like Candlelight) offers the safest solo sustain, crowd control, and zero-ammo upkeep.',
+      },
+      {
+        question: 'What is the best glider in Enshrouded and what materials does it need?',
+        answer:
+          'The Legendary Ghost Glider (250% Range, Speed 25). Once unlocked at the Kindlewastes Sun Temple near Scatterbone, craft it at the Carpenter with 3 Shroud Wood, 2 Fabric, 4 Enshrouded Oil, 1 Sulfur, and 1 String.',
+      },
+      {
+        question: 'Should I build a base from scratch or take over a pre-built town like Woodgard?',
+        answer:
+          'Claiming a pre-built location like Woodgard or Fort Kelvin early is far faster because existing stone walls, roofs, and fireplaces immediately boost your Rested Comfort stamina buff while offering flat space for Seedbeds and all 18 survivors.',
+      },
+    ],
+  },
 ];

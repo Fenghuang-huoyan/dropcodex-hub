@@ -663,4 +663,102 @@ export const queensDomainTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'queens-domain',
+    topicSlug: 'where-to-go-progression-route',
+    targetQuery: 'queens domain where to go',
+    evidenceSource: "US Google Autocomplete 8-Query Cluster ('queens domain where to go first / after first boss / mausoleum / storm gem / ancient world / ending 1')",
+    title: "Queen's Domain Where to Go Next — Full Zone Order & Post-Boss Route Map",
+    h1: "Queen's Domain Progression Order: Exact Where-to-Go Route After Every Major Boss",
+    metaDescription:
+      "Never get lost in Queen's Domain: exact zone progression order from Isle of Neasied and first boss through Obmuer Temple, Tower of Knowledge, Deimpo Mausoleum, Ancient World, and post-Ending 1 routes.",
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0 Build #24491318 · Main Story & True Ending Progression Sequence',
+    quickAnswerTitle: '30-Second Master Route — Exact Area Order From Start to Post-Ending 1',
+    quickAnswerSummary:
+      "Queen's Domain follows a six-stage main spine before branching into three endgame paths: (1) Isle of Neasied (Holy Sword Endu & Wind Gems, then grab the Azure Torch from the gargoyle statue outside Tower of Knowledge) → (2) Obmuer Temple (Dagoom the Sea King & 3rd gargoyle beacon) → (3) Tower of Knowledge (ring 3 bells to enter, Storm Gem, The Necronomicon, Acid Vial + 15 flesh faces) → (4) Deimpo Mausoleum (Mask of Second Sight, Puwema's Lens, 6 green sigils, Poenir & Duenir) → (5) The Ancient World (drop down shaft past King Gius Abraon) → (6) Siraatsu Castle (Ending 1), followed by Ending 2, Ending 3, and 69-Skull cleanup.",
+    quickAnswerBullets: [
+      'Where to Go First & After First Boss: Sweep Isle of Neasied for Holy Sword Endu, the Witch’s Grimoire behind the starter cliff tree, and Wind Gems (air-dash); cross the chasm to pluck the Azure Torch from the gargoyle statue outside Tower of Knowledge, then clear flooded Obmuer Temple (Dagoom the Sea King) and light all 3 cross-zone gargoyle beacons to ring the tower bells.',
+      'Where to Go After Storm Gem & Necronomicon: Grabbing the Storm Gem in Tower of Knowledge does not end the zone—beat The Necronomicon for the Acid Vial, melt the fleshy barrier/15 flesh faces, and air-dash across the 3rd-floor broken bridge into Deimpo Mausoleum.',
+      'Where to Go After Deimpo Mausoleum: Claim Mask of Second Sight + Puwema’s Lens near Chef Gagi’s kitchen, dispel all 6 green Puwema sigils, beat dual bosses Poenir & Duenir, and drop down the vertical ventilation shaft past wounded King Gius Abraon into The Ancient World.',
+      'Where to Go After Ancient World & Ending 1: Push into Siraatsu Castle to clear Ending 1, then reload your final Crystal Monument save to forge True Holy Sword Akunra (Ending 2), collect 8 Mementos in Record of Sin for Okbujo’s Judgement (Ending 3), or turn in 69 Silver Skulls.',
+    ],
+    cheatSheetHeading: "Queen's Domain Step-by-Step Zone Order & Key Progression Triggers",
+    cheatSheetColumns: ['Stage & Zone', 'Mandatory Key Items & Bosses', 'Exact Exit Trigger ("Where to Go Next")'],
+    cheatSheetRows: [
+      {
+        item: '1. Isle of Neasied → Tower Exterior',
+        locationOrCombo: 'Holy Sword Endu + Wind Gems + Pandora Blade → Exterior Azure Torch',
+        effectOrRequirement: 'Pick up Witch’s Grimoire behind starter tree; air-dash across the chasm to take the Azure Torch from the gargoyle outside Tower of Knowledge.',
+      },
+      {
+        item: '2. Obmuer Temple & 3 Gargoyle Beacons',
+        locationOrCombo: 'Sapphire & Emerald Trident Keys · Boss: Dagoom the Sea King',
+        effectOrRequirement: 'Defeat Dagoom and use the Azure Torch to ignite all 3 cross-region gargoyle beacons (including the 3rd near Obmuer Temple’s Wing Altar) to ring the 3 tower bells.',
+      },
+      {
+        item: '3. Tower of Knowledge',
+        locationOrCombo: 'Storm Gem + Roman I–VI Books · Boss: The Necronomicon (Acid Vial)',
+        effectOrRequirement: 'Dissolve fleshy barriers / 15 flesh faces with Acid Daggers; cross the 3F broken bridge via air-dashes to Deimpo Mausoleum.',
+      },
+      {
+        item: '4. Deimpo Mausoleum',
+        locationOrCombo: 'Mask of Second Sight + Puwema’s Lens + 6 Green Sigils · Boss: Poenir & Duenir',
+        effectOrRequirement: 'Walk past King Gius Abraon after the dual boss fight and descend the deep vertical shaft (save at Crystal Monument first!).',
+      },
+      {
+        item: '5. The Ancient World',
+        locationOrCombo: 'Deep Subterranean Gauntlet & Late-Game Relics',
+        effectOrRequirement: 'Ascend out of the subterranean ruins toward Verdant Hollow / Siraatsu Castle for the final throne confrontation.',
+      },
+      {
+        item: '6. Siraatsu Castle & Post-Ending 1',
+        locationOrCombo: 'Queen Siraatsu · True Holy Sword Akunra · Okbujo’s Judgement',
+        effectOrRequirement: 'Reload final Crystal save: Verdant Woods Altar (Ending 2), Record of Sin + 8 NPC Mementos (Ending 3), Petrified Garden (69 Skulls).',
+      },
+    ],
+    sections: [
+      {
+        id: 'early-route-first-boss-to-tower',
+        heading: '1. Where to Go First & After the First Boss (Isle of Neasied → Obmuer Temple → Tower)',
+        paragraphs: [
+          "Right after waking up on the Isle of Neasied shoreline, circle behind the giant cliffside tree to grab The Witch's Grimoire before pushing inland for Holy Sword Endu (and detouring into the Endu Key Crypt broken-brazier illusory wall if you want Pandora Blade early) and your initial Wind Gems for air-dashing.",
+          "With air-dash unlocked, cross the chasm to the exterior approach of the Tower of Knowledge and take the Azure Torch directly from the gargoyle statue's hands outside the sealed gate. Carry that Azure Torch across the early regions—including through flooded Obmuer Temple where you defeat Dagoom the Sea King and grab the Sapphire & Emerald Trident Keys—to ignite all 3 gargoyle beacons (the third sits beside Obmuer Temple's Wing Altar), ringing the tower bell three times to unseal Tower of Knowledge.",
+        ],
+      },
+      {
+        id: 'midgame-after-storm-gem-necronomicon-and-mausoleum',
+        heading: '2. Where to Go After Storm Gem, Necronomicon & Deimpo Mausoleum',
+        paragraphs: [
+          "Two mid-game choke points trap the majority of players. First, picking up the Storm Gem on the upper golden balcony of Tower of Knowledge only unlocks your R / Triangle / Y AoE gauge—you still must defeat The Necronomicon to claim the Acid Vial, melt the fleshy obstructions (all 15 screaming flesh faces across the tower and basement/foyer near Budaen), and air-dash across the third-floor broken bridge into Deimpo Mausoleum.",
+          "Second, inside Deimpo Mausoleum, locate Chef Gagi's kitchen area to obtain the Mask of Second Sight and Puwema's Lens. Equip the Mask to reveal and break all six hidden green Puwema sigils, defeat the dual bosses Poenir and Duenir, and continue past wounded King Gius Abraon to a steep vertical ventilation shaft. Save at a Crystal Monument first, then drop down that shaft (checking side catwalks for the Silver Sipeha Statuette) to enter The Ancient World.",
+        ],
+      },
+      {
+        id: 'endgame-after-ancient-world-and-ending-1',
+        heading: '3. Where to Go After Ancient World & What to Do After Ending 1',
+        paragraphs: [
+          "Completing The Ancient World connects your late-game loop toward Siraatsu Castle for the standard Ending 1 showdown against Queen Siraatsu. Always write a manual save at the final Crystal Monument outside the throne room before stepping inside!",
+          "After watching Ending 1, reload that Crystal Monument save rather than starting over from scratch: (A) gather all 5 Wind Gems + Storm Gem + 8 Sipeha Seals in Temple of Puwema to reforge Lv.10 Endu into True Holy Sword Akunra at Verdant Woods for Ending 2; (B) solve the 4-tome right-to-left book puzzle into Record of Sin for the Memento Mirror, complete all 8 NPC Mementos, and fight the entire final boss with Okbujo's Judgement + Banish for Ending 3; and (C) walk off a Wing Altar mid-warp into Petrified Garden to turn in all 69 Strange Silver Etched Skulls.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where do I go right after getting the Storm Gem and beating The Necronomicon?',
+        answer:
+          'Use the Acid Vial dropped by The Necronomicon to dissolve the fleshy barriers and 15 flesh faces in the Tower of Knowledge, then head to the 3rd-floor corridor broken bridge and air-dash across to Deimpo Mausoleum.',
+      },
+      {
+        question: 'How do I get to The Ancient World after Deimpo Mausoleum?',
+        answer:
+          'Equip the Mask of Second Sight + Puwema’s Lens to dispel the 6 green sigils in Deimpo Mausoleum, defeat Poenir and Duenir, walk past King Gius Abraon, and drop down the deep vertical ventilation shaft.',
+      },
+      {
+        question: 'Can I keep exploring on my save file after beating Ending 1?',
+        answer:
+          'Yes—reload your manual Crystal Monument save placed before Queen Siraatsu’s door to complete Optional Zones (Rotting Cavern, Petrified Garden, Record of Sin) and unlock Endings 2, 3, and the 69-Skull secret.',
+      },
+    ],
+  },
 ];

@@ -299,4 +299,105 @@ export const dungeonboundTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'dungeonbound',
+    topicSlug: 'characters-unlock-and-mods',
+    targetQuery: 'dungeon bound characters',
+    evidenceSource: "US Google Autocomplete ('dungeon bound characters', 'best characters', 'dungeon bound mods')",
+    title: 'Dungeonbound All Characters Unlock Guide (The Kidd & Jerry) + Steam Workshop Mods',
+    h1: 'Dungeonbound All Characters, Secret Heroes & Steam Workshop Mods Guide (v1.0.22)',
+    metaDescription:
+      'How to unlock every character and secret hero in Dungeonbound v1.0.22 (The Kidd 6-status unlock, Jerry 25 rival kills, Alchemist), all 9 quest weapon milestones, and installing Steam Workshop mods.',
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (quests.json Hero Unlocks & Official Steam Workshop)',
+    quickAnswerTitle: '30-Second Answer — Every Playable Character Unlock & How Mods Work',
+    quickAnswerSummary:
+      'Dungeonbound’s roster pairs core starter archetypes (Knight, Paladin, Mage, Thief/Archer, Alchemist) with two secret milestone heroes extracted from quests.json: unlock The Kidd (Secret Jester) by inflicting 6 different status effects in a single battle, and unlock Jerry (Secret Rival) by defeating 25 cumulative Jerry encounters across PvE climbs. Furthermore, Dungeonbound officially supports custom heroes, relics, and items via 1-click Steam Workshop subscriptions toggled inside the in-game Mods menu.',
+    quickAnswerBullets: [
+      'How to Unlock The Kidd (Secret Jester Hero): Inflict 6 unique status effects (e.g., Poison, Burn, Bleed, Frost, Stun, Hex/Shock) within 1 battle; starts with Deck of Cards and unlocks 8 Jester items + Hex rupture scaling.',
+      'How to Unlock Jerry (Secret Rival Hero): Defeat Jerry 25 cumulative times across PvE climb rival floors (Patch v1.0.14+).',
+      'Official Steam Workshop Mods Support: Subscribe to custom classes, relic packs, or QoL mods on the Dungeonbound Steam Workshop page, launch the game, and enable them inside the main-menu Mods panel.',
+    ],
+    cheatSheetHeading: 'Dungeonbound All Heroes, Secret Character Gates & Global Weapon Unlocks',
+    cheatSheetColumns: ['Character / Global Unlock', 'Exact Unlock Requirement (quests.json)', 'Signature Mechanic & Best Build Fit'],
+    cheatSheetRows: [
+      {
+        item: 'Paladin & Knight (Core Frontline)',
+        locationOrCombo: 'Available in Core Starter Roster',
+        effectOrRequirement: 'S-Tier Act 3 consistency: Heavy Block shields on Tile #1 + Smite / [6]-piece Thorns scaling.',
+      },
+      {
+        item: 'Mage & Alchemist (Spell / Potion)',
+        locationOrCombo: 'Core / Progression Archetypes',
+        effectOrRequirement: 'Multicast Echo Chime chains (Mage) & multi-debuff potion-weapon fusions (fastest class to unlock The Kidd!).',
+      },
+      {
+        item: 'The Kidd (Secret Jester Hero)',
+        locationOrCombo: 'Inflict 6 Different Statuses in 1 Single Battle',
+        effectOrRequirement: 'Starts with Deck of Cards; introduces Hex status (instant rupture kill when enemy HP <= Hex stacks).',
+      },
+      {
+        item: 'Jerry (Secret Rival Hero)',
+        locationOrCombo: 'Defeat 25 Cumulative Jerry Floor Encounters',
+        effectOrRequirement: 'High-skill rival kit rewarding aggressive Act 1–2 gold economy and fast 1.0s Lead weapon merges.',
+      },
+      {
+        item: '9 Global Quest Weapons & Relics',
+        locationOrCombo: '500/2k Kills · 10 Bosses · 15 Fuses/Curses · 500 Status · 50 Upgrades',
+        effectOrRequirement: 'Permanently adds Sanguine Rapier, Bear Claw, Galeforce Trident, Storm Sabre, Venom Claw, Emberbreaker, Bedrock Axe, Hoardmaster Scepter & Prospector’s Kit.',
+      },
+      {
+        item: 'Steam Workshop Custom Mods',
+        locationOrCombo: 'Steam Workshop Subscribe → In-Game Mods Toggle',
+        effectOrRequirement: 'Adds community-built characters, custom item sets, and modded Ascension challenges without manual file patching.',
+      },
+    ],
+    sections: [
+      {
+        id: 'easiest-way-to-unlock-the-kidd-and-jerry',
+        heading: '1. Fastest Setup to Unlock Secret Characters (The Kidd & Jerry)',
+        paragraphs: [
+          'Unlocking The Kidd trips up players who stack pure raw physical damage because battles end before six distinct debuffs land. Start a dedicated unlock run on Alchemist or Rogue/Mage and deliberately buy cheap 1-to-3 cell weapons/potions carrying different status tags—Poison, Burn, Bleed, Freeze/Chill, Stun/Shock, and Curse/Weakness—rather than fusing duplicates.',
+          'Hold a tanky Act 2 elite or boss alive with Tile-#1 Block shields while your sweep loop applies all 6 unique status icons simultaneously. Once the battle finishes, The Kidd and his 8 Jester items unlock permanently. For Jerry, simply prioritize rival encounter nodes on every climb; cumulative wins track across both victories and failed Act 3 runs until you hit 25.',
+        ],
+      },
+      {
+        id: 'permanent-account-quest-weapons-for-every-character',
+        heading: '2. Unlock All 9 Global Quest Weapons & Relics to Buff Every Character',
+        paragraphs: [
+          'Your chosen character is only half of your power ceiling—clearing all 9 account-wide item quests in quests.json permanently injects S-Tier Lead Forge weapons and economy relics into every hero’s shop pool:',
+        ],
+        bullets: [
+          'Combat & Status Milestones (4 Items): Kill 500 Enemies unlocks Sanguine Rapier (6-cell Vampiric/Arcane); Kill 2,000 Enemies unlocks Bear Claw (40 ATK Beast claw); Kill 10 Bosses unlocks Galeforce Trident; Inflict 500 Status Effects unlocks Venom Claw (45% 7x Poison).',
+          'Forge, Upgrade & Altar Milestones (4 Items): Fuse 15 items unlocks Emberbreaker; Curse 15 items at Curse Altars unlocks Storm Sabre (+92 Dmg, 35% Stun); Upgrade any item to Lv.10 unlocks Bedrock Axe; Upgrade items 50 cumulative times unlocks Prospector’s Kit.',
+          'Full Campaign Clear (1 Item): Clearing all 5 main dungeons unlocks Hoardmaster Scepter and opens Dungeon 6 (The Void Realm).',
+        ],
+      },
+      {
+        id: 'how-to-install-and-use-dungeonbound-mods',
+        heading: '3. How to Install & Toggle Dungeonbound Mods (Official Steam Workshop)',
+        paragraphs: [
+          'Do not download shady third-party `.exe` mod installers or external trainers. Dungeonbound natively integrates Steam Workshop support for custom heroes, relics, and balance overhauls.',
+          'Open Dungeonbound in your Steam Library, click the Workshop tab, and click Subscribe on any compatible v1.0.22 mod. After Steam finishes the background download, launch Dungeonbound, open the Mods menu from the title screen, toggle your subscribed mods ON, and restart/begin a fresh run (disable gameplay-altering mods when testing vanilla Co-Op lobbies unless all 2–4 squadmates share the same mod list).',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do you unlock The Kidd in Dungeonbound?',
+        answer:
+          'Apply 6 different status effects to enemies within a single battle (easiest by mixing Poison, Burn, Bleed, Frost, Stun, and Potion debuffs on Alchemist against a high-HP Act 2 boss).',
+      },
+      {
+        question: 'Does Dungeonbound have official mod support?',
+        answer:
+          'Yes! Dungeonbound supports official Steam Workshop mods. Subscribe to mods on Steam Workshop and enable or disable them directly inside the in-game Mods menu.',
+      },
+      {
+        question: 'Who is the best starter character for beginners in Dungeonbound?',
+        answer:
+          'Paladin and Knight are the strongest starter characters for consistent Act 3+ clears thanks to forgiving Armor, Heavy Block, Smite, and Thorns synergies.',
+      },
+    ],
+  },
 ];
