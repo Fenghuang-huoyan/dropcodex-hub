@@ -207,4 +207,96 @@ export const dungeonboundTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'dungeonbound',
+    topicSlug: 'how-to-rotate-items',
+    targetQuery: 'dungeon bound how to rotate items',
+    evidenceSource: "US Google Autocomplete Top Gap ('dungeon bound how to rotate items', 'coop', 'how to play')",
+    title: 'Dungeonbound How to Rotate Items, Grid Sweep Controls & Co-Op Forge Guide',
+    h1: 'How to Rotate Items in Dungeonbound (Hotkey, Sweep Grid Math & 2–4P Co-Op Forge)',
+    metaDescription:
+      'Press R while dragging or hovering an item in Dungeonbound to rotate pieces 90°. Learn exact sweep-order grid placement tricks, adjacency aura alignment, and 2–4 player Co-Op Forge fusion rules.',
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (Grid Controls, Sweep Clock & Co-Op Forge)',
+    quickAnswerTitle: '3-Second Answer — Item Rotation Hotkey & Why Orientation Wins Fights',
+    quickAnswerSummary:
+      'Hold or hover over any weapon, shield, or relic on your Dungeonbound equipment board and press the R key on PC keyboard to rotate the piece 90 degrees clockwise. Proper rotation is not just for fitting awkward L-shaped or T-shaped items—it determines which tile your Sweep cursor hits first on Turn 1 and how many adjacent buff tiles touch your Lead Mega Forge weapon.',
+    quickAnswerBullets: [
+      'PC Rotation Hotkey: Grab (left-click hold) or hover over an inventory piece and press R to spin it 90° clockwise before dropping it into your grid.',
+      'Turn-1 Sweep Timing Trick: Rotate long multi-cell weapons (like 6-cell Sanguine Rapier or 7-cell Bear Claw) so their earliest occupied cell lands on Row 1, Tile #1—firing your highest burst before enemies act.',
+      '2–4 Player Co-Op & Co-Op Forge: Online Co-Op supports 2 to 4 players and unlocks the shared Co-Op Forge, where each teammate contributes 1 item to fuse a hybrid team-crafted powerhouse.',
+    ],
+    cheatSheetHeading: 'Dungeonbound Grid Controls, Sweep Placement & Co-Op Mechanics Cheat Sheet',
+    cheatSheetColumns: ['Action / Mechanic', 'Control Input or Rule', 'Tactical Grid Optimization'],
+    cheatSheetRows: [
+      {
+        item: 'Rotate Equipment Piece (90°)',
+        locationOrCombo: 'Press R while holding or hovering item',
+        effectOrRequirement: 'Cycles L-blocks, T-blocks, and 1×3/2×3 weapons through 4 orientations to eliminate dead 1×1 corner gaps.',
+      },
+      {
+        item: 'Turn-1 Priority Slot (Tile #1)',
+        locationOrCombo: 'Top-Left Start of Active Sweep Path',
+        effectOrRequirement: 'Place your main Block shield or 100% Lead Mega Forge weapon here so protection/burst triggers at 0.0s.',
+      },
+      {
+        item: 'Pre-Buff Adjacency Ordering',
+        locationOrCombo: 'Buff Trinket on Tile N → Main Weapon on Tile N+1',
+        effectOrRequirement: 'Rotate small 2–3 cell multicast/crit charms directly ahead of your primary blade in the sweep sequence.',
+      },
+      {
+        item: 'Mega Forge Slot A vs. Slot B',
+        locationOrCombo: '100% Lead Piece + 75% Secondary Stat Share',
+        effectOrRequirement: 'Merged item inherits the physical grid footprint/triggers from your Lead/largest piece—plan space before fusing!',
+      },
+      {
+        item: '2–4 Player Online Co-Op Forge',
+        locationOrCombo: 'Shared Multiplayer Forge Event',
+        effectOrRequirement: 'Each squadmate contributes an item to craft a combined hybrid piece blending stats and synergies across classes.',
+      },
+    ],
+    sections: [
+      {
+        id: 'how-to-rotate-items-and-fix-grid-jams',
+        heading: '1. How to Rotate Items (R Key) & Pack Odd-Shaped Relics Without Dead Cells',
+        paragraphs: [
+          'New Dungeonbound players frequently discard high-rarity 5-to-7 cell weapons (such as Bear Claw at 7 cells, Sanguine Rapier at 6 cells, or Galeforce Trident at 5 cells) because the default drop orientation collides with existing armor. Simply pick up or hover over the item with your cursor and tap R to rotate it 90 degrees at a time.',
+          'Temporarily pull 1×1 potions or small 2-cell rings off to the staging tray first, rotate and anchor your largest 6–7 cell Mega Forge weapon along the outer border, and then tuck smaller charms back into the interior notches.',
+        ],
+      },
+      {
+        id: 'rotation-changes-turn-1-sweep-order',
+        heading: '2. Why Rotating a Weapon Changes Your Turn-1 Combat Sweep Speed',
+        paragraphs: [
+          'Unlike static backpack puzzlers where all items fire on independent timers alone, Dungeonbound sweeps sequentially across your board layout. Rotating an L-shaped or rectangular weapon by 180° can shift its entry cell three or four slots earlier in your sweep lap—often the difference between raising Heavy Block / triggering Hex rupture before an Act 3 boss swings.',
+          'Always test your post-rotation layout alongside our Dungeonbound Mega Forge Calculator: remember fused cooldown obeys max(1.0s, (A + B) / 2), so pairing crisp 1.0s–2.5s speed with Tile-#1 rotation maximizes cycles per fight.',
+        ],
+      },
+      {
+        id: 'dungeonbound-coop-forge-tips',
+        heading: '3. 2–4 Player Co-Op Tips & How the Co-Op Forge Works',
+        paragraphs: [
+          'Dungeonbound supports 2-to-4 player online Co-Op alongside solo Ascension and Versus modes. In multiplayer runs, coordinate class roles early (for example, one Knight/Paladin stacking [6]-piece Armor/Thorns frontline durability while an Alchemist, Mage, or The Kidd stacks Multicast/Status burst).',
+          'When your party reaches a Co-Op Forge node, every teammate can contribute an item into the shared anvil to forge a cross-class hybrid piece—letting a Paladin donate high base Attack/Smite scaling onto a Rogue or Mage speed base that solo shops rarely roll together.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What button rotates items in Dungeonbound?',
+        answer:
+          'Press R on your keyboard while holding (dragging) or hovering over an item piece to rotate it 90 degrees clockwise on your inventory board.',
+      },
+      {
+        question: 'Does rotating an item change its stats or only its grid shape?',
+        answer:
+          'Base stats stay identical, but rotation changes which grid cells the item occupies—letting you align adjacency auras and move the item earlier in your combat sweep order.',
+      },
+      {
+        question: 'How many players can play Dungeonbound Co-Op?',
+        answer:
+          'Dungeonbound supports 2 to 4 players in online Co-Op, featuring shared team encounters and the multiplayer Co-Op Forge where squadmates combine items together.',
+      },
+    ],
+  },
 ];

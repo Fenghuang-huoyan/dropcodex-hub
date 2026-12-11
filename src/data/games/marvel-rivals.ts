@@ -4,8 +4,8 @@ export const marvelRivalsModule: GameModule = {
     slug: 'marvel-rivals',
     title: 'Marvel Rivals',
     steamAppId: 2767030,
-    statusBadge: 'SEASON PASS & LATTICE MATH',
-    releaseLabel: 'PC & Console Cross-Progression · Nov 2026',
+    statusBadge: 'SEASON 11.5 · LATTICE & PASS MATH',
+    releaseLabel: 'Season 11.5 (Patch 20261211) · Dracula Live',
     engine: 'Lattice → Units & Luxury Pass Planner',
     genre: '6v6 Hero Shooter · Economy Planner',
     officialStoreUrl: 'https://store.steampowered.com/app/2767030/Marvel_Rivals/',
@@ -44,6 +44,10 @@ export const marvelRivalsModule: GameModule = {
     {
       question: "Does the 990 Lattice Luxury BattlePass pay for itself?",
       answer: "Completing all pages of the 990 Lattice Luxury BattlePass refunds 600 Lattice + 600 Units (1,200 total cosmetic value). While the 600 returned Lattice leaves a net 390 Lattice (~$3.99) gap toward next season's pass, the combined 1,200 return exceeds the 990 entry cost before counting all included skins."
+    },
+    {
+      question: "What changed in Marvel Rivals Version 20261211 (Season 11.5 Update & Dracula)?",
+      answer: "Version 20261211 (live December 11, 2026) launches Season 11.5 with the new playable Vanguard hero Dracula alongside a 27-hero balance pass focused on trimming oppressive crowd control. Key highlights: Captain America's Sentinel Strike throw damage increased 45 → 50 and shield recovery delay dropped 4s → 2s (while shield HP moved 350 → 300 and Super-Soldier Slam lost its launch-up); Deadpool's 'Upgrade!' XP requirement across all roles dropped to 80%; Hela's max falloff starts earlier at 30m with Soul Drainer CD raised 10s → 12s; Psylocke's crossbow (12 → 11) and dash (50 → 40) were toned down; and Cloak & Dagger received faster, harder-hitting daggers. If you are unlocking Dracula's debut 2,200-Unit Legendary costume bundle, claim 20 free Heroic Achievement Units first so one 2,180 Lattice pack ($19.99) covers the entire bundle."
     },
     {
       question: "What is the Pop & Win x Store Combo Deal in the December 3 2026 patch?",

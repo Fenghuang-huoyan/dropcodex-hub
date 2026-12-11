@@ -373,4 +373,294 @@ export const queensDomainTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'queens-domain',
+    topicSlug: 'silver-skulls',
+    targetQuery: "queen's domain silver skulls",
+    evidenceSource: "US Google Autocomplete #1 Uncovered Gap ('queen\\'s domain silver skulls')",
+    title: "Queen's Domain Silver Skulls Guide — All 69 Rewards, Door Location & Flying Mushroom",
+    h1: "Queen's Domain Silver Skulls: Petrified Garden Door, All 69 Rewards & Flying Relic",
+    metaDescription:
+      "Where to turn in Strange Silver Etched Skulls in Queen's Domain: exact Petrified Garden underground round door location, all 10–69 skull fossil rewards (Stone Duck, Flying Mushroom), and 4th ending role.",
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0 Build #24491318 · Verified 69 Strange Silver Etched Skulls Milestone Table',
+    quickAnswerTitle: '30-Second Answer — What Do Silver Skulls Do & Where Do You Turn Them In?',
+    quickAnswerSummary:
+      "There are 69 Strange Silver Etched Skulls hidden across Queen's Domain. You turn them in to the 'Strange Voices' behind the sealed round door beneath the Petrified Garden (accessible after solving the garden's Trident puzzle and using the Mask of Second Sight) to unlock game-changing relics—most notably the Ancient Stone Duck Figurine (10 Skulls), the vertical-flight Flying Mushroom Fossil (30 Skulls), and secret 4th Ending progression (69 Skulls).",
+    quickAnswerBullets: [
+      'Turn-In Location: Beneath the Petrified Garden behind the mysterious round door ("Strange Voices"), reached after clearing the garden Trident statues with the Mask of Second Sight.',
+      'Priority #1 Breakpoint (10 Skulls → Ancient Stone Duck Figurine): Hand this duck to Umbada to unlock collectible-tracking charms for your Mask of Second Sight—making the remaining 59 skulls dramatically faster to hunt.',
+      'Priority #2 Breakpoint (30 Skulls → Flying Mushroom Fossil): Grants upward floating/vertical flight mobility required to reach high ledges and late-game secret alcoves.',
+      '100% Completion (69 Skulls): Turning in all 69 Strange Silver Etched Skulls completes the Strange Voices ritual tied to the secret 4th Ending.',
+    ],
+    cheatSheetHeading: "Strange Silver Etched Skulls — Complete Turn-In Reward Thresholds (10 to 69)",
+    cheatSheetColumns: ['Skull Milestone', 'Reward Relic / Item', 'Exact Gameplay Effect & Why It Matters'],
+    cheatSheetRows: [
+      {
+        item: '10 Silver Skulls',
+        locationOrCombo: 'Ancient Stone Duck Figurine',
+        effectOrRequirement: 'Turn in at Umbada’s Islet Shop to expand inventory and unlock collectible-radar charms for the Mask of Second Sight.',
+      },
+      {
+        item: '20 Silver Skulls',
+        locationOrCombo: 'Fossilized Fish',
+        effectOrRequirement: 'Unique fossil accessory relic awarded by the Strange Voices at the second turn-in tier.',
+      },
+      {
+        item: '30 Silver Skulls',
+        locationOrCombo: 'Flying Mushroom Fossil',
+        effectOrRequirement: 'Essential vertical floating / upward flight upgrade—trivializes high platforming ledges and late-game skull cleanup.',
+      },
+      {
+        item: '40 Silver Skulls',
+        locationOrCombo: 'Fossilized Anemone',
+        effectOrRequirement: 'Mid-late tier fossil relic unlocked at 40 Strange Silver Etched Skulls.',
+      },
+      {
+        item: '50 Silver Skulls',
+        locationOrCombo: 'Sonic Crystal Fossil',
+        effectOrRequirement: 'High-tier fossil relic awarded before the final completion sweep.',
+      },
+      {
+        item: '69 Silver Skulls (All)',
+        locationOrCombo: 'Strange Voices Full Completion',
+        effectOrRequirement: 'Fulfills the complete 69-skull requirement tied to unlocking Queen’s Domain’s secret 4th Ending.',
+      },
+    ],
+    sections: [
+      {
+        id: 'where-to-use-silver-skulls',
+        heading: '1. Exact Silver Skull Turn-In Door Location (Beneath Petrified Garden)',
+        paragraphs: [
+          "Players pick up Strange Silver Etched Skulls throughout Isle of Neasied, Obmuer Temple, and Verdant Hollow hours before meeting the NPC that accepts them. Do not worry—they cannot be sold or lost.",
+          "To reach the turn-in door, first enter the hidden Petrified Garden by initiating a warp between any two unlocked Wing Altars and walking straight off the platform during the starfield transit animation. Inside the Petrified Garden, solve the central 5-Trident statue mechanism and use the Mask of Second Sight to descend to the round underground door where the 'Strange Voices' reside.",
+        ],
+      },
+      {
+        id: 'optimal-69-skull-farming-order',
+        heading: '2. Smartest 10 → 30 → 69 Skull Collection Strategy (Do Not Blind-Sweep Early!)',
+        paragraphs: [
+          "Attempting to comb every corner of all 12 regions without detection tools wastes hours. Instead, follow a three-phase snowball route:",
+        ],
+        bullets: [
+          'Phase 1 — Grab 10 Easy Skulls First: Collect any 10 obvious skulls along the main path and claim the Ancient Stone Duck Figurine immediately. Deliver the Stone Duck to Umbada’s Islet Shop so you can buy collectible-tracking charms for the Mask of Second Sight.',
+          'Phase 2 — Rush 30 Skulls for Vertical Flight: Use your newly unlocked tracking charms plus Pandora Blade multi air-dash to hit 30 total skulls and claim the Flying Mushroom Fossil.',
+          'Phase 3 — Clean Up High-Altitude Skulls (31–69): With both upward flight from the Flying Mushroom Fossil and Mask radar charms active, sweep vertical shafts in Tower of Knowledge, Deimpo Mausoleum rooftops, and Rotting Cavern to finish all 69.',
+        ],
+      },
+      {
+        id: 'umbada-stone-duck-synergy',
+        heading: '3. How the 10-Skull Ancient Stone Duck Connects to Umbada’s Islet Shop',
+        paragraphs: [
+          "If you checked our Queen's Domain Calculator and noticed Umbada's Duck Figurine tiers follow SILVER → GOLDEN → MECH → STONE, the 10-Skull milestone is where that final Stone Duck comes from. Always budget extra Treasure-to-Coin runs so you can afford Umbada's newly unlocked charms right after turning in your first 10 skulls.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many Silver Skulls are there in total in Queen’s Domain?',
+        answer:
+          'There are exactly 69 Strange Silver Etched Skulls in Queen’s Domain v1.0, with item rewards at 10, 20, 30, 40, and 50 skulls and secret 4th ending completion at all 69.',
+      },
+      {
+        question: 'How do you get the Flying Mushroom Fossil in Queen’s Domain?',
+        answer:
+          'Collect 30 Strange Silver Etched Skulls and turn them in to the Strange Voices behind the round door beneath the Petrified Garden to receive the Flying Mushroom Fossil.',
+      },
+      {
+        question: 'Where do you get the Ancient Stone Duck Figurine for Umbada?',
+        answer:
+          'The Ancient Stone Duck Figurine is the very first reward (10 Strange Silver Etched Skulls) from the Strange Voices door underneath the Petrified Garden.',
+      },
+    ],
+  },
+  {
+    gameSlug: 'queens-domain',
+    topicSlug: 'bestiary',
+    targetQuery: "queen's domain bestiary",
+    evidenceSource: "US Google Autocomplete Top-3/4 ('queen\\'s domain bestiary', 'grimoire', 'lenses')",
+    title: "Queen's Domain Bestiary (188 Monsters), Witch's Grimoire & All 4 Lenses Guide",
+    h1: "Queen's Domain Bestiary Reward (+50% XP Hourglass), Witch's Grimoire & 4 God Lenses",
+    metaDescription:
+      "Complete Queen's Domain Bestiary guide (all 188 monsters for Knowledge Keeper Wourha's +50% EXP Extravagant Hourglass), starting Witch's Grimoire secret code book location, and all 4 Mask of Second Sight Lenses.",
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0 Build #24491318 · 188 Bestiary Entries, Grimoire Codes & 4 God Lenses',
+    quickAnswerTitle: '30-Second Answer — Bestiary 100% Reward, Grimoire Tree & All 4 Lenses',
+    quickAnswerSummary:
+      "The Queen's Domain Bestiary tracks 188 unique monsters; logging all 188 and reporting to Knowledge Keeper Wourha in the Tower of Knowledge awards the Extravagant Hourglass (+50% Character EXP & +50% Weapon Evolution EXP). Meanwhile, the Witch's Grimoire (for typing 26 secret Lv.25 weapon codes) sits behind the giant tree right at your starting wake-up cliff, and the 4 God Lenses slot into the Mask of Second Sight to dispel illusions.",
+    quickAnswerBullets: [
+      '188-Monster Bestiary Reward: Speak to Knowledge Keeper Wourha in Tower of Knowledge after registering all 188 enemies to claim the Extravagant Hourglass (+50% character & weapon XP).',
+      'Witch’s Grimoire Location: Walk behind the massive tree trunk where it meets the cliff wall near your very first starting wake-up spot; use it from Consumables to enter all 26 secret weapon codes.',
+      'All 4 Mask of Second Sight Lenses: Puwema’s Lens (NPC Peha in Mausoleum Garden), Wodaso’s Lens (islands past Deimpo Mausoleum roof via Teal Green Seal Breaker), Sipeha’s Lens (Temple of Puwema foyer chest in Verdant Hollow), and Jigeki’s Lens (drop from Irdunuub above Obmuer Temple).',
+    ],
+    cheatSheetHeading: 'Bestiary, Witch’s Grimoire & 4 God Lenses — Exact Locations & Unlocks',
+    cheatSheetColumns: ['Tome / Artifact', 'Exact Region & Acquisition Step', 'Reward or Mechanical Function'],
+    cheatSheetRows: [
+      {
+        item: 'Complete Bestiary (188 Monsters)',
+        locationOrCombo: 'Report to Knowledge Keeper Wourha (Tower of Knowledge)',
+        effectOrRequirement: 'Unlocks Extravagant Hourglass (+50% Character EXP and +50% Weapon EXP—halves Lv.9 evolution & Lv.100 Pandora grinds).',
+      },
+      {
+        item: "The Witch's Grimoire",
+        locationOrCombo: 'Starting Wake-Up Cliff → Behind Giant Tree Trunk',
+        effectOrRequirement: 'Reusable Consumable tome allowing you to type 26 verified developer codes (HEMPIE, LUNAARCANA, B0BARLEY, etc.).',
+      },
+      {
+        item: "Puwema's Lens (Lens 1/4)",
+        locationOrCombo: 'Deimpo Mausoleum Garden → Speak with NPC Peha',
+        effectOrRequirement: 'Gifted directly by Peha; equips into the Mask of Second Sight for god-rune puzzles and ending triggers.',
+      },
+      {
+        item: "Wodaso's Lens (Lens 2/4)",
+        locationOrCombo: 'Islands Past Deimpo Mausoleum Roof (Sealed Ruin Chest)',
+        effectOrRequirement: 'Requires Teal Green Seal Breaker dropped by the Noble Sentinel boss to unseal the island ruin chest.',
+      },
+      {
+        item: "Sipeha's Lens (Lens 3/4)",
+        locationOrCombo: 'Verdant Hollow → Temple of Puwema Foyer Chest',
+        effectOrRequirement: 'Looted from the chest inside the Temple of Puwema entrance foyer.',
+      },
+      {
+        item: "Jigeki's Lens (Lens 4/4)",
+        locationOrCombo: 'Above Obmuer Temple → Dropped by Irdunuub',
+        effectOrRequirement: 'Collect all 3 Jigeki Key Pieces, solve the stone tiara puzzle above Obmuer Temple, and defeat Muagyo’s Congregation / Irdunuub.',
+      },
+    ],
+    sections: [
+      {
+        id: 'bestiary-188-extravagant-hourglass',
+        heading: '1. Completing All 188 Bestiary Entries & Easily Missed Monsters',
+        paragraphs: [
+          "Every enemy type you slay in Queen's Domain registers inside your Bestiary count up to 188 total entries. Turning the completed compendium in to Knowledge Keeper Wourha inside the Tower of Knowledge grants the Extravagant Hourglass—arguably the strongest grinding accessory in the game because its +50% weapon EXP multiplier slashes the 100-damage-per-XP blocks required for all 8 Rusted evolutions and Lv.100 Pandora Blade scaling.",
+          "If you are stuck at 185–187/188 monsters, double-check optional hazard zones first: Rotting Cavern hides exclusive late-game spawns like the Huge Rotting Bat in upper caverns before/after draining poisoned water, while optional sealed ruins and secret boss arenas (such as Lost King Ojjama and Muagyo's Congregation) each count toward the 188 cap.",
+        ],
+      },
+      {
+        id: 'witchs-grimoire-location-and-codes',
+        heading: '2. Where to Find the Witch’s Grimoire & Enter All 26 Secret Weapon Codes',
+        paragraphs: [
+          "Players searching for the Queen's Domain Grimoire often miss it in the first two minutes of the game. Fast-travel or walk back to your initial shoreline wake-up area, locate the oversized tree standing against the rock face, and squeeze behind the back of the trunk where it touches the cliff wall to pick up The Witch's Grimoire.",
+          "Open your inventory's Consumables tab, use the Grimoire, and enter exact case-insensitive codes from our Queen's Domain Overview & Database (watch digit-zero spelling on B0BARLEY and digit-threes on THEB33WITHKNEES) to claim Lv.25-scaling secret weapons immediately.",
+        ],
+      },
+      {
+        id: 'all-four-lenses-mask-of-second-sight',
+        heading: '3. Tracking Down All 4 Lenses for the Mask of Second Sight',
+        paragraphs: [
+          "The Mask of Second Sight channels four divine lenses—Puwema, Wodaso, Sipeha, and Jigeki—needed to pierce illusory seals, uncover secret doors (including beneath Petrified Garden), and satisfy special ending branches. Grab Sipeha's Lens in the Temple of Puwema foyer and Puwema's Lens from Peha first, then clear Noble Sentinel for the Teal Green Seal Breaker (Wodaso's Lens) before assembling the 3 Jigeki Key Pieces above Obmuer Temple for Jigeki's Lens.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many monsters are in the Queen’s Domain Bestiary and what is the reward?',
+        answer:
+          'There are 188 monsters in the Bestiary. Completing all 188 and talking to Knowledge Keeper Wourha in the Tower of Knowledge rewards the Extravagant Hourglass (+50% EXP and +50% weapon EXP).',
+      },
+      {
+        question: 'Where is the Witch’s Grimoire located in Queen’s Domain?',
+        answer:
+          'Right near your starting wake-up point: walk around behind the large tree where its trunk meets the cliff wall and interact to pick it up.',
+      },
+      {
+        question: 'How do you get Jigeki’s Lens and Wodaso’s Lens?',
+        answer:
+          'Wodaso’s Lens is in a sealed ruin chest on the islands past the Deimpo Mausoleum roof (unlocked with the Teal Green Seal Breaker from Noble Sentinel). Jigeki’s Lens drops from Irdunuub after assembling all 3 Jigeki Key Pieces and solving the stone tiara puzzle above Obmuer Temple.',
+      },
+    ],
+  },
+  {
+    gameSlug: 'queens-domain',
+    topicSlug: 'zone-unlock-routes',
+    targetQuery: 'queens domain how to get to rotting cavern',
+    evidenceSource: "US Google Autocomplete ('how to get to rotting cavern / petrified garden / tower of knowledge / how to save')",
+    title: "Queen's Domain Zone Unlock Guide — Rotting Cavern, Petrified Garden, Tower & Saving",
+    h1: "How to Get to Rotting Cavern, Petrified Garden & Clear Tower of Knowledge in Queen's Domain",
+    metaDescription:
+      "Unstuck progression routes in Queen's Domain: how to enter Petrified Garden mid-teleport, 2 ways into Rotting Cavern, clearing all 15 flesh faces after Tower of Knowledge, and manual Crystal Monument saving.",
+    updatedDate: '2026-12-11',
+    verifiedAgainst: 'v1.0 Build #24491318 · Zone Transitions, 15 Acid Flesh Targets & 31 Crystal Monuments',
+    quickAnswerTitle: '30-Second Unstuck Answers — Rotting Cavern, Petrified Garden, Tower & Saving',
+    quickAnswerSummary:
+      "Stuck wondering where to go next in Queen's Domain? Enter Petrified Garden by walking off the platform mid-warp between any two Wing Altars; reach Rotting Cavern via the secret left wall past the Velvet Keystone double-axe room (or drop down the sea-island pit near Water Temple); unlock the path after Tower of Knowledge by throwing Acid Daggers into all 15 screaming flesh faces to open the broken bridge to Deimpo Mausoleum; and always save manually at Crystal Monuments.",
+    quickAnswerBullets: [
+      'How to Get to Petrified Garden: Activate fast travel from any Wing Altar to another Wing Altar, then walk off the teleport pad during the starfield loading transition.',
+      'How to Get to Rotting Cavern: Intended route is through the Velvet Keystone door (check the left illusory wall inside the two double-axe enemies room connecting Obmuer Temple / Verdant Hollow); shortcut drop is the offshore pit island past the Water Temple shipwreck.',
+      'Where to Go After Tower of Knowledge: Defeat The Necronomicon for the Acid Vial (acid-coated throwing daggers), destroy all 15 fleshy faces across the tower + basement, and cross the newly cleared mid-tower broken bridge into Deimpo Mausoleum.',
+      'How to Save Game: Queen’s Domain has NO modern autosave loop—interact manually with any of the 31 Crystal Monuments across the 12 zones before risky drops or boss doors.',
+    ],
+    cheatSheetHeading: "Queen's Domain Progression Bottlenecks — Exact Entry Triggers & Prerequisites",
+    cheatSheetColumns: ['Target Zone / Mechanic', 'Exact Entry Method or Trigger', 'Required Key / Prep Warning'],
+    cheatSheetRows: [
+      {
+        item: 'Petrified Garden (Hidden Realm)',
+        locationOrCombo: 'Any Wing Altar → Walk Off Platform Mid-Warp',
+        effectOrRequirement: 'Bring all 5 Trident Keys + Mask of Second Sight to solve the central statue puzzle and reach the 69-Skull door.',
+      },
+      {
+        item: 'Rotting Cavern (Safe Intended Entrance)',
+        locationOrCombo: 'Obmuer Temple / Verdant Hollow → Velvet Keystone Door',
+        effectOrRequirement: 'Enter the room with two large double-axe enemies and check the hidden left wall hallway; pull cavern levers to drain poison.',
+      },
+      {
+        item: 'Rotting Cavern (Early One-Way Drop)',
+        locationOrCombo: 'Water Temple Trident Ramp Base → Flower Pot Jump to Sea Pit',
+        effectOrRequirement: 'WARNING: One-way vertical drop until you locate an internal Warp Crystal—save at a Crystal Monument first!',
+      },
+      {
+        item: 'Post-Tower of Knowledge (Deimpo Mausoleum)',
+        locationOrCombo: 'Acid Vial (from The Necronomicon) → Destroy All 15 Flesh Faces',
+        effectOrRequirement: 'Clearing all 15 screaming meat growths in the tower & basement unblocks the mid-tower broken bridge to Deimpo Mausoleum.',
+      },
+      {
+        item: 'Manual Saving & Fast Travel',
+        locationOrCombo: '31 Crystal Monuments + Wing Altars',
+        effectOrRequirement: 'No safety autosaves before lethal pitfalls—always interact with a Crystal Monument to write a hard save.',
+      },
+    ],
+    sections: [
+      {
+        id: 'how-to-get-to-petrified-garden',
+        heading: '1. How to Get to Petrified Garden (Wing Altar Mid-Transit Secret)',
+        paragraphs: [
+          "Petrified Garden does not connect to a normal overland doorway, which is why map completionists get stuck searching forest walls. It exists 'between' fast-travel nodes. Step onto any activated Wing Altar, select any other unlocked Wing Altar destination, and immediately walk off the edge of the stone pad while surrounded by the starry warp transition screen.",
+          "The warp platform disappears underneath you and drops you straight into the Petrified Garden. While you can drop in early, bring all 5 reusable Trident Keys (Sapphire, Emerald, Amethyst, Ruby, and Onyx) so you can finish the garden's central statue puzzle in one visit.",
+        ],
+      },
+      {
+        id: 'how-to-get-to-rotting-cavern',
+        heading: '2. Two Ways to Get Into Rotting Cavern (Intended Hallway vs. Sea Pit Drop)',
+        paragraphs: [
+          "Method A (Recommended Two-Way Route): Progress along the Obmuer Temple / Verdant Hollow connection and unlock the Velvet Keystone door. Inside the chamber guarded by two heavy double-axe warriors, inspect the left wall to reveal a concealed passage leading cleanly into Rotting Cavern.",
+          "Method B (Sequence-Break Drop): At the bottom of the Water Temple ramp near the Trident pickup, hop onto the flower pot facing the distant shipwreck and chain sword air-dashes (such as Pandora Blade) out to the small offshore island patch containing an open sinkhole—or use the pit beside the dead pirate on the starting shoreline. Because dropping down traps you inside toxic caverns until you flip the poison-drain levers and reach a warp point, always manual-save first!",
+        ],
+      },
+      {
+        id: 'where-to-go-after-tower-of-knowledge-and-saving',
+        heading: '3. Stuck at the Top of Tower of Knowledge? (15 Flesh Faces & Manual Save Rule)',
+        paragraphs: [
+          "Beating The Necronomicon at the Tower of Knowledge awards the Acid Vial, automatically coating your throwing daggers in corrosive acid. Do not teleport out immediately: sweep from the upper floors all the way down into the tower basement and throw acid daggers into every single one of the 15 screaming flesh faces blocking corridors and chests. Destroying all 15 opens the mid-tower broken bridge exit straight into Deimpo Mausoleum.",
+          "Finally, if you are new and wondering how to save in Queen's Domain: resting or zoning does NOT auto-save your progress. Touch a glowing Crystal Monument (see all 31 coordinates on our Queen's Domain Interactive Map) every time you finish a boss, puzzle, or weapon evolution.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How do you enter the Petrified Garden in Queen’s Domain?',
+        answer:
+          'Use any unlocked Wing Altar to fast-travel to another Wing Altar, and walk right off the platform while the starfield teleport transition screen is playing.',
+      },
+      {
+        question: 'Where do you go after beating the Tower of Knowledge boss?',
+        answer:
+          'Use the Acid Vial dropped by The Necronomicon to throw acid-coated daggers at all 15 screaming flesh faces throughout the tower and its basement; clearing them opens the broken bridge halfway up the tower leading to Deimpo Mausoleum.',
+      },
+      {
+        question: 'Does Queen’s Domain have autosave, or how do you save?',
+        answer:
+          'Queen’s Domain relies on old-school manual saving—interact directly with any of the 31 Crystal Monuments scattered across the 12 regions to record your save.',
+      },
+    ],
+  },
 ];

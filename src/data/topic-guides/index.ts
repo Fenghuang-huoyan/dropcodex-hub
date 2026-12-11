@@ -2,10 +2,12 @@ export * from './types';
 import type { TopicGuide } from './types';
 import { queensDomainTopics } from './queens-domain';
 import { dungeonboundTopics } from './dungeonbound';
+import { enshroudedTopics } from './enshrouded';
 
 export const allTopicGuides: TopicGuide[] = [
   ...queensDomainTopics,
   ...dungeonboundTopics,
+  ...enshroudedTopics,
 ];
 
 export function getTopicGuidesByGame(gameSlug: string): TopicGuide[] {
