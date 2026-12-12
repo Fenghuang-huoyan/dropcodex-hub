@@ -46,6 +46,7 @@ const schemas: Record<string, unknown>[] = [
     '@type': 'Article',
     headline: guide.title,
     description: guide.metaDescription,
+    image: [new URL(game.art.header, hubConfig.siteUrl).href],
     datePublished: guide.updatedDate,
     dateModified: guide.updatedDate,
     author: {
