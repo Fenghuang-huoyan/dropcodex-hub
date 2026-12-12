@@ -2,6 +2,7 @@
 import HubLayout from '../layouts/HubLayout.astro';
 import Icon from '../components/Icon.astro';
 import { hubConfig } from '../config/hub.config.mjs';
+import { webSite, organization } from '../lib/schema';
 import { gamesRegistry } from '../data/games';
 import { allTopicGuides, getTopicGuidesByGame } from '../data/topic-guides';
 
@@ -55,22 +56,8 @@ const totalQuickCodes = gamesRegistry.reduce((s, g) => s + (g.quickCodes?.length
 const totalFaqs = gamesRegistry.reduce((s, g) => s + (g.playerFaqs?.length || 0), 0);
 const leadTopics = getTopicGuidesByGame(leadGame.slug);
 
-const homeSchemas = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: hubConfig.brandName,
-    url: `${hubConfig.siteUrl}/`,
-    description: hubConfig.tagline,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: hubConfig.brandName,
-    url: `${hubConfig.siteUrl}/`,
-    email: hubConfig.editorialEmail,
-  },
-];
+const homeSchemas = [webSite(), organization()];
+
 ---
 <HubLayout
   title={`${hubConfig.brandName} — Verified Game Walkthrough Guides, Unpacked Databases & Calculators`}

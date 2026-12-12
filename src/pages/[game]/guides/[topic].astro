@@ -5,6 +5,7 @@ import Icon from '../../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../../data/games';
 import { allTopicGuides, getTopicGuidesByGame, type TopicGuide } from '../../../data/topic-guides';
 import { hubConfig } from '../../../config/hub.config.mjs';
+import { breadcrumb, article, faqPage, present } from '../../../lib/schema';
 
 export function getStaticPaths() {
   return allTopicGuides
@@ -27,50 +28,26 @@ interface Props {
 const { game, topic } = Astro.props;
 const siblingTopics = getTopicGuidesByGame(game.slug).filter((t) => t.topicSlug !== topic.topicSlug);
 
-const schemas: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
-      { '@type': 'ListItem', position: 3, name: `${game.title} Guides`, item: `${hubConfig.siteUrl}/${game.slug}/guide/` },
-      { '@type': 'ListItem', position: 4, name: topic.h1, item: `${hubConfig.siteUrl}/${game.slug}/guides/${topic.topicSlug}/` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+const topicPath = `/${game.slug}/guides/${topic.topicSlug}/`;
+const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: game.title, path: `/${game.slug}/` },
+    { name: `${game.title} Guides`, path: `/${game.slug}/guide/` },
+    { name: topic.h1, path: topicPath },
+  ]),
+  article({
     headline: topic.h1,
     description: topic.metaDescription,
-    image: [new URL(game.art.header, hubConfig.siteUrl).href],
+    path: topicPath,
+    imagePath: game.art.header,
     datePublished: topic.updatedDate,
     dateModified: topic.updatedDate,
-    author: {
-      '@type': 'Organization',
-      name: `${hubConfig.brandName} Data & Walkthrough Team`,
-      url: `${hubConfig.siteUrl}/about/`,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: hubConfig.brandName,
-      url: `${hubConfig.siteUrl}/`,
-    },
-    mainEntityOfPage: `${hubConfig.siteUrl}/${game.slug}/guides/${topic.topicSlug}/`,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: topic.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  },
-];
+    authorName: `${hubConfig.brandName} Data & Walkthrough Team`,
+  }),
+  faqPage(topic.faqs, `FAQPage ${topicPath}`),
+].filter(present);
+
 ---
 <HubLayout
   title={`${topic.title} — ${hubConfig.brandName}`}

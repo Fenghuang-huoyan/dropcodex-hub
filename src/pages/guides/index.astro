@@ -2,6 +2,7 @@
 import HubLayout from '../../layouts/HubLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { hubConfig } from '../../config/hub.config.mjs';
+import { collectionPage } from '../../lib/schema';
 import { gamesRegistry } from '../../data/games';
 import { allGameGuides } from '../../data/guides';
 import { allTopicGuides } from '../../data/topic-guides';
@@ -14,14 +15,13 @@ const enrichedGuides = allGameGuides
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const schemas = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
+  collectionPage({
     name: `Verified Game Mechanics & Math Strategy Guides — ${hubConfig.brandName}`,
-    url: `${hubConfig.siteUrl}/guides/`,
+    path: '/guides/',
     description: 'In-depth progression, ratio math, armor counter, and currency optimization guides verified against game client data tables.',
-  },
+  }),
 ];
+
 ---
 <HubLayout
   title={`In-Depth Game Strategy & Math Guides (${enrichedGuides.length} Verified Hubs) — ${hubConfig.brandName}`}

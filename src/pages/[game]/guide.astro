@@ -7,6 +7,7 @@ import { gamesRegistry, type GameModule } from '../../data/games';
 import { getGuideBySlug, type GameGuide } from '../../data/guides';
 import { getTopicGuidesByGame } from '../../data/topic-guides';
 import { hubConfig } from '../../config/hub.config.mjs';
+import { breadcrumb, article } from '../../lib/schema';
 
 export function getStaticPaths() {
   return gamesRegistry
@@ -30,38 +31,25 @@ const { game, guide } = Astro.props;
 const topicGuides = getTopicGuidesByGame(game.slug);
 const showMap = game.hasRealMap !== false;
 
-const schemas: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: 'Strategy Guides', item: `${hubConfig.siteUrl}/guides/` },
-      { '@type': 'ListItem', position: 3, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
-      { '@type': 'ListItem', position: 4, name: guide.title, item: `${hubConfig.siteUrl}/${game.slug}/guide/` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+const guidePath = `/${game.slug}/guide/`;
+const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: 'Strategy Guides', path: '/guides/' },
+    { name: game.title, path: `/${game.slug}/` },
+    { name: guide.title, path: guidePath },
+  ]),
+  article({
     headline: guide.title,
     description: guide.metaDescription,
-    image: [new URL(game.art.header, hubConfig.siteUrl).href],
+    path: guidePath,
+    imagePath: game.art.header,
     datePublished: guide.updatedDate,
     dateModified: guide.updatedDate,
-    author: {
-      '@type': 'Organization',
-      name: `${hubConfig.brandName} Editorial & Data Engineering`,
-      url: `${hubConfig.siteUrl}/about/`,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: hubConfig.brandName,
-      url: `${hubConfig.siteUrl}/`,
-    },
-    mainEntityOfPage: `${hubConfig.siteUrl}/${game.slug}/guide/`,
-  },
+    authorName: `${hubConfig.brandName} Editorial & Data Engineering`,
+  }),
 ];
+
 ---
 <HubLayout
   title={`${guide.title} — ${hubConfig.brandName}`}

@@ -5,6 +5,7 @@ import MonetizationBar from '../../components/MonetizationBar.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { dungeonboundFusePool } from '../../data/games/dungeonbound';
 import { hubConfig } from '../../config/hub.config.mjs';
+import { breadcrumb, webApplication, faqPage, present } from '../../lib/schema';
 
 export function getStaticPaths() {
   return gamesRegistry.map((game) => ({
@@ -84,38 +85,16 @@ const pageTitle = seo?.calcTitle ?? `${game.title} Calculator & Planner — ${hu
 const pageDesc = seo?.calcDesc ?? game.summary;
 const headingText = seo?.calcHeading ?? `${game.title} — Interactive Planner`;
 
-const schemas: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
-      { '@type': 'ListItem', position: 3, name: headingText, item: `${hubConfig.siteUrl}/${game.slug}/calculator/` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: headingText,
-    url: `${hubConfig.siteUrl}/${game.slug}/calculator/`,
-    applicationCategory: 'GameApplication',
-    operatingSystem: 'All',
-    description: pageDesc,
-  },
-];
+const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: game.title, path: `/${game.slug}/` },
+    { name: headingText, path: `/${game.slug}/calculator/` },
+  ]),
+  webApplication({ name: headingText, description: pageDesc, path: `/${game.slug}/calculator/` }),
+  faqPage(game.playerFaqs, `FAQPage /${game.slug}/calculator/`),
+].filter(present);
 
-if (game.playerFaqs && game.playerFaqs.length > 0) {
-  schemas.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: game.playerFaqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  });
-}
 ---
 <HubLayout
   title={pageTitle}

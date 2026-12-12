@@ -5,6 +5,7 @@ import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
+import { breadcrumb, dataset } from '../../lib/schema';
 
 export function getStaticPaths() {
   return gamesRegistry.map((game) => ({
@@ -87,32 +88,19 @@ function formatMetric(val: number): string {
   return val.toLocaleString('en-US');
 }
 
-const datasetSchema: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: hubConfig.brandName, item: `${hubConfig.siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: game.title, item: `${hubConfig.siteUrl}/${game.slug}/` },
-      { '@type': 'ListItem', position: 3, name: 'Database', item: `${hubConfig.siteUrl}/${game.slug}/database/` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Dataset',
+const datasetSchema = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: game.title, path: `/${game.slug}/` },
+    { name: 'Database', path: `/${game.slug}/database/` },
+  ]),
+  dataset({
     name: `${game.title} Verified Reference Database (${game.statusBadge})`,
     description: pageDesc,
-    url: `${hubConfig.siteUrl}/${game.slug}/database/`,
-    inLanguage: 'en',
-    isAccessibleForFree: true,
-    license: `${hubConfig.siteUrl}/terms/`,
-    creator: {
-      '@type': 'Organization',
-      name: hubConfig.brandName,
-      url: hubConfig.siteUrl,
-    },
-  },
+    path: `/${game.slug}/database/`,
+  }),
 ];
+
 ---
 <HubLayout
   title={pageTitle}
