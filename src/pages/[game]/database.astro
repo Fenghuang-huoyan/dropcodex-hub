@@ -103,6 +103,9 @@ const datasetSchema: Record<string, unknown>[] = [
     name: `${game.title} Verified Reference Database (${game.statusBadge})`,
     description: pageDesc,
     url: `${hubConfig.siteUrl}/${game.slug}/database/`,
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    license: `${hubConfig.siteUrl}/terms/`,
     creator: {
       '@type': 'Organization',
       name: hubConfig.brandName,
