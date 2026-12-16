@@ -6,11 +6,11 @@ import { webSite, organization } from '../lib/schema';
 import { gamesRegistry } from '../data/games';
 import { allTopicGuides, getTopicGuidesByGame } from '../data/topic-guides';
 
-// Data-driven spotlight order: prioritize proven organic search winners & active 2026 releases
-const HIDDEN_HUB_SLUGS = new Set(['gta-6', 'warota', 'we-march-as-one']);
-const PRIMARY_FOCUS_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'no-asteroids', 'marvel-rivals', 'horde-of-distraction'];
+// Data-driven spotlight order: strictly ranked by real 28d GSC clicks & impressions (2026-12-17 truth audit)
+const HIDDEN_HUB_SLUGS = new Set(['gta-6', 'warota', 'we-march-as-one', 'below-the-stone']);
+const PRIMARY_FOCUS_SLUGS = ['queens-domain', 'horde-of-distraction', 'main-sequence', 'age-of-spirits', 'dungeonbound', 'enshrouded'];
 const leadGame = gamesRegistry.find((g) => g.slug === 'queens-domain') ?? gamesRegistry[0];
-const sideSpotlightSlugs = ['dungeonbound', 'enshrouded', 'no-asteroids'];
+const sideSpotlightSlugs = ['horde-of-distraction', 'main-sequence', 'dungeonbound'];
 const sideSpotlightGames = sideSpotlightSlugs
   .map((s) => gamesRegistry.find((g) => g.slug === s))
   .filter((x): x is NonNullable<typeof x> => Boolean(x));

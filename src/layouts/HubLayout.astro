@@ -20,7 +20,7 @@ const STANDALONE_CANONICAL_MAP: Record<string, (p: string) => string> = {
   warota: (p) => (p.includes('/calculator') ? 'https://warota.wiki/calculator' : 'https://warota.wiki/'),
   'we-march-as-one': () => 'https://wemarchasone.wiki/',
 };
-const effectiveNoindex = noindex || currentSlug === 'gta-6';
+const effectiveNoindex = noindex || currentSlug === 'gta-6' || currentSlug === 'below-the-stone';
 const canonical = STANDALONE_CANONICAL_MAP[currentSlug]
   ? STANDALONE_CANONICAL_MAP[currentSlug](pathname)
   : new URL(pathname, hubConfig.siteUrl).href;
@@ -35,8 +35,8 @@ const omniPlaceholder = activeGame
   ? `Search ${activeGame.title} guides, items, codes, or tools...`
   : 'Jump to any game guide, calculator, item, or code...';
 
-// Hub-level pages show top featured games in rail; game-scoped pages strictly isolate links to activeGame (zero cross-game keyword/equity dilution)
-const FEATURED_RAIL_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'no-asteroids', 'marvel-rivals', 'horde-of-distraction'];
+// Hub-level pages show top featured games in rail (ranked by real 28d GSC clicks/impressions)
+const FEATURED_RAIL_SLUGS = ['queens-domain', 'horde-of-distraction', 'main-sequence', 'age-of-spirits', 'dungeonbound', 'enshrouded'];
 const railGames = activeGame
   ? [activeGame]
   : FEATURED_RAIL_SLUGS.map((s) => gamesRegistry.find((g) => g.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));

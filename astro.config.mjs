@@ -27,6 +27,7 @@ const EXCLUDED_SITEMAP_SLUGS = new Set([
   'gta-6',
   'warota',
   'we-march-as-one',
+  'below-the-stone',
 ]);
 
 const gitTimeCache = new Map();
