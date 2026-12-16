@@ -4,35 +4,35 @@ export const enshroudedModule: GameModule = {
   slug: 'enshrouded',
   title: 'Enshrouded',
   steamAppId: 1203620,
-  statusBadge: 'v1.0.2.4 · PATCH #2 & FLAME LV.11',
-  releaseLabel: '1.0 Patch #2 · Hotfix #8 (v1.0.2.4)',
+  statusBadge: 'v1.0.2.5 · HOTFIX #9 & FLAME LV.11',
+  releaseLabel: '1.0 Patch #2 · Hotfix #9 (v1.0.2.5)',
   engine: 'Blast Furnace, Flame Lv.11 & Glider Chains',
   genre: 'Survival Action RPG · Crafting & Flame Planner',
   officialStoreUrl: 'https://store.steampowered.com/app/1203620/Enshrouded/',
   priceLabel: '$39.99 · Steam 1.0 (6M+ Players · 24k+ CCU)',
   summary:
-    "Multi-source verified Enshrouded v1.0.2.4 (Patch #2 + Hotfixes #6–#8) workbench: recursively calculate raw ore, Coal, Charcoal, Linen, and Leather for Blast Furnace bars (Steel, Silver, Gold, Celestium), Ghost Glider, Large Backpack, plus Patch 1.0.2.0 stack-size buffs (100 food / 1,000 terrain), Flame Altar Level 2–11 gates, and Cinder's Cradle map checklist.",
+    "Multi-source verified Enshrouded v1.0.2.5 (Patch #2 + Hotfix #9 Build #1326332: signed .exe for Windows Smart App Control, terraforming crash fix, max-level Flame Altar shroud fix) workbench: recursively calculate raw ore, Coal, Charcoal, Linen, and Leather for Blast Furnace bars (Steel, Silver, Gold, Celestium), Ghost Glider, Large Backpack, Flame Altar Level 2–11 gates, and Cinder's Cradle map checklist.",
   hasRealMap: true,
   hasPlayerTrading: false,
   calcStyle: 'economy',
   unitSuffix: ' pts',
   seo: {
-    overviewTitle: "Enshrouded v1.0.2.4 Crafting Calculator, Patch #2 Changes & Flame Lv.11 DB — DropCodex",
+    overviewTitle: "Enshrouded v1.0.2.5 Crafting Calculator, Hotfix #9 & Flame Lv.11 DB — DropCodex",
     overviewDesc:
-      "Enshrouded v1.0.2.4 (Patch #2 + Hotfixes #6–#8) survival planner: recursive Blast Furnace recipes (Celestium, Steel, Gold, Bronze Bars), 100/1,000 stack-cap QoL, Flame Altar Level 2–11 requirements, and Cinder's Cradle map tracker.",
-    calcTitle: "Enshrouded v1.0.2.4 Crafting, Blast Furnace & Glider Resource Calculator — DropCodex",
+      "Enshrouded v1.0.2.5 (Patch #2 + Hotfix #9) survival planner: recursive Blast Furnace recipes (Celestium, Steel, Gold, Bronze Bars), 100/1,000 stack-cap QoL, Flame Altar Level 2–11 requirements, and Cinder's Cradle map tracker.",
+    calcTitle: "Enshrouded v1.0.2.5 Crafting, Blast Furnace & Glider Resource Calculator — DropCodex",
     calcDesc:
-      "Calculate exact raw Copper, Tin, Iron, Silver, Gold, Celestium Ore, Coal, Charcoal, Flax, and Salt totals for Enshrouded v1.0.2.4 gliders, backpacks, shields, and Blast Furnace bars.",
-    calcHeading: 'Enshrouded v1.0.2.4 — Crafting & Blast Furnace Resource Planner',
+      "Calculate exact raw Copper, Tin, Iron, Silver, Gold, Celestium Ore, Coal, Charcoal, Flax, and Salt totals for Enshrouded v1.0.2.5 gliders, backpacks, shields, and Blast Furnace bars.",
+    calcHeading: 'Enshrouded v1.0.2.5 — Crafting & Blast Furnace Resource Planner',
     calcCardTitle: 'Crafting & Blast Furnace Planner',
     calcCardDesc:
-      'Recursively break down multi-step Enshrouded v1.0.2.4 recipes (Ghost Glider, Celestium Pickaxe, Shield of Light, Blast Furnace ingots) into exact raw farm totals.',
-    dbTitle: "Enshrouded v1.0.2.4 All Flame Levels (2–11), Blast Furnace Bars & Recipe DB — DropCodex",
+      'Recursively break down multi-step Enshrouded v1.0.2.5 recipes (Ghost Glider, Celestium Pickaxe, Shield of Light, Blast Furnace ingots) into exact raw farm totals.',
+    dbTitle: "Enshrouded v1.0.2.5 All Flame Levels (2–11), Blast Furnace Bars & Recipe DB — DropCodex",
     dbDesc:
-      "Verified Enshrouded v1.0.2.4 database: complete Flame Altar Level 2–11 upgrade table (Sparks, Boss Trophies, Survivors), Blast Furnace ratios, Patch #2 Basalt/Gem Forge rules, and Cinder's Cradle endgame gear.",
+      "Verified Enshrouded v1.0.2.5 database: complete Flame Altar Level 2–11 upgrade table (Sparks, Boss Trophies, Survivors), Blast Furnace ratios, Patch #2 Basalt/Gem Forge rules, and Cinder's Cradle endgame gear.",
     dbCardDesc:
-      "Filter all Flame Level 2–11 upgrade gates, Blast Furnace ingots (Steel/Gold/Celestium), Laboratory oils, and glider recipes (v1.0.2.4 verified).",
-    mapTitle: "Enshrouded v1.0.2.4 Embervale, Veilwater Basin & Cinder's Cradle Map Tracker — DropCodex",
+      "Filter all Flame Level 2–11 upgrade gates, Blast Furnace ingots (Steel/Gold/Celestium), Laboratory oils, and glider recipes (v1.0.2.5 verified).",
+    mapTitle: "Enshrouded v1.0.2.5 Embervale, Veilwater Basin & Cinder's Cradle Map Tracker — DropCodex",
     mapDesc:
       "Interactive Enshrouded v1.0.2.4 biome progression checklist covering all 7 Embervale regions, Ancient Spires, Forge of Obsidia Blast Furnace Bellows, and Cinder's Cradle boss landmarks.",
     mapCardDesc:

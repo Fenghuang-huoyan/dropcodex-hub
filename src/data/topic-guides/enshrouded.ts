@@ -368,4 +368,152 @@ export const enshroudedTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'enshrouded',
+    topicSlug: 'how-to-get-metal-scraps',
+    targetQuery: 'enshrouded how to get metal scraps',
+    evidenceSource: "US Google Autocomplete Top-5 ('enshrouded how to get metal scraps')",
+    title: 'Enshrouded 1.0: How to Get Metal Scraps Fast (Best Farm Routes & Respawn Loop)',
+    h1: 'How to Get Metal Scraps Fast in Enshrouded (Best Farm Routes & Ratios)',
+    metaDescription:
+      'Fastest ways to farm Metal Scraps in Enshrouded 1.0 (v1.0.2.5): Rookmore Scavenger camps, Braelyn Bridge & Longkeep salvage loops, 2:1 Metal Sheets ratio, and server-reset respawns.',
+    updatedDate: '2026-12-17',
+    verifiedAgainst: 'v1.0.2.5 (Patch #2 · Hotfix #9 Build 1326332)',
+    quickAnswerTitle: '30-Second Answer — Fastest Way to Farm Metal Scraps',
+    quickAnswerSummary:
+      'You cannot mine Metal Scraps from ore veins in Enshrouded. Instead, smash iron cages, metal railings, barrels, and scrap heaps inside Scavenger camps—starting with Rookmore (north of Braelyn Bridge) and Longkeep ruins—while looting every defeated Scavenger. Convert 2 Metal Scraps + 1 Charcoal into 1 Metal Sheet at the Blacksmith Forge.',
+    quickAnswerBullets: [
+      '#1 Early Farm Spot (Rookmore, Springlands): Clear Lv.3–5 Scavengers and smash every crate, iron pot, and glowing scrap pile for 30–50 Metal Scraps per 4-minute run.',
+      'Zero-Combat Salvage (Longkeep Ruins): Break hanging iron cages, gates, and metal debris with a Pickaxe for 12–20 free Metal Scraps in your first 10 minutes.',
+      'Instant Respawn Loop: Place a fast-travel Flame Altar 30–40 meters outside Rookmore (never overlapping the camp boundary), then exit to Main Menu and reload to reset every pile.',
+      'Early Bottleneck Priority: Spend scraps first on Lockpicks (1 Scrap + 1 Twig), Nails (1 Scrap → 2 Nails), and Metal Sheets (2 Scraps + 1 Charcoal) for the Grappling Hook & Smelter.',
+    ],
+    cheatSheetHeading: 'Enshrouded v1.0.2.5 Top Metal Scrap Farming Locations',
+    cheatSheetColumns: ['Location & Region', 'Expected Yield / Run', 'Best Method & Reset Tip'],
+    cheatSheetRows: [
+      {
+        item: 'Rookmore (NW of Braelyn Bridge)',
+        locationOrCombo: '30–50 Metal Scraps + Rags',
+        effectOrRequirement: 'Clear Lv.3–5 Scavengers and smash wooden/metal crates, iron pots, and scrap heaps along walkways.',
+      },
+      {
+        item: 'Scavenger Hill & Braelyn Bridge',
+        locationOrCombo: '20–30 Metal Scraps',
+        effectOrRequirement: 'Drop a starter Flame Altar just outside camp borders for 90-second glide & loot loops.',
+      },
+      {
+        item: 'Longkeep Ruins (Starting Zone)',
+        locationOrCombo: '12–20 Metal Scraps (Zero Combat)',
+        effectOrRequirement: 'Use a Pickaxe or heavy axe to break hanging cages, iron gates, and courtyard metal debris.',
+      },
+      {
+        item: 'Pikemead’s Reach Outskirts',
+        locationOrCombo: '45–70 Metal Scraps (Mid-Game)',
+        effectOrRequirement: 'High density of metal carts, weapon racks, and elite Scavengers dropping 3–5 scraps per kill.',
+      },
+    ],
+    sections: [
+      {
+        id: 'rookmore-and-longkeep-scrap-loop',
+        heading: '1. The 5-Minute Rookmore + Braelyn Bridge Salvage Loop',
+        paragraphs: [
+          'Because Metal Scraps cannot be smelted from Copper or Iron Ore, running out of scraps stalls your Grappling Hook, Lockpicks, and Blacksmith Smelter. The fastest early loop starts right after crossing Braelyn Bridge: glide northwest into Rookmore, clear the low-level Scavengers, and smash every iron cage, brazier, and scrap pile with your Pickaxe.',
+          'Always place your fast-travel Flame Altar at least 30–40 meters outside the camp perimeter. Any container, enemy, or destructible prop inside a Flame Altar build zone is permanently protected from respawning. Keeping the camp outside the border lets you quit to the Main Menu and reload for instant 40-scrap resets.',
+        ],
+      },
+      {
+        id: 'metal-sheets-and-lockpicks-priority',
+        heading: '2. Exact Metal Scrap Crafting Priorities (Metal Sheets, Lockpicks & Nails)',
+        paragraphs: [
+          'Do not burn your first 50 Metal Scraps on decorative blocks. Reserve 5–8 scraps for Lockpicks (1 Metal Scrap + 1 Twig) so you never leave Gold or Silver chests locked inside Ancient Spires, craft Nails (1 Metal Scrap → 2 Nails) for Large Chests, and feed the rest into the Blacksmith Forge at 2 Metal Scraps + 1 Charcoal → 1 Metal Sheet to unlock your Grappling Hook, Scrappy Armor, and Smelter.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can you craft Metal Scraps from Iron or Copper Ore in Enshrouded?',
+        answer:
+          'No. Metal Scraps cannot be smelted from raw ore; they must be looted from Scavengers, salvage piles, and destructible iron props in ruins and camps.',
+      },
+      {
+        question: 'Why did Metal Scraps stop respawning at my farm spot?',
+        answer:
+          'If a Flame Altar boundary overlaps the camp or ruin, the game protects that area from resetting. Move your Flame Altar 30+ meters away, then return to the Main Menu and reload to refresh all loot.',
+      },
+    ],
+  },
+  {
+    gameSlug: 'enshrouded',
+    topicSlug: 'best-bow',
+    targetQuery: 'enshrouded best bow',
+    evidenceSource: "US Google Autocomplete Top-5 ('enshrouded best bow')",
+    title: 'Enshrouded 1.0 Best Bow Tier List — Shortbow vs Longbow, Arrows & Ranger Build',
+    h1: 'Best Bow in Enshrouded 1.0: Endgame Tier List, Arrows & Ranger Setup',
+    metaDescription:
+      'Best bows in Enshrouded 1.0 (v1.0.2.5): endgame Legendary 0.6s Shortbow vs 1.0s Longbow picks, Explosive Arrow II boss melt, and mandatory Ranger skill nodes.',
+    updatedDate: '2026-12-17',
+    verifiedAgainst: 'v1.0.2.5 (Patch #2 · Hotfix #9 Build 1326332)',
+    quickAnswerTitle: '30-Second Answer — Best Bow & Arrow Setup in Enshrouded 1.0',
+    quickAnswerSummary:
+      'For sustained boss DPS and Explosive Arrow II spam, endgame Legendary Shortbows (0.6s draw speed) such as Wolf’s Snarl, Shadowbane, and high-level Cinder’s Cradle / Albaneve chest drops outperform slow 1.0s Longbows in real combat. Pair a 0.6s Shortbow with Multi Shot, Bee Sting, Eagle Eye, and Explosive Arrow II.',
+    quickAnswerBullets: [
+      'S-Tier Archetype (0.6s Shortbow): Fastest draw speed triggers Multi Shot and Explosive Arrow II nearly twice as often as Longbows while minimizing mid-air stamina drain.',
+      'A-Tier Sniper Archetype (1.0s Longbow): Higher per-arrow sheet damage (e.g., Forsaken / Wildwood Longbow) shines for stealth openers and co-op backline play.',
+      'Best Boss Ammo (Explosive Arrow II + Stun Arrows): Craft stacks at the Hunter for Hollow Halls and bosses; save cheap Bone/Iron arrows or a backup Wand for trash mobs.',
+      'Core Ranger Skill Spine: Rush Multi Shot + Bee Sting (mid-air hover aim) + Ranger (+15% Crit & Stamina) + Double Jump / Updraft.',
+    ],
+    cheatSheetHeading: 'Enshrouded v1.0.2.5 Bow Archetype & Endgame Progression Comparison',
+    cheatSheetColumns: ['Bow Tier & Archetype', 'Draw Speed', 'Best Use Case & Farming Source'],
+    cheatSheetRows: [
+      {
+        item: 'S-Tier · Legendary Shortbows (Shadowbane / Wolf’s Snarl / Max-Level Drops)',
+        locationOrCombo: '0.6s Draw Speed',
+        effectOrRequirement: 'Top sustained DPS for bosses & Hollow Halls; farm Ornate Gold Chests in Kindlewastes, Albaneve & Cinder’s Cradle.',
+      },
+      {
+        item: 'A-Tier · High-Crit Legendary Longbows (Forsaken / Wildwood Longbow)',
+        locationOrCombo: '1.0s Draw Speed',
+        effectOrRequirement: 'Highest single-shot headshot burst for opening stealth snipes and safe co-op backline DPS.',
+      },
+      {
+        item: 'B-Tier · Craftable Progression Bows (Hunter’s / Recurve / Iron-Tier)',
+        locationOrCombo: '0.6s–1.0s Draw Speed',
+        effectOrRequirement: 'Reliable Lv.10–25 leveling bridge until you unlock high-tier Sun Temple and Cinder’s Cradle Gold Chests.',
+      },
+      {
+        item: 'Best Boss Ammo · Explosive Arrow II + Stun Arrows',
+        locationOrCombo: 'Hunter Crafting Bench',
+        effectOrRequirement: 'Explosive Arrow II scales aggressively with Multi Shot procs; Stun Arrows interrupt flying bosses and Fell knights.',
+      },
+    ],
+    sections: [
+      {
+        id: 'shortbow-vs-longbow-dps-breakdown',
+        heading: '1. Why 0.6s Shortbows Beat 1.0s Longbows in Real Boss Fights',
+        paragraphs: [
+          'Every bow in Enshrouded uses either a 0.6-second Shortbow draw or a 1.0-second Longbow draw. While Longbows display slightly higher single-shot numbers on the tooltip, combat in Hollow Halls and Cinder’s Cradle rarely lets you stand still for a full second. A 0.6s Legendary Shortbow fires faster, procs Multi Shot far more frequently, and lets you fire 2–3 shots during a single Bee Sting mid-air hover before dodging.',
+          'Upgrade your Legendary Shortbow through all 5 Rune enhancement tiers at the Blacksmith—prioritize rolls with +Crit Chance, +Crit Damage, and +Piercing/Shroud damage multipliers rather than raw stamina cost reduction.',
+        ],
+      },
+      {
+        id: 'ranger-skill-tree-and-ammo-economy',
+        heading: '2. Mandatory Ranger Skills & Avoiding Arrow Burnout',
+        paragraphs: [
+          'Lock in Multi Shot, Bee Sting, Eagle Eye, Sharpshooter, and Ranger early, then branch into Double Jump and Updraft so you can stay airborne above melee swarms. To avoid spending half your session farming twigs and feathers, carry one zero-ammo backup Wand for weak trash mobs and reserve Explosive Arrow II strictly for bosses, elites, and dense Hollow Halls pulls.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Where do you farm Legendary endgame bows in Enshrouded?',
+        answer:
+          'Farm Ornate Gold Chests inside high-level zones (Kindlewastes Sun Temples, Albaneve Summits, and Cinder’s Cradle landmarks). Drop a Flame Altar outside the chest radius and reload to target high-level Legendary Shortbows.',
+      },
+      {
+        question: 'How do you avoid running out of arrows as a Ranger?',
+        answer:
+          'Use cheap Bone/Fossilized Bone or Iron Arrows (or a zero-ammo backup Wand) on weak trash mobs, and save Explosive Arrow II and high-tier metal arrows strictly for elites, Hollow Halls packs, and bosses.',
+      },
+    ],
+  },
 ];
