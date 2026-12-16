@@ -30,6 +30,14 @@ const EXCLUDED_SITEMAP_SLUGS = new Set([
   'below-the-stone',
 ]);
 
+// 0-click legacy 4-page template games: keep ONLY their unique /calculator/ page in Sitemap to eliminate duplicate overview/db/guide bloat
+const CALC_ONLY_SITEMAP_SLUGS = new Set([
+  'marvel-rivals',
+  'no-asteroids',
+  'noble-fates',
+  'hero-clash',
+]);
+
 const gitTimeCache = new Map();
 
 function gitLastCommitMs(rel) {
@@ -119,6 +127,7 @@ export default defineConfig({
         const parts = u.pathname.split('/').filter(Boolean);
         if (parts[0] === '404') return false;
         if (parts[0] && EXCLUDED_SITEMAP_SLUGS.has(parts[0])) return false;
+        if (parts[0] && CALC_ONLY_SITEMAP_SLUGS.has(parts[0]) && parts[1] !== 'calculator') return false;
         if (parts.length === 2) {
           const [slug, sub] = parts;
           if (sub === 'map' && NO_MAP_SLUGS.has(slug)) return false;

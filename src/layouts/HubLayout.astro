@@ -20,7 +20,9 @@ const STANDALONE_CANONICAL_MAP: Record<string, (p: string) => string> = {
   warota: (p) => (p.includes('/calculator') ? 'https://warota.wiki/calculator' : 'https://warota.wiki/'),
   'we-march-as-one': () => 'https://wemarchasone.wiki/',
 };
-const effectiveNoindex = noindex || currentSlug === 'gta-6' || currentSlug === 'below-the-stone';
+const CALC_ONLY_SLUGS = new Set(['marvel-rivals', 'no-asteroids', 'noble-fates', 'hero-clash']);
+const isCalcOnlyNonCalc = CALC_ONLY_SLUGS.has(currentSlug) && !pathname.includes('/calculator');
+const effectiveNoindex = noindex || currentSlug === 'gta-6' || currentSlug === 'below-the-stone' || isCalcOnlyNonCalc;
 const canonical = STANDALONE_CANONICAL_MAP[currentSlug]
   ? STANDALONE_CANONICAL_MAP[currentSlug](pathname)
   : new URL(pathname, hubConfig.siteUrl).href;
