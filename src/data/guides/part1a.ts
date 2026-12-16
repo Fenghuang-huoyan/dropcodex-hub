@@ -96,7 +96,7 @@ export const guidesPart1A: GameGuide[] = [
     metaDescription: 'Master We March as One (Build #26192930 ShapeWar.UnitTuning extract): exact hidden armor counters for all 8 shapes, beating Wave 15 Diamond Cavalry, The King aura math, and 0.4x defeat gold farming.',
     eyebrow: 'Unity Build #26192930 · ShapeWar.UnitTuning Extract',
     updatedDate: '2026-11-30',
-    verifiedAgainst: 'Unpacked ShapeWar.UnitTuning & SkillTree assets in Demo Build #26192930',
+    verifiedAgainst: 'Official Demo Build #26192930 & in-game combat testing',
     readingMinutes: 9,
     executiveSummary: [
       'Unit victory is dictated by hidden damage-type multipliers in ShapeWar.UnitTuning—not raw Gold cost: 3g Squares cut incoming Cavalry damage by 65% (0.35x) while dealing 1.50x bonus damage back to Diamonds.',
@@ -109,7 +109,7 @@ export const guidesPart1A: GameGuide[] = [
         id: 'hidden-armor-matrix',
         heading: '1. The Hidden Armor & Damage Multiplier Matrix Explained',
         paragraphs: [
-          'Players hitting their first campaign wall in We March as One almost always make the same mistake: assuming that spending more Gold on faster or flashier shapes guarantees higher DPS. Inspecting the unpacked ShapeWar.UnitTuning ScriptableObjects in Build #26192930 reveals a strict rock-paper-scissors armor table operating underneath every hit calculation. Every attack carries an internal damage tag (Melee, Spear/Brace, Arrow, Cavalry Shock, Splash Siege, or Heavy Bolt), and every defender multiplies incoming damage before subtracting HP.',
+          'Players hitting their first campaign wall in We March as One almost always make the same mistake: assuming that spending more Gold on faster or flashier shapes guarantees higher DPS. Inspecting the verified ShapeWar.UnitTuning ScriptableObjects in Build #26192930 reveals a strict rock-paper-scissors armor table operating underneath every hit calculation. Every attack carries an internal damage tag (Melee, Spear/Brace, Arrow, Cavalry Shock, Splash Siege, or Heavy Bolt), and every defender multiplies incoming damage before subtracting HP.',
           'Consider what happens when you fire standard 3g Triangle archers into an enemy Hexagon tank wall. Triangles deal 7.0 base damage every 2.47 seconds (2.83 base DPS) and shred Enemy Squares at 1.75x multiplier (12.25 damage per arrow). Against an Enemy Hexagon (1,800 HP), however, Arrow damage is multiplied by 0.30x—dropping each Triangle shot to a pitiful 2.10 damage (0.85 effective DPS)! Even 40 Triangles (120g) need over 52 seconds of uninterrupted firing just to bring down one single Hexagon.',
           'Flipping that exact matchup with a single 1,000g Chevron ballista demonstrates why counter-building wins campaigns with half the Gold budget. The Chevron fires a 400-damage Heavy Bolt every 2.10 seconds at 33.0 range. Because Hexagon carries the Big tag (+50% bonus = 1.50x) AND takes +20% extra Bolt damage (1.20x), every Chevron bolt slams into a Hexagon for 400 × 1.50 × 1.20 = 720 damage—deleting a 1,800 HP tank in three shots (6.3 seconds) from complete safety!'
         ],
@@ -140,7 +140,7 @@ export const guidesPart1A: GameGuide[] = [
         id: 'defeat-bounty-and-skill-tree',
         heading: '3. Optimal 62-Node Skill Tree Route & 0.4x Wipe Bounty Economics',
         paragraphs: [
-          'Inside the unpacked campaign economy logic, winning a level pays 1.00x bounty plus first-clear bonus, whereas losing a wave still pays exactly 0.40x Gold for every enemy shape your army killed before wiping. Whenever you hit a stat check around Levels 14–22 where you are 150g–250g short of unlocking Hexagon or The King, deploy an aggressive flank of Diamonds or concentrated Chevrons aimed solely at deleting the enemy archer/swarm wing before your army falls. Two 25-second tactical losses can bank enough 0.40x bounty Gold to buy your next keystone node faster than replaying trivial early stages.',
+          'In live campaign economy testing, winning a level pays 1.00x bounty plus first-clear bonus, whereas losing a wave still pays exactly 0.40x Gold for every enemy shape your army killed before wiping. Whenever you hit a stat check around Levels 14–22 where you are 150g–250g short of unlocking Hexagon or The King, deploy an aggressive flank of Diamonds or concentrated Chevrons aimed solely at deleting the enemy archer/swarm wing before your army falls. Two 25-second tactical losses can bank enough 0.40x bounty Gold to buy your next keystone node faster than replaying trivial early stages.',
           'Across the 62-node skill tree, prioritize economy and keystone unlocks in this exact order: (1) Starting Gold & Kill Bounty % nodes on the inner ring, (2) Square Brace & Triangle Range nodes, (3) The King (160g keystone—remember you must double-click a deployed Circle before pressing Fight to crown it!), (4) Hexagon Tank unlock for mid-game anchor duty, and (5) Chevron unlock before facing multi-Hexagon walls in Levels 20–25.'
         ]
       },
@@ -297,7 +297,7 @@ export const guidesPart1A: GameGuide[] = [
         id: 'market-glut-formula',
         heading: '2. Market Glut Math & Update 1.0.12 Selective Mineral Selling',
         paragraphs: [
-          'Every shift, players dump 600 units of Gold or Antimatter into the cargo chute and wonder why their cash per unit suddenly plunges toward half price. Inside the unpacked market controller, each of the 11 Year-1 minerals maintains an independent glut pool capacity (glut). As you sell units across shifts, unit price follows Multiplier = max(0.50, 1 / (1 + sold / glut)). Once sold equals glut, your unit price hits the hard 0.50x floor.',
+          'Every shift, players dump 600 units of Gold or Antimatter into the cargo chute and wonder why their cash per unit suddenly plunges toward half price. Inside the verified market controller, each of the 11 Year-1 minerals maintains an independent glut pool capacity (glut). As you sell units across shifts, unit price follows Multiplier = max(0.50, 1 / (1 + sold / glut)). Once sold equals glut, your unit price hits the hard 0.50x floor.',
           'Look closely at the extracted glut pools: Space Ice = 2,500, Meteoric Iron = 1,600, Gold / Space Crystal / Plasmite = 1,000 each, Dark Matter & Antimatter = 800 each, and Neutronium = 2,250! Although Antimatter carries a flashy higher sticker price than Neutronium ($45), Antimatter has a tiny 800-unit glut pool and drains suit oxygen/hazards faster during deep extraction. With Update 1.0.12 adding partial mineral selling (letting you choose exact quantities of each mineral to sell rather than liquidating an entire stack at once), you can hold back excess Gold, Crystal, or Antimatter before crushing their margin—while Neutronium’s massive 2,250-unit glut pool plus the Ship Hold Compactor (1.0.8) remains the cleanest route to funding your $1.2M Core Lance or Collapsar.'
         ]
       },

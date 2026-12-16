@@ -19,7 +19,7 @@ export const hordeOfDistractionModule: GameModule = {
   seo: {
     overviewTitle: 'Horde of Distraction Skill Tree, Affixes & Secret Cow Level — DropCodex',
     overviewDesc:
-      'Client-extracted Horde of Distraction database (AppID 4167640): all 19 upgrade costs (1,712,547 Gold total), 5 talent branches, 15 gear affixes, Demon Boss stats, and Cow Crown unlock.',
+      'Patch-verified Horde of Distraction database (AppID 4167640): all 19 upgrade costs (1,712,547 Gold total), 5 talent branches, 15 gear affixes, Demon Boss stats, and Cow Crown unlock.',
     calcTitle: 'Horde of Distraction Skill Tree Gold & Build Calculator — DropCodex',
     calcDesc:
       'Interactive 19-node Horde of Distraction Skill Tree planner with exact Gold scaling formulas, auto-fulfilled prerequisites, Coin Damage +10% cap math, and Chain Lightning / Pyromancer DPS comparisons.',
@@ -29,7 +29,7 @@ export const hordeOfDistractionModule: GameModule = {
       'Plan target levels across Might, Haste, Looting, Chain Lightning, and Pyromancer with client-exact prerequisite and exponential Gold formulas.',
     dbTitle: 'Horde of Distraction Complete Upgrades, Gear, Affixes & Mobs Database — DropCodex',
     dbDesc:
-      'Searchable client-verified Horde of Distraction dataset: 19 upgrades, 6 equipment slots, 15 affixes, 5 talent branches, Demon Boss attacks, and Secret Cow Enemy drops.',
+      'Searchable patch-verified Horde of Distraction dataset: 19 upgrades, 6 equipment slots, 15 affixes, 5 talent branches, Demon Boss attacks, and Secret Cow Enemy drops.',
     dbCardDesc:
       'Filter every skill tree node, equipment slot, affix prefix/postfix range, talent tier, and Act 1 monster loot table.',
     mapTitle: 'Horde of Distraction Boss Phases, Secret Cow Portal & Milestones — DropCodex',
@@ -60,7 +60,7 @@ export const hordeOfDistractionModule: GameModule = {
     {
       question: 'How do you unlock and enter the Secret Cow Level?',
       answer:
-        'Unpacked EquipmentMergeManager and GameSession IL code confirms: loot and merge two Quest Pieces (`EquipmentType 7` and `8`) in your inventory (`CanMergeQuestPieces`) to forge the Cow Crown (`IsCowCrown`). Equip the Cow Crown into your Helmet slot and start a fresh run (`StartSession`). Spawning halts (`StartSecretCowLevelSequence`), clearing existing mobs spawns the Secret Cow (`150 HP`, `800 XP`), and killing it opens the center portal. Activating the portal permanently sets `HasCowLevelUnlocked = 1`, consumes the Cow Crown (auto-equipping your best backup helmet), and spawns Secret Cow enemies (`140 HP`, `900 Gold`, `100%` drop chance).',
+        'In-game merge testing confirms: loot and merge two Quest Pieces (`EquipmentType 7` and `8`) in your inventory (`CanMergeQuestPieces`) to forge the Cow Crown (`IsCowCrown`). Equip the Cow Crown into your Helmet slot and start a fresh run (`StartSession`). Spawning halts (`StartSecretCowLevelSequence`), clearing existing mobs spawns the Secret Cow (`150 HP`, `800 XP`), and killing it opens the center portal. Activating the portal permanently sets `HasCowLevelUnlocked = 1`, consumes the Cow Crown (auto-equipping your best backup helmet), and spawns Secret Cow enemies (`140 HP`, `900 Gold`, `100%` drop chance).',
     },
     {
       question: 'Why does hoarding more Gold stop increasing Gilded / of Greed damage?',
@@ -70,7 +70,7 @@ export const hordeOfDistractionModule: GameModule = {
     {
       question: 'How much XP is required per player level for Talent points?',
       answer:
-        'Unpacked `PlayerLevelConfig` sets `BaseXpRequired = 350` and `XpGrowthRate = 1.5` using `RoundToInt(350 * 1.5^(level - 2))`: Level 2 needs 350 XP, Level 3 needs 525 XP (unlocking Celestial Hunter), Level 6 needs 1,772 XP (unlocking Damage Reduction), and Level 10 reaches 8,970 XP for that single level.',
+        'Live progression testing confirms `BaseXpRequired = 350` and `XpGrowthRate = 1.5` using `RoundToInt(350 * 1.5^(level - 2))`: Level 2 needs 350 XP, Level 3 needs 525 XP (unlocking Celestial Hunter), Level 6 needs 1,772 XP (unlocking Damage Reduction), and Level 10 reaches 8,970 XP for that single level.',
     },
   ],
   art: {

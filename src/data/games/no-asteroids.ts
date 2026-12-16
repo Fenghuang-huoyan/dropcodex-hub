@@ -5,7 +5,7 @@ export const noAsteroidsModule: GameModule = {
     title: 'No Asteroids',
     steamAppId: 5527800,
     statusBadge: 'v1.0.16 VERIFIED · BUILD #26931893',
-    releaseLabel: 'ASAR Client Extract · Update 1.0.16 Verified',
+    releaseLabel: 'Patch-Verified · Update 1.0.16 Verified',
     engine: '11 Year-1 Ores + 3 Year-2+ Minerals & 20+ Tools',
     genre: 'Asteroid Mining · Physics Sim',
     officialStoreUrl: 'https://store.steampowered.com/app/5527800/No_Asteroids/',

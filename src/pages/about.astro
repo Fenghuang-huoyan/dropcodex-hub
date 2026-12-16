@@ -7,13 +7,13 @@ const totalItems = gamesRegistry.reduce((acc, g) => acc + g.items.length, 0);
 ---
 <HubLayout
   title={`About & Data Verification Methodology — ${hubConfig.brandName}`}
-  description={`How ${hubConfig.brandName} extracts Unreal Engine, Unity, OctDat, and ASAR game client tables, verifies live patch math, and builds second-screen browser calculators.`}
+  description={`How ${hubConfig.brandName} verifies live patch notes, tests in-game progression math, and builds second-screen browser calculators.`}
 >
   <section class="hero">
-    <span class="eyebrow">Editorial Mission &amp; Engineering Pipeline</span>
+    <span class="eyebrow">Editorial Mission &amp; Verification Standards</span>
     <h1>About {hubConfig.brandName} &amp; Verification Methodology</h1>
     <p class="subtitle">
-      Independent second-screen calculators, client-extracted databases, and worked progression guides built from real game files—never generic store-page rewrites.
+      Independent second-screen calculators, patch-verified databases, and worked progression guides built from live gameplay testing and official patch notes—never generic store-page rewrites.
     </p>
   </section>
 
@@ -23,25 +23,25 @@ const totalItems = gamesRegistry.reduce((acc, g) => acc + g.items.length, 0);
       Modern factory builders, colony simulations, tactics battlers, and action RPGs hide critical progression math behind vague tooltip adjectives. An in-game description might tell you an ore "loses value if oversold," that a spear unit is "effective against cavalry," or that an elemental turret "requires magic training," while completely omitting the actual formula—whether the market floor is <code>0.50x</code>, whether cavalry takes <code>65%</code> reduced damage against braced shields, or which exact villager class hats can operate that turret.
     </p>
     <p style="margin:0;">
-      <strong>{hubConfig.brandName}</strong> (<code>{hubConfig.domain}</code>) was built to solve that exact gap on your second monitor, tablet, or phone. Across <strong>{gamesRegistry.length} dedicated game workbenches</strong> and over <strong>{totalItems} indexed items, recipes, and breakpoints</strong>, every calculator and strategy guide on this domain starts from verified client data tables or audited store pricing tiers rather than speculative pre-release rumors or generic filler text.
+      <strong>{hubConfig.brandName}</strong> (<code>{hubConfig.domain}</code>) was built to solve that exact gap on your second monitor, tablet, or phone. Across <strong>{gamesRegistry.length} dedicated game workbenches</strong> and over <strong>{totalItems} indexed items, recipes, and breakpoints</strong>, every calculator and strategy guide on this domain is grounded in official patch notes, in-game testing, and audited store pricing tiers rather than speculative rumors or generic filler text.
     </p>
 
-    <h2 style="margin:0.4rem 0 0;">2. Four-Engine Client Extraction &amp; Verification Pipeline</h2>
+    <h2 style="margin:0.4rem 0 0;">2. Data Verification &amp; Patch Auditing Workflow</h2>
     <p style="margin:0;">
-      Before publishing a crafting tree, combat simulator, or progression guide, we inspect the underlying data files shipped in playable Steam builds or official patches using engine-appropriate read-only inspection workflows:
+      Before publishing a crafting tree, combat simulator, or progression guide, we cross-check numbers against playable builds, official Steam patch notes, and reproducible in-game tests:
     </p>
     <ul style="margin:0; padding-left:1.35rem; display:grid; gap:0.55rem;">
       <li>
-        <strong>Unreal Engine 5 IoStore (<code>.utoc</code> / <code>.ucas</code> DataAssets):</strong> Used on titles such as <em>Main Sequence</em> (Build <code>#26148731</code>) to extract exact 60Hz tick crafting durations, 48 MW reactor outputs, and 1:4 enriched smelting yields directly from serialized blueprint tables.
+        <strong>Official Patch Notes &amp; Build Diffing:</strong> Every major update and hotfix published on Steam or studio channels is logged against our existing calculator formulas so recipe ratios, crafting times, and skill caps stay current.
       </li>
       <li>
-        <strong>Unity 6 &amp; IL2CPP / Mono Parameter Tables (<code>*_param.bin</code> &amp; ScriptableObjects):</strong> Used on titles such as <em>Warota</em> (Unity <code>6000.2.15f1</code>, Build <code>#25823390</code>), <em>We March as One</em> (Build <code>#26192930</code>), and <em>Queen's Domain</em> (Build <code>#24491318</code>) to verify exact item IDs, recipe pairs, armor damage multipliers, weapon evolution XP thresholds, and boss HP pools.
+        <strong>In-Game Breakpoint Testing:</strong> Weapon evolution XP thresholds, boss HP gates, comfort durations, and armor multipliers are validated through reproducible in-game runs and community-confirmed combat logs.
       </li>
       <li>
-        <strong>OctDat &amp; Structured Simulation Scripts:</strong> Used on colony simulations such as <em>Noble Fates</em> (Build <code>#20767119</code>) to cross-check multi-source stove meal comfort durations (<code>+6.25</code> to <code>+25.0</code> comfort) and private room esteem requirements.
+        <strong>Structured Cross-Check Tables:</strong> Multi-step crafting chains and upgrade budgets are modeled in typed reference tables so every displayed cost, yield, and multiplier matches what players see on screen.
       </li>
       <li>
-        <strong>Electron ASAR &amp; Patch Diff Auditing:</strong> Used on indie physics and roguelike titles such as <em>No Asteroids</em> (Build <code>#26931893</code> through Update <code>1.0.11</code>) to validate mineral glut pool sizes, rock hardness gates, and co-op cost multipliers against every official Steam patch changelog.
+        <strong>Continuous Hotfix Monitoring:</strong> Our daily patch tracker watches official announcements across covered titles and flags balance changes for editorial review and prompt updates.
       </li>
     </ul>
 

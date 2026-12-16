@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,9 +23,42 @@ const NO_MAP_SLUGS = new Set([
 ]);
 const TRADING_SLUGS = new Set([]);
 
+const EXCLUDED_SITEMAP_SLUGS = new Set([
+  'gta-6',
+  'warota',
+  'we-march-as-one',
+]);
+
+const gitTimeCache = new Map();
+
+function gitLastCommitMs(rel) {
+  if (gitTimeCache.has(rel)) return gitTimeCache.get(rel);
+  let ms = 0;
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (out) {
+      const parsed = Date.parse(out);
+      if (!Number.isNaN(parsed)) ms = parsed;
+    }
+  } catch {
+    ms = 0;
+  }
+  gitTimeCache.set(rel, ms);
+  return ms;
+}
+
 function latestMtimeIso(relPaths) {
   let maxMs = 0;
   for (const rel of relPaths) {
+    const gitMs = gitLastCommitMs(rel);
+    if (gitMs > maxMs) {
+      maxMs = gitMs;
+      continue;
+    }
     const abs = path.join(ROOT_DIR, rel);
     if (fs.existsSync(abs)) {
       const st = fs.statSync(abs);
@@ -83,6 +117,7 @@ export default defineConfig({
         const u = new URL(page);
         const parts = u.pathname.split('/').filter(Boolean);
         if (parts[0] === '404') return false;
+        if (parts[0] && EXCLUDED_SITEMAP_SLUGS.has(parts[0])) return false;
         if (parts.length === 2) {
           const [slug, sub] = parts;
           if (sub === 'map' && NO_MAP_SLUGS.has(slug)) return false;

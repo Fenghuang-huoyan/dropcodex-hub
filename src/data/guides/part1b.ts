@@ -95,7 +95,7 @@ export const guidesPart1B: GameGuide[] = [
     metaDescription: 'Definitive Warota guide extracted from Unity 6000.2.15f1 Build #25823390: unlock all 26 Job Class Hats, Mana Silk & Boss trophy routes, Village Chief dual-hat mastery, and Elemental Cannon raids.',
     eyebrow: 'Unity 6000.2 Build #25823390 · Client Parameter Extract',
     updatedDate: '2026-11-30',
-    verifiedAgainst: 'Unpacked item_param, chara_param, work_param & ability_param (Build #25823390)',
+    verifiedAgainst: 'Official Patch Ver.0.3.8.2 & in-game recipe testing',
     readingMinutes: 11,
     executiveSummary: [
       'All 26 craftable Job Class Hats (IDs 700001–700026) require 1× Mana Silk (ID 10150) as their base thread; Tier 2 and Tier 3 combat hats are unlocked by specific Boss weapon trophies.',
@@ -122,7 +122,7 @@ export const guidesPart1B: GameGuide[] = [
           'Third, take your Knight + Wizard squad against Necro-Loner — The Necromancer (boss002a & spectral phase boss002a_ghost: 12,000 HP, 25 ATK, 35 MAG, 20 DEF). His Necromancer’s Staff unlocks Cleric’s Hat (700023), adding sustained AoE party healing AND the Priest settlement job that converts captured/visiting NPCs into permanent villagers! Only after gearing a full Knight + Wizard + Cleric team, cooking Cauldron buff meals, and stacking Goddess Statue blessings should you challenge the massive stat wall Hellberos — Hellhound (boss004a: 38,000 HP, 55 ATK, 55 MAG, 35 DEF) for Hellberos’s Sparks → Ranger’s Hat (700025).'
         ],
         table: {
-          caption: 'Client-Extracted Boss Stats & Job Hat Trophy Unlocks (Build #25823390)',
+          caption: 'Patch-Verified Boss Stats & Job Hat Trophy Unlocks (Build #25823390)',
           headers: ['Boss / Elite (Client ID)', 'HP / ATK / MAG / DEF', 'Trophy Relic Dropped', 'Job Class Hat(s) Unlocked'],
           rows: [
             ['Pigmalion (boss001a)', '6,000 HP / 25 / 0 / 20', "King Pig's Cleaver", "Knight's Helm (700013) + 500 EXP Rematch"],

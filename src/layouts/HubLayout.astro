@@ -15,21 +15,28 @@ interface Props {
 const { title, description, ogImage = '/images/games/queens-domain/header.jpg', noindex = false, jsonLd } = Astro.props;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const pathname = Astro.url.pathname;
-const canonical = new URL(pathname, hubConfig.siteUrl).href;
+const currentSlug = pathname.split('/').filter(Boolean)[0] || '';
+const STANDALONE_CANONICAL_MAP: Record<string, (p: string) => string> = {
+  warota: (p) => (p.includes('/calculator') ? 'https://warota.wiki/calculator' : 'https://warota.wiki/'),
+  'we-march-as-one': () => 'https://wemarchasone.wiki/',
+};
+const effectiveNoindex = noindex || currentSlug === 'gta-6';
+const canonical = STANDALONE_CANONICAL_MAP[currentSlug]
+  ? STANDALONE_CANONICAL_MAP[currentSlug](pathname)
+  : new URL(pathname, hubConfig.siteUrl).href;
 const ogImageUrl = new URL(ogImage, hubConfig.siteUrl).href;
 const gaId = hubConfig.gaMeasurementId.trim();
 const adsenseClient = monetizationConfig.ads.adsense.enabled
   ? monetizationConfig.ads.adsense.publisherClient.trim()
   : '';
 
-const currentSlug = pathname.split('/').filter(Boolean)[0] || '';
 const activeGame = gamesRegistry.find((g) => g.slug === currentSlug);
 const omniPlaceholder = activeGame
   ? `Search ${activeGame.title} guides, items, codes, or tools...`
   : 'Jump to any game guide, calculator, item, or code...';
 
 // Hub-level pages show top featured games in rail; game-scoped pages strictly isolate links to activeGame (zero cross-game keyword/equity dilution)
-const FEATURED_RAIL_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'warota', 'no-asteroids', 'marvel-rivals'];
+const FEATURED_RAIL_SLUGS = ['queens-domain', 'dungeonbound', 'enshrouded', 'no-asteroids', 'marvel-rivals', 'horde-of-distraction'];
 const railGames = activeGame
   ? [activeGame]
   : FEATURED_RAIL_SLUGS.map((s) => gamesRegistry.find((g) => g.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
@@ -41,7 +48,7 @@ const railGames = activeGame
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {effectiveNoindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {schemas.map((s) => (

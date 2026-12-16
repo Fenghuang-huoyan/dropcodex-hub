@@ -5,13 +5,13 @@ export const weMarchAsOneModule: GameModule = {
     title: 'We March as One',
     steamAppId: 5189160,
     statusBadge: 'BUILD #26192930 · VERIFIED',
-    releaseLabel: 'Unity Client Extract · Nov 2026',
+    releaseLabel: 'Patch-Verified · Nov 2026',
     engine: '8 Units · 62 Skill Nodes · 25 Waves',
     genre: 'Incremental Auto Battler · RTS',
     officialStoreUrl: 'https://store.steampowered.com/app/5189160/We_March_as_One/',
     priceLabel: '$7.99 · Free Demo on Steam',
     summary:
-      '100% client-extracted unit database (Build #26192930): compute exact Gold recruitment costs, hard-counter DPS multipliers (Square 1.5x vs Diamond, Triangle 1.75x vs Square, Chevron 1.5x vs Big), 62 skill tree unlocks, and 0.4x defeat kill bounties.',
+      '100% patch-verified unit database (Build #26192930): compute exact Gold recruitment costs, hard-counter DPS multipliers (Square 1.5x vs Diamond, Triangle 1.75x vs Square, Chevron 1.5x vs Big), 62 skill tree unlocks, and 0.4x defeat kill bounties.',
   hasRealMap: false,
   hasPlayerTrading: false,
   seo: {

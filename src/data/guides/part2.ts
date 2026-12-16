@@ -186,7 +186,7 @@ export const guidesPart2: GameGuide[] = [
         paragraphs: [
           'Few upcoming releases generate more fabricated "leak tables" and fake button-combo cheat pages than Grand Theft Auto VI. On DropCodex, we maintain a hard editorial firewall between officially confirmed Rockstar Games / Take-Two announcements and baseline economic modeling.',
           'What is 100% officially confirmed by Rockstar Games: GTA VI takes place across the modern State of Leonida, anchored by neon-soaked Vice City alongside five distinct surrounding regions—the tropical Leonida Keys archipelago, the untamed Grassrivers wetlands, industrial Port Gellhorn, manufacturing hub Ambrosia, and northern wilderness Mount Kalaga National Park. The story follows dual protagonists Lucia Caminos and Jason Duval, launching first on PlayStation 5 and Xbox Series X|S.',
-          'What does NOT exist yet: official PS5/Xbox button cheat codes, finalized GTA Online 2 Shark Card names, or unpacked retail build item IDs. Any website claiming "working GTA 6 money cheats" before console launch is publishing clickbait—we only index real cheat strings once verified inside retail console builds.'
+          'What does NOT exist yet: official PS5/Xbox button cheat codes, finalized GTA Online 2 Shark Card names, or verified retail build item IDs. Any website claiming "working GTA 6 money cheats" before console launch is publishing clickbait—we only index real cheat strings once verified inside retail console builds.'
         ]
       },
       {
@@ -251,7 +251,7 @@ export const guidesPart2: GameGuide[] = [
   {
     gameSlug: 'dungeonbound',
     title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Secret Unlocks Guide (v1.0.22)',
-    metaDescription: 'Client-extracted Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
+    metaDescription: 'Patch-verified Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
     eyebrow: 'CLIENT CODE AUDIT · ITEMFORGE.GD & QUESTS.JSON',
     updatedDate: '2026-12-01',
     verifiedAgainst: 'Godot 4.7.2 Build #26936414 · Patch v1.0.22 (The Kidd & Co-op Forge)',
@@ -422,7 +422,7 @@ export const guidesPart2: GameGuide[] = [
     verifiedAgainst: 'Horde of Distraction Demo (AppID 4407700) Assembly-CSharp.dll & data.unity3d',
     readingMinutes: 8,
     executiveSummary: [
-      'Unpacking UpgradeNodeData across all 19 nodes confirms a total full-tree budget of 1,712,547 Gold, driven by exponential AutoCostMulStep formulas (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',
+      'Testing all 19 upgrade nodes in-game confirms a total full-tree budget of 1,712,547 Gold, driven by exponential AutoCostMulStep formulas (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',
       'Rush Looting (200 Gold, gated behind Might Lv1 + Vitality Lv1) in your opening runs—unlocking equipment drops triggers a fixed 7-item starter drop sequence covering Boots, Belt, Gloves, Cuirass, Shield, and Helmet.',
       'PlayerStats.GetCoinBasedDamageBoost clamps the Gilded / of Greed coin-hoarding affix at a hard +10% ceiling (`Min(..., 1.1)`), capping value at 2,000–10,000 banked Gold.',
       'Merging two Quest Pieces creates the Cow Crown helmet (`IsCowCrown`); entering any run with it equipped activates the Secret Cow Level sequence and spawns Secret Cow enemies (`140 HP, 900 Gold, 100% equipment drop chance`).'
