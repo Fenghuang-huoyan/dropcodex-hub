@@ -83,7 +83,6 @@ const schemas = [
     subtitle={game.summary}
   />
 
-  <MonetizationBar game={game} />
 
   {topicGuides.length > 0 && (
     <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Pinpoint Walkthrough Guides`}>
@@ -444,4 +443,5 @@ const schemas = [
     });
     itemSearch?.addEventListener('input', filterOvItems);
   </script>
+  <MonetizationBar game={game} />
 </HubLayout>

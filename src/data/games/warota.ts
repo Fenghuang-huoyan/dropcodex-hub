@@ -5,19 +5,19 @@ export const warotaModule: GameModule = {
   "title": "Warota",
   "steamAppId": 2860490,
   "statusBadge": "PATCH 0.3.8.2 · VERIFIED",
-  "releaseLabel": "Unity 6000.2 Extract · 26 Hats, 20 Jobs & 7 Bosses",
+  "releaseLabel": "Early Access · 26 Hats, 20 Jobs & 7 Bosses",
   "engine": "26 Job Hats, Dual-Hat Mastery & Concert Defense",
   "genre": "Action RPG · Colony Automation",
   "officialStoreUrl": "https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/",
   "priceLabel": "Steam Early Access · Free Demo (#5214670)",
-  "summary": "Patch-verified Warota (I Live Next to The Demon King's Castle LOL) workbench from Unity 6000.2.15f1 Build #25823390: plan Mana Silk, ingots, and Boss trophies across all 26 Job Class Hats (IDs 700001–700026), Village Chief dual-hat mastery, 20 villager automation tasks, and Demon King Live elemental turret defenses.",
+  "summary": "Patch-verified Warota (I Live Next to The Demon King's Castle LOL) workbench for Early Access Build #25823390: plan Mana Silk, ingots, and Boss trophies across all 26 Job Class Hats (IDs 700001–700026), Village Chief dual-hat mastery, 20 villager automation tasks, and Demon King Live elemental turret defenses.",
   "hasRealMap": false,
   "hasPlayerTrading": false,
   "calcStyle": "economy",
   "unitSuffix": " Gold",
   "seo": {
     "overviewTitle": "Warota All 26 Job Hats, Village Automation & Boss Trophy Database — DropCodex",
-    "overviewDesc": "Verified from Warota Unity 6000.2 Build #25823390: all 26 Job Class Hat recipes, Mana Silk & Boss trophy unlocks, dual-hat mastery, 20 villager jobs, and Concert defense stats.",
+    "overviewDesc": "Verified from Warota Early Access Build #25823390: all 26 Job Class Hat recipes, Mana Silk & Boss trophy unlocks, dual-hat mastery, 20 villager jobs, and Concert defense stats.",
     "calcTitle": "Warota Hat Squad & Village Turret Material Calculator — DropCodex",
     "calcDesc": "Calculate exact Mana Silk, Iron Ingots, Amoradite, timber, and Boss trophies needed to outfit your villager hat roster and Demon King Live cannon defenses in Warota.",
     "calcHeading": "Warota — Job Hat Roster & Village Defense Material Planner",
@@ -34,7 +34,7 @@ export const warotaModule: GameModule = {
     "quickLookupHeading": "Verified Boss HP Gates, Trophy Hat Unlocks & Mastery Breakpoints"
   },
   "introParagraphs": [
-    "Extracted directly from the Unity 6000.2.15f1 binary parameter tables (item_param, object_param, chara_param, protectionskill_param, ability_param, and work_param in Steam Demo Build #25823390), this Warota workbench eliminates guesswork around Job Hat unlocks, villager colony automation, and Demon King Live ('Concert') base raids.",
+    "Verified against Early Access Build #25823390, this Warota workbench eliminates guesswork around Job Hat unlocks, villager colony automation, and Demon King Live ('Concert') base raids.",
     "Core Mana Silk & Boss Trophy Progression: Every single one of the 26 craftable Job Class Hats (IDs 700001–700026) requires 1x Mana Silk (ID 10150) at its base. While gathering and workshop hats (Lumberjack, Farmer, Miner, Carpenter, Blacksmith) use field cloth, grass, and ingots, Tier 2 and Tier 3 combat/magic hats are strictly gated behind regional Boss trophies—King Pig's Cleaver from Pigmalion (6,000 HP) unlocks Knight's Helm (700013), Allie's Gloves (8,500 HP) unlock Martial Artist's Hat (700011) and Wizard's Hat (700021), Necromancer's Staff from Necro-Loner (12,000 HP) unlocks Cleric's Hat (700023), and Hellberos's Sparks (38,000 HP) unlock Ranger's Hat (700025).",
     "Village Chief Dual-Hat Mastery & Concert Turret Crew: Leveling your innate Village Chief mastery in ability_param unlocks global villager work speed, 'Move Home' relocation, villager expeditions, and the game-changing passive 'Lets villagers wear a second Hat'—allowing a single villager to combine gathering efficiency by day with Knight/Wizard raid defense at night. During Demon King Live raids, note that standard Cannons (26230) require Black Gunpowder, whereas Fire/Ice/Thunder Element Cannons (26240–26243) require a villager wearing a Mage-line hat (Apprentice, Sorcerer, Wizard, or Sage) to operate!"
   ],

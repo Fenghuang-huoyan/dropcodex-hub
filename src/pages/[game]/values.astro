@@ -36,7 +36,6 @@ const pageDesc = game.seo?.valuesDesc ?? game.summary;
     subtitle={pageDesc}
   />
 
-  <MonetizationBar game={game} />
 
   {hasTrades ? (
     <section class="card">
@@ -82,4 +81,5 @@ const pageDesc = game.seo?.valuesDesc ?? game.summary;
       <a class="btn" href={`/${game.slug}/calculator/`}>Launch {game.title} Planner →</a>
     </section>
   )}
+  <MonetizationBar game={game} />
 </HubLayout>

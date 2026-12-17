@@ -416,10 +416,10 @@ export const guidesPart2: GameGuide[] = [
     gameSlug: 'horde-of-distraction',
     title: 'Horde of Distraction Skill Tree Math, Secret Cow Crown, Affix Caps & Boss Guide',
     metaDescription:
-      'Extracted directly from Horde of Distraction Unity 6000.0.31f1 Demo binaries: full 19-node skill tree Gold table (1,712,547g cap), Cow Crown Secret Cow Level trigger, +10% Coin Damage cap, Rarity tables, and Demon Boss mechanics.',
-    eyebrow: 'Unity 6000.0 Binary Extract & Progression Math',
+      'Verified against Horde of Distraction Demo (AppID 4407700): full 19-node skill tree Gold table (1,712,547g cap), Cow Crown Secret Cow Level trigger, +10% Coin Damage cap, Rarity tables, and Demon Boss mechanics.',
+    eyebrow: 'Skill Tree & Progression Math',
     updatedDate: '2026-12-06',
-    verifiedAgainst: 'Horde of Distraction Demo (AppID 4407700) Assembly-CSharp.dll & data.unity3d',
+    verifiedAgainst: 'Horde of Distraction Demo (AppID 4407700)',
     readingMinutes: 8,
     executiveSummary: [
       'Testing all 19 upgrade nodes in-game confirms a total full-tree budget of 1,712,547 Gold, driven by exponential AutoCostMulStep formulas (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',

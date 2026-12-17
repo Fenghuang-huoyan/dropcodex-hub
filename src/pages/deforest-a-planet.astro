@@ -1,0 +1,359 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import { hubConfig } from '../config/hub.config.mjs';
+
+interface AchievementRow {
+  id: string;
+  planet: string;
+  type: 'clear' | 'fast' | 'hard' | 'skip' | 'milestone';
+  label: string;
+  pct: number;
+  note: string;
+}
+
+const planets = [
+  { name: 'Verdance', order: 1, clear: 81.6, fast: 45.8, hard: 53.5, skip: 9.0 },
+  { name: 'Auburn', order: 2, clear: 63.7, fast: 29.0, hard: 40.8, skip: 4.8 },
+  { name: 'Ankhra', order: 3, clear: 48.1, fast: 20.5, hard: 32.8, skip: 4.5 },
+  { name: 'Thicket', order: 4, clear: 36.3, fast: 12.9, hard: 25.5, skip: 3.5 },
+  { name: 'Petalia', order: 5, clear: 25.5, fast: 7.9, hard: 17.4, skip: 3.9 },
+  { name: 'Rime', order: 6, clear: 17.7, fast: 6.5, hard: 12.6, skip: 3.6 },
+  { name: 'Kalahari', order: 7, clear: 11.6, fast: 5.4, hard: 9.4, skip: null },
+  { name: 'Amazonia', order: 8, clear: 7.8, fast: 4.4, hard: 6.3, skip: null },
+  { name: 'Cinder', order: 9, clear: 4.6, fast: 2.9, hard: 4.0, skip: null },
+  { name: 'Kepler', order: 10, clear: 3.3, fast: 2.1, hard: 2.9, skip: null },
+];
+
+const milestones: AchievementRow[] = [
+  { id: 'PRESTIGE_1', planet: 'Global', type: 'milestone', label: 'First Prestige', pct: 91.6, note: 'Complete your first planet prestige reset.' },
+  { id: 'PRESTIGE_10', planet: 'Global', type: 'milestone', label: '10 Prestiges', pct: 32.0, note: 'Reach 10 total prestige resets across runs.' },
+  { id: 'PRESTIGE_25', planet: 'Global', type: 'milestone', label: '25 Prestiges', pct: 5.4, note: 'Reach 25 total prestige resets.' },
+  { id: 'TREES_1K', planet: 'Global', type: 'milestone', label: '1,000 Trees Cleared', pct: 51.3, note: 'Chop 1,000 cumulative trees.' },
+  { id: 'TREES_10K', planet: 'Global', type: 'milestone', label: '10,000 Trees Cleared', pct: 11.9, note: 'Chop 10,000 cumulative trees.' },
+  { id: 'TREES_50K', planet: 'Global', type: 'milestone', label: '50,000 Trees Cleared', pct: 0.6, note: 'Chop 50,000 cumulative trees (rarest achievement).' },
+];
+
+const allAchievements: AchievementRow[] = [
+  ...planets.flatMap((p) => {
+    const k = p.name.toUpperCase();
+    const list: AchievementRow[] = [
+      { id: `CLEAR_${k}`, planet: p.name, type: 'clear', label: `${p.name} Cleared`, pct: p.clear, note: `Clear every tree on Planet #${p.order} (${p.name}).` },
+      { id: `FAST_${k}`, planet: p.name, type: 'fast', label: `Fast ${p.name}`, pct: p.fast, note: `Beat the speedrun clear timer on ${p.name}.` },
+      { id: `MILLS_${k}`, planet: p.name, type: 'hard', label: `${p.name} Hard Mode`, pct: p.hard, note: `Clear ${p.name} under Hard Mode / Mill limit rules.` },
+    ];
+    if (p.skip !== null) {
+      list.push({ id: `SKIP_${k}`, planet: p.name, type: 'skip', label: `${p.name} Skipped`, pct: p.skip, note: `Skip ${p.name} using prestige progression.` });
+    }
+    return list;
+  }),
+  ...milestones,
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Deforest a Planet — 42-Achievement Tracker & Clear Speed Calculator',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any',
+  url: `${hubConfig.siteUrl}/deforest-a-planet/`,
+  description:
+    'Unofficial interactive tracker for all 42 Steam achievements across all 10 planets (Verdance to Kepler) plus a woodcutter & lumbermill bottleneck calculator for Deforest a Planet.',
+};
+---
+
+<HubLayout
+  title="Deforest a Planet — 42-Achievement Tracker & Clear Speed Calculator | DropCodex"
+  description="Track all 42 Deforest a Planet Steam achievements across all 10 planets (Verdance, Auburn, Ankhra, Thicket, Petalia, Rime, Kalahari, Amazonia, Cinder, Kepler) locally in your browser, plus calculate walking vs chopping bottlenecks for Fast clears."
+  jsonLd={schema}
+>
+  <section class="panel" style="margin-bottom:1.15rem;">
+    <div class="panel-body" style="padding:1.15rem 1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.65rem;">
+        <div>
+          <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">UNOFFICIAL FAN TOOL · STEAM APP 5326060</span>
+          <h1 style="margin:0; font-size:clamp(1.35rem, 2.8vw, 1.85rem); line-height:1.2;">
+            Deforest a Planet — 42-Achievement Tracker &amp; Speed Calculator
+          </h1>
+          <p style="margin:0.35rem 0 0; color:var(--text-dim); font-size:0.86rem; max-width:720px;">
+            Check off all 10 planets (Verdance → Kepler), Fast speedruns, Hard Mode clears, Skips, and Prestige milestones. Saved locally in your browser with one-click share links.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="dap-share-btn" class="btn btn-xs">Copy Share Link</button>
+          <button type="button" id="dap-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Progress Summary -->
+      <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.9rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.45rem;">
+          <strong style="font-size:1.05rem;">
+            <span id="dap-done-count">0</span> / {allAchievements.length} Achievements (<span id="dap-done-pct">0%</span>)
+          </strong>
+          <span style="font-size:0.76rem; color:var(--text-dim);">
+            Steam global unlock rates verified Dec 17, 2026
+          </span>
+        </div>
+        <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+          <div id="dap-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.9rem;">
+        <button type="button" class="btn btn-xs dap-filter" data-filter="all">All (42)</button>
+        <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="clear">Cleared (10)</button>
+        <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="fast">Fast Speedrun (10)</button>
+        <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="hard">Hard Mode (10)</button>
+        <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="skip">Skipped (6)</button>
+        <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="milestone">Prestige &amp; Trees (6)</button>
+        <label style="margin-left:auto; display:flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="dap-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <!-- 42-Achievement Interactive Grid -->
+      <div id="dap-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {allAchievements.map((ach) => (
+          <label
+            class="card dap-card"
+            data-id={ach.id}
+            data-type={ach.type}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; transition:opacity 0.15s;"
+          >
+            <input type="checkbox" class="dap-box" data-id={ach.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{ach.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{ach.pct}%</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {ach.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Woodcutter & Lumbermill Bottleneck Calculator -->
+  <section class="panel" style="margin-bottom:1.15rem;">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Woodcutter &amp; Lumbermill Bottleneck Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Estimate remaining clear time for Fast planet speedruns and check whether Walk Speed or Axe Power is slowing your crew down.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-bottom:1rem;">
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Remaining Trees on Planet</span>
+          <input id="calc-trees" type="number" min="1" value="1200" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Active Woodcutters</span>
+          <input id="calc-workers" type="number" min="1" value="25" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Avg Chop Time per Tree (sec)</span>
+          <input id="calc-chop" type="number" min="0.1" step="0.1" value="2.5" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Avg Round-Trip Walk to Mill (sec)</span>
+          <input id="calc-walk" type="number" min="0" step="0.1" value="4.5" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Planet Clear Time</div>
+          <strong id="out-time" style="display:block; font-size:1.55rem; color:var(--accent-bright); margin-top:0.2rem;">5m 36s</strong>
+          <span id="out-rate" style="font-size:0.76rem; color:var(--text-dim);">3.57 trees/sec total crew</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Time Spent Walking vs Chopping</div>
+          <strong id="out-ratio" style="display:block; font-size:1.35rem; margin-top:0.2rem;">64% Walk / 36% Chop</strong>
+          <span style="font-size:0.76rem; color:var(--text-dim);">Lower walk share = higher mill efficiency</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Recommended Next Upgrade</div>
+          <strong id="out-advice" style="display:block; font-size:1.02rem; color:#4ade80; margin-top:0.25rem;">Upgrade Walk Speed or Place Closer Mill</strong>
+          <span id="out-advice-sub" style="font-size:0.75rem; color:var(--text-dim);">Travel time is your main bottleneck.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planet Order Quick Reference -->
+  <section class="panel" style="margin-bottom:1.15rem;">
+    <div class="panel-head">
+      <h2 class="panel-title">All 10 Planets Order &amp; Steam Completion Rates</h2>
+    </div>
+    <div class="panel-body" style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border); text-align:left; color:var(--text-dim);">
+            <th style="padding:0.5rem;">#</th>
+            <th style="padding:0.5rem;">Planet</th>
+            <th style="padding:0.5rem;">Cleared</th>
+            <th style="padding:0.5rem;">Hard Mode</th>
+            <th style="padding:0.5rem;">Fast Clear</th>
+            <th style="padding:0.5rem;">Skipped</th>
+          </tr>
+        </thead>
+        <tbody>
+          {planets.map((p) => (
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+              <td style="padding:0.5rem; color:var(--text-dim);">{p.order}</td>
+              <td style="padding:0.5rem; font-weight:700;">{p.name}</td>
+              <td style="padding:0.5rem;">{p.clear}%</td>
+              <td style="padding:0.5rem;">{p.hard}%</td>
+              <td style="padding:0.5rem;">{p.fast}%</td>
+              <td style="padding:0.5rem; color:var(--text-dim);">{p.skip !== null ? `${p.skip}%` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style="margin:0.75rem 0 0; font-size:0.75rem; color:var(--text-dim);">
+        Unofficial fan tool for <strong>Deforest a Planet</strong> by Venusian Games (Steam AppID 5326060, launched Dec 15, 2026). Not affiliated with Venusian Games or Valve. Global achievement percentages come from the public Steam Web API on Dec 17, 2026.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'dap_42_tracker_v1';
+    let state: Record<string, boolean> = {};
+    try {
+      const m = (window.location.hash || '').match(/p=([A-Za-z0-9,_]+)/);
+      if (m && m[1]) {
+        m[1].split(',').filter(Boolean).forEach((id) => { state[id] = true; });
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) state = JSON.parse(raw) || {};
+      }
+    } catch {
+      state = {};
+    }
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.dap-box'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.dap-card'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.dap-filter'));
+    const hideDone = document.getElementById('dap-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('dap-done-count');
+    const pctEl = document.getElementById('dap-done-pct');
+    const barEl = document.getElementById('dap-bar');
+    const shareBtn = document.getElementById('dap-share-btn');
+    const resetBtn = document.getElementById('dap-reset-btn');
+    let activeFilter = 'all';
+
+    function renderTracker() {
+      let done = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state[id]);
+        b.checked = checked;
+        if (checked) done += 1;
+        const card = b.closest('.dap-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const typeOk = activeFilter === 'all' || card.dataset.type === activeFilter;
+          const hideOk = !hideDone?.checked || !checked;
+          card.style.display = typeOk && hideOk ? 'flex' : 'none';
+        }
+      });
+      const pct = Math.round((done / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(done);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state[id] = true;
+        else delete state[id];
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+        renderTracker();
+      });
+    });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        renderTracker();
+      });
+    });
+
+    hideDone?.addEventListener('change', renderTracker);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state).filter((k) => state[k]);
+      const url = `${window.location.origin}${window.location.pathname}${ids.length ? '#p=' + ids.join(',') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      } catch {
+        window.location.hash = ids.length ? 'p=' + ids.join(',') : '';
+        shareBtn.textContent = 'URL Updated!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state = {};
+      try { localStorage.removeItem(KEY); } catch {}
+      renderTracker();
+    });
+
+    renderTracker();
+
+    // Bottleneck calculator
+    function updateCalc() {
+      const trees = Math.max(1, Number((document.getElementById('calc-trees') as HTMLInputElement)?.value) || 1);
+      const workers = Math.max(1, Number((document.getElementById('calc-workers') as HTMLInputElement)?.value) || 1);
+      const chop = Math.max(0.1, Number((document.getElementById('calc-chop') as HTMLInputElement)?.value) || 0.1);
+      const walk = Math.max(0, Number((document.getElementById('calc-walk') as HTMLInputElement)?.value) || 0);
+      const cycle = chop + walk;
+      const rate = workers / cycle;
+      const totalSec = Math.ceil(trees / rate);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const walkPct = Math.round((walk / cycle) * 100);
+      const chopPct = 100 - walkPct;
+
+      const tEl = document.getElementById('out-time');
+      const rEl = document.getElementById('out-rate');
+      const raEl = document.getElementById('out-ratio');
+      const aEl = document.getElementById('out-advice');
+      const asEl = document.getElementById('out-advice-sub');
+
+      if (tEl) tEl.textContent = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+      if (rEl) rEl.textContent = `${rate.toFixed(2)} trees/sec across ${workers} workers`;
+      if (raEl) raEl.textContent = `${walkPct}% Walk / ${chopPct}% Chop`;
+      if (aEl && asEl) {
+        if (walkPct >= 55) {
+          aEl.textContent = 'Upgrade Walk Speed or Place Closer Lumbermill';
+          asEl.textContent = 'Over half of each cycle is walking—speed/mill placement gives the biggest gain.';
+        } else if (chopPct >= 55) {
+          aEl.textContent = 'Upgrade Axe Power or Super Woodcutters';
+          asEl.textContent = 'Workers reach trees quickly—chopping DPS is now your main bottleneck.';
+        } else {
+          aEl.textContent = 'Balanced Crew — Hire More Woodcutters';
+          asEl.textContent = 'Walk and chop times are balanced; adding crew size scales linear clear speed.';
+        }
+      }
+    }
+
+    ['calc-trees', 'calc-workers', 'calc-chop', 'calc-walk'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateCalc);
+    });
+    updateCalc();
+  </script>
+</HubLayout>

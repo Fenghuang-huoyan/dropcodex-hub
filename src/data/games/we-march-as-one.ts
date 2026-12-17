@@ -32,7 +32,7 @@ export const weMarchAsOneModule: GameModule = {
     "valuesDesc": "DPS-per-gold benchmarks across all 8 extracted shapes."
 },
   introParagraphs: [
-    "Every unit profile in this We March as One workbench was extracted directly from the Unity 6000.6.0f1 client binary (ShapeWar.UnitTuning and EconomyTuning, Build #26192930). Because the minimalist in-game UI hides raw character sheets, exact HP, attack intervals, and incoming armor multipliers make the difference on wall stages like Wave 15 and Wave 25.",
+    "Every unit profile in this We March as One workbench is verified against Demo Build #26192930. Because the minimalist in-game UI hides raw character sheets, exact HP, attack intervals, and incoming armor multipliers make the difference on wall stages like Wave 15 and Wave 25.",
     "Verified geometric counter triangle: Square (3g, 28 HP) deals 1.50x damage to Diamond lancers while reducing incoming cavalry damage by 65% (0.35x); Triangle (3g, 16.5 range) deals 1.75x damage to Squares; and Diamond (5g, 5.0 speed) deals 1.50x damage to Triangles while taking 45% less arrow damage (0.55x) on approach.",
     "Late-game tank buster & defeat gold floor: Enemy Hexagons (1,800 HP) cut arrow and cavalry damage by 70% (0.30x) but take 1.20x extra Bolt damage—allowing Chevron elite bolt throwers (400 base damage × 1.50x vs Big × 1.20x Bolt vulnerability) to hit Hexagons for 720 effective damage per shot. Even on a wipe, unclearedKillGold = 0.40 guarantees 40% of killed enemies' Gold value."
 ],

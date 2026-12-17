@@ -73,11 +73,11 @@ const homeSchemas = [webSite(), organization()];
     <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
       <span class="ticker-pulse"></span>
       <h1 style="margin:0; font-size:0.95rem; font-weight:800; letter-spacing:0.01em;">
-        DropCodex — Game Walkthrough Guides, Patch-Verified Databases &amp; Second-Screen Calculators
+        DropCodex — Unofficial PC Game Calculators, Checklists &amp; Guides
       </h1>
     </div>
     <div style="color:var(--text-dim); font-family:monospace; font-size:0.75rem;">
-      {allTopicGuides.length} Pinpoint Guides · {totalItems} Verified Items · {totalQuickCodes + totalFaqs} Codes &amp; Breakpoints
+      {allTopicGuides.length} Guides · {totalItems} Items · <a href="/deforest-a-planet/" style="color:var(--accent-bright); text-decoration:none; font-weight:700;">NEW: Deforest a Planet 42-Tracker →</a>
     </div>
   </div>
 
@@ -103,7 +103,7 @@ const homeSchemas = [webSite(), organization()];
           Complete v1.0 walkthrough cluster: Isle of Neasied Crypt Pandora Blade (Lv.100), all 5 reusable Trident Keys, Record of Sin right-to-left Book Puzzle, 26 Lv.25 secret weapon codes, and True Holy Sword Akunra evolution tree.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.55rem;">
-          {leadTopics.map((tp) => (
+          {leadTopics.slice(0, 4).map((tp) => (
             <a class="btn btn-xs" href={`/${tp.gameSlug}/guides/${tp.topicSlug}/`}>
               <span>{tp.topicSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →</span>
             </a>
@@ -160,14 +160,14 @@ const homeSchemas = [webSite(), organization()];
           <span>Most-Searched Walkthrough Solutions, Puzzle Orders &amp; Tier Lists</span>
         </h2>
         <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          One dedicated page per high-friction roadblock—direct answers above the fold backed by client data tables.
+          Direct answers to high-friction puzzles, bosses, and progression walls.
         </div>
       </div>
-      <a class="btn btn-xs btn-outline" href="/guides/">All Guides →</a>
+      <a class="btn btn-xs btn-outline" href="/guides/">All {allTopicGuides.length} Guides →</a>
     </div>
     <div class="panel-body">
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
-        {allTopicGuides.map((tg) => {
+        {allTopicGuides.slice(0, 6).map((tg) => {
           const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
           return (
             <a

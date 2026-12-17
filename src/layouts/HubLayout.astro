@@ -226,9 +226,19 @@ const railGames = activeGame
         }
         const entries = await ensureSearchIndex();
         const activeSeg = window.location.pathname.split('/').filter(Boolean)[0] || '';
-        const matched = entries.filter(
-          (e) => e.label.toLowerCase().includes(term) || e.sub.toLowerCase().includes(term)
-        );
+        const tokens = term.split(/\s+/).filter(Boolean);
+        const matched = entries.filter((e) => {
+          const hay = (
+            (e.label || '') +
+            ' ' +
+            (e.sub || '') +
+            ' ' +
+            (e.gameSlug || '').replace(/-/g, ' ') +
+            ' ' +
+            (e.badge || '')
+          ).toLowerCase();
+          return tokens.every((tk) => hay.includes(tk));
+        });
         matched.sort((a, b) => {
           const aLocal = a.gameSlug === activeSeg ? 1 : 0;
           const bLocal = b.gameSlug === activeSeg ? 1 : 0;

@@ -92,8 +92,8 @@ export const guidesPart1B: GameGuide[] = [
   {
     gameSlug: 'warota',
     title: 'Warota Complete Strategy Guide: All 26 Job Hats, Dual-Hat Mastery, Boss Trophies & Concert Defense',
-    metaDescription: 'Definitive Warota guide extracted from Unity 6000.2.15f1 Build #25823390: unlock all 26 Job Class Hats, Mana Silk & Boss trophy routes, Village Chief dual-hat mastery, and Elemental Cannon raids.',
-    eyebrow: 'Unity 6000.2 Build #25823390 · Client Parameter Extract',
+    metaDescription: 'Definitive Warota guide extracted for Early Access Build #25823390: unlock all 26 Job Class Hats, Mana Silk & Boss trophy routes, Village Chief dual-hat mastery, and Elemental Cannon raids.',
+    eyebrow: 'Early Access Build #25823390 · Unofficial Reference',
     updatedDate: '2026-11-30',
     verifiedAgainst: 'Official Patch Ver.0.3.8.2 & in-game recipe testing',
     readingMinutes: 11,
