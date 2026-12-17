@@ -57,7 +57,30 @@ function getPrimaryToolLabel(slug: string): string {
 const totalItems = gamesRegistry.reduce((s, g) => s + g.items.length, 0);
 const totalQuickCodes = gamesRegistry.reduce((s, g) => s + (g.quickCodes?.length || 0), 0);
 const totalFaqs = gamesRegistry.reduce((s, g) => s + (g.playerFaqs?.length || 0), 0);
-const leadTopics = getTopicGuidesByGame(leadGame.slug);
+
+// Round-robin mix across different games so homepage never gets dominated by one title
+const featuredGuides = (() => {
+  const byGame = new Map<string, typeof allTopicGuides>();
+  for (const tg of allTopicGuides) {
+    const arr = byGame.get(tg.gameSlug) ?? [];
+    arr.push(tg);
+    byGame.set(tg.gameSlug, arr);
+  }
+  const mixed: typeof allTopicGuides = [];
+  let idx = 0;
+  while (mixed.length < 6) {
+    let added = false;
+    for (const arr of byGame.values()) {
+      if (idx < arr.length && mixed.length < 6) {
+        mixed.push(arr[idx]);
+        added = true;
+      }
+    }
+    if (!added) break;
+    idx += 1;
+  }
+  return mixed;
+})();
 
 const homeSchemas = [webSite(), organization()];
 
@@ -100,26 +123,19 @@ const homeSchemas = [webSite(), organization()];
           {leadGame.title} — All Weapon Evolutions, Trident Keys, Pandora Blade &amp; Puzzle Guides
         </h2>
         <p style="margin:0 0 0.8rem; color:var(--text-dim); font-size:0.86rem; max-width:620px;">
-          Complete v1.0 walkthrough cluster: Isle of Neasied Crypt Pandora Blade (Lv.100), all 5 reusable Trident Keys, Record of Sin right-to-left Book Puzzle, 26 Lv.25 secret weapon codes, and True Holy Sword Akunra evolution tree.
+          Complete v1.0 guides &amp; tools: Pandora Blade, all 5 Trident Keys, Book Puzzle, 26 secret weapon codes, and True Holy Sword Akunra evolution tree.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.55rem;">
-          {leadTopics.slice(0, 4).map((tp) => (
-            <a class="btn btn-xs" href={`/${tp.gameSlug}/guides/${tp.topicSlug}/`}>
-              <span>{tp.topicSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →</span>
-            </a>
-          ))}
-        </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/calculator/`}>
+          <a class="btn btn-xs" href={`/${leadGame.slug}/calculator/`}>
             <Icon name="calc" size={13} />
-            <span>Weapon XP &amp; Umbada Calculator</span>
+            <span>Weapon XP Calculator →</span>
           </a>
           <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/map/`}>
             <Icon name="map" size={13} />
             <span>31 Warp Crystal Map</span>
           </a>
           <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/`}>
-            <span>All 26 Secret Weapon Passwords</span>
+            <span>Guides &amp; 26 Codes</span>
           </a>
         </div>
       </div>
@@ -148,6 +164,16 @@ const homeSchemas = [webSite(), organization()];
           </div>
         );
       })}
+      <div class="bento-tile" style="background:linear-gradient(135deg, #13221c 0%, #0d1624 100%);">
+        <div class="bento-tile-content">
+          <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">NEW PC TOOL · 42 ACHIEVEMENTS</span>
+          <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">Deforest a Planet</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:0.32rem;">
+            <a class="btn btn-xs" href="/deforest-a-planet/">42-Achievement Tracker →</a>
+            <a class="btn btn-xs btn-outline" href="/deforest-a-planet/#calc-trees">Walk vs Chop Calc</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -167,7 +193,7 @@ const homeSchemas = [webSite(), organization()];
     </div>
     <div class="panel-body">
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
-        {allTopicGuides.slice(0, 6).map((tg) => {
+        {featuredGuides.map((tg) => {
           const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
           return (
             <a
