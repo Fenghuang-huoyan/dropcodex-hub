@@ -4,6 +4,13 @@ import { allTopicGuides } from '../data/topic-guides';
 
 export const GET: APIRoute = () => {
   const omniIndex = [
+    {
+      gameSlug: 'deforest-a-planet',
+      label: 'Deforest a Planet — 42-Achievement Tracker & Speed Calculator',
+      sub: 'Deforest a Planet · Verdance, Auburn, Ankhra, Thicket, Petalia, Rime, Kalahari, Amazonia, Cinder, Kepler',
+      badge: 'NEW TOOL',
+      href: '/deforest-a-planet/',
+    },
     ...allTopicGuides.map((tg) => {
       const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
       return {
