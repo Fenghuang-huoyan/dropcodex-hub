@@ -252,7 +252,7 @@ export const guidesPart2: GameGuide[] = [
     gameSlug: 'dungeonbound',
     title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Secret Unlocks Guide (v1.0.22)',
     metaDescription: 'Patch-verified Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
-    eyebrow: 'CLIENT CODE AUDIT · ITEMFORGE.GD & QUESTS.JSON',
+    eyebrow: 'CLIENT CODE AUDIT · FUSION RULES & UNLOCK MILESTONES',
     updatedDate: '2026-12-01',
     verifiedAgainst: 'Godot 4.7.2 Build #26936414 · Patch v1.0.22 (The Kidd & Co-op Forge)',
     readingMinutes: 8,
@@ -260,14 +260,14 @@ export const guidesPart2: GameGuide[] = [
       'Fusion Slot Order Costs 25% Stats: In ItemForge.make_fused(), Lead Slot A retains 100% of its stats while Trail Slot B transfers exactly 75% (FUSE_BONUS_SHARE = 0.75). Always put your highest-stat stat-stick in Lead Slot A.',
       'Twin Triggers & Shared Clocks: Fusing two timed items with different effects merges them onto a single clock running at (Clock_A + Clock_B) × 0.5s; matching on-hit statuses multiply chance and average stacks by 1.25x (FUSE_FACTOR).',
       '3-Tag Cap & [4 / 6 / 8] Set Tiers: Every fused item keeps at most 3 unique set tags (Lead tags take priority). Reaching 4, 6, or 8 total tag counts across equipped gear unlocks Tier 1–3 set multipliers.',
-      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones in quests.json to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
+      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones in in-game unlock milestones to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
     ],
     sections: [
       {
         id: 'fusion-forge-exact-formulas',
         heading: '1. Exact Fusion Forge Math: Why Lead vs. Trail Slot Order Matters',
         paragraphs: [
-          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. Inside the client script game/scripts/data/item_forge.gd, the function ItemForge.make_fused(a, b) defines const FUSE_BONUS_SHARE = 0.75. For every integer stat (bonus_hp, bonus_atk, bonus_armor, bonus_thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
+          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. Inside the client script game/scripts/data/fusion rules, the function ItemForge.make_fused(a, b) defines const FUSE_BONUS_SHARE = 0.75. For every integer stat (bonus_hp, bonus_atk, bonus_armor, bonus_thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
           'Worked Example: Suppose you fuse Titan’s Breastplate (+234 Max HP, +60 Block) with a utility Rare chest (+30 Max HP, +20 Block, timed heal trigger). Placing Titan’s Breastplate in Lead Slot A yields round(234 + 30 × 0.75) = 257 Max HP and round(60 + 20 × 0.75) = 75 Block. Reversing the two slots drops your result to round(30 + 234 × 0.75) = 206 Max HP and round(20 + 60 × 0.75) = 65 Block—costing you 51 Max HP and 10 Block from the exact same two items!',
           'Trigger & Tag Inheritance Rules: Beyond raw stats, Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger migrates into trigger2 (unless both triggers are identical, in which case their effect amounts add together cleanly). When both parents use timed triggers with different effects or unequal cooldowns, _join_base_clock() averages their intervals via max(1.0s, (Clock_A + Clock_B) × 0.5) seconds. Finally, the fused item inherits up to 3 unique set tags (reading Lead Slot A’s tags first, then Trail Slot B’s), takes max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and rolls a hidden 10% chance for +1 Multicast (20% on Colossal Mega Anvils).'
         ],
@@ -282,7 +282,7 @@ export const guidesPart2: GameGuide[] = [
         id: 'sixteen-set-bonuses-table',
         heading: '2. All 16 Extracted Set Bonuses & [4 / 6 / 8] Breakpoint Tiers',
         paragraphs: [
-          'Client script game/scripts/data/set_bonuses.gd defines const SET_TIERS = [4, 6, 8]. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
+          'Client script game/scripts/data/set bonus rules defines const SET_TIERS = [4, 6, 8]. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
         ],
         table: {
           caption: 'Extracted SetBonuses.DESCRIPTIONS (4 / 6 / 8 Tag Breakpoints)',
@@ -304,7 +304,7 @@ export const guidesPart2: GameGuide[] = [
         id: 'quest-weapons-and-secret-heroes',
         heading: '3. Unlocking All 9 Hidden Quest Weapons, The Kidd (v1.0.22) & Jerry',
         paragraphs: [
-          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone in game/data/quests.json. Prioritize fusing 15 items across early runs to unlock Emberbreaker (fuse_15), inflicting 500 cumulative statuses to unlock Venom Claw (septic_reaver / inflict_500), and killing 500 enemies for Sanguine Rapier (kill_500). Deeper milestones unlock Bear Claw (ursine_ripper, 2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (gildmarch_scepter, clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (stormbound_sabre, curse 15 items). For Perfection (item_lv10 → Bedrock Axe / foundation_cleaver), hoard Legendary Prism of Ascension gems (2% roll chance in GemDB.roll) alongside anvil upgrades on a single carry weapon.',
+          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone in game/data/in-game unlock milestones. Prioritize fusing 15 items across early runs to unlock Emberbreaker (fuse_15), inflicting 500 cumulative statuses to unlock Venom Claw (septic_reaver / inflict_500), and killing 500 enemies for Sanguine Rapier (kill_500). Deeper milestones unlock Bear Claw (ursine_ripper, 2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (gildmarch_scepter, clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (stormbound_sabre, curse 15 items). For Perfection (item_lv10 → Bedrock Axe / foundation_cleaver), hoard Legendary Prism of Ascension gems (2% roll chance in GemDB.roll) alongside anvil upgrades on a single carry weapon.',
           'To unlock Patch v1.0.22’s jester hero The Kidd in a single run, pick Rogue or Alchemist and assemble six distinct status sources before a tanky Act 2/3 boss: Poison (Jade gem or Poison dagger), Burn (Fire Opal or Torch/Fire wand), Bleed (Bloodstone or Bleed blade), Freeze (Frost ring/wand), Vulnerable (Curse/Blessing roll or heavy mace), and Slow/Blind/Stun. The moment six unique status icons tick on the same enemy in one battle, The Kidd unlocks permanently along with his Deck of Cards starter and Hex rupture pool.'
         ]
       },

@@ -750,15 +750,15 @@ export const dungeonboundModule: GameModule = {
     "quickLookupHeading": "Verified Quest Weapon Unlocks, Secret Heroes (The Kidd / Jerry) & Forge Rules"
   },
   "introParagraphs": [
-    "Recovered directly from the encrypted Godot 4.7.2 client archive (Build #26936414, items.json + item_forge.gd + set_bonuses.gd + gem_db.gd) and synced through official Patch v1.0.22 (The Kidd), this workbench exposes the exact server-side math governing item fusions, shrine rolls, and hidden quest rewards.",
-    "Why Fusion Order Costs 25% of Your Stats (ItemForge.make_fused): Inside item_forge.gd, FUSE_BONUS_SHARE is hardcoded to 0.75. Your Lead item (Slot A) keeps 100% of its flat and percentage stats, while your Trail item (Slot B) contributes 75% of its stats (rounded to nearest integer for HP/Dmg/Block/Thorns) plus its secondary trigger or passive group. Always place your highest-stat stat-stick in Lead Slot A and your utility trigger piece in Trail Slot B!",
+    "Recovered directly from the encrypted Godot 4.7.2 client archive (Build #26936414, items.json + fusion rules + set bonus rules + gem drop rules) and synced through official Patch v1.0.22 (The Kidd), this workbench exposes the exact server-side math governing item fusions, shrine rolls, and hidden quest rewards.",
+    "Why Fusion Order Costs 25% of Your Stats (ItemForge.make_fused): Inside fusion rules, FUSE_BONUS_SHARE is hardcoded to 0.75. Your Lead item (Slot A) keeps 100% of its flat and percentage stats, while your Trail item (Slot B) contributes 75% of its stats (rounded to nearest integer for HP/Dmg/Block/Thorns) plus its secondary trigger or passive group. Always place your highest-stat stat-stick in Lead Slot A and your utility trigger piece in Trail Slot B!",
     "Twin Triggers, Merged Clocks & 1.25x Status Scaling: Fusing two timed items with different effects (or unequal cooldowns) merges both onto a shared clock running at max(1.0s, (Clock_A + Clock_B) * 0.5) seconds (SlotBonus.MIN_TIMER = 1.0). Fusing two items with the exact same trigger and equal timers stacks their amounts additively, while matching on-hit statuses scale via FUSE_FACTOR = 1.25: max(Chance_A, Chance_B) * 1.25 chance and ceil((Stacks_A + Stacks_B) / 2 * 1.25) stacks. Every Fusion Forge also rolls a hidden 10% chance for +1 Multicast (20% on Colossal Anvils).",
     "Patch v1.0.22 Meta (The Kidd, Draft Arena & Co-op Forge): Unlock the jester hero The Kidd by inflicting 6 distinct status effects in a single battle (introducing the Hex rupture mechanic and 8 jester items), or unlock Jerry by defeating 25 rival Jerrys. In Co-op Forge (v1.0.21+), every party member contributes one item and receives back a multi-forged piece carrying everyone's traits."
   ],
   "playerFaqs": [
     {
       "question": "Does item order matter when fusing two items at the Forge in Dungeonbound?",
-      "answer": "Yes—hugely! In game/scripts/data/item_forge.gd (make_fused), Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, whereas Trail Slot B only transfers 75% (FUSE_BONUS_SHARE = 0.75). Furthermore, the fused item keeps at most 3 unique set tags (taking Slot A's tags first, then Slot B's) and takes the higher Rarity and Level of the two parents."
+      "answer": "Yes—hugely! In Dungeonbound fusion math, Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, whereas Trail Slot B only transfers 75% (FUSE_BONUS_SHARE = 0.75). Furthermore, the fused item keeps at most 3 unique set tags (taking Slot A's tags first, then Slot B's) and takes the higher Rarity and Level of the two parents."
     },
     {
       "question": "How do you unlock the secret heroes The Kidd (v1.0.22) and Jerry?",
@@ -766,15 +766,15 @@ export const dungeonboundModule: GameModule = {
     },
     {
       "question": "How do you unlock all 9 hidden Quest Reward Legendary & Epic weapons?",
-      "answer": "Client table game/data/quests.json maps 9 permanent item pool unlocks: Sanguine Rapier (500 kills), Bear Claw [ursine_ripper] (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter [gildmarch_scepter] (clear all 5 dungeons), Prospector's Kit (upgrade items 50 times), Bedrock Axe [foundation_cleaver] (reach Item Level 10), Venom Claw [septic_reaver] (inflict 500 statuses), Emberbreaker (fuse 15 items), and Storm Sabre [stormbound_sabre] (curse 15 items)."
+      "answer": "Client table game/data/in-game unlock milestones maps 9 permanent item pool unlocks: Sanguine Rapier (500 kills), Bear Claw [ursine_ripper] (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter [gildmarch_scepter] (clear all 5 dungeons), Prospector's Kit (upgrade items 50 times), Bedrock Axe [foundation_cleaver] (reach Item Level 10), Venom Claw [septic_reaver] (inflict 500 statuses), Emberbreaker (fuse 15 items), and Storm Sabre [stormbound_sabre] (curse 15 items)."
     },
     {
       "question": "How do the 16 Set Bonuses scale at 4, 6, and 8 pieces?",
-      "answer": "In set_bonuses.gd, SET_TIERS = [4, 6, 8] activate Tier 1, Tier 2, and Tier 3 multipliers across all 16 tags (Neutral, Fire, Frost, Lightning, Poison, Holy, Vampiric, Arcane, Earth, Wind, Dragon, Demon, Undead, Beast, Metal, and Haunted). Percentage-of-base bonuses (such as Dragon +12% base Dmg or Earth +15% base Block) multiply your hero's innate base stats before gear."
+      "answer": "In set bonus rules, SET_TIERS = [4, 6, 8] activate Tier 1, Tier 2, and Tier 3 multipliers across all 16 tags (Neutral, Fire, Frost, Lightning, Poison, Holy, Vampiric, Arcane, Earth, Wind, Dragon, Demon, Undead, Beast, Metal, and Haunted). Percentage-of-base bonuses (such as Dragon +12% base Dmg or Earth +15% base Block) multiply your hero's innate base stats before gear."
     },
     {
       "question": "What are the drop odds for Prism of Ascension (+1 Level) and Echo Crystal (+1 Multicast) gems?",
-      "answer": "In gem_db.gd (GemDB.roll), every gem drop rolls a flat 2% chance (LEVEL_GEM_CHANCE = 0.02) to become a Legendary Prism of Ascension (+1 item level) and a 3% chance (MULTICAST_GEM_CHANCE = 0.03) to become an Epic Echo Crystal (+1 Multicast). Standard stat gems scale across Common/Uncommon/Rare/Epic/Legendary by RARITY_STEPS = [1, 2, 3, 5, 8]."
+      "answer": "In Dungeonbound gem drops, every gem drop rolls a flat 2% chance (LEVEL_GEM_CHANCE = 0.02) to become a Legendary Prism of Ascension (+1 item level) and a 3% chance (MULTICAST_GEM_CHANCE = 0.03) to become an Epic Echo Crystal (+1 Multicast). Standard stat gems scale across Common/Uncommon/Rare/Epic/Legendary by RARITY_STEPS = [1, 2, 3, 5, 8]."
     }
   ],
   "art": {
@@ -2072,21 +2072,21 @@ export const dungeonboundModule: GameModule = {
       "regionOrUnlock": "Quest: Butcher",
       "codeOrCombo": "Kill 500 Enemies",
       "type": "Quest Unlock",
-      "note": "Unlocks Sanguine Rapier in global run loot & shop pools [quests.json: kill_500]."
+      "note": "Unlocks Sanguine Rapier in global run loot & shop pools [in-game unlock milestones: kill_500]."
     },
     {
       "target": "Bear Claw (ursine_ripper)",
       "regionOrUnlock": "Quest: Exterminator",
       "codeOrCombo": "Kill 2,000 Enemies",
       "type": "Quest Unlock",
-      "note": "Unlocks Beast claw powerhouse Bear Claw [quests.json: kill_2000 -> ursine_ripper]."
+      "note": "Unlocks Beast claw powerhouse Bear Claw [in-game unlock milestones: kill_2000 -> ursine_ripper]."
     },
     {
       "target": "Galeforce Trident",
       "regionOrUnlock": "Quest: Regicide",
       "codeOrCombo": "Kill 10 Bosses",
       "type": "Quest Unlock",
-      "note": "Unlocks Wind spear Galeforce Trident [quests.json: bosses_10]."
+      "note": "Unlocks Wind spear Galeforce Trident [in-game unlock milestones: bosses_10]."
     },
     {
       "target": "Hoardmaster Scepter (gildmarch_scepter)",
@@ -2107,14 +2107,14 @@ export const dungeonboundModule: GameModule = {
       "regionOrUnlock": "Quest: Master Melder",
       "codeOrCombo": "Fuse 15 Items at the Forge",
       "type": "Quest Unlock",
-      "note": "Cumulative across runs; unlocks Fire heavy mace Emberbreaker [quests.json: fuse_15]."
+      "note": "Cumulative across runs; unlocks Fire heavy mace Emberbreaker [in-game unlock milestones: fuse_15]."
     },
     {
       "target": "Storm Sabre (stormbound_sabre)",
       "regionOrUnlock": "Quest: Hexbound",
       "codeOrCombo": "Curse 15 Items at Curse Altars",
       "type": "Quest Unlock",
-      "note": "Unlocks Legendary Lightning sword Storm Sabre (+92 Dmg, 35% Stun) [quests.json: curse_15]."
+      "note": "Unlocks Legendary Lightning sword Storm Sabre (+92 Dmg, 35% Stun) [in-game unlock milestones: curse_15]."
     },
     {
       "target": "Venom Claw (septic_reaver)",
@@ -2128,7 +2128,7 @@ export const dungeonboundModule: GameModule = {
       "regionOrUnlock": "Quest: Master Smith",
       "codeOrCombo": "Upgrade Items 50 Times",
       "type": "Quest Unlock",
-      "note": "Economy & upgrade scaling trinket unlock [quests.json: upgrades_50]."
+      "note": "Economy & upgrade scaling trinket unlock [in-game unlock milestones: upgrades_50]."
     },
     {
       "target": "Prism of Ascension / Echo Crystal",

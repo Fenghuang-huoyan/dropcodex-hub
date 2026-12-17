@@ -11,7 +11,7 @@ export const dungeonboundTopics: TopicGuide[] = [
     metaDescription:
       'Complete Dungeonbound v1.0.22 tier list ranking every starter and secret hero (including how to unlock The Kidd and Jerry), plus S-Tier Mega Forge lead weapons and multicast triggers.',
     updatedDate: '2026-12-10',
-    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (items.json & quests.json)',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (items.json & in-game unlock milestones)',
     quickAnswerTitle: 'S-Tier Meta Snapshot — Who Climbs Past Act 3 Most Reliably?',
     quickAnswerSummary:
       'In Dungeonbound v1.0.22, turn-1 Sweep Speed and Armor/Sustain consistency dictate Act 3+ survival. Paladin/Knight Smite & Thorns archetypes sit solidly in S-Tier for effortless clears, while unlocked specialists like The Kidd dominate high-roll crit/economy runs once you master Mega Forge lead-slot ordering.',
@@ -64,7 +64,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'why-speed-and-lead-slot-define-tiers',
         heading: '1. Why Speed & Mega Forge Lead Slot Matter More Than Raw Attack',
         paragraphs: [
-          'Unlike static autobattlers where every item fires on independent cooldown timers, Dungeonbound resolves combat as a sequential sweep lap around your inventory grid, while extracted client script item_forge.gd applies a strict 100% Lead Slot + 75% Secondary Slot stat merge rule (FUSE_BONUS_SHARE = 0.75) and keeps active triggers preferentially from the largest lead piece.',
+          'Unlike static autobattlers where every item fires on independent cooldown timers, Dungeonbound resolves combat as a sequential sweep lap around your inventory grid, while Dungeonbound fusion rules apply a strict 100% Lead Slot + 75% Secondary Slot stat merge rule (FUSE_BONUS_SHARE = 0.75) and keeps active triggers preferentially from the largest lead piece.',
           'That means an S-Tier hero or S-Tier item is whichever setup lets you (a) win turn-1 initiative via high Speed, and (b) place a 3-to-4-item Mega Forged weapon in the very first sweep tile so it activates earliest on every lap.',
         ],
       },
@@ -76,7 +76,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         ],
         bullets: [
           "Squire's Shortsword + Echo Chime: Even after post-launch balance tuning, pairing Smite scaling with multicast Echo Chime triggers melts elite health bars.",
-          'Sanguine Rapier (500 Kills Quest Unlock): Premier Vampiric Bleed + lifesteal anchor (`Butcher` milestone in `quests.json`) that makes duelist boards unkillable.',
+          'Sanguine Rapier (500 Kills Quest Unlock): Premier Vampiric Bleed + lifesteal anchor (`Butcher` milestone in `in-game unlock milestones`) that makes duelist boards unkillable.',
           'Pumpkin Head & Demon Knight Burn Pieces: Passive Burn ticks bypass flat enemy block and shred high-HP Act 3 bosses while you turtle.',
           'High-Speed Boots / Initiative Charms: Raising your board speed threshold prevents enemy stun/debuff laps from firing first.',
         ],
@@ -85,7 +85,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'unlocking-hidden-heroes-and-weapons',
         heading: '3. Unlocking Secret Heroes (The Kidd & Jerry) and 9 Hidden Quest Weapons',
         paragraphs: [
-          'Extracted client file game/data/quests.json defines exact permanent unlock triggers: inflict 6 different status effects in a single battle (e.g., Poison + Burn + Bleed + Freeze + Vulnerable + Stun/Blind via status gems) to unlock jester hero The Kidd (v1.0.22, starting with Deck of Cards and Hex rupture), and defeat 25 Jerry rival encounters across PvE climbs to unlock Jerry. Meanwhile, key hidden weapons unlock permanently via cumulative milestones: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items). Test any 100% Lead + 75% Trail merge in our Mega Forge Fusion Simulator!',
+          'Extracted client file game/data/in-game unlock milestones defines exact permanent unlock triggers: inflict 6 different status effects in a single battle (e.g., Poison + Burn + Bleed + Freeze + Vulnerable + Stun/Blind via status gems) to unlock jester hero The Kidd (v1.0.22, starting with Deck of Cards and Hex rupture), and defeat 25 Jerry rival encounters across PvE climbs to unlock Jerry. Meanwhile, key hidden weapons unlock permanently via cumulative milestones: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items). Test any 100% Lead + 75% Trail merge in our Mega Forge Fusion Simulator!',
         ],
       },
     ],
@@ -117,7 +117,7 @@ export const dungeonboundTopics: TopicGuide[] = [
     metaDescription:
       "Master the 4 highest-win-rate Dungeonbound builds: Squire's Shortsword Smite Multicast, Vampiric Bleed & Rupture, Thorns Heavy Block, and Demon Knight Burn—with exact Sweep Grid placement rules.",
     updatedDate: '2026-12-10',
-    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (item_forge.gd & set_bonuses.gd)',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (Patch v1.0.22 Reference)',
     quickAnswerTitle: 'Golden Rule of Every Winning Dungeonbound Build',
     quickAnswerSummary:
       'Combat triggers sequentially around your inventory sweep path. Always place your #1 Mega-Forged carry weapon or Speed/Multicast primer on the FIRST tile of the sweep lap, and NEVER drop your desired active trigger into Slot B during fusion if Slot A is larger!',
@@ -172,7 +172,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'build-3-thorns-block',
         heading: '3. Thorns & Heavy Block Build (Safest High-Win-Rate Climb)',
         paragraphs: [
-          'When shop RNG denies you offensive weapons in Act 1, pivot immediately into Heavy Block + Thorns. Check set_bonuses.gd [4/6/8] breakpoints in our Database—hitting the 6-piece armor/thorn threshold turns multi-hit enemies into free wins.',
+          'When shop RNG denies you offensive weapons in Act 1, pivot immediately into Heavy Block + Thorns. Check set bonus rules [4/6/8] breakpoints in our Database—hitting the 6-piece armor/thorn threshold turns multi-hit enemies into free wins.',
           'Sweep order tip: never bury your main Block-generating shield at the tail end of your grid lap! Put your shield on Tile #1 so your Block barrier establishes at the start of combat rather than after you already ate unmitigated turn-1 hits.',
         ],
       },
@@ -180,7 +180,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'mega-forge-mistakes',
         heading: '4. Three Mega Forge Mistakes That Ruin Winning Runs',
         paragraphs: [
-          'Before merging 3 or 4 items in Act 3, verify these three extracted item_forge.gd rules (or simulate the exact merge in our Dungeonbound Calculator):',
+          'Before merging 3 or 4 items in Act 3, verify these three extracted fusion rules rules (or simulate the exact merge in our Dungeonbound Calculator):',
         ],
         bullets: [
           'Mistake #1 — Wrong Lead Slot Order: Swapping Slot A and Slot B wastes 25% of your best base stat stick! Always put the highest-stat/desired-trigger piece in Lead Slot A (100%) and smaller stat sticks in Slot B (75%).',
@@ -309,17 +309,17 @@ export const dungeonboundTopics: TopicGuide[] = [
     metaDescription:
       'How to unlock every character and secret hero in Dungeonbound v1.0.22 (The Kidd 6-status unlock, Jerry 25 rival kills, Alchemist), all 9 quest weapon milestones, and installing Steam Workshop mods.',
     updatedDate: '2026-12-11',
-    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (quests.json Hero Unlocks & Official Steam Workshop)',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (in-game unlock milestones Hero Unlocks & Official Steam Workshop)',
     quickAnswerTitle: '30-Second Answer — Every Playable Character Unlock & How Mods Work',
     quickAnswerSummary:
-      'Dungeonbound’s roster pairs core starter archetypes (Knight, Paladin, Mage, Thief/Archer, Alchemist) with two secret milestone heroes extracted from quests.json: unlock The Kidd (Secret Jester) by inflicting 6 different status effects in a single battle, and unlock Jerry (Secret Rival) by defeating 25 cumulative Jerry encounters across PvE climbs. Furthermore, Dungeonbound officially supports custom heroes, relics, and items via 1-click Steam Workshop subscriptions toggled inside the in-game Mods menu.',
+      'Dungeonbound’s roster pairs core starter archetypes (Knight, Paladin, Mage, Thief/Archer, Alchemist) with two secret milestone heroes verified in Patch v1.0.22: unlock The Kidd (Secret Jester) by inflicting 6 different status effects in a single battle, and unlock Jerry (Secret Rival) by defeating 25 cumulative Jerry encounters across PvE climbs. Furthermore, Dungeonbound officially supports custom heroes, relics, and items via 1-click Steam Workshop subscriptions toggled inside the in-game Mods menu.',
     quickAnswerBullets: [
       'How to Unlock The Kidd (Secret Jester Hero): Inflict 6 unique status effects (e.g., Poison, Burn, Bleed, Frost, Stun, Hex/Shock) within 1 battle; starts with Deck of Cards and unlocks 8 Jester items + Hex rupture scaling.',
       'How to Unlock Jerry (Secret Rival Hero): Defeat Jerry 25 cumulative times across PvE climb rival floors (Patch v1.0.14+).',
       'Official Steam Workshop Mods Support: Subscribe to custom classes, relic packs, or QoL mods on the Dungeonbound Steam Workshop page, launch the game, and enable them inside the main-menu Mods panel.',
     ],
     cheatSheetHeading: 'Dungeonbound All Heroes, Secret Character Gates & Global Weapon Unlocks',
-    cheatSheetColumns: ['Character / Global Unlock', 'Exact Unlock Requirement (quests.json)', 'Signature Mechanic & Best Build Fit'],
+    cheatSheetColumns: ['Character / Global Unlock', 'Exact Unlock Requirement (in-game unlock milestones)', 'Signature Mechanic & Best Build Fit'],
     cheatSheetRows: [
       {
         item: 'Paladin & Knight (Core Frontline)',
@@ -365,7 +365,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'permanent-account-quest-weapons-for-every-character',
         heading: '2. Unlock All 9 Global Quest Weapons & Relics to Buff Every Character',
         paragraphs: [
-          'Your chosen character is only half of your power ceiling—clearing all 9 account-wide item quests in quests.json permanently injects S-Tier Lead Forge weapons and economy relics into every hero’s shop pool:',
+          'Your chosen character is only half of your power ceiling—clearing all 9 account-wide item quests in in-game unlock milestones permanently injects S-Tier Lead Forge weapons and economy relics into every hero’s shop pool:',
         ],
         bullets: [
           'Combat & Status Milestones (4 Items): Kill 500 Enemies unlocks Sanguine Rapier (6-cell Vampiric/Arcane); Kill 2,000 Enemies unlocks Bear Claw (40 ATK Beast claw); Kill 10 Bosses unlocks Galeforce Trident; Inflict 500 Status Effects unlocks Venom Claw (45% 7x Poison).',
