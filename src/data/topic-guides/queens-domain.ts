@@ -761,4 +761,112 @@ export const queensDomainTopics: TopicGuide[] = [
       },
     ],
   },
+  {
+    gameSlug: 'queens-domain',
+    topicSlug: 'forgotten-dungeon',
+    targetQuery: 'queens domain how to get to forgotten dungeon',
+    evidenceSource: "US Google Autocomplete 8-Query Cluster ('forgotten dungeon / key / entrance / red door / teleporter / pit of despair')",
+    title: "Queen's Domain Forgotten Dungeon Guide — Entrance, Cell Keys, Red Door & Pit Escape",
+    h1: "Queen's Domain: How to Get to the Forgotten Dungeon (Keys, Red Door & Pit of Despair Escape)",
+    metaDescription:
+      "Complete Queen's Domain Forgotten Dungeon walkthrough (v1.01.08): Verdant Hollow Cliff Edge lift & Tower basement entrances, Rusted & Tarnished Cell Keys, Husipo boss, Red Door unlock, and escaping Pit of Despair without softlocking.",
+    updatedDate: '2026-12-17',
+    verifiedAgainst: "Queen's Domain v1.01.08 · Forgotten Dungeon, Pit of Despair & Verdant Hollow Lift",
+    quickAnswerTitle: '30-Second Answer — How to Enter Forgotten Dungeon & Escape Pit of Despair',
+    quickAnswerSummary:
+      "The cleanest way into Queen's Domain's Forgotten Dungeon (old prison beneath Tower of Knowledge) is riding the stone lift at the Cliff Edge Crystal Monument in Verdant Hollow—where a chest right at the exit holds the Rusted Cell Key. You can also drop down via the Tower of Knowledge basement after dissolving its flesh barriers or fall in through the adjoining knight-ramp pit. WARNING: Do NOT save carelessly at the Pit of Despair Crystal Monument under Lv.50—there is no Wing Altar down there; escape by grabbing the Wing Stone Fragment past the skeleton gunner gap.",
+    quickAnswerBullets: [
+      'Best Entrance (Verdant Hollow Cliff Edge Lift): Warp to the Cliff Edge Crystal Monument in Verdant Hollow and ride the stone lift to enter the upper prison exit, grabbing the Rusted Cell Key from the chest right outside.',
+      'Alternative Entrances: Descend through the Tower of Knowledge basement once the Acid Vial melts local flesh growths, or drop down the pit behind the mimic/knight-ramp cavern.',
+      'Both Cell Keys: Rusted Cell Key sits in the chest by the Verdant Hollow lift exit (opens Unholy Bone & Orbewa Egg cells); Tarnished Cell Key drops from the area boss, Black Skeletal Witch Husipo.',
+      'Red Door & Twin Bosses: The locked Red Door deep in the prison ties into the Blood Angel Sisterhood path (Blood Angel Josami Key from Verdant Hollow / late-castle one-way loop) leading toward Blood Angel Lords Yuumed & Woyeki.',
+      'Pit of Despair Escape (No Wing Altar): From the Pit of Despair save, sprint past two cell blocks to a lit brazier, turn left up the slope hugging the left wall, dash across the skeleton-gunner chasm, and grab the Wing Stone Fragment on the right-hand table to teleport out safely.',
+    ],
+    cheatSheetHeading: 'Forgotten Dungeon & Pit of Despair — Entrances, Keys, Bosses & Key Loot',
+    cheatSheetColumns: ['Landmark / Key Item', 'Exact Location & Requirement', 'Unlock Effect or Trap Warning'],
+    cheatSheetRows: [
+      {
+        item: 'Verdant Hollow Cliff Edge Lift',
+        locationOrCombo: 'Cliff Edge Crystal Monument (Verdant Hollow)',
+        effectOrRequirement: 'Safest direct entrance; places you right beside the Rusted Cell Key chest with easy backtrack access.',
+      },
+      {
+        item: 'Rusted Cell Key',
+        locationOrCombo: 'Chest Outside the Verdant Hollow Stone Lift Exit',
+        effectOrRequirement: 'Unlocks early prison cell doors containing the Unholy Bone, Orbewa Egg, and shortcut corridors.',
+      },
+      {
+        item: 'Tarnished Cell Key',
+        locationOrCombo: 'Boss Drop — Black Skeletal Witch Husipo',
+        effectOrRequirement: 'Unlocks the sealed deeper cell blocks and red-lit caverns holding Vampire’s Mirror & Amulet of the White Branch.',
+      },
+      {
+        item: 'Locked Red Door & Twin Bosses',
+        locationOrCombo: 'Deep Prison Red Gate (Blood Angel Josami Key / Late-Castle Loop)',
+        effectOrRequirement: 'Connected to the Blood Angel Sisterhood route in Verdant Hollow and late-game one-way exits toward Yuumed & Woyeki.',
+      },
+      {
+        item: 'Pit of Despair Wing Stone Fragment',
+        locationOrCombo: 'Table Past the Skeleton-Gunner Chasm (Left Slope After Lit Brazier)',
+        effectOrRequirement: 'Emergency teleport-out item! Essential if you saved at the Lv.55-tuned Pit of Despair crystal without a Wing Altar.',
+      },
+      {
+        item: "Sin Keeper's Spear & Hidden Collectibles",
+        locationOrCombo: 'Lower Ledge Past Bomb Lizards & Illusionary Cell Walls',
+        effectOrRequirement: 'Drop carefully to claim Sin Keeper’s Spear; equip Mask of Second Sight to spot hidden walls holding Data Modules & Silver Skulls.',
+      },
+    ],
+    sections: [
+      {
+        id: 'three-ways-into-forgotten-dungeon',
+        heading: '1. All 3 Ways to Enter the Forgotten Dungeon (Which One to Take First)',
+        paragraphs: [
+          "The Forgotten Dungeon is an interconnected subterranean prison sitting directly underneath the Tower of Knowledge and linking sideways into Verdant Hollow. Players who stumble in early via the cave drop-pit often get ambushed by late-game enemies tuned around Level 50–55 before they even own a cell key.",
+          "For the smoothest progression, enter through Verdant Hollow first: activate the Cliff Edge Crystal Monument and ride the stone lift up to the prison's rear landing. A chest sits immediately outside the lift exit holding the Rusted Cell Key, letting you sweep outer cells safely and retreat back to the Crystal Monument at will. Alternatively, once you defeat The Necronomicon and obtain the Acid Vial, you can melt the fleshy obstructions inside the Tower of Knowledge basement to descend from above.",
+        ],
+      },
+      {
+        id: 'cell-keys-husipo-and-red-door',
+        heading: '2. Rusted Cell Key, Tarnished Cell Key (Husipo) & The Forgotten Dungeon Red Door',
+        paragraphs: [
+          "Exploration inside the Forgotten Dungeon splits across two prison key tiers plus a separate late-game red gate. Grab the Rusted Cell Key at the Verdant Hollow lift exit first to open the standard cell rows—claiming items such as the Unholy Bone, an Orbewa Egg, and Data Modules for Engineer Ossi's upgrade quests.",
+          "Push deeper into the dungeon to confront Black Skeletal Witch Husipo. Slaying Husipo drops the Tarnished Cell Key, which opens the locked inner prison wing and red-lit cave chambers containing the Amulet of the White Branch and Vampire's Mirror. If you run into the imposing locked Red Door and cannot interact from your current side, do not panic—it links to the Blood Angel Sisterhood path (Blood Angel Josami Key from Verdant Hollow) and acts as a late-castle one-way progression loop leading toward Blood Angel Lords Yuumed & Woyeki.",
+        ],
+        bullets: [
+          "Sin Keeper's Spear: Watch for bomb lizards and skeleton gunners along the prison walkway; clear the gunners first before dropping onto the lower ledge holding Sin Keeper's Spear.",
+          'Illusionary Walls & Skulls: Equip the Mask of Second Sight while sweeping cell blocks to reveal hidden alcoves holding Strange Silver Etched Skulls and secret food items.',
+        ],
+      },
+      {
+        id: 'pit-of-despair-escape-no-teleporter',
+        heading: '3. Stuck in Pit of Despair? How to Escape Without a Wing Altar',
+        paragraphs: [
+          "The #1 reason players search for a 'Forgotten Dungeon teleporter' is resting at the Pit of Despair Crystal Monument while under-leveled. Because the Pit of Despair contains no Wing Altar, popping a standard Travel Crystal Fragment simply loops you straight back to the bottom of the prison.",
+          "You do not need to beat Husipo or restart your save file to escape. Starting from the Pit of Despair Crystal Monument, sprint past the first two cell blocks until you pass a burning brazier, then immediately turn left up the stone slope while hugging the left wall. Slip into the cell-block opening where a skeleton gunner guards a narrow chasm, air-dash across the gap, and turn right—pick up the Wing Stone Fragment resting on the table and consume it to warp safely back out of the dungeon.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do you get to the Forgotten Dungeon in Queen's Domain?",
+        answer:
+          'Take the stone lift from the Cliff Edge Crystal Monument in Verdant Hollow for the easiest entrance (with the Rusted Cell Key chest right outside), or descend via the Tower of Knowledge basement after clearing its flesh growths with the Acid Vial.',
+      },
+      {
+        question: 'Where do you find the Forgotten Dungeon keys (Rusted & Tarnished Cell Keys)?',
+        answer:
+          'The Rusted Cell Key is inside a chest right outside the Verdant Hollow Cliff Edge lift exit. The Tarnished Cell Key drops when you defeat the dungeon boss, Black Skeletal Witch Husipo.',
+      },
+      {
+        question: 'How do you open the Red Door in the Forgotten Dungeon?',
+        answer:
+          'The large Red Door ties into the Blood Angel Sisterhood route (Blood Angel Josami Key in Verdant Hollow) and late-castle one-way loops; if it is locked from the prison side, progress through the upper prison blocks or Verdant Hollow first rather than forcing it.',
+      },
+      {
+        question: 'Is there a teleporter out of the Pit of Despair in Forgotten Dungeon?',
+        answer:
+          'There is no Wing Altar in the Pit of Despair, but you can grab a Wing Stone Fragment without fighting the boss: run past two cell blocks to the burning brazier, go left up the slope hugging the left wall, dash across the skeleton-gunner chasm, and grab the Wing Stone Fragment on the table to the right.',
+      },
+    ],
+  },
 ];

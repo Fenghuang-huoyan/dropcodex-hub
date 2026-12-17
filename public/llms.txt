@@ -2,8 +2,10 @@
 > Independent second-screen game walkthrough guides, patch-verified databases, and interactive calculators.
 
 ## Core Guides & Calculators
-- [Queen's Domain Hub & 26 Secret Weapon Codes](https://dropcodex.com/queens-domain/): Full v1.01.08 weapon evolutions, Trident Keys, Pandora Blade, Record of Sin book puzzle, 69 Silver Skulls, and 31 Crystal Monument map.
+- [Queen's Domain Hub & 26 Secret Weapon Codes](https://dropcodex.com/queens-domain/): Full v1.01.08 weapon evolutions, Trident Keys, Pandora Blade, Forgotten Dungeon & Pit of Despair escape, Record of Sin book puzzle, 69 Silver Skulls, and 31 Crystal Monument map.
 - [Queen's Domain Calculator](https://dropcodex.com/queens-domain/calculator/): Weapon evolution XP and Umbada Duck Shop coin planner.
+- [Age of Spirits Codes, Hero Tier List & Top-Up Calculator](https://dropcodex.com/age-of-spirits/guides/codes-and-hero-tier-list/): Dec 2026 verified redeem code status, Rally vs. Expedition hero tier list (Mira, Fenro, Bjora, Faela, Aros), and Spirit Credit discount math.
+- [Horde of Distraction Secret Cow Level & Best Builds](https://dropcodex.com/horde-of-distraction/guides/secret-cow-level-and-best-builds/): Patch 1.0.2 Cow Crown unlock guide and Warrior/Rogue/Mage hover-recoil builds.
 - [Enshrouded Hub & Blast Furnace Calculator](https://dropcodex.com/enshrouded/calculator/): Patch v1.0.2.5 crafting calculator, Flame Altar Lv.2–11 gates, Metal Scraps farm routes, Best Bow tier list, and Ghost Glider recipe.
 - [Dungeonbound Fusion Forge Simulator](https://dropcodex.com/dungeonbound/calculator/): 100% Lead + 75% Trail fusion stat simulator, tier list, best builds, and quest weapon unlocks.
 - [No Asteroids Calculator](https://dropcodex.com/no-asteroids/calculator/): Update 1.0.16 hardness gates, mineral glut planner, and sell value database.
