@@ -1,6 +1,6 @@
 ---
 import HubLayout from '../layouts/HubLayout.astro';
-import { hubConfig } from '../config/hub.config.mjs';
+import { webApplication } from '../lib/schema';
 
 interface AchievementRow {
   id: string;
@@ -49,16 +49,12 @@ const allAchievements: AchievementRow[] = [
   ...milestones,
 ];
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+const schema = webApplication({
   name: 'Deforest a Planet — 42-Achievement Tracker & Clear Speed Calculator',
-  applicationCategory: 'GameApplication',
-  operatingSystem: 'Any',
-  url: `${hubConfig.siteUrl}/deforest-a-planet/`,
   description:
     'Unofficial interactive tracker for all 42 Steam achievements across all 10 planets (Verdance to Kepler) plus a woodcutter & lumbermill bottleneck calculator for Deforest a Planet.',
-};
+  path: '/deforest-a-planet/',
+});
 ---
 
 <HubLayout
