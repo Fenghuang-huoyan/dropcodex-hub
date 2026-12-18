@@ -5,6 +5,13 @@ import { allTopicGuides } from '../data/topic-guides';
 export const GET: APIRoute = () => {
   const omniIndex = [
     {
+      gameSlug: 'fire-up-the-stadium',
+      label: 'Fire Up the Stadium — 26-Achievement Tracker, 50 Stashes & 1.5x Corner Calc',
+      sub: 'Fire Up the Stadium · 26 Steam Achievements, 50 Hidden Stashes, 5 Secret Vaults, 1.5x Corner Profit',
+      badge: 'NEW TOOL',
+      href: '/fire-up-the-stadium/',
+    },
+    {
       gameSlug: 'deforest-a-planet',
       label: 'Deforest a Planet — 42-Achievement Tracker & Speed Calculator',
       sub: 'Deforest a Planet · Verdance, Auburn, Ankhra, Thicket, Petalia, Rime, Kalahari, Amazonia, Cinder, Kepler',

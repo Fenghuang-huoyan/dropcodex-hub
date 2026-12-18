@@ -1,0 +1,365 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import { webApplication } from '../lib/schema';
+
+interface AchItem {
+  id: string;
+  cat: 'restoration' | 'automation' | 'torch' | 'secrets';
+  label: string;
+  pct: number;
+  note: string;
+}
+
+const achievements: AchItem[] = [
+  { id: 'GAS_EMPTY', cat: 'torch', label: 'Running on Fumes', pct: 96.3, note: 'Drain your gas tank completely empty.' },
+  { id: 'FIRST_ROW', cat: 'restoration', label: 'Row Done', pct: 94.9, note: 'Restore every seat in your first full row.' },
+  { id: 'FIRST_ROBOT', cat: 'automation', label: 'Smart Home', pct: 94.4, note: 'Deploy your first automated robot.' },
+  { id: 'SEATS_100', cat: 'restoration', label: 'The First Hundred', pct: 89.7, note: 'Restore 100 faded stadium seats.' },
+  { id: 'PCT_1', cat: 'restoration', label: '1% Restored', pct: 85.3, note: 'Reach 1% total stadium restoration.' },
+  { id: 'FIRST_BLOCK', cat: 'restoration', label: 'Block Party', pct: 77.8, note: 'Finish restoring your first seating block.' },
+  { id: 'PCT_3', cat: 'restoration', label: '3% Restored', pct: 74.3, note: 'Reach 3% total stadium restoration.' },
+  { id: 'PCT_5', cat: 'restoration', label: '5% Restored', pct: 66.9, note: 'Reach 5% total stadium restoration.' },
+  { id: 'FIRST_KEY', cat: 'secrets', label: 'Key Keeper', pct: 63.7, note: 'Find your first hidden key under the seats.' },
+  { id: 'PCT_10', cat: 'restoration', label: '10% Restored', pct: 57.5, note: 'Reach 10% total stadium restoration.' },
+  { id: 'PCT_25', cat: 'restoration', label: 'Quarter Way (25%)', pct: 45.1, note: 'Reach 25% total stadium restoration.' },
+  { id: 'STASH_50', cat: 'secrets', label: 'Rainy Day Fund (50 Stashes)', pct: 45.0, note: 'Find all 50 hidden stashes across the stadium.' },
+  { id: 'FOCUS_20', cat: 'torch', label: 'In the Zone', pct: 42.8, note: 'Restore 20 seats in a row without leaving Focus mode.' },
+  { id: 'RAILS_500', cat: 'automation', label: 'Track Layer', pct: 40.7, note: 'Place 500 rail pieces around the stands.' },
+  { id: 'VAULT_5', cat: 'secrets', label: 'Keeper of Secrets (5 Vaults)', pct: 39.8, note: 'Open all 5 concrete secret vaults beneath the stands.' },
+  { id: 'PCT_50', cat: 'restoration', label: 'Half-Time (50%)', pct: 37.9, note: 'Reach 50% total stadium restoration.' },
+  { id: 'PAINT_APPLY', cat: 'secrets', label: 'Fan Section', pct: 37.6, note: 'Paint seats by hand and apply a custom design.' },
+  { id: 'MONEY_100K', cat: 'automation', label: '$100K Earned', pct: 37.6, note: 'Reach $100,000 in restoration earnings.' },
+  { id: 'SEAT_WAGON', cat: 'automation', label: 'Best Seat in the House', pct: 37.3, note: 'Take a ride in the Seat Wagon along your rail line.' },
+  { id: 'WARMUP_60', cat: 'torch', label: 'Keep It Hot', pct: 35.6, note: 'Hold maximum torch warm-up for a full 60 seconds.' },
+  { id: 'PCT_75', cat: 'restoration', label: 'Home Stretch (75%)', pct: 34.5, note: 'Reach 75% total stadium restoration.' },
+  { id: 'PCT_100', cat: 'restoration', label: 'Sold Out (100%)', pct: 32.7, note: 'Restore 100% of the stadium seats.' },
+  { id: 'FINALE', cat: 'restoration', label: 'Stadium Finale', pct: 31.9, note: 'Trigger the final stadium completion milestone.' },
+  { id: 'RAIL_LOOP', cat: 'automation', label: 'Full Circle', pct: 30.8, note: 'Close your rails into a continuous loop.' },
+  { id: 'OVERDRIVE_10', cat: 'torch', label: 'Overdrive!', pct: 30.2, note: 'Restore 10 seats during a single Overdrive.' },
+  { id: 'MACHINES_10', cat: 'automation', label: 'Is This Even Legal?', pct: 29.9, note: 'Run 10 automated machines at the same time (rarest unlock).' },
+];
+
+const schema = webApplication({
+  name: 'Fire Up the Stadium — 26-Achievement Tracker, 50 Stashes & Corner Profit Calc',
+  description:
+    'Unofficial fan-made tracker for all 26 Fire Up the Stadium Steam achievements, 50 hidden stashes, 5 secret vaults, and 1.5x corner zone automation profit calculator.',
+  path: '/fire-up-the-stadium/',
+});
+---
+
+<HubLayout
+  title="Fire Up the Stadium — 26-Achievement Tracker & 1.5x Corner Profit Calc | DropCodex"
+  description="Track all 26 Fire Up the Stadium Steam achievements, 50 hidden stashes, and 5 secret vaults locally in your browser. Estimate 1.5x corner zone machine earnings and remaining clear time."
+  jsonLd={schema}
+>
+  <section class="panel" style="margin-bottom:1.15rem;">
+    <div class="panel-body" style="padding:1.15rem 1.25rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.65rem;">
+        <div>
+          <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">UNOFFICIAL FAN TOOL · STEAM APP 5563270 · UPDATE 1.0.2</span>
+          <h1 style="margin:0; font-size:clamp(1.35rem, 2.8vw, 1.85rem); line-height:1.2;">
+            Fire Up the Stadium: 26-Achievement &amp; Stash Tracker
+          </h1>
+          <p style="margin:0.35rem 0 0; color:var(--text-dim); font-size:0.86rem; max-width:720px;">
+            Keep track of all 26 Steam achievements, 50 hidden stashes, and 5 secret vaults right in your browser. Progress saves automatically and can be shared with one link.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="fus-share-btn" class="btn btn-xs">Copy Share Link</button>
+          <button type="button" id="fus-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar + Stash/Vault Counters -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.4rem;">
+            <strong style="font-size:1rem;"><span id="fus-done">0</span> / 26 Achievements (<span id="fus-pct">0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="fus-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Hidden Stashes</div>
+            <strong style="font-size:1.15rem;"><span id="fus-stash">0</span> / 50</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="stash-minus">-1</button>
+            <button type="button" class="btn btn-xs" id="stash-plus">+1</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Secret Vaults Opened</div>
+            <strong style="font-size:1.15rem;"><span id="fus-vault">0</span> / 5</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="vault-minus">-1</button>
+            <button type="button" class="btn btn-xs" id="vault-plus">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs fus-filter" data-cat="all">All (26)</button>
+        <button type="button" class="btn btn-xs btn-outline fus-filter" data-cat="restoration">Restoration (12)</button>
+        <button type="button" class="btn btn-xs btn-outline fus-filter" data-cat="automation">Automation &amp; Rails (6)</button>
+        <button type="button" class="btn btn-xs btn-outline fus-filter" data-cat="torch">Torch &amp; Focus (4)</button>
+        <button type="button" class="btn btn-xs btn-outline fus-filter" data-cat="secrets">Secrets &amp; Paint (4)</button>
+        <label style="margin-left:auto; display:flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="fus-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <!-- 26-Achievement Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {achievements.map((a) => (
+          <label
+            class="card fus-card"
+            data-id={a.id}
+            data-cat={a.cat}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer;"
+          >
+            <input type="checkbox" class="fus-box" data-id={a.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct}%</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {a.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: 1.5x Corner Zone Automation Profit & Clear Time Calculator -->
+  <section class="panel" style="margin-bottom:1.15rem;" id="corner-calc">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">1.5x Corner Zone Machine Profit &amp; Clear Time Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Machines placed in the four curved corner zones earn 1.5x money on seats and litter. Compare your current fleet output and time left to 100%.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.75rem; margin-bottom:1rem;">
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Remaining Seats</span>
+          <input id="c-seats" type="number" min="1" value="5000" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Machines in 1.5x Corner Zones</span>
+          <input id="c-corner" type="number" min="0" value="4" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Machines in Standard Stands</span>
+          <input id="c-std" type="number" min="0" value="4" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Seats Cleared / Min (per machine)</span>
+          <input id="c-rate" type="number" min="1" value="18" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Base Payout per Seat ($)</span>
+          <input id="c-pay" type="number" min="0.5" step="0.5" value="10" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Total Machine Cash / Min</div>
+          <strong id="o-cash" style="display:block; font-size:1.5rem; color:var(--accent-bright); margin-top:0.2rem;">$1,800/min</strong>
+          <span id="o-bonus" style="font-size:0.76rem; color:#4ade80;">+$360/min from 1.5x corner bonus</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Auto-Clear Time</div>
+          <strong id="o-time" style="display:block; font-size:1.5rem; margin-top:0.2rem;">34m 44s</strong>
+          <span id="o-speed" style="font-size:0.76rem; color:var(--text-dim);">144 seats/min across 8 machines</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Setup Tip</div>
+          <strong id="o-tip" style="display:block; font-size:0.96rem; margin-top:0.25rem;">Move standard bots into corners first</strong>
+          <span id="o-tip-sub" style="font-size:0.75rem; color:var(--text-dim);">Moving 1 standard machine into a corner adds +50% payout with zero upgrade cost.</span>
+        </div>
+      </div>
+
+      <p style="margin:0.9rem 0 0; font-size:0.75rem; color:var(--text-dim);">
+        Unofficial fan-made tool for <strong>Fire Up the Stadium</strong> by DNN Interactive (Steam AppID 5563270, Update 1.0.2). Not affiliated with DNN Interactive or Valve. Global achievement percentages verified via Steam Web API on Dec 18, 2026.
+      </p>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'fus_26_tracker_v1';
+    let state: { done: Record<string, boolean>; stash: number; vault: number } = { done: {}, stash: 0, vault: 0 };
+
+    try {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_]+)/);
+      const ms = hash.match(/s=(\d+)/);
+      const mv = hash.match(/v=(\d+)/);
+      if (m || ms || mv) {
+        if (m && m[1]) m[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        if (ms) state.stash = Math.min(50, Math.max(0, Number(ms[1]) || 0));
+        if (mv) state.vault = Math.min(5, Math.max(0, Number(mv[1]) || 0));
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            done: parsed?.done || {},
+            stash: Number(parsed?.stash) || 0,
+            vault: Number(parsed?.vault) || 0,
+          };
+        }
+      }
+    } catch {}
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.fus-box'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.fus-filter'));
+    const hideDone = document.getElementById('fus-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('fus-done');
+    const pctEl = document.getElementById('fus-pct');
+    const barEl = document.getElementById('fus-bar');
+    const stashEl = document.getElementById('fus-stash');
+    const vaultEl = document.getElementById('fus-vault');
+    const shareBtn = document.getElementById('fus-share-btn');
+    const resetBtn = document.getElementById('fus-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function render() {
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.fus-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          card.style.display = catOk && hideOk ? 'flex' : 'none';
+        }
+      });
+      const pct = Math.round((count / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (stashEl) stashEl.textContent = String(state.stash);
+      if (vaultEl) vaultEl.textContent = String(state.vault);
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        render();
+      });
+    });
+
+    document.getElementById('stash-plus')?.addEventListener('click', () => { state.stash = Math.min(50, state.stash + 1); save(); render(); });
+    document.getElementById('stash-minus')?.addEventListener('click', () => { state.stash = Math.max(0, state.stash - 1); save(); render(); });
+    document.getElementById('vault-plus')?.addEventListener('click', () => { state.vault = Math.min(5, state.vault + 1); save(); render(); });
+    document.getElementById('vault-minus')?.addEventListener('click', () => { state.vault = Math.max(0, state.vault - 1); save(); render(); });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        render();
+      });
+    });
+    hideDone?.addEventListener('change', render);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const parts = [];
+      if (ids.length) parts.push('p=' + ids.join(','));
+      if (state.stash) parts.push('s=' + state.stash);
+      if (state.vault) parts.push('v=' + state.vault);
+      const url = `${window.location.origin}${window.location.pathname}${parts.length ? '#' + parts.join('&') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      } catch {
+        window.location.hash = parts.join('&');
+        shareBtn.textContent = 'URL Updated!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state = { done: {}, stash: 0, vault: 0 };
+      try { localStorage.removeItem(KEY); } catch {}
+      render();
+    });
+    render();
+
+    function updateCalc() {
+      const seats = Math.max(1, Number((document.getElementById('c-seats') as HTMLInputElement)?.value) || 1);
+      const corner = Math.max(0, Number((document.getElementById('c-corner') as HTMLInputElement)?.value) || 0);
+      const std = Math.max(0, Number((document.getElementById('c-std') as HTMLInputElement)?.value) || 0);
+      const rate = Math.max(1, Number((document.getElementById('c-rate') as HTMLInputElement)?.value) || 1);
+      const pay = Math.max(0.5, Number((document.getElementById('c-pay') as HTMLInputElement)?.value) || 0.5);
+
+      const totalBots = Math.max(1, corner + std);
+      const seatsPerMin = totalBots * rate;
+      const baseCash = totalBots * rate * pay;
+      const bonusCash = corner * rate * pay * 0.5;
+      const totalCash = baseCash + bonusCash;
+
+      const totalSec = Math.ceil((seats / seatsPerMin) * 60);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+
+      const cEl = document.getElementById('o-cash');
+      const bEl = document.getElementById('o-bonus');
+      const tEl = document.getElementById('o-time');
+      const sEl = document.getElementById('o-speed');
+      const tipEl = document.getElementById('o-tip');
+      const tipSub = document.getElementById('o-tip-sub');
+
+      if (cEl) cEl.textContent = `$${Math.round(totalCash).toLocaleString()}/min`;
+      if (bEl) bEl.textContent = `+$${Math.round(bonusCash).toLocaleString()}/min from 1.5x corner bonus`;
+      if (tEl) tEl.textContent = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+      if (sEl) sEl.textContent = `${seatsPerMin} seats/min across ${corner + std} machines`;
+      if (tipEl && tipSub) {
+        if (corner + std < 10) {
+          tipEl.textContent = `Add ${10 - (corner + std)} more machines for "Is This Even Legal?"`;
+          tipSub.textContent = 'Prioritize placing new bots in the four curved corners for the 1.5x payout boost.';
+        } else if (std > corner) {
+          tipEl.textContent = 'Shift more bots into the 4 curved corners';
+          tipSub.textContent = 'Moving a standard machine into a corner adds +50% payout with zero upgrade cost.';
+        } else {
+          tipEl.textContent = 'Strong corner coverage — push nozzle & rail loop speed';
+          tipSub.textContent = 'Pair your automated fleet with a closed rail loop to sweep remaining blocks fast.';
+        }
+      }
+    }
+
+    ['c-seats', 'c-corner', 'c-std', 'c-rate', 'c-pay'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateCalc);
+    });
+    updateCalc();
+  </script>
+</HubLayout>

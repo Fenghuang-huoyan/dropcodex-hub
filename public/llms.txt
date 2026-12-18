@@ -16,3 +16,6 @@
 - [About & Data Verification](https://dropcodex.com/about/)
 - [Contact](https://dropcodex.com/contact/)
 - [Sitemap](https://dropcodex.com/sitemap-index.xml)
+
+- [Deforest a Planet 42-Achievement Tracker & Speed Calc](https://dropcodex.com/deforest-a-planet/): Interactive Steam achievement checklist (Verdance to Kepler) and walk-vs-chop bottleneck calculator.
+- [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement tracker, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone profit calculator.
