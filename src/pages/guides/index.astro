@@ -1,125 +1,97 @@
 ---
-import HubLayout from '../../layouts/HubLayout.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { hubConfig } from '../../config/hub.config.mjs';
-import { collectionPage } from '../../lib/schema';
-import { gamesRegistry } from '../../data/games';
-import { allGameGuides } from '../../data/guides';
-import { allTopicGuides } from '../../data/topic-guides';
+import { breadcrumb, collectionPage } from '../../lib/schema';
+import {
+  BRAND_OG_IMAGE,
+  getIndexableStrategyGuides,
+  getIndexableTopicGuides,
+} from '../../data/tools.registry';
 
-const enrichedGuides = allGameGuides
-  .map((guide) => {
-    const game = gamesRegistry.find((g) => g.slug === guide.gameSlug);
-    return game ? { guide, game } : null;
-  })
-  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const topicGuides = getIndexableTopicGuides();
+const strategyGuides = getIndexableStrategyGuides();
+const totalGuideCount = topicGuides.length + strategyGuides.length;
 
 const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: 'Guides', path: '/guides/' },
+  ]),
   collectionPage({
-    name: `Verified Game Mechanics & Math Strategy Guides — ${hubConfig.brandName}`,
+    name: `PC Game Walkthroughs, Puzzle Solutions & Strategy Guides (${totalGuideCount}) — ${hubConfig.brandName}`,
     path: '/guides/',
-    description: 'In-depth progression, ratio math, armor counter, and currency optimization guides verified against game client data tables.',
+    description:
+      'Step-by-step puzzle orders, secret key locations, weapon evolution paths, and verified progression math guides on DropCodex.',
   }),
 ];
-
 ---
-<HubLayout
-  title={`In-Depth Game Strategy & Math Guides (${enrichedGuides.length} Verified Hubs) — ${hubConfig.brandName}`}
-  description={`Read long-form progression roadmaps, worked calculator examples, patch-verified ratio math, and boss unlock guides across all ${enrichedGuides.length} games on ${hubConfig.brandName}.`}
+<SiteLayout
+  title={`Game Walkthroughs, Puzzle Solutions & Strategy Guides (${totalGuideCount}) | ${hubConfig.brandName}`}
+  description={`Browse ${topicGuides.length} pinpoint puzzle & key walkthroughs and ${strategyGuides.length} mechanics guides on ${hubConfig.brandName}.`}
+  ogImage={BRAND_OG_IMAGE}
   jsonLd={schemas}
 >
-  <section class="hero">
-    <span class="eyebrow">Patch-Verified Long-Form Editorial</span>
-    <h1>Strategy, Progression &amp; Formula Guides</h1>
-    <p class="subtitle">
-      Every guide pairs directly with an interactive second-screen calculator—explaining the exact client math, worked build examples, and expensive resource traps to avoid.
+  <header class="home-intro">
+    <h1>Game Walkthroughs &amp; Strategy Guides ({totalGuideCount})</h1>
+    <p>
+      Pinpoint puzzle solutions, secret key locations, tier lists, and progression math paired with our interactive calculators.
     </p>
-  </section>
+  </header>
 
-  <section class="panel" style="margin-top:1.25rem;">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">
-          <Icon name="bolt" size={16} />
-          <span>Pinpoint Walkthroughs, Key Locations &amp; Meta Tier Lists ({allTopicGuides.length})</span>
-        </h2>
-      </div>
-    </div>
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
-        {allTopicGuides.map((tg) => {
-          const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
-          return (
-            <a
-              href={`/${tg.gameSlug}/guides/${tg.topicSlug}/`}
-              class="card"
-              style="display:block; text-decoration:none; color:var(--text); padding:0.9rem 1rem;"
-            >
-              <span class="badge rarity-Legendary" style="margin-bottom:0.35rem;">{g?.title ?? tg.gameSlug}</span>
-              <h3 style="margin:0 0 0.35rem; font-size:0.98rem; line-height:1.36;">{tg.h1}</h3>
-              <p style="margin:0; font-size:0.81rem; color:var(--text-dim); line-height:1.5;">{tg.metaDescription}</p>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <section class="panel" style="margin-top:1.25rem;">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">
-          <Icon name="book" size={16} />
-          <span>All {enrichedGuides.length} Deep-Dive Strategy &amp; Mechanics Guides</span>
-        </h2>
-        <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
-          Zero store-page fluff: every article documents real breakpoints, extracted multipliers, and step-by-step progression plans.
-        </div>
-      </div>
+  <section class="dir-section" aria-label="Pinpoint Walkthroughs and Tier Lists">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="bolt" size={18} />
+        <span>Walkthroughs, Key Locations &amp; Tier Lists ({topicGuides.length})</span>
+      </h2>
     </div>
 
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:1rem;">
-        {enrichedGuides.map(({ guide, game }) => (
-          <article class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <a href={`/${game.slug}/guide/`} style="display:block; border-bottom:1px solid var(--border);">
-                <img
-                  src={game.art.header}
-                  alt={game.title}
-                  width="460"
-                  height="215"
-                  loading="lazy"
-                  style="width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
-                />
-              </a>
-              <div style="padding:0.95rem 1.05rem 0.75rem;">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.45rem;">
-                  <span class="badge rarity-Epic">{guide.readingMinutes} min read</span>
-                  <span style="font-size:0.72rem; color:var(--text-muted); font-family:monospace;">{game.statusBadge}</span>
-                </div>
-                <h3 style="margin:0 0 0.4rem; font-size:1.05rem; line-height:1.38;">
-                  <a href={`/${game.slug}/guide/`} style="color:var(--text); text-decoration:none;">{guide.title}</a>
-                </h3>
-                <p style="margin:0 0 0.65rem; font-size:0.83rem; color:var(--text-dim); line-height:1.55;">
-                  {guide.metaDescription}
-                </p>
-                <ul style="margin:0; padding-left:1.1rem; font-size:0.79rem; color:var(--text-dim); line-height:1.5; display:grid; gap:0.25rem;">
-                  {guide.executiveSummary.slice(0, 2).map((pt) => (
-                    <li>{pt}</li>
-                  ))}
-                </ul>
-              </div>
+    <div class="guide-grid-3">
+      {topicGuides.map(({ topic, entry, href }) => (
+        <a href={href} class="guide-card">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
+              <span class="badge rarity-Legendary">{entry.shortTitle}</span>
+              <span style="font-size:0.72rem; color:var(--text-muted); font-family:monospace;">{topic.updatedDate}</span>
             </div>
-
-            <div style="padding:0.75rem 1.05rem 0.9rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.4rem;">
-              <a class="btn btn-xs" href={`/${game.slug}/guide/`}>Read Full Guide →</a>
-              <a class="btn btn-xs btn-outline" href={`/${game.slug}/calculator/`}>Open Calculator</a>
-              <a class="btn btn-xs btn-outline" href={`/${game.slug}/database/`}>Database ({game.items.length})</a>
-            </div>
-          </article>
-        ))}
-      </div>
+            <h3 class="guide-card-title">{topic.h1}</h3>
+            <p class="guide-card-desc">{topic.metaDescription}</p>
+          </div>
+          <span style="font-size:0.78rem; font-weight:700; color:var(--sky);">Read guide →</span>
+        </a>
+      ))}
     </div>
   </section>
-</HubLayout>
+
+  <section class="dir-section" aria-label="Deep-Dive Mechanics Guides">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="book" size={18} />
+        <span>Deep-Dive Mechanics &amp; Progression Guides ({strategyGuides.length})</span>
+      </h2>
+    </div>
+
+    <div class="guide-grid-3">
+      {strategyGuides.map(({ guide, entry, href }) => (
+        <a href={href} class="cover-card">
+          <div class="cover-card-media">
+            <img
+              src={entry.cover}
+              alt={entry.gameTitle}
+              width="460"
+              height="215"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="badge-kind">{guide.readingMinutes} min read</span>
+          </div>
+          <div class="cover-card-body">
+            <h3 class="cover-card-title">{guide.title}</h3>
+            <p class="cover-card-sub">{guide.metaDescription}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</SiteLayout>

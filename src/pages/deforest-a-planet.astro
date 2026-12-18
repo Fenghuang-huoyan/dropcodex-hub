@@ -1,6 +1,5 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
-import { webApplication } from '../lib/schema';
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
 
 interface AchievementRow {
   id: string;
@@ -49,41 +48,68 @@ const allAchievements: AchievementRow[] = [
   ...milestones,
 ];
 
-const schema = webApplication({
-  name: 'Deforest a Planet — 42-Achievement Tracker & Clear Speed Calculator',
-  description:
-    'Unofficial interactive tracker for all 42 Steam achievements across all 10 planets (Verdance to Kepler) plus a woodcutter & lumbermill bottleneck calculator for Deforest a Planet.',
-  path: '/deforest-a-planet/',
-});
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Filter by Planet Name or Challenge Mode',
+    body: 'Switch between Normal Clears, Fast Speedruns, Hard Mode mill limits, and Planet Skips, or type a planet name like "rime hard" into the search box to filter all 42 achievements.',
+  },
+  {
+    heading: '2. Spot Walk Speed vs. Axe Power Bottlenecks',
+    body: 'Plug your remaining trees, crew count, average chop time, and round-trip walk time into the Bottleneck Calculator. When walking exceeds 55% of the cycle, closer lumbermill placement beats buying raw axe damage.',
+  },
+  {
+    heading: '3. Bookmark or Share Your #p= Progress Link',
+    body: 'Checked achievements persist locally in your browser (dap_42_tracker_v1). Hit Copy Share Link to encode your completed IDs into a clean #p= URL for another PC or Steam Deck.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'Which planets have Skip achievements in Deforest a Planet?',
+    answer:
+      'Only the first six planets — Verdance, Auburn, Ankhra, Thicket, Petalia, and Rime — have dedicated Skip achievements on Steam. Kalahari, Amazonia, Cinder, and Kepler only track Cleared, Hard Mode, and Fast speedrun unlocks.',
+  },
+  {
+    question: 'How do you beat Fast clear timers on late planets like Cinder and Kepler?',
+    answer:
+      'Watch where your woodcutters spend each cycle. Once trees thin out away from your starter mill, round-trip travel time dominates total clear duration. Drop forward lumbermills near dense clusters and upgrade Walk Speed whenever travel exceeds half the cycle.',
+  },
+  {
+    question: 'What is the rarest achievement in Deforest a Planet?',
+    answer:
+      '50,000 Trees Cleared sits at 0.6% global completion on Steam, followed by Fast Kepler (2.1%) and Kepler Hard Mode (2.9%). Cumulative tree kills carry across prestige resets, so finishing your 25 Prestiges first builds a large chunk of the 50,000 total naturally.',
+  },
+  {
+    question: 'Can you earn Hard Mode and Fast Clear in the same run?',
+    answer:
+      'You can on early planets once your prestige multipliers are high enough, though Hard Mode caps lumbermill placement and increases walk distance. On later planets (Kalahari through Kepler), splitting Hard Mode and Fast Speedrun into separate runs is much faster.',
+  },
+];
 ---
 
-<HubLayout
+<ToolLayout
+  slug="deforest-a-planet"
   title="Deforest a Planet — 42-Achievement Tracker & Clear Speed Calculator | DropCodex"
-  description="Track all 42 Deforest a Planet Steam achievements across all 10 planets (Verdance, Auburn, Ankhra, Thicket, Petalia, Rime, Kalahari, Amazonia, Cinder, Kepler) locally in your browser, plus calculate walking vs chopping bottlenecks for Fast clears."
-  jsonLd={schema}
+  description="Track all 42 Deforest a Planet Steam achievements across all 10 planets (Verdance to Kepler) locally in your browser, plus calculate walking vs chopping bottlenecks for Fast clears."
+  h1="Deforest a Planet: 42-Achievement Tracker & Speed Calc"
+  subtitle="Check off all 10 planets (Verdance to Kepler), Fast speedruns, Hard Mode clears, Skips, and Walk-vs-Chop bottlenecks."
+  howToHeading="How to Use the Deforest a Planet Tracker & Bottleneck Calculator"
+  howToSteps={howToSteps}
+  faqHeading="Deforest a Planet — Frequently Asked Questions"
+  faqs={faqs}
 >
-  <section class="panel" style="margin-bottom:1.15rem;">
-    <div class="panel-body" style="padding:1.15rem 1.25rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.65rem;">
-        <div>
-          <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">UNOFFICIAL FAN TOOL · STEAM APP 5326060</span>
-          <h1 style="margin:0; font-size:clamp(1.35rem, 2.8vw, 1.85rem); line-height:1.2;">
-            Deforest a Planet — 42-Achievement Tracker &amp; Speed Calculator
-          </h1>
-          <p style="margin:0.35rem 0 0; color:var(--text-dim); font-size:0.86rem; max-width:720px;">
-            Check off all 10 planets (Verdance → Kepler), Fast speedruns, Hard Mode clears, Skips, and Prestige milestones. Saved locally in your browser with one-click share links.
-          </p>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <button type="button" id="dap-share-btn" class="btn btn-xs">Copy Share Link</button>
-          <button type="button" id="dap-reset-btn" class="btn btn-xs btn-outline">Reset</button>
-        </div>
-      </div>
+  <Fragment slot="actions">
+    <a href="#speed-calc" class="btn btn-xs btn-outline">Speed Calc ↓</a>
+    <button type="button" id="dap-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="dap-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
 
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Deforest a Planet 42-Achievement Checklist">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
       <!-- Progress Summary -->
-      <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.85rem 1rem; margin-bottom:0.9rem;">
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem; margin-bottom:0.85rem;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.45rem;">
-          <strong style="font-size:1.05rem;">
+          <strong style="font-size:1.02rem;">
             <span id="dap-done-count">0</span> / {allAchievements.length} Achievements (<span id="dap-done-pct">0%</span>)
           </strong>
           <span style="font-size:0.76rem; color:var(--text-dim);">
@@ -95,18 +121,30 @@ const schema = webApplication({
         </div>
       </div>
 
+      <!-- Search + Hide Completed -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="dap-search"
+          class="input"
+          placeholder="Search planet or mode (e.g. kepler, skip, prestige)..."
+          aria-label="Filter Deforest a Planet achievements"
+          style="flex:1 1 240px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="dap-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
       <!-- Filter Pills -->
-      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.9rem;">
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
         <button type="button" class="btn btn-xs dap-filter" data-filter="all">All (42)</button>
         <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="clear">Cleared (10)</button>
         <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="fast">Fast Speedrun (10)</button>
         <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="hard">Hard Mode (10)</button>
         <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="skip">Skipped (6)</button>
         <button type="button" class="btn btn-xs btn-outline dap-filter" data-filter="milestone">Prestige &amp; Trees (6)</button>
-        <label style="margin-left:auto; display:flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
-          <input type="checkbox" id="dap-hide-done" />
-          <span>Hide completed</span>
-        </label>
       </div>
 
       <!-- 42-Achievement Interactive Grid -->
@@ -116,7 +154,8 @@ const schema = webApplication({
             class="card dap-card"
             data-id={ach.id}
             data-type={ach.type}
-            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; transition:opacity 0.15s;"
+            data-search={`${ach.label} ${ach.planet} ${ach.type} ${ach.note}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep); transition:opacity 0.15s;"
           >
             <input type="checkbox" class="dap-box" data-id={ach.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
             <span style="flex:1; min-width:0;">
@@ -135,7 +174,7 @@ const schema = webApplication({
   </section>
 
   <!-- Tool 2: Woodcutter & Lumbermill Bottleneck Calculator -->
-  <section class="panel" style="margin-bottom:1.15rem;">
+  <section id="speed-calc" class="panel" style="margin-bottom:1.15rem; scroll-margin-top:4.5rem;" aria-label="Woodcutter and Lumbermill Bottleneck Calculator">
     <div class="panel-head">
       <div>
         <h2 class="panel-title">Woodcutter &amp; Lumbermill Bottleneck Calculator</h2>
@@ -145,37 +184,37 @@ const schema = webApplication({
       </div>
     </div>
     <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-bottom:1rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
           <span>Remaining Trees on Planet</span>
-          <input id="calc-trees" type="number" min="1" value="1200" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+          <input id="calc-trees" class="input" type="number" min="1" value="1200" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
           <span>Active Woodcutters</span>
-          <input id="calc-workers" type="number" min="1" value="25" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+          <input id="calc-workers" class="input" type="number" min="1" value="25" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
           <span>Avg Chop Time per Tree (sec)</span>
-          <input id="calc-chop" type="number" min="0.1" step="0.1" value="2.5" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+          <input id="calc-chop" class="input" type="number" min="0.1" step="0.1" value="2.5" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
           <span>Avg Round-Trip Walk to Mill (sec)</span>
-          <input id="calc-walk" type="number" min="0" step="0.1" value="4.5" style="padding:0.5rem 0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); color:var(--text); font-size:0.95rem;" />
+          <input id="calc-walk" class="input" type="number" min="0" step="0.1" value="4.5" />
         </label>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
-        <div class="card" style="padding:0.85rem 1rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
           <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Planet Clear Time</div>
           <strong id="out-time" style="display:block; font-size:1.55rem; color:var(--accent-bright); margin-top:0.2rem;">5m 36s</strong>
           <span id="out-rate" style="font-size:0.76rem; color:var(--text-dim);">3.57 trees/sec total crew</span>
         </div>
-        <div class="card" style="padding:0.85rem 1rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
           <div style="font-size:0.74rem; color:var(--text-dim);">Time Spent Walking vs Chopping</div>
           <strong id="out-ratio" style="display:block; font-size:1.35rem; margin-top:0.2rem;">64% Walk / 36% Chop</strong>
           <span style="font-size:0.76rem; color:var(--text-dim);">Lower walk share = higher mill efficiency</span>
         </div>
-        <div class="card" style="padding:0.85rem 1rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
           <div style="font-size:0.74rem; color:var(--text-dim);">Recommended Next Upgrade</div>
           <strong id="out-advice" style="display:block; font-size:1.02rem; color:#4ade80; margin-top:0.25rem;">Upgrade Walk Speed or Place Closer Mill</strong>
           <span id="out-advice-sub" style="font-size:0.75rem; color:var(--text-dim);">Travel time is your main bottleneck.</span>
@@ -185,38 +224,37 @@ const schema = webApplication({
   </section>
 
   <!-- Planet Order Quick Reference -->
-  <section class="panel" style="margin-bottom:1.15rem;">
+  <section class="panel" aria-label="All 10 Planets Order and Completion Rates">
     <div class="panel-head">
       <h2 class="panel-title">All 10 Planets Order &amp; Steam Completion Rates</h2>
     </div>
-    <div class="panel-body" style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:0.84rem;">
-        <thead>
-          <tr style="border-bottom:1px solid var(--border); text-align:left; color:var(--text-dim);">
-            <th style="padding:0.5rem;">#</th>
-            <th style="padding:0.5rem;">Planet</th>
-            <th style="padding:0.5rem;">Cleared</th>
-            <th style="padding:0.5rem;">Hard Mode</th>
-            <th style="padding:0.5rem;">Fast Clear</th>
-            <th style="padding:0.5rem;">Skipped</th>
-          </tr>
-        </thead>
-        <tbody>
-          {planets.map((p) => (
-            <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
-              <td style="padding:0.5rem; color:var(--text-dim);">{p.order}</td>
-              <td style="padding:0.5rem; font-weight:700;">{p.name}</td>
-              <td style="padding:0.5rem;">{p.clear}%</td>
-              <td style="padding:0.5rem;">{p.hard}%</td>
-              <td style="padding:0.5rem;">{p.fast}%</td>
-              <td style="padding:0.5rem; color:var(--text-dim);">{p.skip !== null ? `${p.skip}%` : '—'}</td>
+    <div class="panel-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Planet</th>
+              <th>Cleared</th>
+              <th>Hard Mode</th>
+              <th>Fast Clear</th>
+              <th>Skipped</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p style="margin:0.75rem 0 0; font-size:0.75rem; color:var(--text-dim);">
-        Unofficial fan tool for <strong>Deforest a Planet</strong> by Venusian Games (Steam AppID 5326060, launched Dec 15, 2026). Not affiliated with Venusian Games or Valve. Global achievement percentages come from the public Steam Web API on Dec 17, 2026.
-      </p>
+          </thead>
+          <tbody>
+            {planets.map((p) => (
+              <tr>
+                <td style="color:var(--text-dim);">{p.order}</td>
+                <td style="font-weight:700;">{p.name}</td>
+                <td>{p.clear}%</td>
+                <td>{p.hard}%</td>
+                <td>{p.fast}%</td>
+                <td style="color:var(--text-dim);">{p.skip !== null ? `${p.skip}%` : 'None'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -237,8 +275,8 @@ const schema = webApplication({
     }
 
     const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.dap-box'));
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.dap-card'));
     const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.dap-filter'));
+    const searchInput = document.getElementById('dap-search') as HTMLInputElement | null;
     const hideDone = document.getElementById('dap-hide-done') as HTMLInputElement | null;
     const doneEl = document.getElementById('dap-done-count');
     const pctEl = document.getElementById('dap-done-pct');
@@ -248,6 +286,11 @@ const schema = webApplication({
     let activeFilter = 'all';
 
     function renderTracker() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
       let done = 0;
       boxes.forEach((b) => {
         const id = b.dataset.id || '';
@@ -259,7 +302,9 @@ const schema = webApplication({
           card.style.opacity = checked ? '0.62' : '1';
           const typeOk = activeFilter === 'all' || card.dataset.type === activeFilter;
           const hideOk = !hideDone?.checked || !checked;
-          card.style.display = typeOk && hideOk ? 'flex' : 'none';
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = typeOk && hideOk && termOk ? 'flex' : 'none';
         }
       });
       const pct = Math.round((done / boxes.length) * 100);
@@ -286,6 +331,7 @@ const schema = webApplication({
       });
     });
 
+    searchInput?.addEventListener('input', renderTracker);
     hideDone?.addEventListener('change', renderTracker);
 
     shareBtn?.addEventListener('click', async () => {
@@ -310,7 +356,6 @@ const schema = webApplication({
 
     renderTracker();
 
-    // Bottleneck calculator
     function updateCalc() {
       const trees = Math.max(1, Number((document.getElementById('calc-trees') as HTMLInputElement)?.value) || 1);
       const workers = Math.max(1, Number((document.getElementById('calc-workers') as HTMLInputElement)?.value) || 1);
@@ -336,13 +381,13 @@ const schema = webApplication({
       if (aEl && asEl) {
         if (walkPct >= 55) {
           aEl.textContent = 'Upgrade Walk Speed or Place Closer Lumbermill';
-          asEl.textContent = 'Over half of each cycle is walking—speed/mill placement gives the biggest gain.';
+          asEl.textContent = 'Over half of each cycle is walking. Mill placement and move speed give the biggest gain.';
         } else if (chopPct >= 55) {
           aEl.textContent = 'Upgrade Axe Power or Super Woodcutters';
-          asEl.textContent = 'Workers reach trees quickly—chopping DPS is now your main bottleneck.';
+          asEl.textContent = 'Workers reach trees quickly, so chopping damage is your main bottleneck.';
         } else {
           aEl.textContent = 'Balanced Crew — Hire More Woodcutters';
-          asEl.textContent = 'Walk and chop times are balanced; adding crew size scales linear clear speed.';
+          asEl.textContent = 'Walk and chop times are balanced; adding crew size scales clear speed linearly.';
         }
       }
     }
@@ -352,4 +397,4 @@ const schema = webApplication({
     });
     updateCalc();
   </script>
-</HubLayout>
+</ToolLayout>

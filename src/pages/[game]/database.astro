@@ -1,7 +1,6 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
-import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
@@ -484,5 +483,4 @@ const datasetSchema = [
       });
     })();
   </script>
-  <MonetizationBar game={game} />
 </HubLayout>

@@ -682,21 +682,9 @@ const schemas = [
               <strong id="hod-pct">2.5% of 1.71M Cap</strong>
             </div>
           </div>
-          <div id="hod-prereq-note" style="font-size:0.82rem; color:var(--text-dim); padding:0.7rem 0.9rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border); margin-bottom:0.85rem;">
+          <div id="hod-prereq-note" style="font-size:0.82rem; color:var(--text-dim); padding:0.7rem 0.9rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
             Prerequisites auto-enforced from client tree (Might Lv3 → Chain Lightning, Haste Lv3 → Pyromancer, Vitality Lv1 → Looting).
           </div>
-          {!hubConfig.adsenseReviewCleanMode && (
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.8rem 1rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-              <div style="font-size:0.84rem; color:var(--text-dim);">
-                <strong style="color:var(--text);">Horde of Distraction ($4.98 Launch):</strong> Grab PC game deals or Xbox Game Pass &amp; Wallet top-ups with partner code <code style="color:var(--emerald);">dropcodex</code>.
-              </div>
-              {game.affiliateLinks?.lootbarUrl && (
-                <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="lootbar" data-aff-placement="hub_compare">
-                  Browse PC Game Keys on LootBar →
-                </a>
-              )}
-            </div>
-          )}
         </div>
       </div>
 
@@ -851,25 +839,6 @@ const schemas = [
               <strong id="gta-card-left" style="color:var(--accent-bright);">+$9.76 Credit</strong>
             </div>
           </div>
-          {!hubConfig.adsenseReviewCleanMode && (
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; padding:0.75rem 0.95rem; border-radius:8px; background:var(--surface-2); border:1px solid var(--border);">
-              <div style="font-size:0.83rem; color:var(--text-dim);">
-                <strong style="color:var(--text);">Compare Discounted Console Codes:</strong> Check live partner discounts on PSN and Xbox US wallet denominations before redeeming on your console.
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-                {game.affiliateLinks?.lootbarUrl && (
-                  <a class="btn btn-primary" href={game.affiliateLinks.lootbarUrl} target="_blank" rel="noopener sponsored" data-aff-partner="u7buy" data-aff-placement="hub_compare">
-                    PSN Wallet Top-Up (U7BUY) →
-                  </a>
-                )}
-                {game.affiliateLinks?.steamKeyUrl && (
-                  <a class="btn btn-outline" href={game.affiliateLinks.steamKeyUrl} target="_blank" rel="noopener sponsored" data-aff-partner="u7buy" data-aff-placement="hub_compare_xbox">
-                    Xbox Balance Top-Up (U7BUY) →
-                  </a>
-                )}
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </>

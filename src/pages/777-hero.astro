@@ -1,6 +1,5 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
-import { webApplication } from '../lib/schema';
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
 import { HERO777_ACHIEVEMENTS, type Hero777Cat } from '../data/hero777Achievements';
 
 const totalCount = HERO777_ACHIEVEMENTS.length;
@@ -14,48 +13,73 @@ const catCounts: Record<Hero777Cat, number> = {
   secrets: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'secrets').length,
 };
 
-// Default render sorted by global unlock rate descending
 const initialList = [...HERO777_ACHIEVEMENTS].sort((a, b) => b.pct - a.pct || a.num - b.num);
 
-const schema = webApplication({
-  name: '777 HERO — 324-Achievement Tracker, Hidden Hints & Odds Calculator',
-  description:
-    'Unofficial fan-made browser checklist for all 324 Steam achievements in 777 HERO ~The One Who Defies Time~, including all 304 hidden achievement hints, global unlock rates, and a pachinko odds calculator.',
-  path: '/777-hero/',
-});
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Filter 324 Achievements & Blur Spoilers',
+    body: 'Type multiple words like "area 3 rush" or "#004" to narrow the list instantly. Tick Hide secret hints if you want the 304 hidden achievement conditions blurred until you hover or tap a card.',
+  },
+  {
+    heading: '2. Save Locally or Export a #p= Share Link',
+    body: 'Every checked box saves right in your browser (dc_777hero_v1) with 0.1% completion accuracy. Click Copy Share Link to pack all 324 checkboxes into a compact hex URL you can open on another PC or send to friends.',
+  },
+  {
+    heading: '3. Plan AFK Spins in the Pachinko Odds Calculator',
+    body: 'Jump to the calculator below to check dry-streak chances across Sweet (1/99), Light-Mid (1/199), and Middle (1/319) cabinets, plus how many AFK minutes you need for a 90% hit probability.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: "Why are 48 achievements suddenly blocked by Golem's Heart?",
+    answer:
+      "Leaving the Area 5 boss trophy (Golem's Heart) active for more than 30 seconds before clearing your first ending locks out 48 achievements for the rest of that run. Finish an ending first, or turn the trophy off inside 30 seconds.",
+  },
+  {
+    question: 'How do Single-RUSH area boss achievements work?',
+    answer:
+      'To earn a Single-RUSH clear, trigger your RUSH directly from a normal win while the area boss is at 95% HP or higher, then finish the boss before that RUSH ends. Once an area is cleared, you can resummon its boss anytime to retry.',
+  },
+  {
+    question: 'Why does 99 spins on a 1/99 machine only have a 63.4% hit rate?',
+    answer:
+      'Each spin rolls independently using 1 - (1 - p)^n. Rolling N = 1/p times converges toward 1 - 1/e (roughly 63.2%), which is the exact math gag referenced by Achievement #004. On a 1/99 machine, reaching a 90% chance of at least one hit takes 227 spins.',
+  },
+  {
+    question: 'Does checking achievements here require logging into Steam?',
+    answer:
+      'No. Progress stays in your own browser storage with no Steam login or account link. Global unlock rates and official numbering (#001 to #324) were verified against Steam App 5457010 on Dec 18, 2026.',
+  },
+];
 ---
 
-<HubLayout
+<ToolLayout
+  slug="777-hero"
   title="777 HERO — All 324 Achievements Tracker & Hidden Hints | DropCodex"
-  description="Track all 324 Steam achievements in 777 HERO ~The One Who Defies Time~ with multi-word search, category filters, spoiler toggle for all 304 hidden hints, local save, and one-click share links."
-  jsonLd={schema}
+  description="Track all 324 Steam achievements in 777 HERO ~The One Who Defies Time~ with multi-word search, category filters, spoiler toggle for all 304 hidden hints, local save, and pachinko odds math."
+  h1="777 HERO: 324-Achievement Tracker & Hidden Hints"
+  subtitle={`Check off all ${totalCount} Steam achievements (${hiddenCount} hidden in-game until unlocked) and check pachinko dry-streak odds.`}
+  howToHeading="How to Use the 777 HERO 324-Achievement Tracker & Odds Calculator"
+  howToSteps={howToSteps}
+  faqHeading="777 HERO — Frequently Asked Questions"
+  faqs={faqs}
 >
-  <section class="panel" style="margin-bottom:1.1rem;">
-    <div class="panel-body" style="padding:1.1rem 1.2rem;">
-      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:0.75rem; margin-bottom:0.65rem;">
-        <div>
-          <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">UNOFFICIAL FAN TOOL · STEAM APP 5457010</span>
-          <h1 style="margin:0; font-size:clamp(1.3rem, 2.7vw, 1.8rem); line-height:1.2;">
-            777 HERO: 324-Achievement Tracker &amp; Hidden Hints
-          </h1>
-          <p style="margin:0.35rem 0 0; color:var(--text-dim); font-size:0.86rem; max-width:740px;">
-            Check off all {totalCount} Steam achievements ({hiddenCount} hidden in-game until cleared). Progress saves in your browser and exports as a short share link.
-          </p>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a href="#odds-calc" class="btn btn-xs btn-outline">Jump to Odds Calc ↓</a>
-          <button type="button" id="h7-share-btn" class="btn btn-xs">Copy Share Link</button>
-          <button type="button" id="h7-reset-btn" class="btn btn-xs btn-outline">Reset</button>
-        </div>
-      </div>
+  <Fragment slot="actions">
+    <a href="#odds-calc" class="btn btn-xs btn-outline">Jump to Odds Calc ↓</a>
+    <button type="button" id="h7-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="h7-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
 
+  <section class="panel" style="margin-bottom:1.1rem;" aria-label="777 HERO 324-Achievement Checklist">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
       <!-- Golem's Heart Missable / Lock Warning -->
       <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.38); border-radius:8px; padding:0.55rem 0.8rem; margin-bottom:0.8rem; font-size:0.8rem; line-height:1.45; color:var(--text);">
-        <strong style="color:var(--accent);">Heads-up on Golem's Heart:</strong> Leaving the Area 5 boss trophy active for over 30 seconds before your first ending temporarily blocks 48 achievements until you finish an ending.
+        <strong style="color:var(--accent);">Heads-up on Golem's Heart:</strong> Leaving the Area 5 boss trophy active for over 30 seconds before your first ending blocks 48 achievements until you finish an ending.
       </div>
 
       <!-- Progress Bar -->
-      <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; margin-bottom:0.85rem;">
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; margin-bottom:0.85rem;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.4rem;">
           <strong style="font-size:0.98rem;"><span id="h7-done">0</span> / {totalCount} Achievements (<span id="h7-pct">0%</span>)</strong>
           <span style="font-size:0.76rem; color:var(--text-dim);">Steam global unlock rates checked Dec 18, 2026</span>
@@ -70,14 +94,16 @@ const schema = webApplication({
         <input
           type="search"
           id="h7-search"
+          class="input"
           placeholder="Search name, hint, area, or #020 (e.g. area 1 rush)..."
           aria-label="Filter 777 HERO achievements"
-          style="flex:1 1 240px; min-width:0; padding:0.48rem 0.75rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:0.86rem;"
+          style="flex:1 1 240px;"
         />
         <select
           id="h7-sort"
+          class="input"
           aria-label="Sort achievements"
-          style="padding:0.48rem 0.7rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:0.82rem;"
+          style="width:auto; flex:0 1 220px;"
         >
           <option value="pct-desc">Sort: Most Common First</option>
           <option value="pct-asc">Sort: Rarest First</option>
@@ -105,7 +131,7 @@ const schema = webApplication({
       </div>
 
       <!-- 324 Achievements Grid -->
-      <div id="h7-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:0.5rem;">
+      <div id="h7-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 265px), 1fr)); gap:0.5rem;">
         {initialList.map((a) => (
           <label
             class="h7-card"
@@ -114,7 +140,7 @@ const schema = webApplication({
             data-pct={a.pct}
             data-hidden={a.hidden ? '1' : '0'}
             data-search={`#${String(a.num).padStart(3, '0')} ${a.num} ${a.id} ${a.name} ${a.desc} ${a.cat}`.toLowerCase()}
-            style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.7rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; cursor:pointer;"
+            style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.7rem; background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; cursor:pointer;"
           >
             <input type="checkbox" class="h7-cb" data-num={a.num} style="margin-top:0.2rem; accent-color:var(--accent); flex-shrink:0;" />
             <div style="flex:1; min-width:0;">
@@ -137,25 +163,28 @@ const schema = webApplication({
   </section>
 
   <!-- Pachinko RUSH & Drop Odds Calculator -->
-  <section id="odds-calc" class="panel" style="margin-bottom:1.1rem; scroll-margin-top:1rem;">
-    <div class="panel-body" style="padding:1.1rem 1.2rem;">
-      <h2 style="margin:0 0 0.35rem; font-size:1.1rem;">Pachinko Hit &amp; Dry-Streak Odds Calculator</h2>
-      <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.84rem;">
-        Check your chance of hitting a draw within N spins using the standard probability formula <code>1 - (1 - p)^n</code>. At <code>N = 1/p</code> spins, your hit chance sits right around 63.2% — the joke behind Achievement #004.
-      </p>
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+  <section id="odds-calc" class="panel" style="scroll-margin-top:4.5rem;" aria-label="Pachinko Hit and Dry-Streak Odds Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Pachinko Hit &amp; Dry-Streak Odds Calculator</h2>
+        <div style="font-size:0.77rem; color:var(--text-dim); margin-top:0.15rem;">
+          Calculate your cumulative hit chance within N spins using <code>1 - (1 - p)^n</code> and estimate AFK runtime.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
         <div>
           <label for="h7-denom" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Base Odds (1 in X)</label>
-          <input id="h7-denom" type="number" min="1" step="1" value="99" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+          <input id="h7-denom" class="input" type="number" min="1" step="1" value="99" />
         </div>
         <div>
           <label for="h7-spins" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Total Spins / Draws</label>
-          <input id="h7-spins" type="number" min="1" step="10" value="99" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+          <input id="h7-spins" class="input" type="number" min="1" step="10" value="99" />
         </div>
         <div>
           <label for="h7-spm" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Spins per Minute (AFK)</label>
-          <input id="h7-spm" type="number" min="1" step="1" value="20" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+          <input id="h7-spm" class="input" type="number" min="1" step="1" value="20" />
         </div>
       </div>
 
@@ -166,36 +195,24 @@ const schema = webApplication({
         <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="319" data-spins="638">2x Dry Streak (1/319 · 638)</button>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem;">
-        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
-          <div style="font-size:0.74rem; color:var(--text-dim);">Chance of >= 1 Hit</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.65rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Chance of &ge; 1 Hit</div>
           <div id="h7-out-hit" style="font-size:1.25rem; font-weight:700; color:var(--accent); margin-top:0.15rem;">63.40%</div>
         </div>
-        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
           <div style="font-size:0.74rem; color:var(--text-dim);">Expected Hits</div>
           <div id="h7-out-exp" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">1.00</div>
         </div>
-        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
           <div style="font-size:0.74rem; color:var(--text-dim);">Spins for 90% Chance</div>
           <div id="h7-out-90" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">227 spins</div>
         </div>
-        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
           <div style="font-size:0.74rem; color:var(--text-dim);">AFK Time Needed</div>
           <div id="h7-out-time" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">5.0 min</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Quick Notes -->
-  <section class="panel">
-    <div class="panel-body" style="padding:1rem 1.2rem;">
-      <h2 style="margin:0 0 0.5rem; font-size:1.05rem;">Quick Notes</h2>
-      <ul style="margin:0; padding-left:1.15rem; color:var(--text-dim); font-size:0.84rem; line-height:1.6;">
-        <li>All {totalCount} achievement titles, hints, and unlock percentages come from Steam App 5457010 (checked Dec 18, 2026).</li>
-        <li>Single-RUSH area clears require starting from a normal win with the area boss at 95% HP or higher. After clearing an area, you can resummon its boss to retry.</li>
-        <li>Want to avoid spoilers? Tick <strong>Hide secret hints</strong> above to blur all {hiddenCount} hidden descriptions until you click or hover on them.</li>
-      </ul>
     </div>
   </section>
 
@@ -460,4 +477,4 @@ const schema = webApplication({
       updateCalc();
     })();
   </script>
-</HubLayout>
+</ToolLayout>

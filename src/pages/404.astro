@@ -1,24 +1,28 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import { hubConfig } from '../config/hub.config.mjs';
-import { gamesRegistry } from '../data/games';
+import { BRAND_OG_IMAGE, getIndexableRegistryEntries } from '../data/tools.registry';
+
+const entries = getIndexableRegistryEntries();
 ---
-<HubLayout
+<SiteLayout
   title={`404 Page Not Found — ${hubConfig.brandName}`}
-  description={`The requested page could not be found on ${hubConfig.brandName}. Jump directly to our verified game calculators and databases.`}
+  description={`The requested page could not be found on ${hubConfig.brandName}. Browse our active PC game trackers and calculators.`}
+  ogImage={BRAND_OG_IMAGE}
   noindex={true}
 >
   <section class="card" style="margin-top:1.5rem; padding:2rem;">
-    <span class="badge rarity-Epic" style="margin-bottom:0.5rem;">404 · ROUTE NOT FOUND</span>
-    <h1 style="margin:0 0 0.5rem; font-size:1.6rem;">That coordinate is off the radar</h1>
+    <span class="badge rarity-Epic" style="margin-bottom:0.5rem;">404 · PAGE NOT FOUND</span>
+    <h1 style="margin:0 0 0.5rem; font-size:1.6rem;">Page not found</h1>
     <p style="margin:0 0 1.25rem; color:var(--text-dim); max-width:620px;">
-      The URL you entered may have moved or been mistyped. Use the global search bar above (press <code>/</code>) or jump straight into an active calculator workbench below:
+      The URL you entered may have moved or been mistyped. Use the search bar above (press <code>/</code>) or open an active game tool below:
     </p>
     <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-      <a class="btn" href="/">Return to Workbench Index</a>
-      {gamesRegistry.map((g) => (
-        <a class="btn btn-outline" href={`/${g.slug}/calculator/`}>{g.title}</a>
+      <a class="btn" href="/">Back to Home</a>
+      <a class="btn btn-outline" href="/games/">All Games ({entries.length})</a>
+      {entries.slice(0, 8).map((entry) => (
+        <a class="btn btn-outline" href={entry.href}>{entry.shortTitle}</a>
       ))}
     </div>
   </section>
-</HubLayout>
+</SiteLayout>

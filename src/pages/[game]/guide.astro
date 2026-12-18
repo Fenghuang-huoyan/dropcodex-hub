@@ -1,7 +1,6 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
-import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { getGuideBySlug, type GameGuide } from '../../data/guides';
@@ -200,8 +199,6 @@ const schemas = [
     </section>
   </article>
 
-  <MonetizationBar game={game} />
-
   <!-- Companion Tool Callout Footer -->
   <section class="card" style="margin-top:1.15rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem;">
     <div>
@@ -212,7 +209,7 @@ const schemas = [
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
       <a class="btn" href={`/${game.slug}/calculator/`}>Launch {game.title} Calculator →</a>
-      <a class="btn btn-outline" href="/guides/">All {gamesRegistry.length} Strategy Guides</a>
+      <a class="btn btn-outline" href="/guides/">All Strategy Guides</a>
     </div>
   </section>
 </HubLayout>

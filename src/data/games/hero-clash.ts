@@ -41,7 +41,7 @@ export const heroClashModule: GameModule = {
   },
   introParagraphs: [
     'Red Diamonds are the paid VIP currency in Hero Clash (roughly anchored at 100 base Red Diamonds per $1.00 USD before tier bonuses). Because regular gameplay never drops Red Diamonds, players use them to unlock Monthly Cards, Growth Funds, and limited S+ Void hero event bundles rather than raw standard summons.',
-    'Important whale & dolphin split-pack breakpoint: On third-party UID recharge partners like LootBar, tiers from 499+20 ($4.41 vs. $4.99) up to 9,999+400 ($88.20 vs. $99.99) carry an ~11.8% discount (~117.9 Red Diamonds per USD), whereas the single 19,999+800 tier is priced at $186.00 (~7.0% off). Buying 2× (9,999 + 400) packs delivers 20,798 Red Diamonds for $176.40 — saving an extra $9.60 USD over the single 19,999 pack and $23.59 USD vs. official App Store checkout.',
+    'Important whale & dolphin split-pack breakpoint: On third-party UID recharge storefronts, tiers from 499+20 ($4.41 vs. $4.99) up to 9,999+400 ($88.20 vs. $99.99) carry an ~11.8% discount (~117.9 Red Diamonds per USD), whereas the single 19,999+800 tier is priced at $186.00 (~7.0% off). Buying 2× (9,999 + 400) packs delivers 20,798 Red Diamonds for $176.40 — saving an extra $9.60 USD over the single 19,999 pack and $23.59 USD vs. official App Store checkout.',
     'Safe UID recharge & gift code policy: Direct top-ups only require your numeric Player ID (tap your top-left Profile Avatar) and International Server region — never share your account password. Below our calculator and in the Database tab, we also maintain verified active exchange codes (such as THANKSGV26 and GOLDHCNOV1) while filtering out dead rumor strings like HC666/HC777.',
   ],
   playerFaqs: [
@@ -285,7 +285,7 @@ export const heroClashModule: GameModule = {
       trend: 'Rising',
     },
     {
-      name: '9,999 + 400 Red Diamonds (117.9 RD per $1 USD on LootBar)',
+      name: '9,999 + 400 Red Diamonds (117.9 RD per $1 USD via UID Top-Up)',
       icon: '💎',
       score: 10399,
       demand: 10,

@@ -2,62 +2,58 @@
 import { hubConfig } from '../config/hub.config.mjs';
 import { monetizationConfig } from '../config/monetization';
 import type { GameModule } from '../data/games';
+import { TOPUP_ALLOWED_SLUGS } from '../data/tools.registry';
 
 interface Props {
   game: GameModule;
 }
 const { game } = Astro.props;
 
-const keyUrl = (game.affiliateLinks.steamKeyUrl || monetizationConfig.cpsDefaults.fanaticalBaseUrl || '').trim();
-const lootbarUrl = (game.affiliateLinks.lootbarUrl || monetizationConfig.cpsDefaults.lootbarBaseUrl || '').trim();
-const proOn = monetizationConfig.proPass.enabled && monetizationConfig.proPass.creemCheckoutUrl.trim().length > 0;
-const anyAffiliate = !hubConfig.adsenseReviewCleanMode && Boolean(keyUrl || lootbarUrl || proOn);
+const pathname = Astro.url.pathname;
+const isAllowedTopupCalc =
+  TOPUP_ALLOWED_SLUGS.has(game.slug) && pathname.includes('/calculator');
 
-const isUidTopUp = game.slug === 'marvel-rivals' || game.slug === 'hero-clash' || game.slug === 'age-of-spirits';
-const isGta = game.slug === 'gta-6';
-const isEnshrouded = game.slug === 'enshrouded';
+const lootbarUrl = isAllowedTopupCalc
+  ? (game.affiliateLinks.lootbarUrl || monetizationConfig.cpsDefaults.lootbarBaseUrl || '').trim()
+  : '';
+const proOn =
+  isAllowedTopupCalc &&
+  monetizationConfig.proPass.enabled &&
+  monetizationConfig.proPass.creemCheckoutUrl.trim().length > 0;
+const shouldRender =
+  isAllowedTopupCalc && !hubConfig.adsenseReviewCleanMode && Boolean(lootbarUrl || proOn);
 
 const primaryPartner = lootbarUrl.includes('u7buy.') ? 'u7buy' : 'lootbar';
-const secondaryPartner = keyUrl.includes('u7buy.') ? 'u7buy' : 'lootbar';
-
-const barHeading =
-  isUidTopUp || isGta
-    ? `${game.title} — Verified Top-Up & Console Balance Deals`
-    : isEnshrouded
-      ? `${game.title} — Discounted PC Steam Key & Game Pass`
-      : 'PC & Console Gaming — Steam Keys & Balance Top-Up';
-
-const primaryBtnLabel = isGta
-  ? 'PSN Wallet Top-Up Deal (U7BUY) →'
-  : isUidTopUp
-    ? 'Direct Recharge Deal (LootBar) →'
-    : isEnshrouded
-      ? 'Enshrouded Steam Key Deal (LootBar) →'
-      : 'PC Steam Key Store (LootBar) →';
-
-const secondaryBtnLabel = isGta
-  ? 'Xbox Balance Top-Up (U7BUY) →'
-  : 'Xbox & PC Game Pass Top-Up (U7BUY) →';
 ---
-{anyAffiliate && (
-  <section class="card" style="margin: 1.25rem 0;" aria-label="Partner Resources & Deals" data-affiliate-zone="monetization_bar" data-game-slug={game.slug}>
+{shouldRender && (
+  <section
+    class="card"
+    style="margin: 1.25rem 0;"
+    aria-label="Partner Resources & Deals"
+    data-affiliate-zone="monetization_bar"
+    data-game-slug={game.slug}
+  >
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
       <div style="min-width:0; flex:1;">
         <span class="badge" style="margin-bottom:0.35rem;">{game.priceLabel}</span>
-        <h3 style="margin:0 0 0.25rem; font-size:1rem;">{barHeading}</h3>
-        <p style="margin:0; font-size:0.82rem; color:var(--muted);">
+        <h3 style="margin:0 0 0.25rem; font-size:1rem;">
+          {game.title} — Direct Top-Up &amp; Bundle Rates
+        </h3>
+        <p style="margin:0; font-size:0.82rem; color:var(--text-dim);">
           {monetizationConfig.disclosure}
         </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-        {keyUrl && (
-          <a class="btn btn-outline" href={keyUrl} target="_blank" rel="sponsored noopener" data-aff-partner={secondaryPartner} data-aff-placement="monetization_bar_secondary">
-            {secondaryBtnLabel}
-          </a>
-        )}
         {lootbarUrl && (
-          <a class="btn" href={lootbarUrl} target="_blank" rel="sponsored noopener" data-aff-partner={primaryPartner} data-aff-placement="monetization_bar">
-            {primaryBtnLabel}
+          <a
+            class="btn"
+            href={lootbarUrl}
+            target="_blank"
+            rel="sponsored noopener"
+            data-aff-partner={primaryPartner}
+            data-aff-placement="monetization_bar"
+          >
+            Direct Recharge Deal (LootBar) →
           </a>
         )}
         {proOn && (

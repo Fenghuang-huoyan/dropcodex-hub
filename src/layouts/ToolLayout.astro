@@ -1,0 +1,197 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Icon from '../components/Icon.astro';
+import { hubConfig } from '../config/hub.config.mjs';
+import { breadcrumb, faqPage, present, webApplication } from '../lib/schema';
+import {
+  getRelatedPcTools,
+  isWithinNewWindow,
+  requireToolEntry,
+} from '../data/tools.registry';
+
+export interface HowToStep {
+  heading: string;
+  body: string;
+}
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  subtitle?: string;
+  howToHeading?: string;
+  howToSteps: HowToStep[];
+  faqHeading?: string;
+  faqs: FaqEntry[];
+}
+
+const {
+  slug,
+  title,
+  description,
+  h1,
+  subtitle,
+  howToHeading,
+  howToSteps,
+  faqHeading,
+  faqs,
+} = Astro.props;
+
+const entry = requireToolEntry(slug);
+const relatedTools = getRelatedPcTools(slug, 4);
+
+const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: 'Games', path: '/games/' },
+    { name: entry.shortTitle, path: entry.href },
+  ]),
+  webApplication({
+    name: `${entry.shortTitle} — ${entry.toolTitle}`,
+    description,
+    path: entry.href,
+  }),
+  faqPage(faqs, `FAQPage ${entry.href}`),
+].filter(present);
+---
+<SiteLayout
+  title={title}
+  description={description}
+  ogImage={entry.cover}
+  jsonLd={schemas}
+>
+  <!-- 1. Breadcrumb -->
+  <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="tool-breadcrumb-sep">/</span>
+    <a href="/games/">Games</a>
+    <span class="tool-breadcrumb-sep">/</span>
+    <span style="color:var(--text); font-weight:600;">{entry.shortTitle}</span>
+  </nav>
+
+  <!-- 2. Compact Steam Official Cover Banner Header -->
+  <header class="tool-banner">
+    <img
+      class="tool-banner-bg"
+      src={entry.cover}
+      alt=""
+      width="460"
+      height="215"
+      decoding="async"
+    />
+    <div class="tool-banner-inner">
+      <div class="tool-banner-id">
+        <img
+          class="tool-banner-cover"
+          src={entry.cover}
+          alt={entry.gameTitle}
+          width="460"
+          height="215"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div style="min-width:0;">
+          <span class="tool-banner-meta">
+            Unofficial fan tool · {entry.versionLabel} · Verified {entry.verifiedDisplay}
+          </span>
+          <h1>{h1}</h1>
+          {subtitle && <p class="tool-banner-sub">{subtitle}</p>}
+        </div>
+      </div>
+
+      <div class="tool-banner-actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Above-the-Fold Interactive Tool Workspace -->
+  <slot />
+
+  <!-- 4. Solid How to Use Section (H2 + H3) -->
+  <section class="panel" style="margin-top:1.15rem;" aria-label={`How to use the ${entry.shortTitle} tool`}>
+    <div class="panel-head">
+      <h2 class="panel-title">
+        <Icon name="bolt" size={16} />
+        <span>{howToHeading ?? `How to Use the ${entry.shortTitle} Tracker & Calculator`}</span>
+      </h2>
+    </div>
+    <div class="panel-body">
+      <div class="tool-guide-grid">
+        {howToSteps.map((step) => (
+          <div class="tool-guide-step">
+            <h3>{step.heading}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Frequently Asked Questions (H2 + H3, Schema-backed) -->
+  <section class="panel" style="margin-top:1.15rem;" aria-label={`${entry.shortTitle} Frequently Asked Questions`}>
+    <div class="panel-head">
+      <h2 class="panel-title">
+        <Icon name="book" size={16} />
+        <span>{faqHeading ?? `${entry.shortTitle} — Frequently Asked Questions`}</span>
+      </h2>
+    </div>
+    <div class="panel-body">
+      <div class="tool-faq-list">
+        {faqs.map((f) => (
+          <div class="tool-faq-item">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Single Restrained Peripheral Ad Slot (Zero DOM when unconfigured) -->
+  <AdSlot />
+
+  <!-- 7. Bottom Cross-Links: More PC Game Tools (Registry-driven) -->
+  <section class="dir-section" aria-label="More PC Game Tools" data-more-tools="1">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="grid" size={18} />
+        <span>More PC Game Tools</span>
+      </h2>
+      <a class="dir-section-link" href="/games/">Browse all games →</a>
+    </div>
+
+    <div class="cover-grid-4">
+      {relatedTools.map((rel) => {
+        const isNew = isWithinNewWindow(rel.launchedAt);
+        return (
+          <a class="cover-card" href={rel.href} data-related-tool={rel.slug}>
+            <div class="cover-card-media">
+              <img
+                src={rel.cover}
+                alt={rel.gameTitle}
+                width="460"
+                height="215"
+                loading="lazy"
+                decoding="async"
+              />
+              {isNew && <span class="badge-new">NEW</span>}
+              <span class="badge-kind">{rel.typeBadge}</span>
+            </div>
+            <div class="cover-card-body">
+              <h3 class="cover-card-title">{rel.gameTitle}</h3>
+              <p class="cover-card-sub">{rel.cardSubtitle}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</SiteLayout>

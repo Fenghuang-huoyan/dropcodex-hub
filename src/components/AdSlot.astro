@@ -1,0 +1,29 @@
+---
+import { hubConfig } from '../config/hub.config.mjs';
+import { monetizationConfig } from '../config/monetization';
+
+const client = monetizationConfig.ads.adsense.enabled
+  ? monetizationConfig.ads.adsense.publisherClient.trim()
+  : '';
+const slotId = (monetizationConfig.ads.toolBottomSlotId || '').trim();
+const shouldRender = Boolean(!hubConfig.adsenseReviewCleanMode && client && slotId);
+---
+{shouldRender && (
+  <aside
+    class="card"
+    style="margin-top:1.15rem; padding:0.75rem; text-align:center;"
+    aria-label="Sponsored Display"
+  >
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={client}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}

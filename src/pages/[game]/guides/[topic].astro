@@ -1,6 +1,5 @@
 ---
 import HubLayout from '../../../layouts/HubLayout.astro';
-import MonetizationBar from '../../../components/MonetizationBar.astro';
 import Icon from '../../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../../data/games';
 import { allTopicGuides, getTopicGuidesByGame, type TopicGuide } from '../../../data/topic-guides';
@@ -134,8 +133,6 @@ const schemas = [
       </table>
     </div>
   </section>
-
-  <MonetizationBar game={game} />
 
   <!-- Step-by-Step Walkthrough Sections -->
   <article style="display:grid; gap:1.15rem; margin-bottom:1.35rem;">

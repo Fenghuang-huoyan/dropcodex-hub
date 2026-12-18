@@ -1,22 +1,23 @@
 # DropCodex
-> Independent second-screen game walkthrough guides, patch-verified databases, and interactive calculators.
+> Unofficial fan-built PC game achievement trackers, browser checklists, interactive maps, and progression calculators.
 
-## Core Guides & Calculators
+## Featured PC Game Tools
+- [777 HERO 324-Achievement Tracker & Hidden Hints](https://dropcodex.com/777-hero/): Interactive checklist for all 324 Steam achievements (including 304 hidden hints with spoiler blur), Golem's Heart lock warning, and pachinko dry-streak odds calculator.
+- [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement checklist, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone automation profit calculator.
+- [Deforest a Planet 42-Achievement Tracker & Speed Calc](https://dropcodex.com/deforest-a-planet/): Interactive Steam achievement checklist across all 10 planets (Verdance to Kepler) and walk-vs-chop bottleneck calculator.
+- [No Asteroids Hardness & Glut Calculator](https://dropcodex.com/no-asteroids/calculator/): Update 1.0.16 mining hardness thresholds, mineral glut curves, and sell value calculator.
+
+## Popular Game Hubs & Walkthroughs
 - [Queen's Domain Hub & 26 Secret Weapon Codes](https://dropcodex.com/queens-domain/): Full v1.01.08 weapon evolutions, Trident Keys, Pandora Blade, Forgotten Dungeon & Pit of Despair escape, Record of Sin book puzzle, 69 Silver Skulls, and 31 Crystal Monument map.
 - [Queen's Domain Calculator](https://dropcodex.com/queens-domain/calculator/): Weapon evolution XP and Umbada Duck Shop coin planner.
-- [Age of Spirits Codes, Hero Tier List & Top-Up Calculator](https://dropcodex.com/age-of-spirits/guides/codes-and-hero-tier-list/): Dec 2026 verified redeem code status, Rally vs. Expedition hero tier list (Mira, Fenro, Bjora, Faela, Aros), and Spirit Credit discount math.
-- [Horde of Distraction Secret Cow Level & Best Builds](https://dropcodex.com/horde-of-distraction/guides/secret-cow-level-and-best-builds/): Patch 1.0.2 Cow Crown unlock guide and Warrior/Rogue/Mage hover-recoil builds.
+- [Horde of Distraction Secret Cow Level & Best Builds](https://dropcodex.com/horde-of-distraction/guides/secret-cow-level-and-best-builds/): Patch 1.0.2 Cow Crown unlock guide and 19-node skill tree simulator.
+- [Dungeonbound Fusion Forge Simulator](https://dropcodex.com/dungeonbound/calculator/): 100% Lead + 75% Trail fusion stat simulator, tier list, best builds, and hero unlocks.
 - [Enshrouded Hub & Blast Furnace Calculator](https://dropcodex.com/enshrouded/calculator/): Patch v1.0.2.5 crafting calculator, Flame Altar Lv.2–11 gates, Metal Scraps farm routes, Best Bow tier list, and Ghost Glider recipe.
-- [Dungeonbound Fusion Forge Simulator](https://dropcodex.com/dungeonbound/calculator/): 100% Lead + 75% Trail fusion stat simulator, tier list, best builds, and quest weapon unlocks.
-- [No Asteroids Calculator](https://dropcodex.com/no-asteroids/calculator/): Update 1.0.16 hardness gates, mineral glut planner, and sell value database.
-- [Marvel Rivals Lattice Optimizer](https://dropcodex.com/marvel-rivals/calculator/): Season 11.5 bundle and Lattice pack cost planner.
+- [Age of Spirits Codes & Hero Tier List](https://dropcodex.com/age-of-spirits/guides/codes-and-hero-tier-list/): Dec 2026 verified redeem code status and Rally vs. Expedition hero tier list.
 
-## Site Info
-- [All Strategy Guides](https://dropcodex.com/guides/)
+## Directories & Site Info
+- [All Games & Tools Directory](https://dropcodex.com/games/)
+- [All Walkthroughs & Strategy Guides](https://dropcodex.com/guides/)
 - [About & Data Verification](https://dropcodex.com/about/)
 - [Contact](https://dropcodex.com/contact/)
 - [Sitemap](https://dropcodex.com/sitemap-index.xml)
-
-- [Deforest a Planet 42-Achievement Tracker & Speed Calc](https://dropcodex.com/deforest-a-planet/): Interactive Steam achievement checklist (Verdance to Kepler) and walk-vs-chop bottleneck calculator.
-- [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement tracker, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone profit calculator.
-- [777 HERO 324-Achievement Tracker & Hidden Hints](https://dropcodex.com/777-hero/): Interactive checklist for all 324 Steam achievements (including 304 hidden hints), Golem's Heart warning, and pachinko hit odds calculator.

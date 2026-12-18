@@ -1,8 +1,8 @@
 /**
- * Unified 3-Tier Monetization Configuration for the Umbrella Game Tools Hub.
+ * Unified 3-Tier Monetization Configuration for DropCodex.
  *
- * All partner URLs and ad IDs default to empty strings so zero fake links or unapproved scripts
- * ever render during development or Google AdSense review. Fill any field to activate instantly.
+ * All partner URLs and manual ad slot IDs default to empty strings so zero fake links or empty ad
+ * containers ever render before traffic tiers are reached. Fill a slot ID to activate cleanly.
  */
 export type AffiliateOffer = {
   partnerName: string;
@@ -12,29 +12,31 @@ export type AffiliateOffer = {
 };
 
 export const monetizationConfig = {
-  /** Tier 1: Premium Display Ad Networks (Single-domain authority compounds across all /[game]/ subdirectories) */
+  /** Tier 1: Display Ad Networks */
   ads: {
     adsense: {
       enabled: true,
       publisherClient: 'ca-pub-2671209221089689',
     },
-    journeyGrowSiteId: '', // Journey by Mediavine (apply at 1,000 Tier-1 monthly sessions; $8–$30 RPM)
-    nitropaySiteId: '',    // NitroPay gaming vertical ad script ID
+    /** Single restrained peripheral ad slot below tool FAQ; empty string = zero DOM rendered */
+    toolBottomSlotId: '',
+    journeyGrowSiteId: '',
+    nitropaySiteId: '',
   },
 
-  /** Tier 2: High-Intent Gaming CPS Affiliates (Payoneer / Native USDC & BTC payouts) */
+  /** Tier 2: Gaming CPS Affiliates */
   cpsDefaults: {
-    eldoradoBaseUrl: '', // Eldorado.gg Affiliate (12-month buyer attribution, native USDC / BTC payout)
-    lootbarBaseUrl: '',  // LootBar.com Affiliate (5%–10% top-up commission, Payoneer payout)
-    fanaticalBaseUrl: '', // CJ -> Fanatical official Steam keys
-    humbleBaseUrl: '',    // Impact -> Humble Partner official Steam keys
+    eldoradoBaseUrl: '',
+    lootbarBaseUrl: '',
+    fanaticalBaseUrl: '',
+    humbleBaseUrl: '',
   },
 
-  /** Tier 3: Micro-SaaS One-Time Pro Unlock via Creem (Direct payout to Alipay / Bank) */
+  /** Tier 3: Pro Unlock via Creem */
   proPass: {
     enabled: false,
     priceLabel: '$4.99 One-Time',
-    creemCheckoutUrl: '', // Paste Creem product checkout URL when ready
+    creemCheckoutUrl: '',
     perks: [
       'Unlimited interactive map completion pins across all games',
       '1-Click local Steam save (.json / .sav) missing-collectible scanner',
@@ -43,5 +45,5 @@ export const monetizationConfig = {
   },
 
   disclosure:
-    'DropCodex tools are free to use. Purchases made through marked partner links (authorized Steam key stores, UID top-ups, or marketplaces) may earn a referral commission at no extra cost to you.',
+    'DropCodex tools are free to use. Purchases made through marked partner links on supported live-service top-up calculators may earn a referral commission at no extra cost to you.',
 };

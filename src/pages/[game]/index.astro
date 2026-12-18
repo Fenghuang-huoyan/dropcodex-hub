@@ -1,7 +1,6 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
-import MonetizationBar from '../../components/MonetizationBar.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { getTopicGuidesByGame } from '../../data/topic-guides';
@@ -443,5 +442,4 @@ const schemas = [
     });
     itemSearch?.addEventListener('input', filterOvItems);
   </script>
-  <MonetizationBar game={game} />
 </HubLayout>

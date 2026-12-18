@@ -52,7 +52,7 @@ export const ageOfSpiritsModule: GameModule = {
         'Across the 6 Spirit Credit denominations, 9,999 SC at $83.70 gives the peak efficiency of 119.46 SC per USD (16.3% off $99.99), marginally edging out 999 SC ($8.37, 119.35 SC/$). Because all 6 tiers sit within 119.35–119.46 SC/$, splitting packs to match your exact goal avoids wasted surplus.',
     },
     {
-      question: 'Is Age of Spirits UID-only or Login Top-Up on LootBar?',
+      question: 'Is Age of Spirits UID-only or Login Top-Up on third-party storefronts?',
       answer:
         'It is Login Top-Up on the International Server—not UID-only. Fulfilling any Spirit Credit or Any Pack order requires your Leyi or Facebook account credentials, password, and Character Name. Always assign a dedicated temporary password before ordering, stay logged out during delivery, and rotate your password immediately once the order settles.',
     },

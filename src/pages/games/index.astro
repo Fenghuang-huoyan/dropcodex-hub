@@ -1,0 +1,164 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { hubConfig } from '../../config/hub.config.mjs';
+import { breadcrumb, collectionPage } from '../../lib/schema';
+import {
+  BRAND_OG_IMAGE,
+  getIndexableRegistryEntries,
+  isWithinNewWindow,
+} from '../../data/tools.registry';
+
+const entries = getIndexableRegistryEntries();
+const totalCount = entries.length;
+const trackerCount = entries.filter((e) => e.filterGroup === 'tracker').length;
+const calcCount = entries.filter((e) => e.filterGroup === 'calculator').length;
+const hubCount = entries.filter((e) => e.filterGroup === 'hub').length;
+
+const schemas = [
+  breadcrumb([
+    { name: hubConfig.brandName, path: '/' },
+    { name: 'Games', path: '/games/' },
+  ]),
+  collectionPage({
+    name: `All PC Game Tools, Checklists & Hubs (${totalCount}) — ${hubConfig.brandName}`,
+    path: '/games/',
+    description:
+      'Browse every interactive Steam achievement tracker, game calculator, and map directory on DropCodex.',
+  }),
+];
+---
+<SiteLayout
+  title={`All Game Tools, Checklists & Calculators (${totalCount}) | ${hubConfig.brandName}`}
+  description={`Search and filter all ${totalCount} browser-saved Steam achievement trackers, progression calculators, and interactive game hubs on ${hubConfig.brandName}.`}
+  ogImage={BRAND_OG_IMAGE}
+  jsonLd={schemas}
+>
+  <header class="home-intro">
+    <h1>All Game Tools &amp; Hubs ({totalCount})</h1>
+    <p>
+      Filter by tool type or search by game name, mechanic, or achievement checklist below.
+    </p>
+  </header>
+
+  <div class="dir-toolbar">
+    <div class="dir-filter-pills" role="group" aria-label="Filter games by tool type">
+      <button type="button" class="filter-pill active" data-group="all">
+        All ({totalCount})
+      </button>
+      <button type="button" class="filter-pill" data-group="tracker">
+        Achievement Trackers ({trackerCount})
+      </button>
+      <button type="button" class="filter-pill" data-group="calculator">
+        Calculators ({calcCount})
+      </button>
+      <button type="button" class="filter-pill" data-group="hub">
+        Game Hubs &amp; Maps ({hubCount})
+      </button>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:0.65rem; flex:1 1 260px; max-width:380px;">
+      <div style="position:relative; flex:1;">
+        <span style="position:absolute; left:0.7rem; top:50%; transform:translateY(-50%); color:var(--text-muted); display:flex; pointer-events:none;">
+          <Icon name="search" size={15} />
+        </span>
+        <input
+          id="games-dir-search"
+          class="input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search games or tools (e.g. 777 hero, stadium)..."
+          aria-label="Filter games directory"
+          style="padding-left:2.2rem;"
+        />
+      </div>
+      <span id="games-dir-count" style="font-size:0.78rem; color:var(--text-dim); white-space:nowrap;">
+        {totalCount} / {totalCount}
+      </span>
+    </div>
+  </div>
+
+  <section aria-label="Games Directory">
+    <div id="games-dir-grid" class="cover-grid-4">
+      {entries.map((entry, idx) => {
+        const isNew = isWithinNewWindow(entry.launchedAt);
+        const searchHay = `${entry.gameTitle} ${entry.shortTitle} ${entry.toolTitle} ${entry.cardSubtitle} ${entry.typeBadge} ${entry.searchKeywords}`.toLowerCase();
+        return (
+          <a
+            class="cover-card games-dir-card"
+            href={entry.href}
+            data-group={entry.filterGroup}
+            data-search={searchHay}
+            data-game-card={entry.slug}
+          >
+            <div class="cover-card-media">
+              <img
+                src={entry.cover}
+                alt={entry.gameTitle}
+                width="460"
+                height="215"
+                loading={idx < 8 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              {isNew && <span class="badge-new">NEW</span>}
+              <span class="badge-kind">{entry.typeBadge}</span>
+            </div>
+            <div class="cover-card-body">
+              <h2 class="cover-card-title">{entry.gameTitle}</h2>
+              <p class="cover-card-sub">{entry.cardSubtitle}</p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <div
+      id="games-dir-empty"
+      class="card"
+      style="display:none; text-align:center; padding:2rem 1rem; color:var(--text-dim); margin-top:0.75rem;"
+    >
+      No matching games found. Try clearing your search keywords or switching the category filter to <strong>All</strong>.
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ totalCount }}>
+    (function () {
+      const searchEl = document.getElementById('games-dir-search');
+      const pills = Array.from(document.querySelectorAll('.filter-pill'));
+      const cards = Array.from(document.querySelectorAll('.games-dir-card'));
+      const countEl = document.getElementById('games-dir-count');
+      const emptyEl = document.getElementById('games-dir-empty');
+      let activeGroup = 'all';
+
+      function applyDirFilter() {
+        const tokens = (searchEl ? searchEl.value : '')
+          .toLowerCase()
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        let visible = 0;
+        cards.forEach((card) => {
+          const grp = card.getAttribute('data-group') || '';
+          const hay = card.getAttribute('data-search') || '';
+          const grpOk = activeGroup === 'all' || grp === activeGroup;
+          const termOk = tokens.length === 0 || tokens.every((tk) => hay.includes(tk));
+          const show = grpOk && termOk;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible += 1;
+        });
+        if (countEl) countEl.textContent = visible + ' / ' + totalCount;
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.getAttribute('data-group') || 'all';
+          pills.forEach((p) => p.classList.toggle('active', p === btn));
+          applyDirFilter();
+        });
+      });
+
+      if (searchEl) searchEl.addEventListener('input', applyDirFilter);
+    })();
+  </script>
+</SiteLayout>

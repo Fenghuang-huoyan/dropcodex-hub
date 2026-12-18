@@ -1,7 +1,6 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
-import MonetizationBar from '../../components/MonetizationBar.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
@@ -81,5 +80,4 @@ const pageDesc = game.seo?.valuesDesc ?? game.summary;
       <a class="btn" href={`/${game.slug}/calculator/`}>Launch {game.title} Planner →</a>
     </section>
   )}
-  <MonetizationBar game={game} />
 </HubLayout>

@@ -1,7 +1,6 @@
 ---
 import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
-import MonetizationBar from '../../components/MonetizationBar.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
 import { hubConfig } from '../../config/hub.config.mjs';
 
@@ -123,8 +122,6 @@ const catColor: Record<string, string> = {
       </div>
     </div>
   </div>
-
-  <MonetizationBar game={game} />
 
   <section class="panel" style="margin-top:1.15rem;">
     <div class="panel-head">

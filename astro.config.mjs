@@ -79,8 +79,13 @@ function latestMtimeIso(relPaths) {
 
 const GLOBAL_LATEST_ISO = (() => {
   const candidates = [
+    'src/data/tools.registry.ts',
     'src/pages/index.astro',
+    'src/pages/games/index.astro',
     'src/pages/guides/index.astro',
+    'src/pages/777-hero.astro',
+    'src/pages/fire-up-the-stadium.astro',
+    'src/pages/deforest-a-planet.astro',
     'src/data/topic-guides/queens-domain.ts',
     'src/data/topic-guides/dungeonbound.ts',
     'src/data/topic-guides/enshrouded.ts',
@@ -100,8 +105,14 @@ function resolveUrlLastmod(pageUrl) {
     if (['about', 'privacy', 'terms', 'contact'].includes(first)) {
       return latestMtimeIso([`src/pages/${first}.astro`]);
     }
+    if (first === 'games') {
+      return latestMtimeIso(['src/pages/games/index.astro', 'src/data/tools.registry.ts']);
+    }
     if (first === 'guides') {
       return GLOBAL_LATEST_ISO;
+    }
+    if (parts.length === 1 && fs.existsSync(path.join(ROOT_DIR, `src/pages/${first}.astro`))) {
+      return latestMtimeIso([`src/pages/${first}.astro`, 'src/data/tools.registry.ts']);
     }
     // /[game]/guides/[topic]/ or /[game]/*
     if (parts.length >= 3 && parts[1] === 'guides') {

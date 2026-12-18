@@ -339,7 +339,7 @@ export const guidesPart2: GameGuide[] = [
       'Complete Age of Spirits progression and top-up efficiency guide: compare all 6 Spirit Credit denominations and 7 Any-Pack USD bundles (15.2%–16.3% off), avoid fake redeem code traps, and follow Login Top-Up password hygiene.',
     eyebrow: 'Live Storefront Rate Audit & Tribal Progression',
     updatedDate: '2026-12-06',
-    verifiedAgainst: 'LootBar Age of Spirits Catalog (13 SKUs) & Google Play leyi.ageofspirits',
+    verifiedAgainst: 'International Server Storefront Catalog (13 SKUs) & Google Play leyi.ageofspirits',
     readingMinutes: 6,
     executiveSummary: [
       'Every Spirit Credit pack from 999 SC ($8.37 vs. $9.99) to 9,999 SC ($83.70 vs. $99.99) delivers 16.2%–16.3% off retail and yields between 119.35 and 119.46 Spirit Credits per USD—less than 0.1% spread between smallest and largest batches.',
@@ -357,7 +357,7 @@ export const guidesPart2: GameGuide[] = [
         ],
         table: {
           caption: 'All 13 Live Age of Spirits Storefront SKUs (Official Retail vs. International Login Top-Up)',
-          headers: ['Tier / Voucher', 'Official Retail', 'LootBar Price', 'USD Saved', 'Discount & Rate'],
+          headers: ['Tier / Voucher', 'Official Retail', 'Discounted Price', 'USD Saved', 'Discount & Rate'],
           rows: [
             ['999 Spirit Credit', '$9.99', '$8.37', '$1.62', '16.2% off · 119.35 SC/$'],
             ['1,999 Spirit Credit', '$19.99', '$16.74', '$3.25', '16.3% off · 119.41 SC/$'],

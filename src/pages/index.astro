@@ -1,416 +1,136 @@
 ---
-import HubLayout from '../layouts/HubLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import { hubConfig } from '../config/hub.config.mjs';
 import { webSite, organization } from '../lib/schema';
-import { gamesRegistry } from '../data/games';
-import { allTopicGuides, getTopicGuidesByGame } from '../data/topic-guides';
+import {
+  BRAND_OG_IMAGE,
+  getHomeGameTools,
+  getHomeMoreHubs,
+  getIndexableRegistryEntries,
+  getIndexableTopicGuides,
+  getPopularGuides,
+  isWithinNewWindow,
+} from '../data/tools.registry';
 
-// Data-driven spotlight order: strictly ranked by real 28d GSC clicks & impressions (2026-12-17 truth audit)
-const HIDDEN_HUB_SLUGS = new Set(['gta-6', 'warota', 'we-march-as-one', 'below-the-stone']);
-const PRIMARY_FOCUS_SLUGS = ['queens-domain', 'horde-of-distraction', 'main-sequence', 'age-of-spirits', 'dungeonbound', 'enshrouded'];
-const leadGame = gamesRegistry.find((g) => g.slug === 'queens-domain') ?? gamesRegistry[0];
-const sideSpotlightSlugs = ['horde-of-distraction', 'main-sequence', 'dungeonbound'];
-const sideSpotlightGames = sideSpotlightSlugs
-  .map((s) => gamesRegistry.find((g) => g.slug === s))
-  .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
-const primaryWorkbenches = PRIMARY_FOCUS_SLUGS
-  .map((s) => gamesRegistry.find((g) => g.slug === s))
-  .filter((x): x is NonNullable<typeof x> => Boolean(x));
-
-const archivedWorkbenches = gamesRegistry.filter(
-  (g) => !PRIMARY_FOCUS_SLUGS.includes(g.slug) && !HIDDEN_HUB_SLUGS.has(g.slug)
-);
-
-interface StandaloneToolCard {
-  slug: string;
-  badge: string;
-  title: string;
-  desc: string;
-  href: string;
-  primaryLabel: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
-  headerImg: string;
-  gradient: string;
-}
-
-const STANDALONE_TOOLS: StandaloneToolCard[] = [
-  {
-    slug: '777-hero',
-    badge: 'NEW PC TOOL · 324 ACHIEVEMENTS',
-    title: '777 HERO ~The One Who Defies Time~',
-    desc: 'Track all 324 Steam achievements (304 hidden hints + spoiler toggle), Golem\'s Heart lock warning, and pachinko hit odds.',
-    href: '/777-hero/',
-    primaryLabel: '324-Achievement Tracker →',
-    secondaryHref: '/777-hero/#odds-calc',
-    secondaryLabel: 'Odds Calculator',
-    headerImg: '/images/777-hero/header.jpg',
-    gradient: 'linear-gradient(135deg, #211810 0%, #0d1624 100%)',
-  },
-  {
-    slug: 'fire-up-the-stadium',
-    badge: 'NEW PC TOOL · 26 ACHIEVEMENTS',
-    title: 'Fire Up the Stadium',
-    desc: 'Track 26 Steam achievements, 50 hidden stashes, 5 secret vaults, and estimate 1.5x corner zone automation profit.',
-    href: '/fire-up-the-stadium/',
-    primaryLabel: 'Achievement & Stash Tracker →',
-    secondaryHref: '/fire-up-the-stadium/#corner-calc',
-    secondaryLabel: '1.5x Corner Calc',
-    headerImg: '/images/fire-up-the-stadium/header.jpg',
-    gradient: 'linear-gradient(135deg, #1b1626 0%, #0d1624 100%)',
-  },
-  {
-    slug: 'deforest-a-planet',
-    badge: 'PC TOOL · 42 ACHIEVEMENTS',
-    title: 'Deforest a Planet',
-    desc: 'Check off all 10 planets (Verdance to Kepler), speedruns, Hard Mode clears, and walk-vs-chop upgrade bottlenecks.',
-    href: '/deforest-a-planet/',
-    primaryLabel: '42-Achievement Tracker →',
-    secondaryHref: '/deforest-a-planet/#calc-trees',
-    secondaryLabel: 'Walk vs Chop Calc',
-    headerImg: '/images/deforest-a-planet/header.jpg',
-    gradient: 'linear-gradient(135deg, #13221c 0%, #0d1624 100%)',
-  },
-];
-const spotlightStandalone = STANDALONE_TOOLS[0];
-
-function getPrimaryToolLabel(slug: string): string {
-  switch (slug) {
-    case 'queens-domain':
-      return 'Weapon XP & 26 Secret Codes';
-    case 'dungeonbound':
-      return 'Mega Forge 100%+75% Sim';
-    case 'enshrouded':
-      return 'Blast Furnace & Flame Lv.11';
-    case 'warota':
-      return '26 Hats & Turret Planner';
-    case 'no-asteroids':
-      return 'Hardness & Glut Calculator';
-    case 'marvel-rivals':
-      return 'Lattice & Pass Optimizer';
-    case 'main-sequence':
-      return '60Hz Ratio & MW Planner';
-    case 'we-march-as-one':
-      return '8-Shape Counter Simulator';
-    case 'noble-fates':
-      return 'Gear Ore & Meal Comfort';
-    case 'below-the-stone':
-      return 'Delver Ore & Coal Planner';
-    case 'hero-clash':
-      return 'Red Diamonds Split-Pack';
-    case 'gta-6':
-      return 'Payout & Console Math';
-    default:
-      return 'Open Calculator';
-  }
-}
-
-const totalItems = gamesRegistry.reduce((s, g) => s + g.items.length, 0);
-const totalQuickCodes = gamesRegistry.reduce((s, g) => s + (g.quickCodes?.length || 0), 0);
-const totalFaqs = gamesRegistry.reduce((s, g) => s + (g.playerFaqs?.length || 0), 0);
-
-// Round-robin mix across different games so homepage never gets dominated by one title
-const featuredGuides = (() => {
-  const byGame = new Map<string, typeof allTopicGuides>();
-  for (const tg of allTopicGuides) {
-    const arr = byGame.get(tg.gameSlug) ?? [];
-    arr.push(tg);
-    byGame.set(tg.gameSlug, arr);
-  }
-  const mixed: typeof allTopicGuides = [];
-  let idx = 0;
-  while (mixed.length < 6) {
-    let added = false;
-    for (const arr of byGame.values()) {
-      if (idx < arr.length && mixed.length < 6) {
-        mixed.push(arr[idx]);
-        added = true;
-      }
-    }
-    if (!added) break;
-    idx += 1;
-  }
-  return mixed;
-})();
+const gameTools = getHomeGameTools();
+const popularGuides = getPopularGuides(6);
+const moreHubs = getHomeMoreHubs();
+const totalToolsCount = getIndexableRegistryEntries().length;
+const totalGuidesCount = getIndexableTopicGuides().length;
 
 const homeSchemas = [webSite(), organization()];
-
 ---
-<HubLayout
-  title={`${hubConfig.brandName} — Verified Game Walkthrough Guides, Databases & Calculators`}
-  description="Pinpoint puzzle solutions, weapon evolution trees, tier lists, and patch-verified calculators for Queen's Domain, Dungeonbound, Enshrouded, No Asteroids, and more."
-  ogImage={leadGame.art.hero}
+<SiteLayout
+  title={`${hubConfig.brandName} — PC Game Achievement Trackers, Checklists & Calculators`}
+  description="Fast browser-saved Steam achievement checklists, progression calculators, interactive maps, and puzzle solutions for PC games. No login required."
+  ogImage={BRAND_OG_IMAGE}
   jsonLd={homeSchemas}
 >
-  <!-- Brand H1 Banner (Restores Primary Domain H1 Ownership Instead of Hardcoding a Low-Traffic Game) -->
-  <div class="live-ticker" style="flex-wrap:wrap; gap:0.5rem;">
-    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
-      <span class="ticker-pulse"></span>
-      <h1 style="margin:0; font-size:0.95rem; font-weight:800; letter-spacing:0.01em;">
-        DropCodex — Unofficial PC Game Calculators, Checklists &amp; Guides
-      </h1>
-    </div>
-    <div style="color:var(--text-dim); font-family:monospace; font-size:0.75rem;">
-      {allTopicGuides.length} Guides · {totalItems} Items · <a href="/777-hero/" style="color:var(--accent-bright); text-decoration:none; font-weight:700;">NEW: 777 HERO 324-Tracker →</a> · <a href="/fire-up-the-stadium/" style="color:var(--accent-bright); text-decoration:none; font-weight:700;">Fire Up the Stadium →</a> · <a href="/deforest-a-planet/" style="color:var(--accent-bright); text-decoration:none; font-weight:700;">Deforest a Planet →</a>
-    </div>
-  </div>
+  <header class="home-intro">
+    <h1>PC Game Checklists, Calculators &amp; Maps</h1>
+    <p>
+      Unofficial browser-saved Steam achievement trackers and progression calculators — open any tool and start checking off right away.
+    </p>
+  </header>
 
-  <!-- Spotlight Bento Grid: Proven Search Leader (Queen's Domain) + Active Breakout Hubs -->
-  <section class="bento-grid" aria-label="Featured Game Hubs">
-    <div class="bento-lead">
-      <img
-        class="bento-lead-img"
-        src={leadGame.art.hero}
-        alt={leadGame.title}
-        width="1280"
-        height="720"
-        fetchpriority="high"
-        decoding="async"
-      />
-      <div class="bento-lead-shade"></div>
-      <div class="bento-lead-body">
-        <span class="badge rarity-Legendary" style="margin-bottom:0.45rem;">#1 TRENDING RPG · {leadGame.statusBadge}</span>
-        <h2 style="margin:0 0 0.35rem; font-size:1.65rem; color:#fff;">
-          {leadGame.title} — All Weapon Evolutions, Trident Keys, Pandora Blade &amp; Puzzle Guides
-        </h2>
-        <p style="margin:0 0 0.8rem; color:var(--text-dim); font-size:0.86rem; max-width:620px;">
-          Complete v1.0 guides &amp; tools: Pandora Blade, all 5 Trident Keys, Book Puzzle, 26 secret weapon codes, and True Holy Sword Akunra evolution tree.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-          <a class="btn btn-xs" href={`/${leadGame.slug}/calculator/`}>
-            <Icon name="calc" size={13} />
-            <span>Weapon XP Calculator →</span>
-          </a>
-          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/map/`}>
-            <Icon name="map" size={13} />
-            <span>31 Warp Crystal Map</span>
-          </a>
-          <a class="btn btn-outline btn-xs" href={`/${leadGame.slug}/`}>
-            <span>Guides &amp; 26 Codes</span>
-          </a>
-        </div>
-      </div>
+  <!-- 1. Game Tools: 4-Column Unified Steam Horizontal Cover Grid -->
+  <section class="dir-section" aria-label="Game Tools">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="calc" size={18} />
+        <span>Game Tools</span>
+      </h2>
+      <a class="dir-section-link" href="/games/">Browse all {totalToolsCount} games →</a>
     </div>
 
-    <div class="bento-side">
-      {sideSpotlightGames.map((g) => {
-        const gTopics = getTopicGuidesByGame(g.slug).slice(0, 2);
+    <div class="cover-grid-4">
+      {gameTools.map((entry, idx) => {
+        const isNew = isWithinNewWindow(entry.launchedAt);
         return (
-          <div class="bento-tile">
-            <img class="bento-tile-img" src={g.art.header} alt={g.title} width="460" height="215" loading="lazy" />
-            <div class="bento-tile-shade"></div>
-            <div class="bento-tile-content">
-              <span class="badge rarity-Rare" style="margin-bottom:0.25rem;">{g.statusBadge}</span>
-              <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">{g.title}</strong>
-              <div style="display:flex; flex-wrap:wrap; gap:0.32rem;">
-                {gTopics.map((tp) => (
-                  <a class="btn btn-xs" href={`/${tp.gameSlug}/guides/${tp.topicSlug}/`}>
-                    {tp.topicSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
-                  </a>
-                ))}
-                <a class="btn btn-xs btn-outline" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
-                <a class="btn btn-xs btn-outline" href={`/${g.slug}/`}>Hub</a>
-              </div>
+          <a class="cover-card" href={entry.href} data-game-card={entry.slug}>
+            <div class="cover-card-media">
+              <img
+                src={entry.cover}
+                alt={entry.gameTitle}
+                width="460"
+                height="215"
+                loading={idx < 4 ? 'eager' : 'lazy'}
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                decoding="async"
+              />
+              {isNew && <span class="badge-new">NEW</span>}
+              <span class="badge-kind">{entry.typeBadge}</span>
             </div>
-          </div>
+            <div class="cover-card-body">
+              <h3 class="cover-card-title">{entry.gameTitle}</h3>
+              <p class="cover-card-sub">{entry.cardSubtitle}</p>
+            </div>
+          </a>
         );
       })}
-      <div class="bento-tile">
-        <img class="bento-tile-img" src={spotlightStandalone.headerImg} alt={spotlightStandalone.title} width="460" height="215" loading="lazy" />
-        <div class="bento-tile-shade"></div>
-        <div class="bento-tile-content">
-          <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">{spotlightStandalone.badge}</span>
-          <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">{spotlightStandalone.title}</strong>
-          <div style="display:flex; flex-wrap:wrap; gap:0.32rem;">
-            <a class="btn btn-xs" href={spotlightStandalone.href}>{spotlightStandalone.primaryLabel}</a>
-            {spotlightStandalone.secondaryHref && (
-              <a class="btn btn-xs btn-outline" href={spotlightStandalone.secondaryHref}>{spotlightStandalone.secondaryLabel}</a>
-            )}
+    </div>
+  </section>
+
+  <!-- 2. Popular Guides: Top 6 High-Intent Walkthroughs (Preserves Queen's Domain & Active Search Leaders) -->
+  <section class="dir-section" aria-label="Popular Guides">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="book" size={18} />
+        <span>Popular Guides</span>
+      </h2>
+      <a class="dir-section-link" href="/guides/">All {totalGuidesCount} walkthroughs →</a>
+    </div>
+
+    <div class="guide-grid-3">
+      {popularGuides.map(({ topic, entry, href }) => (
+        <a class="guide-card" href={href}>
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem;">
+              <span class="badge rarity-Rare">{entry.shortTitle}</span>
+              <span style="font-size:0.72rem; color:var(--text-muted); font-family:monospace;">{topic.updatedDate}</span>
+            </div>
+            <h3 class="guide-card-title">{topic.h1}</h3>
+            <p class="guide-card-desc">
+              {topic.quickAnswerSummary.length > 118
+                ? `${topic.quickAnswerSummary.slice(0, 118)}...`
+                : topic.quickAnswerSummary}
+            </p>
           </div>
-        </div>
-      </div>
+          <span style="font-size:0.78rem; font-weight:700; color:var(--sky);">Read walkthrough →</span>
+        </a>
+      ))}
     </div>
   </section>
 
-  <!-- Latest Standalone PC Game Tools (Unified Registry) -->
-  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Latest PC Game Tools">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">
-          <Icon name="calc" size={16} />
-          <span>Latest PC Game Checklists &amp; Calculators ({STANDALONE_TOOLS.length} New Tools)</span>
-        </h2>
-        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          Browser-saved Steam achievement trackers and fast calculators for new PC releases.
-        </div>
-      </div>
+  <!-- 3. More Game Hubs: Compact Indexable Legacy Hubs & Calculators -->
+  <section class="dir-section" aria-label="More Game Hubs">
+    <div class="dir-section-head">
+      <h2 class="dir-section-title">
+        <Icon name="grid" size={18} />
+        <span>More Game Hubs</span>
+      </h2>
+      <a class="dir-section-link" href="/games/">Filter full directory →</a>
     </div>
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:0.85rem;">
-        {STANDALONE_TOOLS.map((tool) => (
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:0;">
-            <div style="position:relative; height:128px; overflow:hidden; border-bottom:1px solid var(--border);">
-              <img src={tool.headerImg} alt={tool.title} width="460" height="215" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,22,36,0.12) 0%, rgba(13,22,36,0.86) 100%);"></div>
-              <span class="badge rarity-Legendary" style="position:absolute; left:0.85rem; bottom:0.65rem;">{tool.badge}</span>
-            </div>
-            <div style="padding:0.85rem 1rem 1rem; display:flex; flex-direction:column; justify-content:space-between; flex:1;">
-              <div>
-                <h3 style="margin:0 0 0.35rem; font-size:1rem; line-height:1.3;">{tool.title}</h3>
-                <p style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--text-dim); line-height:1.48;">
-                  {tool.desc}
-                </p>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-                <a class="btn btn-xs" href={tool.href}>{tool.primaryLabel}</a>
-                {tool.secondaryHref && (
-                  <a class="btn btn-xs btn-outline" href={tool.secondaryHref}>{tool.secondaryLabel}</a>
-                )}
-              </div>
-            </div>
+
+    <div class="hub-strip-grid">
+      {moreHubs.map((entry) => (
+        <a class="hub-compact-card" href={entry.href} data-game-card={entry.slug}>
+          <img
+            class="hub-compact-thumb"
+            src={entry.cover}
+            alt={entry.gameTitle}
+            width="460"
+            height="215"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="hub-compact-meta">
+            <strong>{entry.gameTitle}</strong>
+            <span>{entry.cardSubtitle}</span>
           </div>
-        ))}
-      </div>
+        </a>
+      ))}
     </div>
   </section>
-
-  <!-- Direct Crawl & Player Entry: Pinpoint Search Walkthroughs & Meta Guides -->
-  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Trending Player Walkthroughs and Tier Lists">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">
-          <Icon name="book" size={16} />
-          <span>Most-Searched Walkthrough Solutions, Puzzle Orders &amp; Tier Lists</span>
-        </h2>
-        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          Direct answers to high-friction puzzles, bosses, and progression walls.
-        </div>
-      </div>
-      <a class="btn btn-xs btn-outline" href="/guides/">All {allTopicGuides.length} Guides →</a>
-    </div>
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:0.9rem;">
-        {featuredGuides.map((tg) => {
-          const g = gamesRegistry.find((x) => x.slug === tg.gameSlug);
-          return (
-            <a
-              href={`/${tg.gameSlug}/guides/${tg.topicSlug}/`}
-              class="card"
-              style="display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; color:var(--text); padding:0.95rem 1.05rem;"
-            >
-              <div>
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.4rem;">
-                  <span class="badge rarity-Epic">{g?.title ?? tg.gameSlug}</span>
-                  <span style="font-size:0.7rem; color:var(--text-muted); font-family:monospace;">{tg.updatedDate}</span>
-                </div>
-                <h3 style="margin:0 0 0.35rem; font-size:0.98rem; line-height:1.36;">{tg.h1}</h3>
-                <p style="margin:0; font-size:0.8rem; color:var(--text-dim); line-height:1.5;">
-                  {tg.quickAnswerSummary.slice(0, 128)}...
-                </p>
-              </div>
-              <div style="margin-top:0.65rem; font-size:0.78rem; font-weight:700; color:var(--accent-bright);">
-                Read Instant Solution →
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- Active Flagship Workbenches (Focused Core Roster) -->
-  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Active Game Workbenches">
-    <div class="panel-head">
-      <div>
-        <h2 class="panel-title">
-          <Icon name="grid" size={16} />
-          <span>Active Flagship Game Hubs ({primaryWorkbenches.length} Core Titles)</span>
-        </h2>
-        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          Deeply maintained databases, patch-synced calculators, and multi-page walkthrough clusters.
-        </div>
-      </div>
-    </div>
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap:1rem;">
-        {primaryWorkbenches.map((g) => {
-          const gTopics = getTopicGuidesByGame(g.slug);
-          return (
-            <article
-              class="card"
-              style="padding:0; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;"
-            >
-              <div>
-                <a href={`/${g.slug}/`} style="display:block; border-bottom:1px solid var(--border);">
-                  <img
-                    src={g.art.header}
-                    alt={g.title}
-                    width="460"
-                    height="215"
-                    loading="lazy"
-                    style="width:100%; height:auto; aspect-ratio:460/215; display:block; object-fit:cover;"
-                  />
-                </a>
-                <div style="padding:0.9rem 1rem 0.65rem;">
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.35rem; margin-bottom:0.35rem;">
-                    <span class="badge rarity-Rare">{g.statusBadge}</span>
-                    {gTopics.length > 0 && (
-                      <span style="font-size:0.72rem; color:var(--accent-bright); font-weight:700;">
-                        +{gTopics.length} Topic Guides
-                      </span>
-                    )}
-                  </div>
-                  <h3 style="margin:0 0 0.25rem; font-size:1.06rem;">
-                    <a href={`/${g.slug}/`} style="color:var(--text); text-decoration:none;">{g.title}</a>
-                  </h3>
-                  <p style="margin:0; font-size:0.81rem; color:var(--text-dim); line-height:1.5;">
-                    {g.summary}
-                  </p>
-                </div>
-              </div>
-              <div style="padding:0.7rem 1rem 0.85rem; border-top:1px solid var(--border); background:var(--bg-rail); display:flex; flex-wrap:wrap; gap:0.35rem;">
-                <a class="btn btn-xs" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)} →</a>
-                <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guides</a>
-                <a class="btn btn-xs btn-outline" href={`/${g.slug}/database/`}>DB ({g.items.length})</a>
-                {g.hasRealMap !== false && (
-                  <a class="btn btn-xs btn-outline" href={`/${g.slug}/map/`}>Map</a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- Secondary / Archived Companion Calculators (Preserves All Indexed URLs Without Stealing Above-the-Fold Equity) -->
-  <details class="panel" style="margin-bottom:1.25rem;">
-    <summary class="panel-head" style="cursor:pointer; list-style:none;">
-      <span class="panel-title">
-        <Icon name="db" size={15} />
-        <span>More Indexed Companion Calculators &amp; Reference Tables ({archivedWorkbenches.length} Titles — Click to Expand)</span>
-      </span>
-    </summary>
-    <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:0.75rem;">
-        {archivedWorkbenches.map((g) => (
-          <div class="card" style="padding:0.75rem 0.9rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.45rem;">
-            <div>
-              <strong style="display:block; font-size:0.94rem;">
-                <a href={`/${g.slug}/`} style="color:var(--text); text-decoration:none;">{g.title}</a>
-              </strong>
-              <span style="font-size:0.74rem; color:var(--text-dim);">{g.releaseLabel} · {g.items.length} entries</span>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/calculator/`}>{getPrimaryToolLabel(g.slug)}</a>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/guide/`}>Guide</a>
-              <a class="btn btn-xs btn-outline" href={`/${g.slug}/database/`}>DB</a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </details>
-</HubLayout>
+</SiteLayout>

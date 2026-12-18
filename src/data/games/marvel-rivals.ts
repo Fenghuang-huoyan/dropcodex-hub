@@ -34,7 +34,7 @@ export const marvelRivalsModule: GameModule = {
   introParagraphs: [
     "Marvel Rivals uses a two-currency cosmetic economy: paid Lattice (purchased in packs from 100 to 11,680) converts 1:1 into Units, while Units are also earned through seasonal Heroic Achievements and Chrono Token exchanges. Understanding exact pack breakpoints prevents overbuying when unlocking hero skins.",
     "Best-value breakpoint: A Legendary Hero Bundle costs 2,200 Units. Instead of buying both the 2,180 Lattice pack ($19.99) and an extra 100 Lattice pack ($0.99), claim 20 free Units from any starter Heroic Achievement milestone so a single 2,180 pack unlocks the full 2,200 bundle cleanly.",
-    "Luxury BattlePass math: Upgrading for 990 Lattice returns 600 Lattice plus 600 Units across completed pages (1,200 combined value). Players recharging Lattice via UID can also check third-party partner bundles on LootBar using only their numeric in-game UID."
+    "Luxury BattlePass math: Upgrading for 990 Lattice returns 600 Lattice plus 600 Units across completed pages (1,200 combined value). Players recharging Lattice via UID can also check third-party UID recharge bundles using only their numeric in-game UID."
 ],
   playerFaqs: [
     {
