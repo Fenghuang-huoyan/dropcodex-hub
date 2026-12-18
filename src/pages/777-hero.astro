@@ -1,0 +1,461 @@
+---
+import HubLayout from '../layouts/HubLayout.astro';
+import { webApplication } from '../lib/schema';
+import { HERO777_ACHIEVEMENTS, type Hero777Cat } from '../data/hero777Achievements';
+
+const totalCount = HERO777_ACHIEVEMENTS.length;
+const hiddenCount = HERO777_ACHIEVEMENTS.filter((a) => a.hidden).length;
+
+const catCounts: Record<Hero777Cat, number> = {
+  bosses: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'bosses').length,
+  pachinko: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'pachinko').length,
+  builds: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'builds').length,
+  ranks: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'ranks').length,
+  secrets: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'secrets').length,
+};
+
+// Default render sorted by global unlock rate descending
+const initialList = [...HERO777_ACHIEVEMENTS].sort((a, b) => b.pct - a.pct || a.num - b.num);
+
+const schema = webApplication({
+  name: '777 HERO — 324-Achievement Tracker, Hidden Hints & Odds Calculator',
+  description:
+    'Unofficial fan-made browser checklist for all 324 Steam achievements in 777 HERO ~The One Who Defies Time~, including all 304 hidden achievement hints, global unlock rates, and a pachinko odds calculator.',
+  path: '/777-hero/',
+});
+---
+
+<HubLayout
+  title="777 HERO — All 324 Achievements Tracker & Hidden Hints | DropCodex"
+  description="Track all 324 Steam achievements in 777 HERO ~The One Who Defies Time~ with multi-word search, category filters, spoiler toggle for all 304 hidden hints, local save, and one-click share links."
+  jsonLd={schema}
+>
+  <section class="panel" style="margin-bottom:1.1rem;">
+    <div class="panel-body" style="padding:1.1rem 1.2rem;">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:0.75rem; margin-bottom:0.65rem;">
+        <div>
+          <span class="badge rarity-Rare" style="margin-bottom:0.35rem;">UNOFFICIAL FAN TOOL · STEAM APP 5457010</span>
+          <h1 style="margin:0; font-size:clamp(1.3rem, 2.7vw, 1.8rem); line-height:1.2;">
+            777 HERO: 324-Achievement Tracker &amp; Hidden Hints
+          </h1>
+          <p style="margin:0.35rem 0 0; color:var(--text-dim); font-size:0.86rem; max-width:740px;">
+            Check off all {totalCount} Steam achievements ({hiddenCount} hidden in-game until cleared). Progress saves in your browser and exports as a short share link.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="h7-share-btn" class="btn btn-xs">Copy Share Link</button>
+          <button type="button" id="h7-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Golem's Heart Missable / Lock Warning -->
+      <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.38); border-radius:8px; padding:0.55rem 0.8rem; margin-bottom:0.8rem; font-size:0.8rem; line-height:1.45; color:var(--text);">
+        <strong style="color:var(--accent);">Heads-up on Golem's Heart:</strong> Leaving the Area 5 boss trophy active for over 30 seconds before your first ending temporarily blocks 48 achievements until you finish an ending.
+      </div>
+
+      <!-- Progress Bar -->
+      <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; margin-bottom:0.85rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.4rem;">
+          <strong style="font-size:0.98rem;"><span id="h7-done">0</span> / {totalCount} Achievements (<span id="h7-pct">0%</span>)</strong>
+          <span style="font-size:0.76rem; color:var(--text-dim);">Steam global unlock rates checked Dec 18, 2026</span>
+        </div>
+        <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+          <div id="h7-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Search + Sort + Toggles -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; margin-bottom:0.7rem;">
+        <input
+          type="search"
+          id="h7-search"
+          placeholder="Search name, hint, area, or #020 (e.g. area 1 rush)..."
+          aria-label="Filter 777 HERO achievements"
+          style="flex:1 1 240px; min-width:0; padding:0.48rem 0.75rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:0.86rem;"
+        />
+        <select
+          id="h7-sort"
+          aria-label="Sort achievements"
+          style="padding:0.48rem 0.7rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text); font-size:0.82rem;"
+        >
+          <option value="pct-desc">Sort: Most Common First</option>
+          <option value="pct-asc">Sort: Rarest First</option>
+          <option value="num-asc">Sort: Official #001–#324</option>
+        </select>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="h7-hide-done" />
+          Hide done
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="h7-mask-spoilers" />
+          Hide secret hints
+        </label>
+      </div>
+
+      <!-- Category Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs h7-cat-btn" data-cat="all">All ({totalCount})</button>
+        <button type="button" class="btn btn-xs btn-outline h7-cat-btn" data-cat="bosses">Areas &amp; Bosses ({catCounts.bosses})</button>
+        <button type="button" class="btn btn-xs btn-outline h7-cat-btn" data-cat="pachinko">Pachinko &amp; RUSH ({catCounts.pachinko})</button>
+        <button type="button" class="btn btn-xs btn-outline h7-cat-btn" data-cat="builds">Gear &amp; Skills ({catCounts.builds})</button>
+        <button type="button" class="btn btn-xs btn-outline h7-cat-btn" data-cat="ranks">Ranks ({catCounts.ranks})</button>
+        <button type="button" class="btn btn-xs btn-outline h7-cat-btn" data-cat="secrets">Secrets &amp; Misc ({catCounts.secrets})</button>
+        <span id="h7-visible-count" style="margin-left:auto; font-size:0.76rem; color:var(--text-dim);">Showing {totalCount}</span>
+      </div>
+
+      <!-- 324 Achievements Grid -->
+      <div id="h7-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(265px, 1fr)); gap:0.5rem;">
+        {initialList.map((a) => (
+          <label
+            class="h7-card"
+            data-num={a.num}
+            data-cat={a.cat}
+            data-pct={a.pct}
+            data-hidden={a.hidden ? '1' : '0'}
+            data-search={`#${String(a.num).padStart(3, '0')} ${a.num} ${a.id} ${a.name} ${a.desc} ${a.cat}`.toLowerCase()}
+            style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.7rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; cursor:pointer;"
+          >
+            <input type="checkbox" class="h7-cb" data-num={a.num} style="margin-top:0.2rem; accent-color:var(--accent); flex-shrink:0;" />
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem;">
+                <strong style="font-size:0.84rem; line-height:1.25; overflow-wrap:anywhere;">
+                  <span style="color:var(--text-dim); font-weight:500; font-size:0.74rem; margin-right:0.3rem;">#{String(a.num).padStart(3, '0')}</span>{a.name}
+                </strong>
+                <span style="font-size:0.72rem; color:var(--accent); background:rgba(245,158,11,0.12); padding:0.08rem 0.35rem; border-radius:4px; white-space:nowrap; flex-shrink:0;">
+                  {a.pct.toFixed(1)}%
+                </span>
+              </div>
+              <div class={`h7-desc${a.hidden ? ' h7-secret' : ''}`} style="font-size:0.75rem; color:var(--text-dim); margin-top:0.22rem; line-height:1.35; overflow-wrap:anywhere;">
+                {a.desc}
+              </div>
+            </div>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pachinko RUSH & Drop Odds Calculator -->
+  <section class="panel" style="margin-bottom:1.1rem;">
+    <div class="panel-body" style="padding:1.1rem 1.2rem;">
+      <h2 style="margin:0 0 0.35rem; font-size:1.1rem;">Pachinko Hit &amp; Dry-Streak Odds Calculator</h2>
+      <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.84rem;">
+        Check your chance of hitting a draw within N spins using the standard probability formula <code>1 - (1 - p)^n</code>. At <code>N = 1/p</code> spins, your hit chance sits right around 63.2% — the joke behind Achievement #004.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+        <div>
+          <label for="h7-denom" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Base Odds (1 in X)</label>
+          <input id="h7-denom" type="number" min="1" step="1" value="99" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+        </div>
+        <div>
+          <label for="h7-spins" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Total Spins / Draws</label>
+          <input id="h7-spins" type="number" min="1" step="10" value="99" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+        </div>
+        <div>
+          <label for="h7-spm" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Spins per Minute (AFK)</label>
+          <input id="h7-spm" type="number" min="1" step="1" value="20" style="width:100%; padding:0.45rem 0.65rem; background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; color:var(--text);" />
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="99" data-spins="99">Sweet (1/99 · 99 spins)</button>
+        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="199" data-spins="199">Light-Mid (1/199 · 199 spins)</button>
+        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="319" data-spins="319">Middle (1/319 · 319 spins)</button>
+        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="319" data-spins="638">2x Dry Streak (1/319 · 638)</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.65rem;">
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Chance of >= 1 Hit</div>
+          <div id="h7-out-hit" style="font-size:1.25rem; font-weight:700; color:var(--accent); margin-top:0.15rem;">63.40%</div>
+        </div>
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Expected Hits</div>
+          <div id="h7-out-exp" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">1.00</div>
+        </div>
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Spins for 90% Chance</div>
+          <div id="h7-out-90" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">227 spins</div>
+        </div>
+        <div style="background:var(--bg-rail); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">AFK Time Needed</div>
+          <div id="h7-out-time" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">5.0 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Notes -->
+  <section class="panel">
+    <div class="panel-body" style="padding:1rem 1.2rem;">
+      <h2 style="margin:0 0 0.5rem; font-size:1.05rem;">Quick Notes</h2>
+      <ul style="margin:0; padding-left:1.15rem; color:var(--text-dim); font-size:0.84rem; line-height:1.6;">
+        <li>All {totalCount} achievement titles, hints, and unlock percentages come from Steam App 5457010 (checked Dec 18, 2026).</li>
+        <li>Single-RUSH area clears require starting from a normal win with the area boss at 95% HP or higher. After clearing an area, you can resummon its boss to retry.</li>
+        <li>Want to avoid spoilers? Tick <strong>Hide secret hints</strong> above to blur all {hiddenCount} hidden descriptions until you click or hover on them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .h7-card.is-done {
+      border-color: rgba(245, 158, 11, 0.45) !important;
+      background: rgba(245, 158, 11, 0.08) !important;
+    }
+    .h7-card.is-done strong {
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+    .h7-spoilers-hidden .h7-secret {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter 0.15s ease;
+    }
+    .h7-spoilers-hidden .h7-card:hover .h7-secret {
+      filter: none;
+    }
+  </style>
+
+  <script is:inline>
+    (function () {
+      const STORAGE_KEY = 'dc_777hero_v1';
+      const TOTAL = 324;
+      const grid = document.getElementById('h7-grid');
+      const cards = Array.from(document.querySelectorAll('.h7-card'));
+      const cbs = Array.from(document.querySelectorAll('.h7-cb'));
+      const doneEl = document.getElementById('h7-done');
+      const pctEl = document.getElementById('h7-pct');
+      const barEl = document.getElementById('h7-bar');
+      const visibleEl = document.getElementById('h7-visible-count');
+      const searchInput = document.getElementById('h7-search');
+      const sortSelect = document.getElementById('h7-sort');
+      const hideDoneCb = document.getElementById('h7-hide-done');
+      const maskSpoilersCb = document.getElementById('h7-mask-spoilers');
+      const shareBtn = document.getElementById('h7-share-btn');
+      const resetBtn = document.getElementById('h7-reset-btn');
+      const catBtns = Array.from(document.querySelectorAll('.h7-cat-btn'));
+
+      let activeCat = 'all';
+      const doneSet = new Set();
+
+      function encodeBitset(set) {
+        const bytes = new Uint8Array(Math.ceil(TOTAL / 8));
+        set.forEach((n) => {
+          const idx = n - 1;
+          if (idx >= 0 && idx < TOTAL) {
+            bytes[idx >> 3] |= 1 << (idx & 7);
+          }
+        });
+        let hex = '';
+        for (let i = 0; i < bytes.length; i++) {
+          hex += bytes[i].toString(16).padStart(2, '0');
+        }
+        return hex.replace(/0+$/, '') || '0';
+      }
+
+      function decodeBitset(hex) {
+        const out = new Set();
+        const clean = (hex || '').replace(/[^0-9a-f]/gi, '');
+        for (let i = 0; i < clean.length; i += 2) {
+          const byteVal = parseInt(clean.slice(i, i + 2).padEnd(2, '0'), 16);
+          const byteIdx = i >> 1;
+          for (let b = 0; b < 8; b++) {
+            if (byteVal & (1 << b)) {
+              const num = byteIdx * 8 + b + 1;
+              if (num >= 1 && num <= TOTAL) out.add(num);
+            }
+          }
+        }
+        return out;
+      }
+
+      function loadState() {
+        const hash = window.location.hash || '';
+        const m = hash.match(/p=([0-9a-f]+)/i);
+        if (m) {
+          decodeBitset(m[1]).forEach((n) => doneSet.add(n));
+          return;
+        }
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              parsed.forEach((n) => {
+                const v = parseInt(n, 10);
+                if (v >= 1 && v <= TOTAL) doneSet.add(v);
+              });
+            }
+          }
+        } catch (_) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(doneSet)));
+        } catch (_) {}
+      }
+
+      function syncCheckboxesAndStats() {
+        cbs.forEach((cb) => {
+          const num = parseInt(cb.dataset.num || '0', 10);
+          const checked = doneSet.has(num);
+          cb.checked = checked;
+          const card = cb.closest('.h7-card');
+          if (card) card.classList.toggle('is-done', checked);
+        });
+        const count = doneSet.size;
+        const pct = Math.round((count / TOTAL) * 100);
+        if (doneEl) doneEl.textContent = String(count);
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (barEl) barEl.style.width = pct + '%';
+      }
+
+      function applySort() {
+        if (!grid || !sortSelect) return;
+        const mode = sortSelect.value;
+        const sorted = [...cards].sort((a, b) => {
+          const pa = parseFloat(a.dataset.pct || '0');
+          const pb = parseFloat(b.dataset.pct || '0');
+          const na = parseInt(a.dataset.num || '0', 10);
+          const nb = parseInt(b.dataset.num || '0', 10);
+          if (mode === 'pct-asc') return pa - pb || na - nb;
+          if (mode === 'num-asc') return na - nb;
+          return pb - pa || na - nb;
+        });
+        const frag = document.createDocumentFragment();
+        sorted.forEach((el) => frag.appendChild(el));
+        grid.appendChild(frag);
+      }
+
+      function applyFilter() {
+        const terms = (searchInput ? searchInput.value : '')
+          .toLowerCase()
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        const hideDone = Boolean(hideDoneCb && hideDoneCb.checked);
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.cat || '';
+          const num = parseInt(card.dataset.num || '0', 10);
+          const hay = card.dataset.search || '';
+          const catOk = activeCat === 'all' || cat === activeCat;
+          const doneOk = !hideDone || !doneSet.has(num);
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          const vis = catOk && doneOk && termOk;
+          card.style.display = vis ? 'flex' : 'none';
+          if (vis) shown++;
+        });
+
+        if (visibleEl) visibleEl.textContent = 'Showing ' + shown + ' / ' + TOTAL;
+      }
+
+      cbs.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const num = parseInt(cb.dataset.num || '0', 10);
+          if (cb.checked) doneSet.add(num);
+          else doneSet.delete(num);
+          saveState();
+          syncCheckboxesAndStats();
+          applyFilter();
+        });
+      });
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat || 'all';
+          catBtns.forEach((b) => b.classList.toggle('btn-outline', b !== btn));
+          applyFilter();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+      if (hideDoneCb) hideDoneCb.addEventListener('change', applyFilter);
+      if (sortSelect) sortSelect.addEventListener('change', applySort);
+      if (maskSpoilersCb && grid) {
+        maskSpoilersCb.addEventListener('change', () => {
+          grid.classList.toggle('h7-spoilers-hidden', maskSpoilersCb.checked);
+        });
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          const hex = encodeBitset(doneSet);
+          const url = window.location.origin + window.location.pathname + '#p=' + hex;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+              const old = shareBtn.textContent;
+              shareBtn.textContent = 'Copied!';
+              setTimeout(() => {
+                shareBtn.textContent = old;
+              }, 1600);
+            });
+          } else {
+            window.prompt('Copy your share link:', url);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (doneSet.size === 0 || window.confirm('Clear all checked 777 HERO achievements?')) {
+            doneSet.clear();
+            saveState();
+            if (window.location.hash) {
+              history.replaceState(null, '', window.location.pathname);
+            }
+            syncCheckboxesAndStats();
+            applyFilter();
+          }
+        });
+      }
+
+      // Odds Calculator
+      const denomIn = document.getElementById('h7-denom');
+      const spinsIn = document.getElementById('h7-spins');
+      const spmIn = document.getElementById('h7-spm');
+      const outHit = document.getElementById('h7-out-hit');
+      const outExp = document.getElementById('h7-out-exp');
+      const out90 = document.getElementById('h7-out-90');
+      const outTime = document.getElementById('h7-out-time');
+
+      function updateCalc() {
+        const denom = Math.max(1, parseFloat(denomIn && denomIn.value ? denomIn.value : '99') || 99);
+        const spins = Math.max(1, parseFloat(spinsIn && spinsIn.value ? spinsIn.value : '99') || 99);
+        const spm = Math.max(1, parseFloat(spmIn && spmIn.value ? spmIn.value : '20') || 20);
+        const p = 1 / denom;
+        const hitProb = p >= 1 ? 1 : 1 - Math.pow(1 - p, spins);
+        const expHits = spins * p;
+        const spins90 = p >= 1 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - p));
+        const mins = spins / spm;
+
+        if (outHit) outHit.textContent = (hitProb * 100).toFixed(2) + '%';
+        if (outExp) outExp.textContent = expHits.toFixed(2);
+        if (out90) out90.textContent = spins90.toLocaleString() + ' spins';
+        if (outTime) {
+          outTime.textContent = mins >= 60 ? (mins / 60).toFixed(1) + ' hr' : mins.toFixed(1) + ' min';
+        }
+      }
+
+      [denomIn, spinsIn, spmIn].forEach((el) => {
+        if (el) el.addEventListener('input', updateCalc);
+      });
+
+      document.querySelectorAll('.h7-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (denomIn) denomIn.value = btn.dataset.denom || '99';
+          if (spinsIn) spinsIn.value = btn.dataset.spins || '99';
+          updateCalc();
+        });
+      });
+
+      loadState();
+      syncCheckboxesAndStats();
+      applyFilter();
+      updateCalc();
+    })();
+  </script>
+</HubLayout>

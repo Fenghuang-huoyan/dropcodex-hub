@@ -5,6 +5,13 @@ import { allTopicGuides } from '../data/topic-guides';
 export const GET: APIRoute = () => {
   const omniIndex = [
     {
+      gameSlug: '777-hero',
+      label: '777 HERO — 324-Achievement Tracker, Hidden Hints & Odds Calculator',
+      sub: '777 HERO ~The One Who Defies Time~ · 324 Steam Achievements, 304 Hidden Hints, Golem Heart Warning, Pachinko Odds',
+      badge: 'NEW TOOL',
+      href: '/777-hero/',
+    },
+    {
       gameSlug: 'fire-up-the-stadium',
       label: 'Fire Up the Stadium — 26-Achievement Tracker, 50 Stashes & 1.5x Corner Calc',
       sub: 'Fire Up the Stadium · 26 Steam Achievements, 50 Hidden Stashes, 5 Secret Vaults, 1.5x Corner Profit',

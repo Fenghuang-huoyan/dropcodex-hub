@@ -19,3 +19,4 @@
 
 - [Deforest a Planet 42-Achievement Tracker & Speed Calc](https://dropcodex.com/deforest-a-planet/): Interactive Steam achievement checklist (Verdance to Kepler) and walk-vs-chop bottleneck calculator.
 - [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement tracker, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone profit calculator.
+- [777 HERO 324-Achievement Tracker & Hidden Hints](https://dropcodex.com/777-hero/): Interactive checklist for all 324 Steam achievements (including 304 hidden hints), Golem's Heart warning, and pachinko hit odds calculator.
