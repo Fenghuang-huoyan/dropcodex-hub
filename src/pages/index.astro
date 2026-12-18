@@ -23,6 +23,55 @@ const archivedWorkbenches = gamesRegistry.filter(
   (g) => !PRIMARY_FOCUS_SLUGS.includes(g.slug) && !HIDDEN_HUB_SLUGS.has(g.slug)
 );
 
+interface StandaloneToolCard {
+  slug: string;
+  badge: string;
+  title: string;
+  desc: string;
+  href: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  gradient: string;
+}
+
+const STANDALONE_TOOLS: StandaloneToolCard[] = [
+  {
+    slug: '777-hero',
+    badge: 'NEW PC TOOL · 324 ACHIEVEMENTS',
+    title: '777 HERO ~The One Who Defies Time~',
+    desc: 'Track all 324 Steam achievements (304 hidden hints + spoiler toggle), Golem\'s Heart lock warning, and pachinko hit odds.',
+    href: '/777-hero/',
+    primaryLabel: '324-Achievement Tracker →',
+    secondaryHref: '/777-hero/#odds-calc',
+    secondaryLabel: 'Odds Calculator',
+    gradient: 'linear-gradient(135deg, #211810 0%, #0d1624 100%)',
+  },
+  {
+    slug: 'fire-up-the-stadium',
+    badge: 'NEW PC TOOL · 26 ACHIEVEMENTS',
+    title: 'Fire Up the Stadium',
+    desc: 'Track 26 Steam achievements, 50 hidden stashes, 5 secret vaults, and estimate 1.5x corner zone automation profit.',
+    href: '/fire-up-the-stadium/',
+    primaryLabel: 'Achievement & Stash Tracker →',
+    secondaryHref: '/fire-up-the-stadium/#corner-calc',
+    secondaryLabel: '1.5x Corner Calc',
+    gradient: 'linear-gradient(135deg, #1b1626 0%, #0d1624 100%)',
+  },
+  {
+    slug: 'deforest-a-planet',
+    badge: 'PC TOOL · 42 ACHIEVEMENTS',
+    title: 'Deforest a Planet',
+    desc: 'Check off all 10 planets (Verdance to Kepler), speedruns, Hard Mode clears, and walk-vs-chop upgrade bottlenecks.',
+    href: '/deforest-a-planet/',
+    primaryLabel: '42-Achievement Tracker →',
+    secondaryHref: '/deforest-a-planet/#calc-trees',
+    secondaryLabel: 'Walk vs Chop Calc',
+    gradient: 'linear-gradient(135deg, #13221c 0%, #0d1624 100%)',
+  },
+];
+const spotlightStandalone = STANDALONE_TOOLS[0];
+
 function getPrimaryToolLabel(slug: string): string {
   switch (slug) {
     case 'queens-domain':
@@ -164,15 +213,53 @@ const homeSchemas = [webSite(), organization()];
           </div>
         );
       })}
-      <div class="bento-tile" style="background:linear-gradient(135deg, #13221c 0%, #0d1624 100%);">
+      <div class="bento-tile" style={`background:${spotlightStandalone.gradient};`}>
         <div class="bento-tile-content">
-          <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">NEW PC TOOL · 42 ACHIEVEMENTS</span>
-          <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">Deforest a Planet</strong>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">{spotlightStandalone.badge}</span>
+          <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">{spotlightStandalone.title}</strong>
           <div style="display:flex; flex-wrap:wrap; gap:0.32rem;">
-            <a class="btn btn-xs" href="/deforest-a-planet/">42-Achievement Tracker →</a>
-            <a class="btn btn-xs btn-outline" href="/deforest-a-planet/#calc-trees">Walk vs Chop Calc</a>
+            <a class="btn btn-xs" href={spotlightStandalone.href}>{spotlightStandalone.primaryLabel}</a>
+            {spotlightStandalone.secondaryHref && (
+              <a class="btn btn-xs btn-outline" href={spotlightStandalone.secondaryHref}>{spotlightStandalone.secondaryLabel}</a>
+            )}
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Standalone PC Game Tools (Unified Registry) -->
+  <section class="panel" style="margin-bottom:1.25rem;" aria-label="Latest PC Game Tools">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">
+          <Icon name="calc" size={16} />
+          <span>Latest PC Game Checklists &amp; Calculators ({STANDALONE_TOOLS.length} New Tools)</span>
+        </h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Browser-saved Steam achievement trackers and fast calculators for new PC releases.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:0.85rem;">
+        {STANDALONE_TOOLS.map((tool) => (
+          <div class="card" style={`display:flex; flex-direction:column; justify-content:space-between; padding:0.95rem 1.05rem; background:${tool.gradient};`}>
+            <div>
+              <span class="badge rarity-Legendary" style="margin-bottom:0.4rem;">{tool.badge}</span>
+              <h3 style="margin:0 0 0.35rem; font-size:1rem; line-height:1.3;">{tool.title}</h3>
+              <p style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--text-dim); line-height:1.48;">
+                {tool.desc}
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <a class="btn btn-xs" href={tool.href}>{tool.primaryLabel}</a>
+              {tool.secondaryHref && (
+                <a class="btn btn-xs btn-outline" href={tool.secondaryHref}>{tool.secondaryLabel}</a>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>

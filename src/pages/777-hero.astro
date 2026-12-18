@@ -43,6 +43,7 @@ const schema = webApplication({
           </p>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a href="#odds-calc" class="btn btn-xs btn-outline">Jump to Odds Calc ↓</a>
           <button type="button" id="h7-share-btn" class="btn btn-xs">Copy Share Link</button>
           <button type="button" id="h7-reset-btn" class="btn btn-xs btn-outline">Reset</button>
         </div>
@@ -136,7 +137,7 @@ const schema = webApplication({
   </section>
 
   <!-- Pachinko RUSH & Drop Odds Calculator -->
-  <section class="panel" style="margin-bottom:1.1rem;">
+  <section id="odds-calc" class="panel" style="margin-bottom:1.1rem; scroll-margin-top:1rem;">
     <div class="panel-body" style="padding:1.1rem 1.2rem;">
       <h2 style="margin:0 0 0.35rem; font-size:1.1rem;">Pachinko Hit &amp; Dry-Streak Odds Calculator</h2>
       <p style="margin:0 0 0.85rem; color:var(--text-dim); font-size:0.84rem;">
@@ -306,10 +307,11 @@ const schema = webApplication({
           if (card) card.classList.toggle('is-done', checked);
         });
         const count = doneSet.size;
-        const pct = Math.round((count / TOTAL) * 100);
+        const pctNum = (count / TOTAL) * 100;
+        const pctLabel = count === 0 ? '0%' : count === TOTAL ? '100%' : pctNum.toFixed(1) + '%';
         if (doneEl) doneEl.textContent = String(count);
-        if (pctEl) pctEl.textContent = pct + '%';
-        if (barEl) barEl.style.width = pct + '%';
+        if (pctEl) pctEl.textContent = pctLabel;
+        if (barEl) barEl.style.width = pctNum.toFixed(2) + '%';
       }
 
       function applySort() {
