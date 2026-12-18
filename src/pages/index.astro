@@ -32,6 +32,7 @@ interface StandaloneToolCard {
   primaryLabel: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  headerImg: string;
   gradient: string;
 }
 
@@ -45,6 +46,7 @@ const STANDALONE_TOOLS: StandaloneToolCard[] = [
     primaryLabel: '324-Achievement Tracker →',
     secondaryHref: '/777-hero/#odds-calc',
     secondaryLabel: 'Odds Calculator',
+    headerImg: '/images/777-hero/header.jpg',
     gradient: 'linear-gradient(135deg, #211810 0%, #0d1624 100%)',
   },
   {
@@ -56,6 +58,7 @@ const STANDALONE_TOOLS: StandaloneToolCard[] = [
     primaryLabel: 'Achievement & Stash Tracker →',
     secondaryHref: '/fire-up-the-stadium/#corner-calc',
     secondaryLabel: '1.5x Corner Calc',
+    headerImg: '/images/fire-up-the-stadium/header.jpg',
     gradient: 'linear-gradient(135deg, #1b1626 0%, #0d1624 100%)',
   },
   {
@@ -67,6 +70,7 @@ const STANDALONE_TOOLS: StandaloneToolCard[] = [
     primaryLabel: '42-Achievement Tracker →',
     secondaryHref: '/deforest-a-planet/#calc-trees',
     secondaryLabel: 'Walk vs Chop Calc',
+    headerImg: '/images/deforest-a-planet/header.jpg',
     gradient: 'linear-gradient(135deg, #13221c 0%, #0d1624 100%)',
   },
 ];
@@ -213,7 +217,9 @@ const homeSchemas = [webSite(), organization()];
           </div>
         );
       })}
-      <div class="bento-tile" style={`background:${spotlightStandalone.gradient};`}>
+      <div class="bento-tile">
+        <img class="bento-tile-img" src={spotlightStandalone.headerImg} alt={spotlightStandalone.title} width="460" height="215" loading="lazy" />
+        <div class="bento-tile-shade"></div>
         <div class="bento-tile-content">
           <span class="badge rarity-Legendary" style="margin-bottom:0.25rem;">{spotlightStandalone.badge}</span>
           <strong style="display:block; font-size:1.02rem; margin-bottom:0.38rem;">{spotlightStandalone.title}</strong>
@@ -244,19 +250,25 @@ const homeSchemas = [webSite(), organization()];
     <div class="panel-body">
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:0.85rem;">
         {STANDALONE_TOOLS.map((tool) => (
-          <div class="card" style={`display:flex; flex-direction:column; justify-content:space-between; padding:0.95rem 1.05rem; background:${tool.gradient};`}>
-            <div>
-              <span class="badge rarity-Legendary" style="margin-bottom:0.4rem;">{tool.badge}</span>
-              <h3 style="margin:0 0 0.35rem; font-size:1rem; line-height:1.3;">{tool.title}</h3>
-              <p style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--text-dim); line-height:1.48;">
-                {tool.desc}
-              </p>
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; padding:0;">
+            <div style="position:relative; height:128px; overflow:hidden; border-bottom:1px solid var(--border);">
+              <img src={tool.headerImg} alt={tool.title} width="460" height="215" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,22,36,0.12) 0%, rgba(13,22,36,0.86) 100%);"></div>
+              <span class="badge rarity-Legendary" style="position:absolute; left:0.85rem; bottom:0.65rem;">{tool.badge}</span>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-              <a class="btn btn-xs" href={tool.href}>{tool.primaryLabel}</a>
-              {tool.secondaryHref && (
-                <a class="btn btn-xs btn-outline" href={tool.secondaryHref}>{tool.secondaryLabel}</a>
-              )}
+            <div style="padding:0.85rem 1rem 1rem; display:flex; flex-direction:column; justify-content:space-between; flex:1;">
+              <div>
+                <h3 style="margin:0 0 0.35rem; font-size:1rem; line-height:1.3;">{tool.title}</h3>
+                <p style="margin:0 0 0.75rem; font-size:0.8rem; color:var(--text-dim); line-height:1.48;">
+                  {tool.desc}
+                </p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                <a class="btn btn-xs" href={tool.href}>{tool.primaryLabel}</a>
+                {tool.secondaryHref && (
+                  <a class="btn btn-xs btn-outline" href={tool.secondaryHref}>{tool.secondaryLabel}</a>
+                )}
+              </div>
             </div>
           </div>
         ))}
