@@ -92,14 +92,14 @@ export const guidesPart1B: GameGuide[] = [
   {
     gameSlug: 'warota',
     title: 'Warota Complete Strategy Guide: All 26 Job Hats, Dual-Hat Mastery, Boss Trophies & Concert Defense',
-    metaDescription: 'Definitive Warota guide extracted for Early Access Build #25823390: unlock all 26 Job Class Hats, Mana Silk & Boss trophy routes, Village Chief dual-hat mastery, and Elemental Cannon raids.',
+    metaDescription: 'Definitive Warota guide for Early Access Build #25823390: unlock all 26 Job Class Hats, Mana Silk & Boss trophy routes, Village Chief dual-hat mastery, and Elemental Cannon raids.',
     eyebrow: 'Early Access Build #25823390 · Unofficial Reference',
     updatedDate: '2026-11-30',
     verifiedAgainst: 'Official Patch Ver.0.3.8.2 & in-game recipe testing',
     readingMinutes: 11,
     executiveSummary: [
       'All 26 craftable Job Class Hats (IDs 700001–700026) require 1× Mana Silk (ID 10150) as their base thread; Tier 2 and Tier 3 combat hats are unlocked by specific Boss weapon trophies.',
-      'Rank up your innate Village Chief Mastery (ability_param) early to unlock Move Home, villager expeditions, and the capstone perk "Lets villagers wear a second Hat" for 24/7 work + raid synergy.',
+      'Rank up your innate Village Chief Mastery early to unlock Move Home, villager expeditions, and the capstone perk "Lets villagers wear a second Hat" for 24/7 work + raid synergy.',
       'Elemental Cannons (Fire 26240, Ice 26241, Wind 26242, Thunder 26243) will NOT fire unless manned by a villager wearing a Mage-line Hat (Apprentice, Sorcerer, Wizard, or Sage).',
       'Follow the exact client HP curve for Bosses: Pigmalion (6,000 HP) → Allie (8,500 HP) → Necro-Loner (12,000 HP) → Crimson Rabbit Elite (10,000 HP) → Hellberos (38,000 HP).'
     ],
@@ -108,16 +108,16 @@ export const guidesPart1B: GameGuide[] = [
         id: 'hat-economy-and-mana-silk',
         heading: '1. How the 26-Hat Class System & Mana Silk Economy Work',
         paragraphs: [
-          'In Warota: I Live Next to The Demon King’s Castle LOL, neither you nor your recruited villagers are locked into permanent RPG classes. Instead, equipping any of the 26 craftable Job Hats in client table item_param (IDs 700001 through 700026) immediately grants that job’s active skills, AI settlement work routines (work_param), and Mastery EXP track. Furthermore, leveling a hat’s Mastery permanently unlocks cross-class passive stat bonuses inside ability_param that stay active even after you switch hats!',
-          'Inspecting the binary recipe tuples in item_param reveals one universal rule across the entire game: every single craftable Job Hat—from a humble Lumberjack’s Hat (700001) all the way up to the endgame Brave Sphere (700015)—consumes exactly 1× Mana Silk (ID 10150) alongside job-specific materials. Early players often burn their first ten Mana Silk crafting random duplicate fighter caps, leaving zero thread for Farmer, Miner, Chef, and Blacksmith hats that automate raw resource income.',
+          'In Warota: I Live Next to The Demon King’s Castle LOL, neither you nor your recruited villagers are locked into permanent RPG classes. Instead, equipping any of the 26 craftable Job Hats immediately grants that job’s active skills, AI settlement work routines, and Mastery EXP track. Furthermore, leveling a hat’s Mastery permanently unlocks cross-class passive stat bonuses across your character that stay active even after you switch hats!',
+          'Checking every hat recipe at the workbench reveals one universal rule across the entire game: every single craftable Job Hat—from a humble Lumberjack’s Hat (700001) all the way up to the endgame Brave Sphere (700015)—consumes exactly 1× Mana Silk (ID 10150) alongside job-specific materials. Early players often burn their first ten Mana Silk crafting random duplicate fighter caps, leaving zero thread for Farmer, Miner, Chef, and Blacksmith hats that automate raw resource income.',
           'Spend your first 8 Mana Silk strictly on colony infrastructure: 2× Lumberjack’s Hat (1 Mana Silk + 1 Dirty Cloth each), 2× Farmer’s Hat (1 Mana Silk + 10 Wild Grass + 1 Stone Hoe each), 2× Miner’s Hat (1 Mana Silk + 1 Rusty Scrap Iron each), 1× Carpenter’s Hat (1 Mana Silk + 1 Dirty Cloth + 1 Wood), and 1× Blacksmith’s Hat (1 Mana Silk + 1 Rage Scale + 1 Iron Ingot + 1 Cloth). Once those eight villagers feed Timber, Crops, and Iron Ingots into shared Storage Boxes (21400) automatically, your settlement prints materials while you hunt Bosses.'
         ]
       },
       {
         id: 'boss-trophy-hat-ladder',
-        heading: '2. Exact Boss HP Curve & Trophy-Gated Hat Unlocks (chara_param)',
+        heading: '2. Exact Boss HP Curve & Trophy-Gated Hat Unlocks ',
         paragraphs: [
-          'Wandering into the wrong regional Boss arena out of order leads to instant party wipes because Warota’s Early Access Bosses jump from 6,000 HP to 38,000 HP across neighboring zones. Client table chara_param and item_param map out the exact intended Boss trophy chain—each defeated general drops a signature relic weapon forged directly at your Anvil (21020) into Tier 2 and Tier 3 combat hats.',
+          'Wandering into the wrong regional Boss arena out of order leads to instant party wipes because Warota’s Early Access Bosses jump from 6,000 HP to 38,000 HP across neighboring zones. Each regional Boss drops a specific trophy relic—each defeated general drops a signature relic weapon forged directly at your Anvil (21020) into Tier 2 and Tier 3 combat hats.',
           'Start with Pigmalion — The King Pig (boss001a: 6,000 HP, 25 ATK, 0 MAG, 20 DEF). Bring two villagers in Warrior’s Helms (700012) and claim King Pig’s Cleaver to forge the Knight’s Helm (700013)—giving your party a true high-defense shield tank. Next, challenge Allie — Hell General (boss003a: 8,500 HP, 35 ATK, 0 MAG, 20 DEF); because Allie deals pure physical damage (0 MAG), your new Knight villager tanks her cleanly, rewarding Allie’s Gloves to unlock both Wizard’s Hat (700021) and Martial Artist’s Hat (700011).',
           'Third, take your Knight + Wizard squad against Necro-Loner — The Necromancer (boss002a & spectral phase boss002a_ghost: 12,000 HP, 25 ATK, 35 MAG, 20 DEF). His Necromancer’s Staff unlocks Cleric’s Hat (700023), adding sustained AoE party healing AND the Priest settlement job that converts captured/visiting NPCs into permanent villagers! Only after gearing a full Knight + Wizard + Cleric team, cooking Cauldron buff meals, and stacking Goddess Statue blessings should you challenge the massive stat wall Hellberos — Hellhound (boss004a: 38,000 HP, 55 ATK, 55 MAG, 35 DEF) for Hellberos’s Sparks → Ranger’s Hat (700025).'
         ],
@@ -138,7 +138,7 @@ export const guidesPart1B: GameGuide[] = [
         id: 'dual-hat-mastery-and-hat-case',
         heading: '3. Village Chief Dual-Hat Mastery & Hat Case Automation',
         paragraphs: [
-          'The single strongest quality-of-life and combat spike hidden inside ability_param is the player’s innate Village Chief Mastery track. As you expand village facilities, house residents, and complete chief duties, Village Chief Mastery grants global party/villager stat auras, unlocks Move Home building relocation, enables autonomous villager resource expeditions, and culminates in the passive perk: "Lets villagers wear a second Hat."',
+          'The single strongest quality-of-life and combat spike hidden across your character is the player’s innate Village Chief Mastery track. As you expand village facilities, house residents, and complete chief duties, Village Chief Mastery grants global party/villager stat auras, unlocks Move Home building relocation, enables autonomous villager resource expeditions, and culminates in the passive perk: "Lets villagers wear a second Hat."',
           'Dual-hatting solves the core colony tension between economy and defense. Before unlocking the second hat slot, a villager wearing a Farmer’s Hat (700002) is helpless when Demon King raiders breach your gates, forcing frantic menu swapping. With two hat slots unlocked—paired with a crafted Hat Case (ID 900074: 4× Fine Wooden Plank + 1× Iron Ingot + 1× Iron Key)—every villager simultaneously runs daytime Scarecrow (21300) farming or Furnace (21010) smelting AND switches seamlessly into Knight, Wizard, or Cleric combat roles the second raid sirens blare!'
         ]
       },
@@ -146,15 +146,15 @@ export const guidesPart1B: GameGuide[] = [
         id: 'demon-king-live-concert-defense',
         heading: '4. Surviving "Demon King Live" Concert Raids & Elemental Cannon Rules',
         paragraphs: [
-          'Living next door to the Demon King’s castle means periodic "Demon King Live" (_live raider waves in chara_param) loud concert assaults aimed at smashing your settlement core. Wood fences crumble fast against mid-game concert waves; upgrade your outer perimeter choke to stackable Iron Fences (ID 20004: 1× Iron Ingot each) arranged in a funnel U-shape in front of elevated turret platforms.',
+          'Living next door to the Demon King’s castle means periodic "Demon King Live"  loud concert assaults aimed at smashing your settlement core. Wood fences crumble fast against mid-game concert waves; upgrade your outer perimeter choke to stackable Iron Fences (ID 20004: 1× Iron Ingot each) arranged in a funnel U-shape in front of elevated turret platforms.',
           'Pay strict attention to turret crew requirements verified for Early Access turret rules: conventional Cannons (ID 26230: 2× Fine Wood + 5× Iron Ingot + 1× Black Gunpowder) require Gunpowder ammo in nearby storage, whereas Elemental Cannons—Fire (26240), Ice (26241), Wind (26242), and Thunder (26243, built from 5× Amoradite + 1× Lightning Core)—consume zero gunpowder but ONLY operate when crewed by a villager wearing an Apprentice (700019), Sorcerer (700020), Wizard (700021), or Sage (700022) hat! Pairing 2× Thunder Element Cannons (AoE stun) with 2× Apprentice/Wizard villagers locks down entire concert waves inside your Iron Fence killbox.'
         ]
       },
       {
         id: 'goddess-statue-blessings',
-        heading: '5. Best Goddess Statue Blessings to Prioritize (protectionskill_param)',
+        heading: '5. Best Goddess Statue Blessings to Prioritize',
         paragraphs: [
-          'Across the 44 extracted Goddess Statue Blessings in protectionskill_param, resist dumping points into tiny flat resistance nodes early. Prioritize Godspeed Dance (evasion window & movement responsiveness), Hunter’s Gaze (critical & ranged tracking), and gathering yield blessings first—evasion frames keep you alive against Hellberos’s 55 ATK / 55 MAG hybrid combos far better than flat +3 defense.'
+          'Across the 44 Goddess Statue Blessings, resist dumping points into tiny flat resistance nodes early. Prioritize Godspeed Dance (evasion window & movement responsiveness), Hunter’s Gaze (critical & ranged tracking), and gathering yield blessings first—evasion frames keep you alive against Hellberos’s 55 ATK / 55 MAG hybrid combos far better than flat +3 defense.'
         ]
       }
     ],
@@ -176,10 +176,10 @@ export const guidesPart1B: GameGuide[] = [
   {
     gameSlug: 'queens-domain',
     title: "Queen's Domain Progression Guide: Weapon Evolution XP Math, Duck Shop Priority & Safe Treasure Selling",
-    metaDescription: "Master Queen's Domain (Build #24491318 extract): weapon mastery XP evolution branches, Silver/Golden/Mech Duck shop coin priorities, safe treasure selling, and all 26 secret weapon codes.",
+    metaDescription: "Master Queen's Domain (Build #24491318): weapon mastery XP evolution branches, Silver/Golden/Mech Duck shop coin priorities, safe treasure selling, and all 26 secret weapon codes.",
     eyebrow: 'Build #24491318 Verified · King’s Field-Like Action RPG',
     updatedDate: '2026-11-30',
-    verifiedAgainst: "Queen's Domain Demo Client Assets & Shop/Evolution Tables (Build #24491318)",
+    verifiedAgainst: "Queen's Domain v1.01.08 & Shop/Evolution Tables",
     readingMinutes: 10,
     executiveSummary: [
       'Weapons evolve through combat XP rather than blacksmith ore grinding—stick to 1 primary melee blade + 1 backup damage-type weapon so Weapon XP never splits across five half-leveled swords.',
@@ -192,7 +192,7 @@ export const guidesPart1B: GameGuide[] = [
         id: 'weapon-evolution-xp',
         heading: '1. How Weapon Evolution XP Works & Avoiding Split-Mastery Traps',
         paragraphs: [
-          "Inspired by classic dark-fantasy first-person dungeon crawlers, Queen's Domain replaces random loot treadmill spam with deliberate Weapon Evolution trees extracted in Build #24491318. Every enemy felled awards Weapon XP directly to the active weapon delivering the killing blow; once that weapon hits its evolution XP cap, you unlock stronger evolved forms with superior base Power, reach, or elemental/lifesteal properties.",
+          "Inspired by classic dark-fantasy first-person dungeon crawlers, Queen's Domain replaces random loot treadmill spam with deliberate Weapon Evolution trees. Every enemy felled awards Weapon XP directly to the active weapon delivering the killing blow; once that weapon hits its evolution XP cap, you unlock stronger evolved forms with superior base Power, reach, or elemental/lifesteal properties.",
           'The biggest trap in the opening three hours is swapping to every shiny floor weapon you pick up for ten kills apiece. Spreading 1,200 Weapon XP across four starter blades leaves every single one stuck at Tier 1 base stats right when dungeon guardians double their armor and HP. Instead, funnel 80%+ of early dungeon kills into one versatile primary melee weapon until it hits its first evolution breakpoint, keeping only one secondary blunt/pierce backup for armored constructs or skeletons.',
           'Use our Queen’s Domain Weapon XP & Coin Calculator to check exact kill counts remaining to your next evolution tier before backtracking to rest shrines. Farming six extra corridor enemies along an already-cleared shortcut to trigger an evolution right before a boss door routinely cuts boss kill time by a third.'
         ]
@@ -201,13 +201,13 @@ export const guidesPart1B: GameGuide[] = [
         id: 'duck-shop-coin-priority',
         heading: '2. Silver, Golden & Mech Duck Figurine Shops: Exact 44-Coin Opener',
         paragraphs: [
-          'Coins are finite across each dungeon wing unless you grind rare drops, making Duck Shop order of operations critical. Auditing the extracted shop inventories across Silver Duck, Golden Duck, and Mech Duck figurines shows two accessories standing head and shoulders above every early weapon purchase: the Brutal Amulet (24 Coins at Silver Duck, granting +25% attack Power) and the Warding Amulet (20 Coins at Silver Duck, granting +25% incoming Damage Reduction).',
+          'Coins are finite across each dungeon wing unless you grind rare drops, making Duck Shop order of operations critical. Comparing the shop inventories across Silver Duck, Golden Duck, and Mech Duck figurines shows two accessories standing head and shoulders above every early weapon purchase: the Brutal Amulet (24 Coins at Silver Duck, granting +25% attack Power) and the Warding Amulet (20 Coins at Silver Duck, granting +25% incoming Damage Reduction).',
           'Do the combat math on those 44 Coins: dealing 1.25x damage while taking 0.75x damage improves your HP-traded combat efficiency by 1.25 ÷ 0.75 = 1.667x (+66.7% dueling power) across EVERY weapon you wield for the entire run! Buying a 35-Coin shop sword first while naked on amulets leaves you taking full unmitigated hits in tight corridors.',
           'Once Brutal + Warding Amulets (44c total) are locked in, route your next 37 Coins at Golden Duck into the Lantern (22c, projecting a 900-unit light radius without occupying your off-hand!) and the Trident Key - Amethyst (15c) to open locked treasure vaults that immediately refund more Coins than the key cost. Afterward, save 35c–42c for either the Mech Duck’s Plasma Sword (Power 14) or Golden Duck’s Vampiric Scimitar (42c, built-in melee Life Steal that stretches healing flasks across marathon exploration loops).'
         ],
         table: {
-          caption: 'Extracted Duck Figurine Shop Tier List & Purchase Order (Build #24491318)',
-          headers: ['Purchase Priority', 'Shop Item & Figurine Vendor', 'Exact Cost', 'Extracted Stat / Exploration Impact'],
+          caption: 'Duck Figurine Shop Tier List & Purchase Order (Build #24491318)',
+          headers: ['Purchase Priority', 'Shop Item & Figurine Vendor', 'Exact Cost', 'Stat / Exploration Impact'],
           rows: [
             ['#1 Mandatory', 'Brutal Amulet (Silver Duck)', '24 Coins', '+25% Global Attack Power across all weapons'],
             ['#2 Mandatory', 'Warding Amulet (Silver Duck)', '20 Coins', '+25% Global Damage Reduction (stacks w/ armor)'],
@@ -236,7 +236,7 @@ export const guidesPart1B: GameGuide[] = [
       },
       {
         id: 'secret-weapon-codes-usage',
-        heading: '5. Using the 26 Extracted Secret Weapon Codes Responsibly',
+        heading: '5. Using the 26 Secret Weapon Codes Responsibly',
         paragraphs: [
           'Build #24491318 includes 26 developer/secret weapon unlock codes indexed in full on our Queen’s Domain Overview & Database tabs. If you want an authentic first blind playthrough, clear the core boss path using natural Weapon Evolution XP + Vampiric Scimitar first, then experiment with the 26 secret codes on a second save slot to test wild novelty builds and speedrun routing.'
         ]

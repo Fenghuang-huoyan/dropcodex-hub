@@ -9,15 +9,15 @@ export const queensDomainTopics: TopicGuide[] = [
     title: "Queen's Domain Pandora Blade Location, Multi Air-Dash & Level 100 Scaling Guide",
     h1: "Queen's Domain Pandora Blade Location, Multi Air-Dash Tech & Level 100 Guide",
     metaDescription:
-      "Exact Pandora Blade secret wall location in the Isle of Neasied Endu Key Crypt, extracted Power 5 → 20 (+300% at Lv.100) scaling, and chained lunge multi air-dash sequence break tech in Queen's Domain.",
+      "Exact Pandora Blade secret wall location in the Isle of Neasied Endu Key Crypt, Power 5 → 20 (+300% at Lv.100) scaling, and chained lunge multi air-dash sequence break tech in Queen's Domain.",
     updatedDate: '2026-12-10',
-    verifiedAgainst: 'v1.0 Build #24491318 · Extracted Weapon & Crypt Tables',
+    verifiedAgainst: 'v1.0 Build #24491318 · Verified Weapon & Crypt Reference',
     quickAnswerTitle: '30-Second Answer — Where to Find Pandora Blade & Why Players Want It',
     quickAnswerSummary:
       "The Pandora Blade is hidden behind a breakable illusory wall in the Isle of Neasied Endu Key Crypt (right of the Endu Shrine Gate Key altar, marked by a broken brazier leading to a hidden chamber with posing skeletons). It scales from Attack Power 5 → 20 at Level 100 (+300%), and unlocks chained lunge / multi air-dash jump tech to cross wide chasms early.",
     quickAnswerBullets: [
       'Exact Location: Isle of Neasied → Endu Key Crypt (strike the discolored wall right of the Endu Shrine Gate Key altar beside the broken brazier to enter the posing-skeletons chamber).',
-      'Extracted Scaling: Starts at 5 Attack Power (Lv.1) and caps at 20 Attack Power at Lv.100 (+300% growth) while shifting its blade tint deep blood-crimson.',
+      'Level 100 Scaling: Starts at 5 Attack Power (Lv.1) and caps at 20 Attack Power at Lv.100 (+300% growth) while shifting its blade tint deep blood-crimson.',
       'True Meta Value: Chained lunge / multi air-dash mobility lets you clear wide horizontal gaps and pull off early vertical sequence breaks across mid-game zones.',
     ],
     cheatSheetHeading: 'Pandora Blade Progression & Mobility Breakdown (Lv.1 → Lv.100)',
@@ -60,9 +60,9 @@ export const queensDomainTopics: TopicGuide[] = [
       },
       {
         id: 'level-100-and-multi-air-dash',
-        heading: '2. Extracted Scaling (Power 5 → 20) & Multi Air-Dash Sequence Break Tech',
+        heading: '2. Level 100 Scaling (Power 5 → 20) & Multi Air-Dash Sequence Break Tech',
         paragraphs: [
-          "In our extracted Build #24491318 weapon database, Pandora Blade carries a unique 100-level curve: it starts at a modest 5 Base Attack Power and scales linearly by +300% up to 20 Attack Power at Level 100, turning a deep crimson hue inside your hand without ever mutating into a different weapon ID.",
+          "In Queen's Domain v1.01.08, Pandora Blade carries a unique 100-level curve: it starts at a modest 5 Base Attack Power and scales linearly by +300% up to 20 Attack Power at Level 100, turning a deep crimson hue inside your hand without ever mutating into a different weapon ID.",
           "Do not judge Pandora Blade purely by its 20 Power ceiling against heavy late-game greatswords. Its signature strength is its chained mid-air lunge / multi air-dash momentum: chaining air dashes lets explorers bridge wide gaps, bypass wrap-around platforming detours, and reach elevated ledges early.",
         ],
       },

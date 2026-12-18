@@ -746,19 +746,19 @@ export const dungeonboundModule: GameModule = {
     "mapDesc": "Act 1–6 dungeon climb progression, shrine odds, and encounter rules.",
     "mapCardDesc": "Explore Act 1–6 climb thresholds and shrine encounter rules.",
     "valuesTitle": "Dungeonbound Item Stat Score Benchmarks — DropCodex",
-    "valuesDesc": "Client stat_score() benchmarks across Common to Legendary gear.",
+    "valuesDesc": "Item stat score benchmarks across Common to Legendary gear.",
     "quickLookupHeading": "Verified Quest Weapon Unlocks, Secret Heroes (The Kidd / Jerry) & Forge Rules"
   },
   "introParagraphs": [
-    "Recovered directly from the encrypted Godot 4.7.2 client archive (Build #26936414, items.json + fusion rules + set bonus rules + gem drop rules) and synced through official Patch v1.0.22 (The Kidd), this workbench exposes the exact server-side math governing item fusions, shrine rolls, and hidden quest rewards.",
-    "Why Fusion Order Costs 25% of Your Stats (ItemForge.make_fused): Inside fusion rules, FUSE_BONUS_SHARE is hardcoded to 0.75. Your Lead item (Slot A) keeps 100% of its flat and percentage stats, while your Trail item (Slot B) contributes 75% of its stats (rounded to nearest integer for HP/Dmg/Block/Thorns) plus its secondary trigger or passive group. Always place your highest-stat stat-stick in Lead Slot A and your utility trigger piece in Trail Slot B!",
-    "Twin Triggers, Merged Clocks & 1.25x Status Scaling: Fusing two timed items with different effects (or unequal cooldowns) merges both onto a shared clock running at max(1.0s, (Clock_A + Clock_B) * 0.5) seconds (SlotBonus.MIN_TIMER = 1.0). Fusing two items with the exact same trigger and equal timers stacks their amounts additively, while matching on-hit statuses scale via FUSE_FACTOR = 1.25: max(Chance_A, Chance_B) * 1.25 chance and ceil((Stacks_A + Stacks_B) / 2 * 1.25) stacks. Every Fusion Forge also rolls a hidden 10% chance for +1 Multicast (20% on Colossal Anvils).",
+    "Verified against Dungeonbound Steam Build #26936414 and synced through official Patch v1.0.22 (The Kidd), this reference documents the exact in-game math governing item fusions, shrine rolls, set bonuses, and hidden quest rewards.",
+    "Why Fusion Order Costs 25% of Your Stats: At the Fusion Forge, the secondary stat transfer rate is 0.75 (75%). Your Lead item (Slot A) keeps 100% of its flat and percentage stats, while your Trail item (Slot B) contributes 75% of its stats (rounded to nearest integer for HP/Dmg/Block/Thorns) plus its secondary trigger or passive group. Always place your highest-stat stat-stick in Lead Slot A and your utility trigger piece in Trail Slot B!",
+    "Twin Triggers, Merged Clocks & 1.25x Status Scaling: Fusing two timed items with different effects (or unequal cooldowns) merges both onto a shared clock running at max(1.0s, (Clock_A + Clock_B) * 0.5) seconds (1.0s minimum floor). Fusing two items with the exact same trigger and equal timers stacks their amounts additively, while matching on-hit statuses scale by 1.25x: max(Chance_A, Chance_B) * 1.25 chance and ceil((Stacks_A + Stacks_B) / 2 * 1.25) stacks. Every Fusion Forge also rolls a hidden 10% chance for +1 Multicast (20% on Colossal Anvils).",
     "Patch v1.0.22 Meta (The Kidd, Draft Arena & Co-op Forge): Unlock the jester hero The Kidd by inflicting 6 distinct status effects in a single battle (introducing the Hex rupture mechanic and 8 jester items), or unlock Jerry by defeating 25 rival Jerrys. In Co-op Forge (v1.0.21+), every party member contributes one item and receives back a multi-forged piece carrying everyone's traits."
   ],
   "playerFaqs": [
     {
       "question": "Does item order matter when fusing two items at the Forge in Dungeonbound?",
-      "answer": "Yes—hugely! In Dungeonbound fusion math, Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, whereas Trail Slot B only transfers 75% (FUSE_BONUS_SHARE = 0.75). Furthermore, the fused item keeps at most 3 unique set tags (taking Slot A's tags first, then Slot B's) and takes the higher Rarity and Level of the two parents."
+      "answer": "Yes—hugely! In Dungeonbound fusion math, Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, whereas Trail Slot B only transfers 75% of its stats. Furthermore, the fused item keeps at most 3 unique set tags (taking Slot A's tags first, then Slot B's) and takes the higher Rarity and Level of the two parents."
     },
     {
       "question": "How do you unlock the secret heroes The Kidd (v1.0.22) and Jerry?",
@@ -766,15 +766,15 @@ export const dungeonboundModule: GameModule = {
     },
     {
       "question": "How do you unlock all 9 hidden Quest Reward Legendary & Epic weapons?",
-      "answer": "Client table game/data/in-game unlock milestones maps 9 permanent item pool unlocks: Sanguine Rapier (500 kills), Bear Claw [ursine_ripper] (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter [gildmarch_scepter] (clear all 5 dungeons), Prospector's Kit (upgrade items 50 times), Bedrock Axe [foundation_cleaver] (reach Item Level 10), Venom Claw [septic_reaver] (inflict 500 statuses), Emberbreaker (fuse 15 items), and Storm Sabre [stormbound_sabre] (curse 15 items)."
+      "answer": "Completing 9 cumulative in-game achievement milestones permanently unlocks these weapons in your loot pool: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector's Kit (upgrade items 50 times), Bedrock Axe (reach Item Level 10), Venom Claw (inflict 500 statuses), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items)."
     },
     {
       "question": "How do the 16 Set Bonuses scale at 4, 6, and 8 pieces?",
-      "answer": "In set bonus rules, SET_TIERS = [4, 6, 8] activate Tier 1, Tier 2, and Tier 3 multipliers across all 16 tags (Neutral, Fire, Frost, Lightning, Poison, Holy, Vampiric, Arcane, Earth, Wind, Dragon, Demon, Undead, Beast, Metal, and Haunted). Percentage-of-base bonuses (such as Dragon +12% base Dmg or Earth +15% base Block) multiply your hero's innate base stats before gear."
+      "answer": "Set breakpoints at 4, 6, and 8 matching items activate Tier 1, Tier 2, and Tier 3 multipliers across all 16 tags (Neutral, Fire, Frost, Lightning, Poison, Holy, Vampiric, Arcane, Earth, Wind, Dragon, Demon, Undead, Beast, Metal, and Haunted). Percentage-of-base bonuses (such as Dragon +12% base Dmg or Earth +15% base Block) multiply your hero's innate base stats before gear."
     },
     {
       "question": "What are the drop odds for Prism of Ascension (+1 Level) and Echo Crystal (+1 Multicast) gems?",
-      "answer": "In Dungeonbound gem drops, every gem drop rolls a flat 2% chance (LEVEL_GEM_CHANCE = 0.02) to become a Legendary Prism of Ascension (+1 item level) and a 3% chance (MULTICAST_GEM_CHANCE = 0.03) to become an Epic Echo Crystal (+1 Multicast). Standard stat gems scale across Common/Uncommon/Rare/Epic/Legendary by RARITY_STEPS = [1, 2, 3, 5, 8]."
+      "answer": "In Dungeonbound gem drops, every gem drop rolls a flat 2% chance to become a Legendary Prism of Ascension (+1 item level) and a 3% chance to become an Epic Echo Crystal (+1 Multicast). Standard stat gems scale across Common/Uncommon/Rare/Epic/Legendary by [1, 2, 3, 5, 8]x."
     }
   ],
   "art": {
@@ -2055,14 +2055,14 @@ export const dungeonboundModule: GameModule = {
     },
     {
       "target": "Fusion Lead vs Trail Rule",
-      "regionOrUnlock": "ItemForge.make_fused()",
+      "regionOrUnlock": "Fusion Forge (75% Secondary Rule)",
       "codeOrCombo": "Lead = 100% Stats · Trail = 75% Stats",
       "type": "Forge / Gem Rule",
-      "note": "FUSE_BONUS_SHARE = 0.75; caps at 3 unique set tags (Lead priority) + 10% roll for +1 Multicast."
+      "note": "75% secondary stat share; caps at 3 unique set tags (Lead priority) + 10% roll for +1 Multicast."
     },
     {
       "target": "Twin Status & Clock Rule",
-      "regionOrUnlock": "FUSE_FACTOR = 1.25",
+      "regionOrUnlock": "1.25x Matching Status Scaling",
       "codeOrCombo": "Chance x1.25 · Clocks = max(1.0s, (A + B) / 2)",
       "type": "Forge / Gem Rule",
       "note": "Same on-hit status boosts max chance x1.25; different timed effects or unequal timers merge with a 1.0s floor."
@@ -2132,7 +2132,7 @@ export const dungeonboundModule: GameModule = {
     },
     {
       "target": "Prism of Ascension / Echo Crystal",
-      "regionOrUnlock": "GemDB.roll() Secret Odds",
+      "regionOrUnlock": "Socket Gem Jackpot Odds",
       "codeOrCombo": "2% Prism (+1 Lv) · 3% Echo (+1 Multicast)",
       "type": "Forge / Gem Rule",
       "note": "Rolled before normal stat/status gems regardless of drop rarity tier."

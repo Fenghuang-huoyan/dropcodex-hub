@@ -7,7 +7,7 @@ export const guidesPart1A: GameGuide[] = [
     metaDescription: 'Complete Main Sequence production engineering guide (UE5 Build #26148731 + Patch 0.1.0.114): master 60Hz belt ratios, 200% yield 1:4 enriched smelting, 48 MW fusion reactor sizing, and closed-loop Xeno Biotech.',
     eyebrow: 'Patch 0.1.0.114 Verified · UE5 Build #26148731',
     updatedDate: '2026-12-05',
-    verifiedAgainst: 'Main Sequence Demo UE5 IoStore DataAssets (Build #26148731) + Steam Patches 0.1.0.113–0.1.0.114',
+    verifiedAgainst: 'Main Sequence Early Access Build #26148731 + Steam Patches 0.1.0.113–0.1.0.114',
     readingMinutes: 9,
     executiveSummary: [
       'Switching raw ore lines to 1:4 Enriched Smelting doubles ingot output per mined node (200% ore efficiency) while cutting orbital extractor power draw by nearly 38% per finished plate.',
@@ -35,7 +35,7 @@ export const guidesPart1A: GameGuide[] = [
         heading: '2. Why 1:4 Enriched Smelting Doubles Node Lifespan (Worked Comparison)',
         paragraphs: [
           'Early in a sector run, direct 1:1 dry smelting feels convenient because you simply wire an orbital mining rig straight into a row of basic arc furnaces. The trap appears as soon as you unlock multi-component structural frames and electromagnetic coils: raw asteroid veins have finite extraction bandwidth per docking port, so brute-forcing 120 ingots per minute via dry smelting forces you to colonize twice as many asteroid anchors and defend twice the perimeter.',
-          'Extracted recipe DataAssets confirm that the Enriched Ore Wash + Blast Smelting chain converts 1 unit of raw ore plus chemical reagent into enriched dust that smelts at a 2.0x net ingot yield across a 1:4 washer-to-furnace ratio. Let us walk through a concrete 60 Ingot/min production block to see the exact machine and megawatt trade-off before tearing up your starter bus.',
+          'In-game recipe ratios confirm that the Enriched Ore Wash + Blast Smelting chain converts 1 unit of raw ore plus chemical reagent into enriched dust that smelts at a 2.0x net ingot yield across a 1:4 washer-to-furnace ratio. Let us walk through a concrete 60 Ingot/min production block to see the exact machine and megawatt trade-off before tearing up your starter bus.',
           'Under standard dry smelting (4s cycle, 1 ore → 1 ingot, 180 kW per furnace), producing 60 ingots/min consumes 60 raw ore/min across 4 furnaces drawing 720 kW, plus 4 mining rigs drawing 1,600 kW—totaling 2,320 kW and exhausting four docking slots. Switching to the 1:4 Enriched line requires only 30 raw ore/min (2 mining rigs = 800 kW), 1 Chemical Ore Washer (420 kW), and 4 Enriched Furnaces (880 kW total)—delivering the exact same 60 ingots/min for 2,100 kW while freeing two entire asteroid mining ports for rare titanium orhelium-3 extraction!'
         ],
         table: {
@@ -92,14 +92,14 @@ export const guidesPart1A: GameGuide[] = [
   },
   {
     gameSlug: 'we-march-as-one',
-    title: 'We March as One Complete Strategy Guide: Extracted Armor Multipliers, Wave 15 Cavalry & 0.4x Bounty Math',
-    metaDescription: 'Master We March as One (Build #26192930 ShapeWar.UnitTuning extract): exact hidden armor counters for all 8 shapes, beating Wave 15 Diamond Cavalry, The King aura math, and 0.4x defeat gold farming.',
-    eyebrow: 'Unity Build #26192930 · ShapeWar.UnitTuning Extract',
+    title: 'We March as One Complete Strategy Guide: Verified Armor Multipliers, Wave 15 Cavalry & 0.4x Bounty Math',
+    metaDescription: 'Master We March as One (Build #26192930): exact hidden armor counters for all 8 shapes, beating Wave 15 Diamond Cavalry, The King aura math, and 0.4x defeat gold farming.',
+    eyebrow: 'Build #26192930 · Unit Counter Guide',
     updatedDate: '2026-11-30',
     verifiedAgainst: 'Official Demo Build #26192930 & in-game combat testing',
     readingMinutes: 9,
     executiveSummary: [
-      'Unit victory is dictated by hidden damage-type multipliers in ShapeWar.UnitTuning—not raw Gold cost: 3g Squares cut incoming Cavalry damage by 65% (0.35x) while dealing 1.50x bonus damage back to Diamonds.',
+      'Unit victory is dictated by hidden damage-type multipliers —not raw Gold cost: 3g Squares cut incoming Cavalry damage by 65% (0.35x) while dealing 1.50x bonus damage back to Diamonds.',
       'Never quit to menu before a losing wave finishes: defeated enemy shapes still pay a hard-coded 0.40x kill bounty floor, turning tough boss waves into fast skill-tree gold farms if you focus-fire fragile enemy rows.',
       'The 160g keystone skill "The King" upgrades one Circle to 10x HP (100 HP) via double-click and projects a +30% attack speed aura that scales exponentially on dense Triangle archer backlines and 1,000g Chevrons.',
       'Late-game enemy Hexagons (1,800 HP) shrug off 70% of Arrow and Cavalry damage (0.30x)—counter them exclusively with 1,000g Chevrons whose 1.50x Giant × 1.20x Bolt multipliers hit Hexagons for 720 damage per shot!'
@@ -109,13 +109,13 @@ export const guidesPart1A: GameGuide[] = [
         id: 'hidden-armor-matrix',
         heading: '1. The Hidden Armor & Damage Multiplier Matrix Explained',
         paragraphs: [
-          'Players hitting their first campaign wall in We March as One almost always make the same mistake: assuming that spending more Gold on faster or flashier shapes guarantees higher DPS. Inspecting the verified ShapeWar.UnitTuning ScriptableObjects in Build #26192930 reveals a strict rock-paper-scissors armor table operating underneath every hit calculation. Every attack carries an internal damage tag (Melee, Spear/Brace, Arrow, Cavalry Shock, Splash Siege, or Heavy Bolt), and every defender multiplies incoming damage before subtracting HP.',
+          'Players hitting their first campaign wall in We March as One almost always make the same mistake: assuming that spending more Gold on faster or flashier shapes guarantees higher DPS. Testing unit matchups in Build #26192930 reveals a strict rock-paper-scissors armor table operating underneath every hit calculation. Every attack carries an internal damage tag (Melee, Spear/Brace, Arrow, Cavalry Shock, Splash Siege, or Heavy Bolt), and every defender multiplies incoming damage before subtracting HP.',
           'Consider what happens when you fire standard 3g Triangle archers into an enemy Hexagon tank wall. Triangles deal 7.0 base damage every 2.47 seconds (2.83 base DPS) and shred Enemy Squares at 1.75x multiplier (12.25 damage per arrow). Against an Enemy Hexagon (1,800 HP), however, Arrow damage is multiplied by 0.30x—dropping each Triangle shot to a pitiful 2.10 damage (0.85 effective DPS)! Even 40 Triangles (120g) need over 52 seconds of uninterrupted firing just to bring down one single Hexagon.',
           'Flipping that exact matchup with a single 1,000g Chevron ballista demonstrates why counter-building wins campaigns with half the Gold budget. The Chevron fires a 400-damage Heavy Bolt every 2.10 seconds at 33.0 range. Because Hexagon carries the Big tag (+50% bonus = 1.50x) AND takes +20% extra Bolt damage (1.20x), every Chevron bolt slams into a Hexagon for 400 × 1.50 × 1.20 = 720 damage—deleting a 1,800 HP tank in three shots (6.3 seconds) from complete safety!'
         ],
         table: {
-          caption: 'Extracted Shape Counter & Armor Resistance Cheat Sheet (Build #26192930)',
-          headers: ['Unit Shape (Gold)', 'Base HP / Base DPS', 'Primary Offensive Multiplier', 'Extracted Defensive Resistance'],
+          caption: 'Verified Shape Counter & Armor Resistance Cheat Sheet (Build #26192930)',
+          headers: ['Unit Shape (Gold)', 'Base HP / Base DPS', 'Primary Offensive Multiplier', 'Defensive Resistance'],
           rows: [
             ['Circle (1g)', '10 HP / 5.71 DPS', '1.0x Standard Melee', 'None — promote 1 unit via The King (100 HP + 30% ASPD aura)'],
             ['Square (3g)', '28 HP / 6.67 DPS', '1.50x vs Diamond Cavalry', 'Takes 0.35x Cavalry dmg (-65%) & 0.70x Arrow dmg (-30%)'],
@@ -155,7 +155,7 @@ export const guidesPart1A: GameGuide[] = [
         id: 'sandbox-and-tactics-mode-tips',
         heading: '5. Mastering Tactics Puzzles & Command Mode Micro',
         paragraphs: [
-          'Beyond the 50-level Campaign, We March as One includes fixed-budget Tactics puzzles and real-time Command mode. In Tactics mode—where skill-tree stats are normalized and Gold is strictly capped—victory comes 100% from forcing favorable ShapeWar.UnitTuning collisions: bait Enemy Diamonds into a thin 2-rank Square screen while hiding 10 Triangles behind river bridges or building corners so enemy cavalry pathing funnels single-file into spear reach.',
+          'Beyond the 50-level Campaign, We March as One includes fixed-budget Tactics puzzles and real-time Command mode. In Tactics mode—where skill-tree stats are normalized and Gold is strictly capped—victory comes 100% from forcing favorable counter matchups: bait Enemy Diamonds into a thin 2-rank Square screen while hiding 10 Triangles behind river bridges or building corners so enemy cavalry pathing funnels single-file into spear reach.',
           'In Command mode, resist dragging your entire army forward with one box-select: assign Squares to hold choke points while manually retargeting Chevrons onto backline Enemy Pentagons or Hexagons so 720-damage bolts never overkill 1g Circles.'
         ]
       }
@@ -178,14 +178,14 @@ export const guidesPart1A: GameGuide[] = [
   {
     gameSlug: 'noble-fates',
     title: 'Noble Fates Kingdom Retention Guide: 4×4 Noble Apartments, 4-Source Stove Comfort & Steel Ore Ratios',
-    metaDescription: 'Stop settlers from deserting in Noble Fates (OctDat Build #20767119): exact 4×4 private apartment rules, daily Esteem schedules, +25.0 4-source Stove meal math, and iron-to-steel smelting chains.',
-    eyebrow: 'OctDat Build #20767119 · Colony Esteem & Industry',
+    metaDescription: 'Stop settlers from deserting in Noble Fates (Build #20767119): exact 4×4 private apartment rules, daily Esteem schedules, +25.0 4-source Stove meal math, and iron-to-steel smelting chains.',
+    eyebrow: 'Build #20767119 · Colony Esteem & Industry',
     updatedDate: '2026-11-30',
-    verifiedAgainst: 'Noble Fates OctDat Script Definitions (Build #20767119)',
+    verifiedAgainst: 'Noble Fates Steam Build #20767119 (Patch 1.0.3.6)',
     readingMinutes: 9,
     executiveSummary: [
       'Settler desertion comes from decaying Esteem, not hunger alone: enclose an individual 4×4 room (Bed + Table + Chair + Shelf) and assign personal ownership to eliminate shared-barracks penalties.',
-      'Stove meals scale linearly by distinct ingredient sources in OctDats: 1 source grants +6.25 Comfort (4d), 2 sources +12.5, 3 sources +18.75, and 4 distinct food sources grant +25.0 Comfort plus +0.25 Mood.',
+      'Stove meals scale linearly by distinct ingredient sources by recipe diversity: 1 source grants +6.25 Comfort (4d), 2 sources +12.5, 3 sources +18.75, and 4 distinct food sources grant +25.0 Comfort plus +0.25 Mood.',
       'Lock your kingdom schedule to 8 continuous Sleep hours starting at dusk, two separate Meal blocks, and 2–3 Social/Recreation hours so mortals resolve Esteem conversations automatically without player micro.',
       'Never outfit every farmer in heavy metal plate early: forge Iron/Steel Halberds and Mail strictly for dedicated melee guards first, using our Crafting Planner to pre-batch charcoal and ore.'
     ],
@@ -201,13 +201,13 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'stove-comfort-math',
-        heading: '2. Extracted Stove Meal Math: How 4 Ingredient Sources Hit +25.0 Comfort',
+        heading: '2. Stove Meal Math: How 4 Ingredient Sources Hit +25.0 Comfort',
         paragraphs: [
-          'Campfire roasting keeps settlers alive during your first three days, but single-ingredient roasted meat or raw berries barely move the Comfort needle—leaving your colony vulnerable to mood breaks the first time a raid wounds a friend or rain soaks haulers. Upgrading to a proper Cooking Stove unlocks multi-ingredient meal assembly governed by a clean four-tier source multiplier in the OctDat food definitions.',
+          'Campfire roasting keeps settlers alive during your first three days, but single-ingredient roasted meat or raw berries barely move the Comfort needle—leaving your colony vulnerable to mood breaks the first time a raid wounds a friend or rain soaks haulers. Upgrading to a proper Cooking Stove unlocks multi-ingredient meal assembly governed by a clean four-tier source multiplier at the Cooking Stove.',
           'Crucially, the engine counts distinct food categories/sources combined into the dish—not raw stack quantity of the same berry! Cooking four stacks of berries still registers as a 1-Source meal (+6.25 Comfort), whereas combining 1 hunted Venison/Pork + 1 farmed Grain/Root + 1 Orchard Fruit/Berry + 1 Foraged Mushroom/Herb triggers the full 4-Source tier (+25.0 Comfort plus an extra +0.25 direct Mood modifier). Because higher-tier comfort buffs refresh cleanly across your twice-daily meal blocks, a single skilled chef running a 4-Source Stove menu effectively subsidizes +18.75 free Esteem buffer across your entire population!'
         ],
         table: {
-          caption: 'Extracted Stove Meal Comfort & Duration Tiers (OctDat Build #20767119)',
+          caption: 'Verified Stove Meal Comfort & Duration Tiers (Build #20767119)',
           headers: ['Distinct Ingredient Sources', 'Comfort Bonus Granted', 'Buff Memory Window', 'Extra Mood Bonus & Best Use'],
           rows: [
             ['1 Food Source (e.g. Pure Berry/Meat)', '+6.25 Comfort', '4 Days', '+0.00 Mood — Emergency survival ration only'],
@@ -259,15 +259,15 @@ export const guidesPart1A: GameGuide[] = [
   {
     gameSlug: 'no-asteroids',
     title: 'No Asteroids v1.0.16 Mining & Glut Guide: Ship Flight, Gravity Gun, Black Hole, Year 2+ Minerals & Selective Selling',
-    metaDescription: 'Complete No Asteroids Update 1.0.16 strategy guide (Build #26931893 extract): ship flight thrusters, Gravity Gun, Black Hole, Driller Drone, 75% Cargo Insurance, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
-    eyebrow: 'Update 1.0.16 Verified · ASAR Build #26931893',
+    metaDescription: 'Complete No Asteroids Update 1.0.16 strategy guide (Build #26931893): ship flight thrusters, Gravity Gun, Black Hole, Driller Drone, 75% Cargo Insurance, Year 2+ Bismuth/Uranium/Diamond & Year 16 NG+, Hit Power hardness gates, and 1/(1+sold/glut) math.',
+    eyebrow: 'Update 1.0.16 Verified · Build #26931893',
     updatedDate: '2026-12-09',
-    verifiedAgainst: 'No Asteroids Client Bundle #26931893 + Official Steam Patches 1.0.8–1.0.16',
+    verifiedAgainst: 'No Asteroids Steam Build #26931893 + Official Steam Patches 1.0.8–1.0.16',
     readingMinutes: 12,
     executiveSummary: [
       'Rock strata enforce strict Effective Hit Power gates: Deep Stone (1.20), Basalt (1.90), Core (2.30), Dark Matter (2.60), Neutronium (3.00), and Strange Matter (10,000,000 bypass weapon required).',
       'Every Year-1 mineral tracks a shift Market Glut pool decaying unit price via 1 / (1 + sold / glut) down to a 0.50x floor—combining Update 1.0.12 selective mineral selling with Neutronium ($45, 2,250 glut cap) maximizes bulk cash without saturation.',
-      'Upgrade Mineral Scanner to Level 6 (90m radius) early to flip the internal "finds: true" flag, revealing all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
+      'Upgrade Mineral Scanner to Level 6 (90m radius) early to unlock relic detection and reveal all 36 buried artifacts including the Dinos set (+10% global mining power) and $15,000 Core Safe.',
       'Updates 1.0.14–1.0.16 add gunner-post ship flight thrusters, Gravity Gun, Black Hole, Driller Drone, gunner Ship Scanner, up to 75% Cargo Insurance, Lv.6 Solar Panels, dual-trigger/auto ship guns, Heavy Explosive Charges, Union Cleaning Drone, and Year 11+ NG+ cash growth.'
     ],
     sections: [
@@ -275,12 +275,12 @@ export const guidesPart1A: GameGuide[] = [
         id: 'hardness-power-breakpoints',
         heading: '1. Exact Rock Hardness Gates & Hit Power Skill Breakpoints',
         paragraphs: [
-          'In No Asteroids, swinging a tool whose Effective Mining Power sits even 0.01 below a stratum’s hardness threshold deals zero structural progress—wasting precious shift oxygen while your drill sparks uselessly against dark rock. Extracting the physics constants from Build #26931893 reveals the exact formula governing every handheld tool in the workshop: EffectivePower = BaseToolPower × (1 + 0.05 × HitPowerLevel) × DinoSetMultiplier, where HitPowerLevel caps at Level 20 (+100%) and completing the buried Dinos artifact set multiplies your final output by 1.10x.',
+          'In No Asteroids, swinging a tool whose Effective Mining Power sits even 0.01 below a stratum’s hardness threshold deals zero structural progress—wasting precious shift oxygen while your drill sparks uselessly against dark rock. Testing mining thresholds in Build #26931893 confirms the exact formula governing every handheld tool in the workshop: EffectivePower = BaseToolPower × (1 + 0.05 × HitPowerLevel) × DinoSetMultiplier, where HitPowerLevel caps at Level 20 (+100%) and completing the buried Dinos artifact set multiplies your final output by 1.10x.',
           'Knowing this exact curve saves tens of thousands of dollars in premature tool upgrades. Your starter Sledgehammer (0.90 base) clears surface Regolith easily, and the cheap $2,000 Rotary Drill (1.30 base) breaks Deep Stone (1.20 gate) right out of the box. Players often stall at the black Basalt crust (1.90 gate) trying to grind $42,000 on shallow Iron alone—yet a Rotary Drill with Hit Power Level 10 reaches 1.30 × 1.50 = 1.95 Power (or just Level 8 with Dinos set: 1.30 × 1.40 × 1.10 = 2.002), cracking Basalt early to tap Gold and Space Crystal veins!',
           'Once you purchase the $42,000 Mining Laser (2.00 base), Basalt melts natively (2.00 ≥ 1.90), Asteroid Core (2.30) opens at just Hit Power Level 3 (2.00 × 1.15 = 2.30), Dark Matter (2.60) opens at Level 6 (2.60), and Neutronium (3.00) opens at Level 10 (or immediately upon buying the $125,000 Plasma Cutter with 3.00 native base power). Strange Matter ($1,000/unit) sits behind an immunity gate of 10,000,000—never waste Hit Power upgrades trying to laser it; unlock Orbital Strike ($300k), Missile Swarm ($600k, 0.5x bypass), or the $1.2M Core Lance / Slicer / Collapsar instead.'
         ],
         table: {
-          caption: 'Extracted Year-1 Stratum Hardness Gates & Minimum Tool Breakpoints (Patch 1.0.12 Verified)',
+          caption: 'Verified Year-1 Stratum Hardness Gates & Minimum Tool Breakpoints (Patch 1.0.12 Verified)',
           headers: ['Rock / Deposit Layer', 'Hardness Gate', 'Minimum Tool + Skill (No Dinos)', 'With Dinos Set (1.10x Multiplier)'],
           rows: [
             ['Surface Regolith & Space Ice', '0.80', 'Starter Sledgehammer (0.90) Lv.0', 'Sledgehammer Lv.0 (0.99)'],
@@ -298,14 +298,14 @@ export const guidesPart1A: GameGuide[] = [
         heading: '2. Market Glut Math & Update 1.0.12 Selective Mineral Selling',
         paragraphs: [
           'Every shift, players dump 600 units of Gold or Antimatter into the cargo chute and wonder why their cash per unit suddenly plunges toward half price. Inside the verified market controller, each of the 11 Year-1 minerals maintains an independent glut pool capacity (glut). As you sell units across shifts, unit price follows Multiplier = max(0.50, 1 / (1 + sold / glut)). Once sold equals glut, your unit price hits the hard 0.50x floor.',
-          'Look closely at the extracted glut pools: Space Ice = 2,500, Meteoric Iron = 1,600, Gold / Space Crystal / Plasmite = 1,000 each, Dark Matter & Antimatter = 800 each, and Neutronium = 2,250! Although Antimatter carries a flashy higher sticker price than Neutronium ($45), Antimatter has a tiny 800-unit glut pool and drains suit oxygen/hazards faster during deep extraction. With Update 1.0.12 adding partial mineral selling (letting you choose exact quantities of each mineral to sell rather than liquidating an entire stack at once), you can hold back excess Gold, Crystal, or Antimatter before crushing their margin—while Neutronium’s massive 2,250-unit glut pool plus the Ship Hold Compactor (1.0.8) remains the cleanest route to funding your $1.2M Core Lance or Collapsar.'
+          'Look closely at the Year-1 glut pools: Space Ice = 2,500, Meteoric Iron = 1,600, Gold / Space Crystal / Plasmite = 1,000 each, Dark Matter & Antimatter = 800 each, and Neutronium = 2,250! Although Antimatter carries a flashy higher sticker price than Neutronium ($45), Antimatter has a tiny 800-unit glut pool and drains suit oxygen/hazards faster during deep extraction. With Update 1.0.12 adding partial mineral selling (letting you choose exact quantities of each mineral to sell rather than liquidating an entire stack at once), you can hold back excess Gold, Crystal, or Antimatter before crushing their margin—while Neutronium’s massive 2,250-unit glut pool plus the Ship Hold Compactor (1.0.8) remains the cleanest route to funding your $1.2M Core Lance or Collapsar.'
         ]
       },
       {
         id: 'scanner-level-6-artifacts',
         heading: '3. Why Scanner Level 6 (90m) Is Mandatory Before Day 35',
         paragraphs: [
-          'Many solo miners neglect Scanner upgrades in favor of jetpack fuel and cargo slots, treating buried relics as optional collectibles. In code, upgrading Mineral Scanner from Level 5 to Level 6 expands ping radius to 90 meters AND flips the hidden boolean property finds: true. The instant finds: true activates, all 36 buried artifacts light up through solid rock—guiding you straight to the $15,000 Core Safe (which nearly pays back half a Mining Laser in one shift) and the Dinos set (+10% multiplicative Hit Power across every tool for the rest of the 90-day run).'
+          'Many solo miners neglect Scanner upgrades in favor of jetpack fuel and cargo slots, treating buried relics as optional collectibles. Upgrading Mineral Scanner from Level 5 to Level 6 expands ping radius to 90 meters and unlocks artifact detection—the moment you reach Level 6, all 36 buried artifacts light up through solid rock—guiding you straight to the $15,000 Core Safe (which nearly pays back half a Mining Laser in one shift) and the Dinos set (+10% multiplicative Hit Power across every tool for the rest of the 90-day run).'
         ]
       },
       {

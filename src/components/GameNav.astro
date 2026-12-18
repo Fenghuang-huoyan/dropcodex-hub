@@ -1,5 +1,6 @@
 ---
 import type { GameModule } from '../data/games';
+import { getRegistryEntry } from '../data/tools.registry';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -7,8 +8,11 @@ interface Props {
   active: 'overview' | 'calculator' | 'map' | 'database' | 'values' | 'guide';
 }
 const { game, active } = Astro.props;
-const showMap = game.hasRealMap !== false;
-const showValues = Boolean(game.hasPlayerTrading);
+const regEntry = getRegistryEntry(game.slug);
+// Only link to /overview, /guide, /database when the full hub is indexable (avoids linking crawlers into calc-only noindex sibling shells)
+const hasFullHub = regEntry ? regEntry.hasIndexableHub : true;
+const showMap = hasFullHub && game.hasRealMap !== false;
+const showValues = hasFullHub && Boolean(game.hasPlayerTrading);
 const calcTabLabel =
   game.slug === 'main-sequence'
     ? '60Hz Ratio Calc'
@@ -29,32 +33,44 @@ const calcTabLabel =
                   : 'Crafting Planner';
 ---
 <nav class="tool-tabs" aria-label={`${game.title} tools`}>
-  <a class:list={['tool-tab', active === 'overview' && 'active']} href={`/${game.slug}/`}>
-    <Icon name="grid" size={15} />
-    <span>Hub Overview</span>
-  </a>
+  {hasFullHub && (
+    <a class:list={['tool-tab', active === 'overview' && 'active']} href={`/${game.slug}/`}>
+      <Icon name="grid" size={15} />
+      <span>Hub Overview</span>
+    </a>
+  )}
   <a class:list={['tool-tab', active === 'calculator' && 'active']} href={`/${game.slug}/calculator/`}>
     <Icon name="calc" size={15} />
     <span>{calcTabLabel}</span>
   </a>
-  <a class:list={['tool-tab', active === 'guide' && 'active']} href={`/${game.slug}/guide/`}>
-    <Icon name="book" size={15} />
-    <span>Strategy Guide</span>
-  </a>
+  {hasFullHub && (
+    <a class:list={['tool-tab', active === 'guide' && 'active']} href={`/${game.slug}/guide/`}>
+      <Icon name="book" size={15} />
+      <span>Strategy Guide</span>
+    </a>
+  )}
   {showMap && (
     <a class:list={['tool-tab', active === 'map' && 'active']} href={`/${game.slug}/map/`}>
       <Icon name="map" size={15} />
       <span>Zone Tracker</span>
     </a>
   )}
-  <a class:list={['tool-tab', active === 'database' && 'active']} href={`/${game.slug}/database/`}>
-    <Icon name="db" size={15} />
-    <span>Full Database</span>
-  </a>
+  {hasFullHub && (
+    <a class:list={['tool-tab', active === 'database' && 'active']} href={`/${game.slug}/database/`}>
+      <Icon name="db" size={15} />
+      <span>Full Database</span>
+    </a>
+  )}
   {showValues && (
     <a class:list={['tool-tab', active === 'values' && 'active']} href={`/${game.slug}/values/`}>
       <Icon name="coins" size={15} />
       <span>Economy &amp; Values</span>
+    </a>
+  )}
+  {!hasFullHub && (
+    <a class="tool-tab" href="/games/">
+      <Icon name="grid" size={15} />
+      <span>All Game Tools</span>
     </a>
   )}
 </nav>

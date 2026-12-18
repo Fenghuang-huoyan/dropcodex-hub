@@ -15,7 +15,7 @@ export const monetizationConfig = {
   /** Tier 1: Display Ad Networks */
   ads: {
     adsense: {
-      enabled: true,
+      enabled: false,
       publisherClient: 'ca-pub-2671209221089689',
     },
     /** Single restrained peripheral ad slot below tool FAQ; empty string = zero DOM rendered */

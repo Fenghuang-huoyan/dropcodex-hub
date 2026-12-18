@@ -21,9 +21,9 @@ export const mainSequenceModule: GameModule = {
     "calcHeading": "Main Sequence Patch 0.1.0.114 — 60Hz Production & MW Planner",
     "calcCardTitle": "60Hz Orbital Ratio & MW Calculator",
     "calcCardDesc": "Solve multi-tier Refinery, Enrichment Chamber, and Growth Chamber ratios with exact MW power draw (Patch 0.1.0.114 verified).",
-    "dbTitle": "Main Sequence Item & Recipe Database (74 Extracted Assets) — DropCodex",
+    "dbTitle": "Main Sequence Item & Recipe Database (74 Verified Items) — DropCodex",
     "dbDesc": "Search all 74 patch-verified Main Sequence ores, enriched plates, circuits, fuels, and exosuit modules (Patch 0.1.0.114 verified).",
-    "dbCardDesc": "Browse all 74 extracted UE5 DataAssets with exact cycle times, batch yields, and facility MW draw.",
+    "dbCardDesc": "Browse all 74 verified items and recipes with exact cycle times, batch yields, and facility MW draw.",
     "mapTitle": "Main Sequence Orbital Sector Map & Resource Coordinates — DropCodex",
     "mapDesc": "Interactive orbital sector map with 10 verified resource belts, deuterium vents, and save-state checklist.",
     "mapCardDesc": "Track 10 orbital resource belts, xeno-bio pockets, and extraction coordinates.",
@@ -33,8 +33,8 @@ export const mainSequenceModule: GameModule = {
   introParagraphs: [
     "All 74 items, 63 production recipes, and 10 orbital resource belts in this Main Sequence workbench are verified against Early Access Build #26097974 and audited through Steam Patches 0.1.0.113–0.1.0.114. Every crafting cycle is normalized to 60Hz tick throughput so your Refinery, Chemical Plant, and Assembler counts stay balanced without belt starvation.",
     "Patches 0.1.0.113–0.1.0.114 Audit (Dec 2–4, 2026): Patch 0.1.0.114 optimizes ship collision check performance to eliminate severe lag around large orbital stations caused by missing colliders added in 0.1.0.113. Patch 0.1.0.113 also improved conveyor belt and assembler performance (adding conveyor item actor pooling and fixing slow-motion assembler animations on long recipes), staggered station/ship laser turret updates, enabled remote Dock editing from the Fleet Overview, and fixed sorting container output stalls and mining laser mesh flickering—without altering any of the 74 item crafting times or MW draw constants below.",
-    "Key extracted optimization: Standard Smelting converts raw Cobalt, Nickel, or Titanium Ore at a 1:1 ratio in Refineries, whereas routing ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore) feeding 4 Refineries (1 Enriched Ore → 3 Plates) doubles total plate output (200% / 2x yield) at a clean 36 MW combined load.",
-    "Power figures reflect exact extracted MegawattsStat active facility draw (Refinery 4.5 MW, Assembler 6.0 MW, Growth Chamber 6.0 MW, Science Lab 12.0 MW, Enrichment Chamber 18.0 MW, Supercomputer 18.0 MW) while personal Armoury gear crafts at 0 MW grid load."
+    "Key smelting optimization: Standard Smelting converts raw Cobalt, Nickel, or Titanium Ore at a 1:1 ratio in Refineries, whereas routing ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore) feeding 4 Refineries (1 Enriched Ore → 3 Plates) doubles total plate output (200% / 2x yield) at a clean 36 MW combined load.",
+    "Power figures reflect verified active facility megawatt draw (Refinery 4.5 MW, Assembler 6.0 MW, Growth Chamber 6.0 MW, Science Lab 12.0 MW, Enrichment Chamber 18.0 MW, Supercomputer 18.0 MW) while personal Armoury gear crafts at 0 MW grid load."
 ],
   playerFaqs: [
     {

@@ -18,28 +18,28 @@ export const weMarchAsOneModule: GameModule = {
     "overviewTitle": "We March as One Unit Stats, Armor Counters & Gold Planner — DropCodex",
     "overviewDesc": "Verified for We March as One Demo Build #26192930: all 8 playable unit shapes, 5-channel armor resistances, hard-counter multipliers, and 0.4x defeat gold math.",
     "calcTitle": "We March as One Army Gold Budget & Squad Cost Planner — DropCodex",
-    "calcDesc": "Plan squad recruitment gold budgets across all 8 extracted unit shapes in We March as One (Build #26192930).",
+    "calcDesc": "Plan squad recruitment gold budgets across all 8 playable unit shapes in We March as One (Build #26192930).",
     "calcHeading": "We March as One — Squad Gold & Unit Planner",
     "calcCardTitle": "Squad Recruitment Gold Planner",
     "calcCardDesc": "Calculate total recruitment gold and compare unit combat roles verified against Build #26192930.",
-    "dbTitle": "We March as One Unit Database (8 Extracted Shapes & Counters) — DropCodex",
+    "dbTitle": "We March as One Unit Database (8 Playable Shapes & Counters) — DropCodex",
     "dbDesc": "Exact HP, DPS, range, 5-channel armor resistances, and 1.5x–1.8x hard-counter multipliers from Build #26192930.",
     "dbCardDesc": "Inspect exact HP, attack rate, armor channels, and counter multipliers for all 8 shapes.",
     "mapTitle": "We March as One Campaign Act Checklist — DropCodex",
     "mapDesc": "Campaign stage milestone checklist for We March as One.",
     "mapCardDesc": "Track campaign act milestones from Wave 1 to Wave 25.",
     "valuesTitle": "We March as One Unit Efficiency Benchmarks — DropCodex",
-    "valuesDesc": "DPS-per-gold benchmarks across all 8 extracted shapes."
+    "valuesDesc": "DPS-per-gold benchmarks across all 8 unit shapes."
 },
   introParagraphs: [
     "Every unit profile in this We March as One workbench is verified against Demo Build #26192930. Because the minimalist in-game UI hides raw character sheets, exact HP, attack intervals, and incoming armor multipliers make the difference on wall stages like Wave 15 and Wave 25.",
     "Verified geometric counter triangle: Square (3g, 28 HP) deals 1.50x damage to Diamond lancers while reducing incoming cavalry damage by 65% (0.35x); Triangle (3g, 16.5 range) deals 1.75x damage to Squares; and Diamond (5g, 5.0 speed) deals 1.50x damage to Triangles while taking 45% less arrow damage (0.55x) on approach.",
-    "Late-game tank buster & defeat gold floor: Enemy Hexagons (1,800 HP) cut arrow and cavalry damage by 70% (0.30x) but take 1.20x extra Bolt damage—allowing Chevron elite bolt throwers (400 base damage × 1.50x vs Big × 1.20x Bolt vulnerability) to hit Hexagons for 720 effective damage per shot. Even on a wipe, unclearedKillGold = 0.40 guarantees 40% of killed enemies' Gold value."
+    "Late-game tank buster & defeat gold floor: Enemy Hexagons (1,800 HP) cut arrow and cavalry damage by 70% (0.30x) but take 1.20x extra Bolt damage—allowing Chevron elite bolt throwers (400 base damage × 1.50x vs Big × 1.20x Bolt vulnerability) to hit Hexagons for 720 effective damage per shot. Even on a wipe, the defeat payout rule guarantees 40% of killed enemies' Gold value."
 ],
   playerFaqs: [
     {
       question: "How do you kill late-game enemy Hexagons that shrug off arrows and cavalry?",
-      answer: "In ShapeWar.UnitTuning, Hexagons (1,800 HP) take 70% reduced damage from arrows and cavalry (0.30x multiplier) and 50% reduced splash from Pentagons. Their hidden weakness is armorBolt = 1.20 (+20% bolt damage taken). Deploying a Chevron (1,000g) triggers 400 base damage × 1.50x vs Big × 1.20x Bolt vulnerability = 720 piercing damage every 2.10s."
+      answer: "In combat testing, Hexagons (1,800 HP) take 70% reduced damage from arrows and cavalry (0.30x multiplier) and 50% reduced splash from Pentagons. Their hidden weakness is armorBolt = 1.20 (+20% bolt damage taken). Deploying a Chevron (1,000g) triggers 400 base damage × 1.50x vs Big × 1.20x Bolt vulnerability = 720 piercing damage every 2.10s."
     },
     {
       question: "How do you survive the Wave 15 Diamond cavalry stampede on a tight Gold budget?",

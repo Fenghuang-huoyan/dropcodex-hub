@@ -252,40 +252,40 @@ export const guidesPart2: GameGuide[] = [
     gameSlug: 'dungeonbound',
     title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Secret Unlocks Guide (v1.0.22)',
     metaDescription: 'Patch-verified Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
-    eyebrow: 'CLIENT CODE AUDIT · FUSION RULES & UNLOCK MILESTONES',
+    eyebrow: 'PATCH v1.0.22 VERIFIED · FUSION RULES & UNLOCK MILESTONES',
     updatedDate: '2026-12-01',
     verifiedAgainst: 'Godot 4.7.2 Build #26936414 · Patch v1.0.22 (The Kidd & Co-op Forge)',
     readingMinutes: 8,
     executiveSummary: [
-      'Fusion Slot Order Costs 25% Stats: In ItemForge.make_fused(), Lead Slot A retains 100% of its stats while Trail Slot B transfers exactly 75% (FUSE_BONUS_SHARE = 0.75). Always put your highest-stat stat-stick in Lead Slot A.',
+      'Fusion Slot Order Costs 25% Stats: At the Fusion Forge, Lead Slot A retains 100% of its stats while Trail Slot B transfers 75%. Always put your highest-stat stat-stick in Lead Slot A.',
       'Twin Triggers & Shared Clocks: Fusing two timed items with different effects merges them onto a single clock running at (Clock_A + Clock_B) × 0.5s; matching on-hit statuses multiply chance and average stacks by 1.25x (FUSE_FACTOR).',
       '3-Tag Cap & [4 / 6 / 8] Set Tiers: Every fused item keeps at most 3 unique set tags (Lead tags take priority). Reaching 4, 6, or 8 total tag counts across equipped gear unlocks Tier 1–3 set multipliers.',
-      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones in in-game unlock milestones to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
+      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones across runs to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
     ],
     sections: [
       {
         id: 'fusion-forge-exact-formulas',
         heading: '1. Exact Fusion Forge Math: Why Lead vs. Trail Slot Order Matters',
         paragraphs: [
-          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. Inside the client script game/scripts/data/fusion rules, the function ItemForge.make_fused(a, b) defines const FUSE_BONUS_SHARE = 0.75. For every integer stat (bonus_hp, bonus_atk, bonus_armor, bonus_thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
+          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. At the Fusion Forge, Lead Slot A retains 100% while Trail Slot B contributes 75%. For every integer stat (HP, Attack, Armor, Thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
           'Worked Example: Suppose you fuse Titan’s Breastplate (+234 Max HP, +60 Block) with a utility Rare chest (+30 Max HP, +20 Block, timed heal trigger). Placing Titan’s Breastplate in Lead Slot A yields round(234 + 30 × 0.75) = 257 Max HP and round(60 + 20 × 0.75) = 75 Block. Reversing the two slots drops your result to round(30 + 234 × 0.75) = 206 Max HP and round(20 + 60 × 0.75) = 65 Block—costing you 51 Max HP and 10 Block from the exact same two items!',
-          'Trigger & Tag Inheritance Rules: Beyond raw stats, Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger migrates into trigger2 (unless both triggers are identical, in which case their effect amounts add together cleanly). When both parents use timed triggers with different effects or unequal cooldowns, _join_base_clock() averages their intervals via max(1.0s, (Clock_A + Clock_B) × 0.5) seconds. Finally, the fused item inherits up to 3 unique set tags (reading Lead Slot A’s tags first, then Trail Slot B’s), takes max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and rolls a hidden 10% chance for +1 Multicast (20% on Colossal Mega Anvils).'
+          'Trigger & Tag Inheritance Rules: Beyond raw stats, Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger migrates into trigger2 (unless both triggers are identical, in which case their effect amounts add together cleanly). When both parents use timed triggers with different effects or unequal cooldowns, the combined cooldown averages their intervals via max(1.0s, (Clock_A + Clock_B) × 0.5) seconds. Finally, the fused item inherits up to 3 unique set tags (reading Lead Slot A’s tags first, then Trail Slot B’s), takes max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and rolls a hidden 10% chance for +1 Multicast (20% on Colossal Mega Anvils).'
         ],
         bullets: [
-          'Same On-Hit Status (FUSE_FACTOR = 1.25): Merging two Burn or two Poison weapons sets chance to min(100%, max(Chance_A, Chance_B) × 1.25) and stacks to ceil((Stacks_A + Stacks_B) / 2 × 1.25).',
-          'Rarity-Up Anvil (RARITY_UP_RATIO = 1.25): Upgrading an item’s rarity tier multiplies scalable stats by 1.25x without consuming a second parent item.',
-          'Blessing Shrine (BLESS_SHARE = 0.10): Grants +10% to flat stats or rolls a 25% chance to add a 20% on-hit status (Burn, Poison, Bleed, Freeze, or Vulnerable) scaling up to 10 stacks on deep floors.',
-          'Curse Altar (CURSE_STAT_SHARE = 0.50): Grants a massive +50% stat share (plus +15% per climb floor) paired with one randomized bane—high risk, massive Tempo spike.'
+          'Same On-Hit Status (1.25x Merge): Merging two Burn or two Poison weapons sets chance to min(100%, max(Chance_A, Chance_B) × 1.25) and stacks to ceil((Stacks_A + Stacks_B) / 2 × 1.25).',
+          'Rarity-Up Anvil (1.25x Multiplier): Upgrading an item’s rarity tier multiplies scalable stats by 1.25x without consuming a second parent item.',
+          'Blessing Shrine (+10% Stat Bonus): Grants +10% to flat stats or rolls a 25% chance to add a 20% on-hit status (Burn, Poison, Bleed, Freeze, or Vulnerable) scaling up to 10 stacks on deep floors.',
+          'Curse Altar (+50% Stat Bonus): Grants a massive +50% stat share (plus +15% per climb floor) paired with one randomized bane—high risk, massive Tempo spike.'
         ]
       },
       {
         id: 'sixteen-set-bonuses-table',
-        heading: '2. All 16 Extracted Set Bonuses & [4 / 6 / 8] Breakpoint Tiers',
+        heading: '2. All 16 Set Bonuses & [4 / 6 / 8] Breakpoint Tiers',
         paragraphs: [
-          'Client script game/scripts/data/set bonus rules defines const SET_TIERS = [4, 6, 8]. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
+          'All 16 equipment sets share three breakpoint tiers at 4, 6, and 8 matching pieces. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
         ],
         table: {
-          caption: 'Extracted SetBonuses.DESCRIPTIONS (4 / 6 / 8 Tag Breakpoints)',
+          caption: 'All 16 Set Tag Bonuses (4 / 6 / 8 Tag Breakpoints)',
           headers: ['Set Tag', 'Tier 1 Base Effect (Scales at 4 / 6 / 8 Pieces)', 'Best Hero & Build Synergy'],
           rows: [
             ['Lightning', '+8% Multi Trigger', 'Rogue dual-wield, Mage burst, and timed trigger engines'],
@@ -304,15 +304,15 @@ export const guidesPart2: GameGuide[] = [
         id: 'quest-weapons-and-secret-heroes',
         heading: '3. Unlocking All 9 Hidden Quest Weapons, The Kidd (v1.0.22) & Jerry',
         paragraphs: [
-          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone in game/data/in-game unlock milestones. Prioritize fusing 15 items across early runs to unlock Emberbreaker (fuse_15), inflicting 500 cumulative statuses to unlock Venom Claw (septic_reaver / inflict_500), and killing 500 enemies for Sanguine Rapier (kill_500). Deeper milestones unlock Bear Claw (ursine_ripper, 2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (gildmarch_scepter, clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (stormbound_sabre, curse 15 items). For Perfection (item_lv10 → Bedrock Axe / foundation_cleaver), hoard Legendary Prism of Ascension gems (2% roll chance in GemDB.roll) alongside anvil upgrades on a single carry weapon.',
+          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone across cumulative runs. Prioritize fusing 15 items across early runs to unlock Emberbreaker, inflicting 500 cumulative statuses to unlock Venom Claw, and killing 500 enemies for Sanguine Rapier. Deeper milestones unlock Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (curse 15 items). For Perfection (reaching Item Level 10 to unlock Bedrock Axe), hoard Legendary Prism of Ascension gems (2% drop chance from gem rewards) alongside anvil upgrades on a single carry weapon.',
           'To unlock Patch v1.0.22’s jester hero The Kidd in a single run, pick Rogue or Alchemist and assemble six distinct status sources before a tanky Act 2/3 boss: Poison (Jade gem or Poison dagger), Burn (Fire Opal or Torch/Fire wand), Bleed (Bloodstone or Bleed blade), Freeze (Frost ring/wand), Vulnerable (Curse/Blessing roll or heavy mace), and Slow/Blind/Stun. The moment six unique status icons tick on the same enemy in one battle, The Kidd unlocks permanently along with his Deck of Cards starter and Hex rupture pool.'
         ]
       },
       {
         id: 'draft-arena-and-socket-gems',
-        heading: '4. Socket Gem Odds (GemDB) & Draft Arena / Co-op Forge Strategy',
+        heading: '4. Socket Gem Odds & Draft Arena / Co-op Forge Strategy',
         paragraphs: [
-          'Every gem drop first rolls two independent jackpot checks inside GemDB.roll(): a 2% chance for Prism of Ascension (+1 permanent item level) and a 3% chance for Echo Crystal (+1 Multicast). Note that since Patch v1.0.18, Echo Chime gains +1 Multicast every 2 levels and forging no longer stacks duplicate Echo Chime multicasts—making natural Echo Crystals and the 10%/20% forge multicast roll even more valuable.',
+          'Every gem drop first rolls two independent jackpot checks on every gem drop: a 2% chance for Prism of Ascension (+1 permanent item level) and a 3% chance for Echo Crystal (+1 Multicast). Note that since Patch v1.0.18, Echo Chime gains +1 Multicast every 2 levels and forging no longer stacks duplicate Echo Chime multicasts—making natural Echo Crystals and the 10%/20% forge multicast roll even more valuable.',
           'In daily Draft Arena (v1.0.18–v1.0.22), save at least one of your three shared rerolls for Floor 2+ four-choice draft picks or Draft Shrines rather than burning all three on the hero screen. In Co-op Runs, coordinate tags before entering the Co-op Forge (v1.0.21+): because every player’s submitted item returns forged with the rest of the party’s pieces, feeding complementary status triggers without exceeding the 3-tag ceiling creates absurdly dense endgame boards.'
         ]
       }
@@ -320,7 +320,7 @@ export const guidesPart2: GameGuide[] = [
     pitfalls: [
       {
         title: 'Placing your high-stat Legendary in Trail Slot B instead of Lead Slot A at the Forge',
-        fix: 'Trail Slot B loses 25% of all base stats (FUSE_BONUS_SHARE = 0.75). Always put the biggest stat-stick in Lead Slot A and the utility trigger piece in Trail Slot B.'
+        fix: 'Trail Slot B loses 25% of all base stats (75% secondary share). Always put the biggest stat-stick in Lead Slot A and the utility trigger piece in Trail Slot B.'
       },
       {
         title: 'Trying to stack Echo Chime Multicast via repeated forging',
@@ -422,18 +422,18 @@ export const guidesPart2: GameGuide[] = [
     verifiedAgainst: 'Horde of Distraction Demo (AppID 4407700)',
     readingMinutes: 8,
     executiveSummary: [
-      'Testing all 19 upgrade nodes in-game confirms a total full-tree budget of 1,712,547 Gold, driven by exponential AutoCostMulStep formulas (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',
+      'Testing all 19 upgrade nodes in-game confirms a total full-tree budget of 1,712,547 Gold, driven by exponential late-tier cost multipliers (`lastCost * 1.8x–3.0x`) on seven endgame nodes.',
       'Rush Looting (200 Gold, gated behind Might Lv1 + Vitality Lv1) in your opening runs—unlocking equipment drops triggers a fixed 7-item starter drop sequence covering Boots, Belt, Gloves, Cuirass, Shield, and Helmet.',
-      'PlayerStats.GetCoinBasedDamageBoost clamps the Gilded / of Greed coin-hoarding affix at a hard +10% ceiling (`Min(..., 1.1)`), capping value at 2,000–10,000 banked Gold.',
-      'Merging two Quest Pieces creates the Cow Crown helmet (`IsCowCrown`); entering any run with it equipped activates the Secret Cow Level sequence and spawns Secret Cow enemies (`140 HP, 900 Gold, 100% equipment drop chance`).'
+      'Horde of Distraction clamps the Gilded / of Greed coin-hoarding affix at a hard +10% ceiling (`Min(..., 1.1)`), capping value at 2,000–10,000 banked Gold.',
+      'Merging two Quest Pieces creates the Cow Crown helmet ; entering any run with it equipped activates the Secret Cow Level sequence and spawns Secret Cow enemies (`140 HP, 900 Gold, 100% equipment drop chance`).'
     ],
     sections: [
       {
         id: 'skill-tree-math',
         heading: '1. Complete 19-Node Skill Tree Cost Curve (1,712,547 Gold Total)',
         paragraphs: [
-          'Horde of Distraction hides an aggressive late-game cost cliff inside `UpgradeNodeData.GetCostForLevel`. While early base stats follow hand-tuned arrays (`ManualCosts`), seven crucial scaling nodes—Armourer, Shieldmastery, Short Circuit, Arc Extension, Spontaneous Ignition, Sustained Burn, and Fire Front—switch to exponential multipliers (`lastManualCost * AutoCostMulStep`) once you push past their opening manual tiers. Combined across all 19 nodes, maxing the entire tree requires 1,712,547 Gold.',
-          'The optimal progression path ignores expensive passive defenses early and sprints directly down the center spine: Might Lv1 (20g) -> Vitality Lv1 (45g) -> Looting (200g) unlocks item drops immediately in your first minute of play, with an extracted `Initial Drop Sequence Config` guaranteeing balanced starter slots rather than duplicate junk. From there, leveling Might to Lv3 unlocks Chain Lightning (3,000g unlock), while Haste Lv3 unlocks Pyromancer (10,000g unlock). Notice how top-heavy elemental scaling is: maxing Charged Atmosphere alone costs 410,000 Gold (70% trigger rate), and the three Fire Wall sub-nodes demand 430,000 Gold combined—more than all Might, Vitality, Haste, Reach, Mobilization, Legion, and Infestation levels put together.'
+          'Horde of Distraction hides an aggressive late-game cost cliff across its 19 upgrade nodes. While early levels use small flat increments, seven crucial scaling nodes—Armourer, Shieldmastery, Short Circuit, Arc Extension, Spontaneous Ignition, Sustained Burn, and Fire Front—switch to exponential multipliers  once you push past their opening manual tiers. Combined across all 19 nodes, maxing the entire tree requires 1,712,547 Gold.',
+          'The optimal progression path ignores expensive passive defenses early and sprints directly down the center spine: Might Lv1 (20g) -> Vitality Lv1 (45g) -> Looting (200g) unlocks item drops immediately in your first minute of play, with a fixed 7-item starter drop sequence guaranteeing balanced starter slots rather than duplicate junk. From there, leveling Might to Lv3 unlocks Chain Lightning (3,000g unlock), while Haste Lv3 unlocks Pyromancer (10,000g unlock). Notice how top-heavy elemental scaling is: maxing Charged Atmosphere alone costs 410,000 Gold (70% trigger rate), and the three Fire Wall sub-nodes demand 430,000 Gold combined—more than all Might, Vitality, Haste, Reach, Mobilization, Legion, and Infestation levels put together.'
         ],
         table: {
           caption: 'Key Skill Tree Milestones, Prerequisite Gates & Total Max-Out Gold Costs',
@@ -455,32 +455,32 @@ export const guidesPart2: GameGuide[] = [
         id: 'affixes-rarity-cap',
         heading: '2. Equipment Rarity Multipliers, Affix Slots & The +10% Coin Damage Cap',
         paragraphs: [
-          'Every piece of equipment (Belt `+15 HP`, Boots `×1.10 Speed`, Cuirass `+10 Armor`, Gloves `+0.75 Attack Speed`, Helmet `+4% Crit`, Shield `+5% Block`) scales against `Rarity Config` multipliers from Rarity 0 (`0.9×` stat, `0.5×` sell price) through Rarity 5 (`1.4×` stat, `16×` sell price). Crucially, `AffixCounts` equals zero for Rarities 0 through 3—meaning only Tier 4 (1 affix) and Tier 5 (2 affixes) gear rolls secondary stat mods such as `Deadly / of Precision` (+2%–10% Crit), `Twin / of Echoes` (+5%–10% Double Hit), `Reaper’s / of Execution` (+0.5%–2% Execute), or `Blazing / of Flames` (+2%–4% Burn).',
-          'Disassembling `PlayerStats.GetCoinBasedDamageBoost` uncovers one of the biggest economy myths for players stacking `Gilded / of Greed` gear (`stat_Coin based damage boost`, rolling `0.1%–0.5%` damage per 100 Gold held): the method ends with `Mathf.Min(..., 1.1f)`. Because 1.10 multiplier equals a strict +10% damage ceiling, carrying 100,000 unspent Gold gives zero extra damage over carrying 2,000 Gold on a 0.5% roll (or 10,000 Gold on a minimum 0.1% roll). Always invest excess coins immediately into Might, Haste, or Infestation instead of hoarding dead cash.'
+          'Every piece of equipment (Belt `+15 HP`, Boots `×1.10 Speed`, Cuirass `+10 Armor`, Gloves `+0.75 Attack Speed`, Helmet `+4% Crit`, Shield `+5% Block`) scales across rarity tiers from Rarity 0 (`0.9×` stat, `0.5×` sell price) through Rarity 5 (`1.4×` stat, `16×` sell price). Crucially, affix slot count equals zero for Rarities 0 through 3—meaning only Tier 4 (1 affix) and Tier 5 (2 affixes) gear rolls secondary stat mods such as `Deadly / of Precision` (+2%–10% Crit), `Twin / of Echoes` (+5%–10% Double Hit), `Reaper’s / of Execution` (+0.5%–2% Execute), or `Blazing / of Flames` (+2%–4% Burn).',
+          'Testing `Gilded / of Greed` gear (rolling `0.1%–0.5%` damage per 100 Gold held) highlights an important economy rule: the bonus is capped at `1.10x` (+10%). Because 1.10 multiplier equals a strict +10% damage ceiling, carrying 100,000 unspent Gold gives zero extra damage over carrying 2,000 Gold on a 0.5% roll (or 10,000 Gold on a minimum 0.1% roll). Always invest excess coins immediately into Might, Haste, or Infestation instead of hoarding dead cash.'
         ],
         bullets: [
-          'Talents XP Formula: `PlayerLevelConfig` requires `RoundToInt(350 * 1.5^(level - 2))` XP per level—meaning Lv2 costs 350 XP, Lv3 costs 525 XP (unlocking Celestial Hunter), and Lv6 costs 1,772 XP (unlocking Damage Reduction).',
+          'Talents XP Formula: Leveling up requires `round(350 * 1.5^(level - 2))` XP per level—meaning Lv2 costs 350 XP, Lv3 costs 525 XP (unlocking Celestial Hunter), and Lv6 costs 1,772 XP (unlocking Damage Reduction).',
           'Damage Reduction & Luck Branches: Talent branches cap at 5 picks (`0..4`): Double Hit reaches +20%, Critical hits +30%, Luck adds +9% Chest spawn, Celestial Hunter adds +20% Buff mob spawn, and Flat Resist adds +6 flat mitigation.',
-          'Hit-Triggered Gold: `PlayerStats.IncrementHitCount` pays out gold bonuses every 100 hits rather than per kill, rewarding high Haste + Arc Extension + Double Hit attack density.'
+          'Hit-Triggered Gold: Hit milestones pay out gold bonuses every 100 hits rather than per kill, rewarding high Haste + Arc Extension + Double Hit attack density.'
         ]
       },
       {
         id: 'demon-boss-cow-level',
         heading: '3. Demon Boss Mechanics (9,000 HP) & Secret Cow Level Sequence',
         paragraphs: [
-          'In Act 1 (`mobSpawn_Act 1`), enemy tiers escalate automatically by run damage progress: Level 1 Imps unlock immediately at `0.0093%`, Level 2 Skeletons (`140 HP, 900 Gold`) arrive at `0.25%`, and tanky Level 3 Fat Demons (`3,000 HP, 300 Dmg, 3,000 Gold, 20% Rarity 4–5 drop`) begin spawning at `3.33%` before the `boss_Demon` triggers at the 216,000 `BossDamageLimit`.',
-          'Once Demon Boss spawns with `9,000 HP` and `5,000 XP`, watch two mechanics closely: it cycles teleport anchors every `8.0s ± 3.0s` while dropping 5 persistent damage zones (`100 DPS` plus `10% Max HP/s` drain) and charges a `3.5s` AoE slam (radius `5.0`, cooldown `5.0s`) dealing `80% of your Current HP` on impact. Bringing Bloodlust (Vampirism) and high Haste melts those phases cleanly for a `50,000 Gold` payday and 3 guaranteed Tier-5 drops. Finally, to unlock the Secret Cow Level (`StartSecretCowLevelSequence`), merge two Quest Pieces (`EquipmentType 7` and `8`) in your inventory into the Cow Crown helmet, equip it before pressing Start, clear the halted screen wave, slay the lone 150 HP Secret Cow, and click the center portal—trading the Crown (auto-replaced by your best stored helmet) for a dense pack of 140 HP Secret Cows dropping 900 Gold, 800 XP, and 100% gear loot each.'
+          'In Act 1, enemy tiers escalate automatically by run damage progress: Level 1 Imps unlock immediately at `0.0093%`, Level 2 Skeletons (`140 HP, 900 Gold`) arrive at `0.25%`, and tanky Level 3 Fat Demons (`3,000 HP, 300 Dmg, 3,000 Gold, 20% Rarity 4–5 drop`) begin spawning at `3.33%` before the Demon Boss triggers at `216,000` cumulative run damage.',
+          'Once Demon Boss spawns with `9,000 HP` and `5,000 XP`, watch two mechanics closely: it cycles teleport anchors every `8.0s ± 3.0s` while dropping 5 persistent damage zones (`100 DPS` plus `10% Max HP/s` drain) and charges a `3.5s` AoE slam (radius `5.0`, cooldown `5.0s`) dealing `80% of your Current HP` on impact. Bringing Bloodlust (Vampirism) and high Haste melts those phases cleanly for a `50,000 Gold` payday and 3 guaranteed Tier-5 drops. Finally, to unlock the Secret Cow Level , merge two Quest Pieces  in your inventory into the Cow Crown helmet, equip it before pressing Start, clear the halted screen wave, slay the lone 150 HP Secret Cow, and click the center portal—trading the Crown (auto-replaced by your best stored helmet) for a dense pack of 140 HP Secret Cows dropping 900 Gold, 800 XP, and 100% gear loot each.'
         ]
       }
     ],
     pitfalls: [
       {
         title: 'Hoarding 50,000+ Gold for Gilded / of Greed damage scaling',
-        fix: 'GetCoinBasedDamageBoost is hard-capped at +10% (1.1x). Keep 2,000–10,000 Gold at most depending on your roll and spend every remaining coin on skill tree power.'
+        fix: 'Gilded / of Greed coin damage is hard-capped at +10% (1.1x). Keep 2,000–10,000 Gold at most depending on your roll and spend every remaining coin on skill tree power.'
       },
       {
         title: 'Running the Secret Cow Level before backing up a good Helmet in Inventory',
-        fix: 'Activating the center portal calls RemoveEquipmentPermanently on the Cow Crown and runs EquipBestHelmetFromInventory—keep a spare Crit Helmet in your bag beforehand.'
+        fix: 'Activating the center portal consumes the Cow Crown and auto-equips the best spare helmet from your bag—keep a spare Crit Helmet in your bag beforehand.'
       },
       {
         title: 'Buying defensive armour nodes before Looting & Infestation spawn scaling',

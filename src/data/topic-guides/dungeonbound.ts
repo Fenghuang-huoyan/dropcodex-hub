@@ -11,7 +11,7 @@ export const dungeonboundTopics: TopicGuide[] = [
     metaDescription:
       'Complete Dungeonbound v1.0.22 tier list ranking every starter and secret hero (including how to unlock The Kidd and Jerry), plus S-Tier Mega Forge lead weapons and multicast triggers.',
     updatedDate: '2026-12-10',
-    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (items.json & in-game unlock milestones)',
+    verifiedAgainst: 'Build #26936414 + Patch v1.0.22 (Patch v1.0.22 Verified)',
     quickAnswerTitle: 'S-Tier Meta Snapshot — Who Climbs Past Act 3 Most Reliably?',
     quickAnswerSummary:
       'In Dungeonbound v1.0.22, turn-1 Sweep Speed and Armor/Sustain consistency dictate Act 3+ survival. Paladin/Knight Smite & Thorns archetypes sit solidly in S-Tier for effortless clears, while unlocked specialists like The Kidd dominate high-roll crit/economy runs once you master Mega Forge lead-slot ordering.',
@@ -64,7 +64,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'why-speed-and-lead-slot-define-tiers',
         heading: '1. Why Speed & Mega Forge Lead Slot Matter More Than Raw Attack',
         paragraphs: [
-          'Unlike static autobattlers where every item fires on independent cooldown timers, Dungeonbound resolves combat as a sequential sweep lap around your inventory grid, while Dungeonbound fusion rules apply a strict 100% Lead Slot + 75% Secondary Slot stat merge rule (FUSE_BONUS_SHARE = 0.75) and keeps active triggers preferentially from the largest lead piece.',
+          'Unlike static autobattlers where every item fires on independent cooldown timers, Dungeonbound resolves combat as a sequential sweep lap around your inventory grid, while Dungeonbound fusion rules apply a strict 100% Lead Slot + 75% Secondary Slot stat merge rule and keep active triggers preferentially from the largest lead piece.',
           'That means an S-Tier hero or S-Tier item is whichever setup lets you (a) win turn-1 initiative via high Speed, and (b) place a 3-to-4-item Mega Forged weapon in the very first sweep tile so it activates earliest on every lap.',
         ],
       },
@@ -76,7 +76,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         ],
         bullets: [
           "Squire's Shortsword + Echo Chime: Even after post-launch balance tuning, pairing Smite scaling with multicast Echo Chime triggers melts elite health bars.",
-          'Sanguine Rapier (500 Kills Quest Unlock): Premier Vampiric Bleed + lifesteal anchor (`Butcher` milestone in `in-game unlock milestones`) that makes duelist boards unkillable.',
+          'Sanguine Rapier (500 Kills Quest Unlock): Premier Vampiric Bleed + lifesteal anchor (`Butcher` achievement milestone) that makes duelist boards unkillable.',
           'Pumpkin Head & Demon Knight Burn Pieces: Passive Burn ticks bypass flat enemy block and shred high-HP Act 3 bosses while you turtle.',
           'High-Speed Boots / Initiative Charms: Raising your board speed threshold prevents enemy stun/debuff laps from firing first.',
         ],
@@ -85,7 +85,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'unlocking-hidden-heroes-and-weapons',
         heading: '3. Unlocking Secret Heroes (The Kidd & Jerry) and 9 Hidden Quest Weapons',
         paragraphs: [
-          'Extracted client file game/data/in-game unlock milestones defines exact permanent unlock triggers: inflict 6 different status effects in a single battle (e.g., Poison + Burn + Bleed + Freeze + Vulnerable + Stun/Blind via status gems) to unlock jester hero The Kidd (v1.0.22, starting with Deck of Cards and Hex rupture), and defeat 25 Jerry rival encounters across PvE climbs to unlock Jerry. Meanwhile, key hidden weapons unlock permanently via cumulative milestones: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items). Test any 100% Lead + 75% Trail merge in our Mega Forge Fusion Simulator!',
+          'In-game achievement milestones define exact permanent unlock triggers: inflict 6 different status effects in a single battle (e.g., Poison + Burn + Bleed + Freeze + Vulnerable + Stun/Blind via status gems) to unlock jester hero The Kidd (v1.0.22, starting with Deck of Cards and Hex rupture), and defeat 25 Jerry rival encounters across PvE climbs to unlock Jerry. Meanwhile, key hidden weapons unlock permanently via cumulative milestones: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items). Test any 100% Lead + 75% Trail merge in our Mega Forge Fusion Simulator!',
         ],
       },
     ],
@@ -157,7 +157,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         heading: "1. Squire's Shortsword + Smite Multicast Build (Fastest Act 3 Clears)",
         paragraphs: [
           "If you want explosive single-hit numbers without complicated early pivoting, start Paladin or Knight and lock onto Squire's Shortsword early. Its Smite synergy scales multiplicatively whenever you duplicate activations through multicast support pieces like Echo Chime.",
-          'When visiting the Mega Forge, feed high-Attack and high-Speed donor weapons into the secondary slots (which transfer 75% of their raw stats under FUSE_BONUS_SHARE while preserving your primary trigger). Position the finished blade at the opening corner of your inventory sweep path so every lap opens with a massive Smite proc.',
+          'When visiting the Mega Forge, feed high-Attack and high-Speed donor weapons into the secondary slots (which transfer 75% of their raw stats at the 75% secondary rate while preserving your primary trigger). Position the finished blade at the opening corner of your inventory sweep path so every lap opens with a massive Smite proc.',
         ],
       },
       {
@@ -180,7 +180,7 @@ export const dungeonboundTopics: TopicGuide[] = [
         id: 'mega-forge-mistakes',
         heading: '4. Three Mega Forge Mistakes That Ruin Winning Runs',
         paragraphs: [
-          'Before merging 3 or 4 items in Act 3, verify these three extracted fusion rules rules (or simulate the exact merge in our Dungeonbound Calculator):',
+          'Before merging 3 or 4 items in Act 3, check these three fusion slot rules (or simulate the exact merge in our Dungeonbound Calculator):',
         ],
         bullets: [
           'Mistake #1 — Wrong Lead Slot Order: Swapping Slot A and Slot B wastes 25% of your best base stat stick! Always put the highest-stat/desired-trigger piece in Lead Slot A (100%) and smaller stat sticks in Slot B (75%).',

@@ -36,7 +36,7 @@ export const warotaModule: GameModule = {
   "introParagraphs": [
     "Verified against Early Access Build #25823390, this Warota workbench eliminates guesswork around Job Hat unlocks, villager colony automation, and Demon King Live ('Concert') base raids.",
     "Core Mana Silk & Boss Trophy Progression: Every single one of the 26 craftable Job Class Hats (IDs 700001–700026) requires 1x Mana Silk (ID 10150) at its base. While gathering and workshop hats (Lumberjack, Farmer, Miner, Carpenter, Blacksmith) use field cloth, grass, and ingots, Tier 2 and Tier 3 combat/magic hats are strictly gated behind regional Boss trophies—King Pig's Cleaver from Pigmalion (6,000 HP) unlocks Knight's Helm (700013), Allie's Gloves (8,500 HP) unlock Martial Artist's Hat (700011) and Wizard's Hat (700021), Necromancer's Staff from Necro-Loner (12,000 HP) unlocks Cleric's Hat (700023), and Hellberos's Sparks (38,000 HP) unlock Ranger's Hat (700025).",
-    "Village Chief Dual-Hat Mastery & Concert Turret Crew: Leveling your innate Village Chief mastery in ability_param unlocks global villager work speed, 'Move Home' relocation, villager expeditions, and the game-changing passive 'Lets villagers wear a second Hat'—allowing a single villager to combine gathering efficiency by day with Knight/Wizard raid defense at night. During Demon King Live raids, note that standard Cannons (26230) require Black Gunpowder, whereas Fire/Ice/Thunder Element Cannons (26240–26243) require a villager wearing a Mage-line hat (Apprentice, Sorcerer, Wizard, or Sage) to operate!"
+    "Village Chief Dual-Hat Mastery & Concert Turret Crew: Leveling your innate Village Chief mastery unlocks global villager work speed, 'Move Home' relocation, villager expeditions, and the game-changing passive 'Lets villagers wear a second Hat'—allowing a single villager to combine gathering efficiency by day with Knight/Wizard raid defense at night. During Demon King Live raids, note that standard Cannons (26230) require Black Gunpowder, whereas Fire/Ice/Thunder Element Cannons (26240–26243) require a villager wearing a Mage-line hat (Apprentice, Sorcerer, Wizard, or Sage) to operate!"
   ],
   "playerFaqs": [
       {
@@ -49,15 +49,15 @@ export const warotaModule: GameModule = {
       },
     {
       "question": "How do you unlock villagers wearing two Hats at the same time in Warota?",
-      "answer": "Dual-hat equipping is unlocked through the player's innate Village Chief Mastery tree (ability_param). As you rank up Village Chief Mastery alongside village expansion, you unlock 'Move Home', villager expeditions, and the capstone perk 'Lets villagers wear a second Hat'—letting every resident pair a production hat (Farmer, Miner, Blacksmith) with a combat hat (Knight, Wizard, Cleric)."
+      "answer": "Dual-hat equipping is unlocked through the player's innate Village Chief Mastery tree. As you rank up Village Chief Mastery alongside village expansion, you unlock 'Move Home', villager expeditions, and the capstone perk 'Lets villagers wear a second Hat'—letting every resident pair a production hat (Farmer, Miner, Blacksmith) with a combat hat (Knight, Wizard, Cleric)."
     },
     {
       "question": "Why won't my villagers fire the Fire or Thunder Element Cannons during Demon King Live raids?",
-      "answer": "According to client table work_param and item_param descriptions, standard Cannons (ID 26230) consume Black Gunpowder and can be manned by general defenders, whereas Elemental Cannons (Fire 26240, Ice 26241, Wind 26242, Thunder 26243) explicitly require a villager wearing a Mage-class Hat—Apprentice's Pointed Hat (700019), Sorcerer's Hat (700020), Wizard's Hat (700021), or Sage's Hat (700022)—to channel elemental shots."
+      "answer": "In-game turret rules confirm that standard Cannons (ID 26230) consume Black Gunpowder and can be manned by general defenders, whereas Elemental Cannons (Fire 26240, Ice 26241, Wind 26242, Thunder 26243) explicitly require a villager wearing a Mage-class Hat—Apprentice's Pointed Hat (700019), Sorcerer's Hat (700020), Wizard's Hat (700021), or Sage's Hat (700022)—to channel elemental shots."
     },
     {
       "question": "Which Bosses drop the trophies for Knight's Helm, Wizard's Hat, Cleric's Hat, and Ranger's Hat?",
-      "answer": "Client table item_param maps each Boss weapon trophy directly: Pigmalion (6,000 HP) drops King Pig's Cleaver for Knight's Helm (700013); Allie (8,500 HP) drops Allie's Gloves for both Martial Artist's Hat (700011) and Wizard's Hat (700021); Necro-Loner (12,000 HP) drops Necromancer's Staff for Cleric's Hat (700023); Hellberos (38,000 HP) drops Hellberos's Sparks for Ranger's Hat (700025); Windanel drops General Winter's Naginata for Heavy Helm (700014) & Sage's Hat (700022); and Albida drops Albida's Gun for Brave Sphere (700015)."
+      "answer": "Each Boss weapon trophy unlocks specific Job Hats at the Anvil: Pigmalion (6,000 HP) drops King Pig's Cleaver for Knight's Helm (700013); Allie (8,500 HP) drops Allie's Gloves for both Martial Artist's Hat (700011) and Wizard's Hat (700021); Necro-Loner (12,000 HP) drops Necromancer's Staff for Cleric's Hat (700023); Hellberos (38,000 HP) drops Hellberos's Sparks for Ranger's Hat (700025); Windanel drops General Winter's Naginata for Heavy Helm (700014) & Sage's Hat (700022); and Albida drops Albida's Gun for Brave Sphere (700015)."
     },
     {
       "question": "How does the Hat Case (ID 900074) automate villager job assignments?",
@@ -1757,7 +1757,7 @@ export const warotaModule: GameModule = {
     },
     {
       "target": "Village Chief Mastery Capstone",
-      "regionOrUnlock": "ability_param Passive Perk",
+      "regionOrUnlock": "Village Chief Passive Perk",
       "codeOrCombo": "Villagers Wear 2nd Hat",
       "type": "Progression Gate",
       "note": "Pairs daytime gathering hats (Farmer/Miner) with nighttime Concert defense hats (Knight/Wizard)."

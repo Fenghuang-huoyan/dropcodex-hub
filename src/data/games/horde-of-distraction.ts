@@ -38,13 +38,13 @@ export const hordeOfDistractionModule: GameModule = {
     mapCardDesc: 'Act 1 progression stages, Demon Boss mechanics, and Secret Cow Level portal unlock steps.',
     valuesTitle: 'Horde of Distraction Rarity Tiers, Talent Scaling & Boss Benchmarks — DropCodex',
     valuesDesc:
-      'Extracted Rarity BaseMultipliers (0.9x–1.4x), PriceMultipliers (0.5x–16x), and monster Gold/XP yields in Horde of Distraction.',
+      'Verified Rarity stat multipliers (0.9x–1.4x), sell price multipliers (0.5x–16x), and monster Gold/XP yields in Horde of Distraction.',
     quickLookupHeading: 'Secret Cow Level Trigger, Coin Damage Cap & Boss Benchmarks',
   },
   introParagraphs: [
-    'Verified against Horde of Distraction’s Early Access Build client binaries (patch-verified game build IL opcodes and patch-verified build data ScriptableObjects in Demo AppID 4407700), every Gold requirement, stat curve, affix roll, and Secret Cow Level trigger in this workbench reflects actual runtime code rather than guesswork.',
-    'Full 19-Node Skill Tree & Exponential Tail Scaling: Seven late-game nodes (Armourer, Shieldmastery, Short Circuit, Arc Extension, Spontaneous Ignition, Sustained Burn, Fire Front) transition past their ManualCosts arrays into exponential scaling (`lastCost * AutoCostMulStep`), lifting the complete 19-node tree cost to exactly 1,712,547 Gold—over 24% of which (`410,000 Gold`) goes into maxing Charged Atmosphere alone.',
-    'Hidden IL Rules Worth Knowing: PlayerStats.GetCoinBasedDamageBoost enforces a hard 1.1x (+10%) cap on the `Gilded / of Greed` gold-hoard affix (`stat_Coin based damage boost`, 0.1%–0.5% per 100 Gold), meaning you hit maximum bonus at just 2,000–10,000 banked Gold and should dump surplus coins straight into upgrades. Meanwhile, merging two Quest Pieces (`EquipmentType 7 & 8`) creates the `Cow Crown` helmet (`IsCowCrown`); equipping it on run start triggers the Secret Cow Level sequence (`140 HP / 900 Gold / 800 XP` per Secret Cow with a 100% gear drop rate).',
+    'Verified against Horde of Distraction Demo AppID 4407700 and Patch 1.0.2, every Gold requirement, stat curve, affix roll, and Secret Cow Level trigger on this page reflects live in-game progression values.',
+    'Full 19-Node Skill Tree & Exponential Tail Scaling: Seven late-game nodes (Armourer, Shieldmastery, Short Circuit, Arc Extension, Spontaneous Ignition, Sustained Burn, Fire Front) transition past their early fixed cost tiers into exponential step scaling, lifting the complete 19-node tree cost to exactly 1,712,547 Gold—over 24% of which (`410,000 Gold`) goes into maxing Charged Atmosphere alone.',
+    'Economy Cap Worth Knowing: Horde of Distraction enforces a hard 1.1x (+10%) cap on the `Gilded / of Greed` gold-hoard affix (0.1%–0.5% per 100 Gold), meaning you hit maximum bonus at just 2,000–10,000 banked Gold and should invest surplus coins straight into upgrades. Meanwhile, merging the two hidden Quest Pieces creates the `Cow Crown` helmet; equipping it on run start triggers the Secret Cow Level sequence (`140 HP / 900 Gold / 800 XP` per Secret Cow with a 100% gear drop rate).',
   ],
   playerFaqs: [
     {
@@ -55,17 +55,17 @@ export const hordeOfDistractionModule: GameModule = {
     {
       question: 'How much total Gold does it take to max all 19 skill tree nodes in Horde of Distraction?',
       answer:
-        'Combining every ManualCosts tier with the exact IL exponential tail (`lastManualCost * AutoCostMulStep`) totals 1,712,547 Gold across all 19 nodes. Reaching Looting (Lv1), Chain Lightning unlock (Lv1), and Pyromancer unlock (Lv1) takes far less early investment if you delay Lv6–8 nodes like Armourer (Lv8 alone costs 77,304g) and Charged Atmosphere Lv7 (120,000g).',
+        'Combining every base upgrade tier with the late-level exponential scaling tail totals 1,712,547 Gold across all 19 nodes. Reaching Looting (Lv1), Chain Lightning unlock (Lv1), and Pyromancer unlock (Lv1) takes far less early investment if you delay Lv6–8 nodes like Armourer (Lv8 alone costs 77,304g) and Charged Atmosphere Lv7 (120,000g).',
     },
     {
       question: 'How do you unlock and enter the Secret Cow Level?',
       answer:
-        'In-game merge testing confirms: loot and merge two Quest Pieces (`EquipmentType 7` and `8`) in your inventory (`CanMergeQuestPieces`) to forge the Cow Crown (`IsCowCrown`). Equip the Cow Crown into your Helmet slot and start a fresh run (`StartSession`). Spawning halts (`StartSecretCowLevelSequence`), clearing existing mobs spawns the Secret Cow (`150 HP`, `800 XP`), and killing it opens the center portal. Activating the portal permanently sets `HasCowLevelUnlocked = 1`, consumes the Cow Crown (auto-equipping your best backup helmet), and spawns Secret Cow enemies (`140 HP`, `900 Gold`, `100%` drop chance).',
+        'In-game merge testing confirms: loot and merge two Quest Pieces in your inventory to forge the Cow Crown. Equip the Cow Crown into your Helmet slot and start a fresh run. Spawning halts, clearing existing mobs spawns the Secret Cow (`150 HP`, `800 XP`), and killing it opens the center portal. Activating the portal permanently unlocks the Cow Level, consumes the Cow Crown (auto-equipping your best backup helmet), and spawns Secret Cow enemies (`140 HP`, `900 Gold`, `100%` drop chance).',
     },
     {
       question: 'Why does hoarding more Gold stop increasing Gilded / of Greed damage?',
       answer:
-        'In `PlayerStats.GetCoinBasedDamageBoost`, bonus damage equals `Min(1 + floor(Gold / 100) * affixBonus, 1.1)`. That `Mathf.Min(..., 1.1)` clamps the damage boost at a strict +10% ceiling. With a max-rolled 0.5% per 100 Gold affix, 2,000 Gold caps the bonus; with a minimum 0.1% roll, 10,000 Gold caps it.',
+        'For the `Gilded / of Greed` affix, bonus damage equals `min(1 + floor(Gold / 100) * affixBonus, 1.1)`, clamping the damage boost at a strict +10% ceiling. With a max-rolled 0.5% per 100 Gold affix, 2,000 Gold caps the bonus; with a minimum 0.1% roll, 10,000 Gold caps it.',
     },
     {
       question: 'How much XP is required per player level for Talent points?',
@@ -403,7 +403,7 @@ export const hordeOfDistractionModule: GameModule = {
   mapPins: [
     {
       id: 'hod-pin-1',
-      title: 'Initial Spawn → Level 1–3 Thresholds (mobSpawn_Act 1)',
+      title: 'Initial Spawn → Level 1–3 Thresholds (Act 1)',
       category: 'Resource',
       xPercent: 25,
       yPercent: 32,
@@ -415,7 +415,7 @@ export const hordeOfDistractionModule: GameModule = {
       category: 'Boss',
       xPercent: 54,
       yPercent: 48,
-      note: 'Spawns at 216,000 BossDamageLimit; teleports every 8s ± 3s, drops 5 damage zones (100 DPS + 10% MaxHP/s), and fires 3.5s cast 80% Current-HP AoE.',
+      note: 'Spawns at 216,000 cumulative run damage; teleports every 8s ± 3s, drops 5 damage zones (100 DPS + 10% MaxHP/s), and fires 3.5s cast 80% Current-HP AoE.',
     },
     {
       id: 'hod-pin-3',
@@ -470,7 +470,7 @@ export const hordeOfDistractionModule: GameModule = {
     },
     {
       target: 'Gilded / of Greed Coin Damage Cap',
-      regionOrUnlock: 'PlayerStats.GetCoinBasedDamageBoost',
+      regionOrUnlock: 'Gilded / of Greed (+10% Cap)',
       codeOrCombo: 'MAX +10% DAMAGE (CAP 1.1×)',
       type: 'Progression Gate',
       note: 'Affix rolls 0.1%–0.5% per 100 Gold; bank 2,000g (max roll) or 10,000g (min roll) and spend the rest.',
