@@ -1,6 +1,31 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { gamesRegistry, type GameModule } from './games';
 import { allGameGuides, type GameGuide } from './guides';
 import { allTopicGuides, type TopicGuide } from './topic-guides';
+
+const ASSET_HASH_CACHE = new Map<string, string>();
+
+/**
+ * Appends an 8-char MD5 content fingerprint (?v=xxxxxxxx) to any /public asset path at build time.
+ * Keeps 30-day browser cache speed for unchanged images while guaranteeing instant cache-busting whenever an image file is updated.
+ */
+export function versionedPublicAsset(publicPath: string): string {
+  if (!publicPath || !publicPath.startsWith('/') || publicPath.includes('?')) return publicPath;
+  const cached = ASSET_HASH_CACHE.get(publicPath);
+  if (cached) return cached;
+  try {
+    const abs = path.join(process.cwd(), 'public', publicPath.replace(/^\/+/, ''));
+    const buf = fs.readFileSync(abs);
+    const hash = createHash('md5').update(buf).digest('hex').slice(0, 8);
+    const versioned = `${publicPath}?v=${hash}`;
+    ASSET_HASH_CACHE.set(publicPath, versioned);
+    return versioned;
+  } catch {
+    return publicPath;
+  }
+}
 
 export type RegistryEntryKind = 'tool' | 'hub';
 export type RegistryFilterGroup = 'tracker' | 'calculator' | 'hub';
@@ -42,10 +67,10 @@ export interface ToolRegistryEntry {
   externalCanonical?: (pathname: string) => string;
 }
 
-export const BRAND_OG_IMAGE = '/images/og-dropcodex.png';
+export const BRAND_OG_IMAGE = versionedPublicAsset('/images/og-dropcodex.png');
 export const TOPUP_ALLOWED_SLUGS = new Set(['marvel-rivals', 'hero-clash', 'age-of-spirits']);
 
-export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
+const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   // =========================================================================
   // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout)
   // =========================================================================
@@ -494,6 +519,11 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
     isolationReason: 'noindex',
   },
 ];
+
+export const TOOLS_REGISTRY: ToolRegistryEntry[] = RAW_TOOLS_REGISTRY.map((entry) => ({
+  ...entry,
+  cover: versionedPublicAsset(entry.cover),
+}));
 
 const REGISTRY_BY_SLUG = new Map<string, ToolRegistryEntry>(
   TOOLS_REGISTRY.map((entry) => [entry.slug, entry]),

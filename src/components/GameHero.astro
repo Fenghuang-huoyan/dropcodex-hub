@@ -1,5 +1,6 @@
 ---
 import type { GameModule } from '../data/games';
+import { versionedPublicAsset } from '../data/tools.registry';
 import GameNav from './GameNav.astro';
 
 interface Props {
@@ -11,12 +12,12 @@ interface Props {
 const { game, active, heading, subtitle } = Astro.props;
 ---
 <section class="compact-game-bar" style="overflow:hidden;max-width:100%;position:relative;">
-  <img class="compact-game-bg" src={game.art.hero} alt="" width="1280" height="720" decoding="async" style="width:100%;height:100%;max-width:100%;object-fit:cover;" />
+  <img class="compact-game-bg" src={versionedPublicAsset(game.art.hero)} alt="" width="1280" height="720" decoding="async" style="width:100%;height:100%;max-width:100%;object-fit:cover;" />
   <div class="compact-game-inner">
     <div class="compact-game-id">
       <img
         class="compact-capsule"
-        src={game.art.header}
+        src={versionedPublicAsset(game.art.header)}
         alt={game.title}
         width="460"
         height="215"
