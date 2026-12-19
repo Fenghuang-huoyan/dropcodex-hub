@@ -7,11 +7,12 @@ import {
   BRAND_OG_IMAGE,
   getIndexableStrategyGuides,
   getIndexableTopicGuides,
+  getTotalIndexableGuidesCount,
 } from '../../data/tools.registry';
 
 const topicGuides = getIndexableTopicGuides();
 const strategyGuides = getIndexableStrategyGuides();
-const totalGuideCount = topicGuides.length + strategyGuides.length;
+const totalGuideCount = getTotalIndexableGuidesCount();
 
 const schemas = [
   breadcrumb([
@@ -33,7 +34,7 @@ const schemas = [
   jsonLd={schemas}
 >
   <header class="home-intro">
-    <h1>Game Walkthroughs &amp; Strategy Guides ({totalGuideCount})</h1>
+    <h1>Game Walkthroughs &amp; <span class="nowrap">Strategy Guides ({totalGuideCount})</span></h1>
     <p>
       Pinpoint puzzle solutions, secret key locations, tier lists, and progression math paired with our interactive calculators.
     </p>
@@ -43,7 +44,7 @@ const schemas = [
     <div class="dir-section-head">
       <h2 class="dir-section-title">
         <Icon name="bolt" size={18} />
-        <span>Walkthroughs, Key Locations &amp; Tier Lists ({topicGuides.length})</span>
+        <span>Walkthroughs, Key Locations &amp; <span class="nowrap">Tier Lists ({topicGuides.length})</span></span>
       </h2>
     </div>
 
@@ -68,7 +69,7 @@ const schemas = [
     <div class="dir-section-head">
       <h2 class="dir-section-title">
         <Icon name="book" size={18} />
-        <span>Deep-Dive Mechanics &amp; Progression Guides ({strategyGuides.length})</span>
+        <span>Deep-Dive Mechanics &amp; <span class="nowrap">Progression Guides ({strategyGuides.length})</span></span>
       </h2>
     </div>
 

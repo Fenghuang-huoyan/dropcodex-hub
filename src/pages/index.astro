@@ -8,8 +8,8 @@ import {
   getHomeGameTools,
   getHomeMoreHubs,
   getIndexableRegistryEntries,
-  getIndexableTopicGuides,
   getPopularGuides,
+  getTotalIndexableGuidesCount,
   isWithinNewWindow,
 } from '../data/tools.registry';
 
@@ -17,7 +17,7 @@ const gameTools = getHomeGameTools();
 const popularGuides = getPopularGuides(6);
 const moreHubs = getHomeMoreHubs();
 const totalToolsCount = getIndexableRegistryEntries().length;
-const totalGuidesCount = getIndexableTopicGuides().length;
+const totalGuidesCount = getTotalIndexableGuidesCount();
 
 const homeSchemas = [webSite(), organization()];
 ---
@@ -79,7 +79,7 @@ const homeSchemas = [webSite(), organization()];
         <Icon name="book" size={18} />
         <span>Popular Guides</span>
       </h2>
-      <a class="dir-section-link" href="/guides/">All {totalGuidesCount} walkthroughs →</a>
+      <a class="dir-section-link" href="/guides/">All {totalGuidesCount} guides →</a>
     </div>
 
     <div class="guide-grid-3">

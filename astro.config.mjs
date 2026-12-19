@@ -8,36 +8,6 @@ import { hubConfig } from './src/config/hub.config.mjs';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
-const NO_MAP_SLUGS = new Set([
-  'marvel-rivals',
-  'gta-6',
-  'we-march-as-one',
-  'hero-clash',
-  'noble-fates',
-  'below-the-stone',
-  'no-asteroids',
-  'warota',
-  'dungeonbound',
-  'age-of-spirits',
-  'horde-of-distraction',
-]);
-const TRADING_SLUGS = new Set([]);
-
-const EXCLUDED_SITEMAP_SLUGS = new Set([
-  'gta-6',
-  'warota',
-  'we-march-as-one',
-  'below-the-stone',
-]);
-
-// 0-click legacy 4-page template games: keep ONLY their unique /calculator/ page in Sitemap to eliminate duplicate overview/db/guide bloat
-const CALC_ONLY_SITEMAP_SLUGS = new Set([
-  'marvel-rivals',
-  'no-asteroids',
-  'noble-fates',
-  'hero-clash',
-]);
-
 const gitTimeCache = new Map();
 
 function gitLastCommitMs(rel) {
@@ -77,21 +47,25 @@ function latestMtimeIso(relPaths) {
   return new Date(maxMs > 0 ? maxMs : Date.now()).toISOString();
 }
 
+function listDirFiles(relDir, ext) {
+  const absDir = path.join(ROOT_DIR, relDir);
+  if (!fs.existsSync(absDir)) return [];
+  return fs
+    .readdirSync(absDir, { withFileTypes: true })
+    .filter((d) => d.isFile() && d.name.endsWith(ext))
+    .map((d) => `${relDir}/${d.name}`);
+}
+
 const GLOBAL_LATEST_ISO = (() => {
   const candidates = [
     'src/data/tools.registry.ts',
-    'src/pages/index.astro',
     'src/pages/games/index.astro',
     'src/pages/guides/index.astro',
-    'src/pages/777-hero.astro',
-    'src/pages/fire-up-the-stadium.astro',
-    'src/pages/deforest-a-planet.astro',
-    'src/data/topic-guides/queens-domain.ts',
-    'src/data/topic-guides/dungeonbound.ts',
-    'src/data/topic-guides/enshrouded.ts',
-    'src/data/topic-guides/horde-of-distraction.ts',
-    'src/data/topic-guides/age-of-spirits.ts',
-    'src/data/games/enshrouded.ts',
+    ...listDirFiles('src/pages', '.astro').filter(
+      (p) => !['src/pages/404.astro', 'src/pages/about.astro', 'src/pages/contact.astro', 'src/pages/privacy.astro', 'src/pages/terms.astro'].includes(p),
+    ),
+    ...listDirFiles('src/data/topic-guides', '.ts'),
+    ...listDirFiles('src/data/games', '.ts'),
   ];
   return latestMtimeIso(candidates);
 })();
@@ -114,7 +88,6 @@ function resolveUrlLastmod(pageUrl) {
     if (parts.length === 1 && fs.existsSync(path.join(ROOT_DIR, `src/pages/${first}.astro`))) {
       return latestMtimeIso([`src/pages/${first}.astro`, 'src/data/tools.registry.ts']);
     }
-    // /[game]/guides/[topic]/ or /[game]/*
     if (parts.length >= 3 && parts[1] === 'guides') {
       return latestMtimeIso([
         `src/data/topic-guides/${first}.ts`,
@@ -130,28 +103,98 @@ function resolveUrlLastmod(pageUrl) {
   }
 }
 
+/**
+ * Post-build sitemap truth sync:
+ * Reads rendered dist HTML <head> directly (driven by tools.registry.ts -> SiteLayout.astro)
+ * and strips any URL whose HTML has <meta name="robots" content="...noindex..."> or an external/non-self canonical.
+ * Zero handwritten slug lists in astro.config.mjs.
+ */
+function syncSitemapWithRenderedHtml() {
+  return {
+    name: 'sync-sitemap-with-rendered-html',
+    hooks: {
+      'astro:build:done': async ({ dir }) => {
+        const distDir = fileURLToPath(dir);
+        const xmlFiles = fs
+          .readdirSync(distDir)
+          .filter((f) => /^sitemap-\d+\.xml$/i.test(f));
+
+        const isUrlIndexableHtml = (locUrl) => {
+          let u;
+          try {
+            u = new URL(locUrl);
+          } catch {
+            return false;
+          }
+          const relPath = u.pathname.replace(/^\/+|\/+$/g, '');
+          if (relPath === '404' || relPath === '404.html') return false;
+
+          const htmlCandidates = relPath
+            ? [path.join(distDir, relPath, 'index.html'), path.join(distDir, `${relPath}.html`)]
+            : [path.join(distDir, 'index.html')];
+          const htmlFile = htmlCandidates.find((p) => fs.existsSync(p));
+          if (!htmlFile) return false;
+
+          const raw = fs.readFileSync(htmlFile, 'utf8');
+          const headMatch = raw.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+          const head = headMatch ? headMatch[1] : raw.slice(0, 8000);
+
+          if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head)) {
+            return false;
+          }
+          if (/<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(head)) {
+            return false;
+          }
+
+          const canonMatch = head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+            || head.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
+          if (canonMatch) {
+            try {
+              const cu = new URL(canonMatch[1], hubConfig.siteUrl);
+              const normLoc = `${u.origin}${u.pathname.replace(/\/+$/, '') || '/'}`;
+              const normCanon = `${cu.origin}${cu.pathname.replace(/\/+$/, '') || '/'}`;
+              if (normLoc !== normCanon) return false;
+            } catch {
+              return false;
+            }
+          }
+          return true;
+        };
+
+        for (const xmlName of xmlFiles) {
+          const xmlPath = path.join(distDir, xmlName);
+          const xml = fs.readFileSync(xmlPath, 'utf8');
+          let kept = 0;
+          let dropped = 0;
+          const cleaned = xml.replace(/<url>[\s\S]*?<\/url>/gi, (block) => {
+            const locMatch = block.match(/<loc>([^<]+)<\/loc>/i);
+            if (!locMatch) return '';
+            if (isUrlIndexableHtml(locMatch[1].trim())) {
+              kept += 1;
+              return block;
+            }
+            dropped += 1;
+            return '';
+          });
+          fs.writeFileSync(xmlPath, cleaned, 'utf8');
+          console.log(`[sitemap-html-sync] ${xmlName}: kept ${kept} indexable URLs, stripped ${dropped} noindex/external-canonical URLs`);
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: hubConfig.siteUrl,
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => {
-        const u = new URL(page);
-        const parts = u.pathname.split('/').filter(Boolean);
-        if (parts[0] === '404') return false;
-        if (parts[0] && EXCLUDED_SITEMAP_SLUGS.has(parts[0])) return false;
-        if (parts[0] && CALC_ONLY_SITEMAP_SLUGS.has(parts[0]) && parts[1] !== 'calculator') return false;
-        if (parts.length === 2) {
-          const [slug, sub] = parts;
-          if (sub === 'map' && NO_MAP_SLUGS.has(slug)) return false;
-          if (sub === 'values' && !TRADING_SLUGS.has(slug)) return false;
-        }
-        return true;
-      },
+      filter: (page) => !new URL(page).pathname.startsWith('/404'),
       serialize: (item) => {
         item.lastmod = resolveUrlLastmod(item.url);
         return item;
       },
     }),
+    syncSitemapWithRenderedHtml(),
   ],
 });

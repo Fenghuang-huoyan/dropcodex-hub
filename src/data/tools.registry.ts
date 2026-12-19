@@ -38,6 +38,8 @@ export interface ToolRegistryEntry {
   hasIndexableGuide: boolean;
   /** Reason if isolated from public directories */
   isolationReason?: 'external-canonical' | 'noindex';
+  /** External canonical resolver when isolationReason === 'external-canonical' */
+  externalCanonical?: (pathname: string) => string;
 }
 
 export const BRAND_OG_IMAGE = '/images/og-dropcodex.png';
@@ -412,6 +414,8 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
     hasIndexableHub: false,
     hasIndexableGuide: false,
     isolationReason: 'external-canonical',
+    externalCanonical: (p) =>
+      p.includes('/calculator') ? 'https://warota.wiki/calculator' : 'https://warota.wiki/',
   },
   {
     slug: 'we-march-as-one',
@@ -437,6 +441,7 @@ export const TOOLS_REGISTRY: ToolRegistryEntry[] = [
     hasIndexableHub: false,
     hasIndexableGuide: false,
     isolationReason: 'external-canonical',
+    externalCanonical: () => 'https://wemarchasone.wiki/',
   },
   {
     slug: 'below-the-stone',
@@ -496,6 +501,32 @@ const REGISTRY_BY_SLUG = new Map<string, ToolRegistryEntry>(
 
 export function getRegistryEntry(slug: string): ToolRegistryEntry | undefined {
   return REGISTRY_BY_SLUG.get(slug);
+}
+
+/** Single-source SEO directive resolver for SiteLayout (<meta name="robots"> & <link rel="canonical">) */
+export function resolveEntrySeoDirectives(
+  pathname: string,
+  explicitNoindex = false,
+  siteUrl = 'https://dropcodex.com',
+): { effectiveNoindex: boolean; canonical: string } {
+  const currentSlug = pathname.split('/').filter(Boolean)[0] || '';
+  const entry = REGISTRY_BY_SLUG.get(currentSlug);
+
+  const canonical = entry?.externalCanonical
+    ? entry.externalCanonical(pathname)
+    : new URL(pathname, siteUrl).href;
+
+  const isArchivedNoindex = Boolean(
+    entry && (entry.isolationReason === 'noindex' || (!entry.indexable && !entry.externalCanonical)),
+  );
+  const isCalcOnlyNonCalc = Boolean(
+    entry && entry.indexable && entry.kind === 'hub' && !entry.hasIndexableHub && !pathname.includes('/calculator'),
+  );
+
+  return {
+    effectiveNoindex: explicitNoindex || isArchivedNoindex || isCalcOnlyNonCalc,
+    canonical,
+  };
 }
 
 export function requireToolEntry(slug: string): ToolRegistryEntry {
@@ -618,6 +649,11 @@ export function getIndexableStrategyGuides(): EnrichedStrategyGuide[] {
     });
   }
   return out;
+}
+
+/** Single-source total count of all indexable guides on /guides/ (walkthroughs + deep-dive strategy guides) */
+export function getTotalIndexableGuidesCount(): number {
+  return getIndexableTopicGuides().length + getIndexableStrategyGuides().length;
 }
 
 /** Unified Search Index builder — strictly generated from tools.registry.ts + indexable sub-assets */

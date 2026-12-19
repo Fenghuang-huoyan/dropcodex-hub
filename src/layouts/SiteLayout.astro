@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { hubConfig } from '../config/hub.config.mjs';
 import { monetizationConfig } from '../config/monetization';
-import { BRAND_OG_IMAGE, getRegistryEntry } from '../data/tools.registry';
+import { BRAND_OG_IMAGE, getRegistryEntry, resolveEntrySeoDirectives } from '../data/tools.registry';
 
 export interface Props {
   title: string;
@@ -25,19 +25,8 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const pathname = Astro.url.pathname;
 const currentSlug = pathname.split('/').filter(Boolean)[0] || '';
 
-// Preserve all legacy canonical & noindex rules unchanged
-const STANDALONE_CANONICAL_MAP: Record<string, (p: string) => string> = {
-  warota: (p) => (p.includes('/calculator') ? 'https://warota.wiki/calculator' : 'https://warota.wiki/'),
-  'we-march-as-one': () => 'https://wemarchasone.wiki/',
-};
-const CALC_ONLY_SLUGS = new Set(['marvel-rivals', 'no-asteroids', 'noble-fates', 'hero-clash']);
-const isCalcOnlyNonCalc = CALC_ONLY_SLUGS.has(currentSlug) && !pathname.includes('/calculator');
-const effectiveNoindex =
-  noindex || currentSlug === 'gta-6' || currentSlug === 'below-the-stone' || isCalcOnlyNonCalc;
-
-const canonical = STANDALONE_CANONICAL_MAP[currentSlug]
-  ? STANDALONE_CANONICAL_MAP[currentSlug](pathname)
-  : new URL(pathname, hubConfig.siteUrl).href;
+// Derive canonical & noindex strictly from tools.registry.ts (single source of truth; preserves all legacy URLs & tags)
+const { effectiveNoindex, canonical } = resolveEntrySeoDirectives(pathname, noindex, hubConfig.siteUrl);
 
 const ogImageUrl = new URL(ogImage, hubConfig.siteUrl).href;
 const gaId = hubConfig.gaMeasurementId.trim();

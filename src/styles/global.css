@@ -356,6 +356,9 @@ summary:focus-visible {
   align-items: center;
   gap: 0.45rem;
 }
+.nowrap {
+  white-space: nowrap;
+}
 .dir-section-link {
   font-size: 0.83rem;
   font-weight: 700;

@@ -8,7 +8,7 @@ export const heroClashModule: GameModule = {
   releaseLabel: 'International Server · Nov 2026',
   engine: 'Red Diamonds & Split-Pack Math',
   genre: 'Idle Strategy RPG · Top-Up Planner',
-  officialStoreUrl: 'https://play.google.com/store/apps/details?id=com.glaciers.heroclash',
+  officialStoreUrl: 'https://play.google.com/store/apps/details?id=com.xgame.newglobal.na.gp',
   priceLabel: 'Free-to-Play · ~11.8% UID Top-Up Savings',
   summary:
     'Compare all 9 official Hero Clash Red Diamonds tiers ($2.99–$199.99) against live no-password UID recharge rates ($2.65–$186.00), uncover the 2× 9,999 split-pack discount ($9.60 cheaper than 19,999), and claim verified gift codes.',
