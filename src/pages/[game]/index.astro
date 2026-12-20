@@ -128,13 +128,13 @@ const schemas = [
   )}
 
   {game.slug === 'main-sequence' && (
-    <section class="panel" style="margin-bottom:1.15rem;" aria-label="Main Sequence Patch 0.1.0.117 Holiday Event Checklist">
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label="Main Sequence Hotfix 0.1.0.118 Holiday Event Checklist">
       <div class="panel-head">
         <div>
-          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">PATCH 0.1.0.117 · UNOFFICIAL FAN TOOL · CHECKED DEC 20, 2026</span>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">HOTFIX 0.1.0.118 · UNOFFICIAL FAN TOOL · CHECKED DEC 20, 2026</span>
           <h2 class="panel-title">Holiday Event &amp; New Station Modules Checklist</h2>
           <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
-            Track all limited-time Holiday Event unlocks and permanent 0.1.0.117 modules. Progress saves automatically in your browser.
+            Track all limited-time Holiday Event unlocks and permanent modules through Hotfix 0.1.0.118. Progress saves automatically in your browser.
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
@@ -152,10 +152,10 @@ const schemas = [
             { id: 'warp-outpost', label: 'Unlock Warp Drive & reach a Trading Outpost', meta: 'Holiday Event prereq' },
             { id: 'snowglobe', label: 'Buy Snowglobe at the Trading Outpost', meta: 'Makes Basic & Rare Presents' },
             { id: 'presents', label: 'Produce Basic & Rare Presents', meta: 'Feed to Christmas Tree Module' },
-            { id: 'tree-module', label: 'Build Christmas Tree Module & unlock decorations', meta: 'Large Present + Fir Tree' },
+            { id: 'tree-module', label: 'Build Christmas Tree Module & unlock decorations', meta: 'Fixed in 0.1.0.118 · Large Present + Fir Tree' },
             { id: 'santas-sleigh', label: "Unlock Quantum Science & build Santa's Sleigh", meta: 'Purchase & build at Ship Hangar' },
-            { id: 'shield-gen', label: 'Research Station Shield Generator', meta: 'Permanent 0.1.0.117 module' },
-            { id: 'elev-ext', label: 'Research Elevator Extension 1x1 & 2x2', meta: 'Permanent 0.1.0.117 modules' },
+            { id: 'shield-gen', label: 'Research Station Shield Generator', meta: 'Permanent module (0.1.0.117+)' },
+            { id: 'elev-ext', label: 'Research Elevator Extension 1x1 & 2x2', meta: 'Permanent modules (0.1.0.117+)' },
             { id: 'corridors', label: 'Unlock Ship Corridor 1x1 & Station Corridor 2x2', meta: 'Ship Dec 1 + Trading Outpost' },
           ].map((step) => (
             <label style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.72rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer;">
@@ -174,7 +174,7 @@ const schemas = [
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.65rem 0.8rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); font-size:0.78rem; color:var(--text-dim);">
           <span>
-            <strong style="color:var(--text);">Launch note (Dec 19–20):</strong> Some Steam players reported the Christmas Tree Module or Rare Present recipe missing right after 0.1.0.117 went live. Check Steam for hotfixes if your trader only shows the Snowglobe.
+            <strong style="color:var(--text);">Hotfix 0.1.0.118 (Dec 20):</strong> Fixed the seasonal content override bug that kept the Christmas Tree Module out of the Trading Outpost. Update on Steam if your trader only shows the Snowglobe.
           </span>
           <a class="btn btn-xs" href="/main-sequence/calculator/">Open 60Hz Ratio &amp; MW Calc →</a>
         </div>
@@ -436,8 +436,8 @@ const schemas = [
       <div class="panel-body">
         <div class="tool-guide-grid">
           <div class="tool-guide-step">
-            <h3>1. Check off Patch 0.1.0.117 unlocks</h3>
-            <p>Tick each Holiday Event and permanent module step as you unlock Warp Drive, reach a Trading Outpost, buy the Snowglobe, and build Santa's Sleigh. Your ticks save automatically in this browser and can be shared with co-op teammates via Copy Share Link.</p>
+            <h3>1. Check off Holiday Event unlocks</h3>
+            <p>Tick each Holiday Event and permanent module step as you unlock Warp Drive, reach a Trading Outpost, buy the Snowglobe and Christmas Tree Module (fixed in Hotfix 0.1.0.118), and build Santa's Sleigh. Your ticks save automatically in this browser and can be shared with co-op teammates via Copy Share Link.</p>
           </div>
           <div class="tool-guide-step">
             <h3>2. Plan 60Hz factory ratios &amp; MW draw</h3>
@@ -445,7 +445,7 @@ const schemas = [
           </div>
           <div class="tool-guide-step">
             <h3>3. Filter the 74-item table by keyword</h3>
-            <p>Type multiple words separated by spaces (for example <code>enriched titanium</code> or <code>supercomputer 18</code>) in either search box to narrow down recipes, facilities, or Patch 0.1.0.117 unlock rules.</p>
+            <p>Type multiple words separated by spaces (for example <code>enriched titanium</code> or <code>supercomputer 18</code>) in either search box to narrow down recipes, facilities, or Hotfix 0.1.0.118 unlock rules.</p>
           </div>
         </div>
       </div>

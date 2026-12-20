@@ -295,7 +295,7 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     gameTitle: 'Main Sequence',
     shortTitle: 'Main Sequence',
     toolTitle: '60Hz Ratio Calc, MW Planner & Holiday Event Checklist',
-    cardSubtitle: 'Patch 0.1.0.117 · 60Hz Calc · Holiday Unlocks',
+    cardSubtitle: 'Hotfix 0.1.0.118 · 60Hz Calc · Holiday Unlocks',
     href: '/main-sequence/',
     cover: '/images/games/main-sequence/header.jpg',
     steamAppId: 2487190,
@@ -303,11 +303,11 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     launchedAt: '2026-11-06',
     verifiedAt: '2026-12-20',
     verifiedDisplay: 'Dec 20, 2026',
-    versionLabel: 'Patch 0.1.0.117 · Holiday Event',
+    versionLabel: 'Hotfix 0.1.0.118 · Holiday Event',
     summary:
-      'Track Patch 0.1.0.117 Holiday Event unlocks (Snowglobe, Christmas Tree Module, Santa\'s Sleigh), 3x Biosample ratios, and 60Hz factory MW loads.',
+      'Track Holiday Event unlocks (Snowglobe, Christmas Tree Module, Santa\'s Sleigh) on Hotfix 0.1.0.118, plus 3x Biosample ratios and 60Hz factory MW loads.',
     searchKeywords:
-      'main sequence 0.1.0.117 holiday event snowglobe christmas tree module santa sleigh station shield generator elevator extension biosample 3x 60hz factory ratio calculator power mw planner sector map',
+      'main sequence 0.1.0.118 0.1.0.117 hotfix holiday event snowglobe christmas tree module trading outpost santa sleigh station shield generator elevator extension biosample 3x 60hz factory ratio calculator power mw planner sector map',
     indexable: true,
     hasIndexableHub: true,
     hasIndexableGuide: true,

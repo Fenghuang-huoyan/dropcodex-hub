@@ -3,30 +3,31 @@ import type { GameGuide } from './types';
 export const guidesPart1A: GameGuide[] = [
   {
     gameSlug: 'main-sequence',
-    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Patch 0.1.0.117 Holiday Event',
-    metaDescription: 'Unofficial Main Sequence factory guide (checked Dec 20, 2026 for Patch 0.1.0.117 Holiday Event): Snowglobe and Santa\'s Sleigh unlocks, 3x Biosample ratios, 1:4 enriched smelting, and 48 MW fusion grids.',
-    eyebrow: 'Unofficial Fan Guide · Patch 0.1.0.117 (Holiday Event)',
+    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Hotfix 0.1.0.118 Holiday Event',
+    metaDescription: 'Unofficial Main Sequence factory guide (checked Dec 20, 2026 for Hotfix 0.1.0.118): Trading Outpost Christmas Tree Module fix, Snowglobe and Santa\'s Sleigh unlocks, 3x Biosample ratios, 1:4 enriched smelting, and 48 MW fusion grids.',
+    eyebrow: 'Unofficial Fan Guide · Hotfix 0.1.0.118 (Holiday Event)',
     updatedDate: '2026-12-20',
-    verifiedAgainst: 'Main Sequence Early Access Patch 0.1.0.117 (Holiday Event Update, checked Dec 20, 2026)',
+    verifiedAgainst: 'Main Sequence Early Access Hotfix 0.1.0.118 & Patch 0.1.0.117 (checked Dec 20, 2026)',
     readingMinutes: 10,
     executiveSummary: [
-      'Patch 0.1.0.117 (Dec 19, 2026) adds the Holiday Event at the Trading Outpost (Warp Drive required): buy the Snowglobe and Christmas Tree Module, feed presents for decorations, and unlock Santa\'s Sleigh at the Ship Hangar once Quantum Science is researched.',
+      'Hotfix 0.1.0.118 (Dec 20, 2026) fixed the seasonal content override bug that hid the Christmas Tree Module at the Trading Outpost. With Warp Drive unlocked, you can buy both the Snowglobe and Christmas Tree Module, feed presents for decorations, and unlock Santa\'s Sleigh at the Ship Hangar once Quantum Science is researched.',
       'Four permanent modules joined the base game in 0.1.0.117: Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1/2x2 (research), and Station Shield Generator (research).',
-      'Biosample Collector speed is now 3x faster with a 50:25:25 ratio, and Xenobacteria, Xenoeukarya, and Xenoarchaea stack to 100. Multisensor was removed from abandoned station unlocks, so late-game factories must build the Supercomputer + Encoded Simulation Matrix chain.',
+      'Biosample Collector speed is 3x faster with a 50:25:25 ratio, and Xenobacteria, Xenoeukarya, and Xenoarchaea stack to 100. Multisensor was removed from abandoned station unlocks, so late-game factories must build the Supercomputer + Encoded Simulation Matrix chain.',
       'Switching raw ore lines to 1:4 Enriched Smelting doubles plate output per mined node (200% yield), and keeping 48 MW Fusion Reactor grids under 85% load (40.8 MW per reactor) prevents brownouts during restarts.'
     ],
     sections: [
       {
         id: 'holiday-event-and-patch-0117',
-        heading: '1. Patch 0.1.0.117 Holiday Event, New Modules & Balance Changes',
+        heading: '1. Hotfix 0.1.0.118 & Patch 0.1.0.117: Holiday Event, New Modules & Balance Changes',
         paragraphs: [
-          'The Holiday Event Update (Patch 0.1.0.117, Dec 19, 2026) splits into limited-time festive unlocks and permanent station upgrades. To start the event, research and build the Warp Drive, fly to a Trading Outpost, and pick up the Snowglobe (for manufacturing Basic and Rare Presents) alongside the Christmas Tree Module. Place the Christmas Tree Module on a station and supply it with presents to unlock the Large Present and Fir Tree decorations; mining drones also receive Santa hats during the event.',
-          'Players who have reached Quantum Science in the tech tree can buy the Santa\'s Sleigh fighter and construct it at the Ship Hangar Module. The hangar UI was reworked in the same update, and fighter tooltips now display the updated fighter build costs directly. One launch heads-up: several players on Steam Discussions reported right after 0.1.0.117 went live that the Christmas Tree Module or Rare Present option was missing from their Trading Outpost or Snowglobe list, so check for follow-up hotfixes if your save only shows the Snowglobe.',
-          'Outside the holiday items, Patch 0.1.0.117 adds four permanent building pieces: Ship Corridor 1x1 (unlocked with Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and the Station Shield Generator (research). It also fixes the power overview display overflowing into negative numbers, mining drones sticking to an old resource after changing target in the drone bay, fighters teleporting or drifting off while docking/undocking, and removes the research requirement for picking Relic Shards in logistics filters.'
+          'The Holiday Event Update (Patch 0.1.0.117, Dec 19, 2026) splits into limited-time festive unlocks and permanent station upgrades. To start the event, research and build the Warp Drive, fly to a Trading Outpost, and pick up the Snowglobe (for manufacturing Basic and Rare Presents) alongside the Christmas Tree Module. Place the Christmas Tree Module on a station and supply it with presents to unlock the Large Present and Fir Tree decorations; mining drones also wear Santa hats during the event.',
+          'Hotfix 0.1.0.118 (Dec 20, 2026) fixed the seasonal content override issue that stopped the Christmas Tree Module from showing up at the Trading Outpost right after 0.1.0.117 launched. If your trader only lists the Snowglobe, update on Steam first. Players who have reached Quantum Science in the tech tree can also buy the Santa\'s Sleigh fighter and build it at the Ship Hangar Module, where the reworked hangar UI and tooltips now show the updated fighter build costs.',
+          'Outside the holiday items, Patch 0.1.0.117 added four permanent building pieces: Ship Corridor 1x1 (unlocked with Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and the Station Shield Generator (research). It also fixed the power overview display overflowing into negative numbers, mining drones sticking to an old resource after changing target in the drone bay, fighters teleporting or drifting off while docking or undocking, and removed the research requirement for picking Relic Shards in logistics filters.'
         ],
         bullets: [
-          'Biosample buff: Collector speed is 3x faster, collection ratio is now 50:25:25, and all three Xeno cultures stack to 100.',
-          'Multisensor progression fix: Multisensor no longer unlocks from abandoned stations—plan 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.',
+          'Hotfix 0.1.0.118 fix: Resolved the seasonal content override bug so the Christmas Tree Module is now available at the Trading Outpost.',
+          'Biosample buff: Collector speed is 3x faster, collection ratio is 50:25:25, and all three Xeno cultures stack to 100.',
+          'Multisensor progression fix: Multisensor no longer unlocks from abandoned stations. Plan 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.',
           'Trading Outpost fixes: Redesigned UI, fixed station level display, and fixed trades failing to refresh after a purchase.'
         ]
       },
@@ -34,7 +35,7 @@ export const guidesPart1A: GameGuide[] = [
         id: 'tick-rate-and-belt-math',
         heading: '2. How the 60Hz Orbital Tick Clock Governs Machine Ratios',
         paragraphs: [
-          'Every extractor, smelter, chemical wash vat, and orbital assembler in Main Sequence advances its progress bar on a fixed 60Hz simulation step checked against Build #26097974 and Patch 0.1.0.117. Main Sequence waits for exact tick completion before ejecting items onto logistics rails. If a recipe takes 4.0 seconds with an output of 1, a single machine produces 15.0 units per minute at 100% uptime.',
+          'Every extractor, smelter, chemical wash vat, and orbital assembler in Main Sequence advances its progress bar on a fixed 60Hz simulation step checked against Build #26097974 through Hotfix 0.1.0.118. Main Sequence waits for exact tick completion before ejecting items onto logistics rails. If a recipe takes 4.0 seconds with an output of 1, a single machine produces 15.0 units per minute at 100% uptime.',
           'Most mid-game factory stalls happen because inserter transfer delay or belt saturation leaves a machine idle for 6 to 12 ticks per cycle. A 10-tick delay on a 2.0-second recipe cuts 8.3% off real throughput, starving downstream circuits and hull plates. When planning a 60-unit-per-minute bus in the 60Hz Ratio Calculator, treat exact integer ratios as the floor and add one spare upstream smelter per eight machines when two ingredients share a split manifold.',
           'Direct-insertion pairs outperform long manifold buses for high-volume intermediates. Earlier patches (0.1.0.113–0.1.0.114) added conveyor belt item actor pooling, fixed slow-motion assembler animations on long recipes, enabled remote Dock editing from the Fleet Overview, and fixed ship collision lag near large stations.'
         ],
@@ -52,7 +53,7 @@ export const guidesPart1A: GameGuide[] = [
           'Routing raw Titanium, Nickel, or Cobalt ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) doubles output per ore (200% yield) at a clean 1:4 machine ratio (36 MW combined). Even on a 60-plate/min starter block, switching from 1:1 smelting to the enriched chain cuts raw ore demand in half and frees up mining ports for Iridium or Lonsdaleite.'
         ],
         table: {
-          caption: 'Worked Comparison: 60 Plates/Min Standard Smelting vs. 1:4 Enriched Chain (Patch 0.1.0.117)',
+          caption: 'Worked Comparison: 60 Plates/Min Standard Smelting vs. 1:4 Enriched Chain (Hotfix 0.1.0.118)',
           headers: ['Metric', 'Standard 1:1 Smelting', '1:4 Enriched Chain', 'Net Difference'],
           rows: [
             ['Raw Ore Consumed / Min', '60.0 Ore / min', '30.0 Ore / min', '-50% Raw Ore Demand (200% Yield)'],
@@ -76,7 +77,7 @@ export const guidesPart1A: GameGuide[] = [
         heading: '5. Balancing Closed-Loop Xeno Biotech After the 3x Biosample Buff',
         paragraphs: [
           'Tier 3 Xeno Biotech chains output both bio-polymers and Biomass byproduct that cycles back into Growth Chambers. If fresh inputs top off the chamber before recycled Biomass returns, the return belt backs up and stalls the line while downstream storage sits empty.',
-          'Give recycled Biomass priority on the input junction and gate fresh input behind a low-buffer check. With Patch 0.1.0.117 making Biosample Collectors 3x faster, setting the collection ratio to 50:25:25, and raising Xenobacteria, Xenoeukarya, and Xenoarchaea stack sizes to 100, seeding and moving your starter cultures takes a fraction of the old haul trips.'
+          'Give recycled Biomass priority on the input junction and gate fresh input behind a low-buffer check. With Biosample Collectors running 3x faster at a 50:25:25 ratio and Xenobacteria, Xenoeukarya, and Xenoarchaea stacking to 100 since Patch 0.1.0.117, seeding and moving your starter cultures takes a fraction of the old haul trips.'
         ]
       },
       {
@@ -90,8 +91,8 @@ export const guidesPart1A: GameGuide[] = [
     ],
     pitfalls: [
       {
-        title: 'Expecting Multisensors from abandoned station unlocks in Patch 0.1.0.117',
-        fix: 'Patch 0.1.0.117 removed Multisensor as an abandoned station unlock—budget 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.'
+        title: 'Expecting Multisensors from abandoned station unlocks (0.1.0.117+)',
+        fix: 'Patch 0.1.0.117 removed Multisensor as an abandoned station unlock. Budget 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.'
       },
       {
         title: 'Wiring Fusion Reactor fuel assemblers onto the main factory grid',
@@ -99,7 +100,7 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         title: 'Delaying Enriched Smelting until endgame',
-        fix: 'Retrofitting cramped 1:1 smelting costs triple the time—leave a gap ahead of every starter furnace row from minute one.'
+        fix: 'Retrofitting cramped 1:1 smelting costs triple the time. Leave a gap ahead of every starter furnace row from minute one.'
       }
     ]
   },

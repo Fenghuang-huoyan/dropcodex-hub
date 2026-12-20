@@ -4,55 +4,55 @@ export const mainSequenceModule: GameModule = {
     "slug": "main-sequence",
     "title": "Main Sequence",
     "steamAppId": 2487190,
-    "statusBadge": "EA PATCH 0.1.0.117 · HOLIDAY EVENT (DEC 20, 2026)",
+    "statusBadge": "EA HOTFIX 0.1.0.118 · HOLIDAY EVENT (DEC 20, 2026)",
     "releaseLabel": "Unofficial Fan Tool · Checked Dec 20, 2026",
-    "engine": "74 Items, MW Loads & Patch 0.1.0.117 Unlocks",
+    "engine": "74 Items, MW Loads & Hotfix 0.1.0.118 Unlocks",
     "genre": "Factory Automation · Space Sim",
     "officialStoreUrl": "https://store.steampowered.com/app/2487190/Main_Sequence/",
     "priceLabel": "$19.99 · Free Demo on Steam",
-    "summary": "Unofficial fan tool checked Dec 20, 2026 for Patch 0.1.0.117 (Holiday Event Update): track Snowglobe, Christmas Tree Module, Santa's Sleigh, and Station Shield Generator unlocks, plus 60Hz machine ratios and MW loads across 74 items.",
+    "summary": "Unofficial fan tool checked Dec 20, 2026 for Hotfix 0.1.0.118 (Holiday Event Update): track Snowglobe, Christmas Tree Module (now fixed at the Trading Outpost), Santa's Sleigh, and Station Shield Generator unlocks, plus 60Hz machine ratios and MW loads across 74 items.",
   hasRealMap: true,
   hasPlayerTrading: false,
   seo: {
-    "overviewTitle": "Main Sequence Patch 0.1.0.117 Holiday Event Unlocks, Factory Calc & MW DB — DropCodex",
-    "overviewDesc": "Main Sequence Patch 0.1.0.117 (Holiday Event Update, checked Dec 20, 2026): Snowglobe, Christmas Tree Module, Santa's Sleigh, 3x Biosample rates, 60Hz production calculator, and 74-item MW database.",
-    "calcTitle": "Main Sequence 60Hz Production Ratio & Reactor MW Calculator (0.1.0.117) — DropCodex",
-    "calcDesc": "Calculate Refinery, Enrichment Chamber, and Assembler counts, 2x enriched yields, 3x Biosample collector rates, and MW power draw for all 74 Main Sequence items (Patch 0.1.0.117).",
-    "calcHeading": "Main Sequence Patch 0.1.0.117 — 60Hz Production & MW Planner",
+    "overviewTitle": "Main Sequence Hotfix 0.1.0.118 Holiday Event Unlocks, Factory Calc & MW DB — DropCodex",
+    "overviewDesc": "Main Sequence Hotfix 0.1.0.118 (checked Dec 20, 2026): Trading Outpost Christmas Tree Module fix, Snowglobe & Santa's Sleigh unlocks, 3x Biosample rates, 60Hz production calculator, and 74-item MW database.",
+    "calcTitle": "Main Sequence 60Hz Production Ratio & Reactor MW Calculator (0.1.0.118) — DropCodex",
+    "calcDesc": "Calculate Refinery, Enrichment Chamber, and Assembler counts, 2x enriched yields, 3x Biosample collector rates, and MW power draw for all 74 Main Sequence items (Hotfix 0.1.0.118).",
+    "calcHeading": "Main Sequence Hotfix 0.1.0.118 — 60Hz Production & MW Planner",
     "calcCardTitle": "60Hz Orbital Ratio & MW Calculator",
-    "calcCardDesc": "Solve multi-tier Refinery, Enrichment Chamber, and Growth Chamber ratios with MW power draw (Patch 0.1.0.117).",
-    "dbTitle": "Main Sequence Item & Recipe Database (74 Items · Patch 0.1.0.117) — DropCodex",
-    "dbDesc": "Search all 74 Main Sequence ores, enriched plates, circuits, fuels, and exosuit modules plus Patch 0.1.0.117 Holiday Event and module unlocks.",
-    "dbCardDesc": "Browse 74 items and recipes with cycle times, batch yields, facility MW draw, and Patch 0.1.0.117 unlocks.",
+    "calcCardDesc": "Solve multi-tier Refinery, Enrichment Chamber, and Growth Chamber ratios with MW power draw (Hotfix 0.1.0.118).",
+    "dbTitle": "Main Sequence Item & Recipe Database (74 Items · Hotfix 0.1.0.118) — DropCodex",
+    "dbDesc": "Search all 74 Main Sequence ores, enriched plates, circuits, fuels, and exosuit modules plus Hotfix 0.1.0.118 Holiday Event and module unlocks.",
+    "dbCardDesc": "Browse 74 items and recipes with cycle times, batch yields, facility MW draw, and Hotfix 0.1.0.118 unlocks.",
     "mapTitle": "Main Sequence Orbital Sector Map & Resource Coordinates — DropCodex",
     "mapDesc": "Interactive orbital sector map with 10 resource belts, Trading Outpost hub, deuterium vents, and saved checklist.",
     "mapCardDesc": "Track 10 orbital resource belts, xeno-bio pockets, and Trading Outpost coordinates.",
     "valuesTitle": "Main Sequence Endgame Margin Benchmarks — DropCodex",
     "valuesDesc": "Reference output values for endgame Simulation Matrices, Exosuits, and Warp Fuel assemblies.",
-    "quickLookupHeading": "Main Sequence Patch 0.1.0.117 — Holiday Event, New Modules & Balance Changes"
+    "quickLookupHeading": "Main Sequence Hotfix 0.1.0.118 — Holiday Event, New Modules & Balance Changes"
 },
   introParagraphs: [
-    "Unofficial fan tool checked Dec 20, 2026 against Main Sequence Early Access Patch 0.1.0.117 (Holiday Event Update, Dec 19, 2026) and Build #26097974 crafting tables. Every production cycle uses the 60Hz tick rate so your Refinery, Enrichment Chamber, and Assembler counts match actual belt output.",
-    "Patch 0.1.0.117 (Holiday Event Update, Dec 19, 2026) adds a limited-time event at the Trading Outpost (Warp Drive required) featuring the Snowglobe present machine, Basic and Rare Presents, Christmas Tree Module, Large Present and Fir Tree decorations, Santa hats for mining drones, and the Santa's Sleigh fighter (requires Quantum Science, built at the Ship Hangar Module). Permanent station additions include the Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and Station Shield Generator (research).",
-    "Key factory balance changes in 0.1.0.117: Biosample Collector speed is now 3x faster with a 50:25:25 collection chance ratio, and Xenobacteria, Xenoeukarya, and Xenoarchaea base stack size is now 100. Multisensor was removed as an abandoned station unlock, so late-game builds need a real Supercomputer + Encoded Simulation Matrix line. Relic Shards also no longer require research to pick as a logistics filter, and power overview overflow into negative numbers is fixed.",
+    "Unofficial fan tool checked Dec 20, 2026 against Main Sequence Early Access Hotfix 0.1.0.118 (Dec 20, 2026), Patch 0.1.0.117 (Holiday Event Update, Dec 19, 2026), and Build #26097974 crafting tables. Every production cycle uses the 60Hz tick rate so your Refinery, Enrichment Chamber, and Assembler counts match actual belt output.",
+    "Hotfix 0.1.0.118 (Dec 20, 2026) fixed a seasonal content override bug that kept the Christmas Tree Module from showing up at the Trading Outpost. With that fix live, you can unlock Warp Drive, visit a Trading Outpost, and buy both the Snowglobe present machine and the Christmas Tree Module. Feeding Basic and Rare Presents to the tree unlocks Large Present and Fir Tree decorations, mining drones wear Santa hats, and Quantum Science unlocks the Santa's Sleigh fighter for the Ship Hangar Module. Permanent additions from 0.1.0.117 include Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and Station Shield Generator (research).",
+    "Key factory balance changes from 0.1.0.117 carry forward into 0.1.0.118: Biosample Collector speed is 3x faster with a 50:25:25 collection chance ratio, and Xenobacteria, Xenoeukarya, and Xenoarchaea stack to 100. Multisensor was removed as an abandoned station unlock, so late-game builds need a real Supercomputer + Encoded Simulation Matrix line. Relic Shards also no longer require research to pick as a logistics filter, and power overview overflow into negative numbers is fixed.",
     "Smelting and power rules stay consistent: routing Cobalt, Nickel, or Titanium Ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore) into 4 Refineries (1 Enriched Ore → 3 Plates) doubles plate yield (200%) for 36 MW combined. Active draw per facility: Refinery 4.5 MW, Assembler 6.0 MW, Growth Chamber 6.0 MW, Science Lab 12.0 MW, Enrichment Chamber 18.0 MW, Supercomputer 18.0 MW, and personal Armoury gear at 0 MW."
 ],
   playerFaqs: [
     {
-      question: "How do I start the Main Sequence Holiday Event in Patch 0.1.0.117?",
-      answer: "Unlock the Warp Drive first, then travel to a Trading Outpost to buy the Snowglobe (which manufactures presents) and the Christmas Tree Module. Build the Christmas Tree Module on one of your stations and feed it presents to unlock the Large Present and Fir Tree decorations. Once you research Quantum Science, you can also buy the Santa's Sleigh fighter and build it at the Ship Hangar Module. Note: right after 0.1.0.117 launched on Dec 19, several players on Steam Discussions reported the Christmas Tree Module or Rare Present recipe missing from their Trading Outpost/Snowglobe menu—check for hotfix patches if your station trader only shows the Snowglobe."
+      question: "How do I start the Main Sequence Holiday Event in Hotfix 0.1.0.118?",
+      answer: "Unlock the Warp Drive first, then travel to a Trading Outpost to buy the Snowglobe (which manufactures presents) and the Christmas Tree Module. Build the Christmas Tree Module on one of your stations and feed it presents to unlock the Large Present and Fir Tree decorations. Once you research Quantum Science, you can also buy the Santa's Sleigh fighter and build it at the Ship Hangar Module. If your Trading Outpost was missing the Christmas Tree Module right after 0.1.0.117 launched, update to Hotfix 0.1.0.118 (Dec 20, 2026), which fixed the seasonal content override bug."
     },
     {
-      question: "What permanent modules and balance changes arrived in Patch 0.1.0.117?",
-      answer: "Patch 0.1.0.117 added four permanent station/ship modules: Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and Station Shield Generator (research). For biotech automation, Biosample Collector speed increased 3x, the collection ratio shifted to 50:25:25, and Xenobacteria, Xenoeukarya, and Xenoarchaea now stack to 100. Multisensor was removed from abandoned station unlocks, fighter build costs were updated (now shown in tooltips and the reworked Hangar UI), and Relic Shards no longer need research to use in logistics filters."
+      question: "What changed in Hotfix 0.1.0.118 and Patch 0.1.0.117?",
+      answer: "Hotfix 0.1.0.118 (Dec 20, 2026) fixed the seasonal content override that prevented the Christmas Tree Module from appearing at the Trading Outpost. Patch 0.1.0.117 (Dec 19) added the Holiday Event items plus four permanent modules: Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and Station Shield Generator (research). For biotech automation, Biosample Collector speed increased 3x, the collection ratio shifted to 50:25:25, and Xenobacteria, Xenoeukarya, and Xenoarchaea now stack to 100. Multisensor was removed from abandoned station unlocks, fighter build costs were updated (shown in tooltips and the reworked Hangar UI), and Relic Shards no longer need research to use in logistics filters."
     },
     {
       question: "How does Enriched Smelting double plate output per raw ore?",
-      answer: "Standard smelting runs 1:1 in Refineries. Routing raw Titanium, Nickel, or Cobalt through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) converts 120 Raw Ore/min into 240 Plates/min—a 1:4 machine ratio for 200% ore yield."
+      answer: "Standard smelting runs 1:1 in Refineries. Routing raw Titanium, Nickel, or Cobalt through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) converts 120 Raw Ore/min into 240 Plates/min, a 1:4 machine ratio for 200% ore yield."
     },
     {
       question: "Do you have to keep harvesting Xeno cultures for Biolattice and Chitin?",
-      answer: "No. Every Enzyme and Alpha/Beta Protein craft outputs 1x Biomass as a byproduct. Piping that Biomass back into Growth Chamber culture recycling (1 Culture + 1 Biomass → 2 Culture) keeps your biotech chain self-sustaining on Graphite, Silica, and Water Ice. With Patch 0.1.0.117's 3x faster Biosample Collector, 50:25:25 ratio, and 100-item stacks, priming your initial Xenobacteria, Xenoeukarya, and Xenoarchaea seeds is much faster."
+      answer: "No. Every Enzyme and Alpha/Beta Protein craft outputs 1x Biomass as a byproduct. Piping that Biomass back into Growth Chamber culture recycling (1 Culture + 1 Biomass → 2 Culture) keeps your biotech chain self-sustaining on Graphite, Silica, and Water Ice. With the 3x faster Biosample Collector, 50:25:25 ratio, and 100-item stacks introduced in 0.1.0.117, priming your initial Xenobacteria, Xenoeukarya, and Xenoarchaea seeds is much faster."
     },
     {
       question: "Why is my Multisensor line starving for Encoded Simulation Matrices?",
@@ -64,56 +64,56 @@ export const mainSequenceModule: GameModule = {
       target: "Snowglobe (Holiday Machine)",
       type: "Quest Unlock",
       codeOrCombo: "Warp Drive → Trading Outpost",
-      regionOrUnlock: "Patch 0.1.0.117 Holiday Event",
+      regionOrUnlock: "0.1.0.117–118 Holiday Event",
       note: "Manufactures Basic and Rare Present items for your Christmas Tree Module."
     },
     {
       target: "Christmas Tree Module",
       type: "Quest Unlock",
       codeOrCombo: "Trading Outpost → Feed Presents",
-      regionOrUnlock: "Patch 0.1.0.117 Holiday Event",
-      note: "Place on a station and supply presents to unlock Large Present & Fir Tree decorations."
+      regionOrUnlock: "Fixed in Hotfix 0.1.0.118",
+      note: "Fixed at the Trading Outpost in Hotfix 0.1.0.118. Place on a station and supply presents to unlock Large Present & Fir Tree decorations."
     },
     {
       target: "Santa's Sleigh Fighter",
       type: "Progression Gate",
       codeOrCombo: "Quantum Science → Ship Hangar",
-      regionOrUnlock: "Patch 0.1.0.117 Holiday Event",
+      regionOrUnlock: "0.1.0.117–118 Holiday Event",
       note: "Buy after unlocking Quantum Science, then build at the Ship Hangar Module (updated fighter cost shown in tooltip)."
     },
     {
       target: "Station Shield Generator",
       type: "Progression Gate",
       codeOrCombo: "Tech Tree Research",
-      regionOrUnlock: "Patch 0.1.0.117 Permanent Module",
+      regionOrUnlock: "Permanent Module (0.1.0.117+)",
       note: "New station defense module unlocked via research."
     },
     {
       target: "Elevator Extension 1x1 & 2x2",
       type: "Progression Gate",
       codeOrCombo: "Tech Tree Research",
-      regionOrUnlock: "Patch 0.1.0.117 Permanent Module",
+      regionOrUnlock: "Permanent Module (0.1.0.117+)",
       note: "Vertical station expansion modules unlocked via research."
     },
     {
       target: "Ship Corridor 1x1 & Station Corridor 2x2",
       type: "Quest Unlock",
       codeOrCombo: "Ship Decorations 1 / Trading Outpost",
-      regionOrUnlock: "Patch 0.1.0.117 Permanent Module",
+      regionOrUnlock: "Permanent Module (0.1.0.117+)",
       note: "Ship Corridor 1x1 unlocks with Ship Decorations 1; Station Corridor 2x2 unlocks at the Trading Outpost."
     },
     {
       target: "Biosample Collector & Xeno Stacks",
       type: "Forge / Gem Rule",
       codeOrCombo: "3x Speed · 50:25:25 · Stack 100",
-      regionOrUnlock: "Patch 0.1.0.117 Balance Buff",
+      regionOrUnlock: "Balance Buff (0.1.0.117+)",
       note: "3x faster collection, 50:25:25 ratio, and 100 base stack size for Xenobacteria, Xenoeukarya & Xenoarchaea."
     },
     {
       target: "Multisensor & Relic Shard Filter",
       type: "Progression Gate",
       codeOrCombo: "Craft Only · Filter Unlocked Free",
-      regionOrUnlock: "Patch 0.1.0.117 Progression Fix",
+      regionOrUnlock: "Progression Fix (0.1.0.117+)",
       note: "Multisensor removed from abandoned station unlocks; Relic Shards no longer need research for logistics filters."
     }
   ],
@@ -1727,7 +1727,7 @@ export const mainSequenceModule: GameModule = {
         "category": "Extraction",
         "xPercent": 56,
         "yPercent": 24,
-        "note": "Friendly Trading Outpost hub (Patch 0.1.0.117 Snowglobe, Christmas Tree Module & Station Corridor 2x2 unlock)."
+        "note": "Friendly Trading Outpost hub (Snowglobe, Christmas Tree Module fixed in Hotfix 0.1.0.118 & Station Corridor 2x2 unlock)."
       },
       {
         "id": "ms-sec-9",
