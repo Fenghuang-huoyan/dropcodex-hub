@@ -13,6 +13,8 @@
 - [Horde of Distraction Secret Cow Level & Best Builds](https://dropcodex.com/horde-of-distraction/guides/secret-cow-level-and-best-builds/): Patch 1.0.2 Cow Crown unlock guide and 19-node skill tree simulator.
 - [Dungeonbound Fusion Forge Simulator](https://dropcodex.com/dungeonbound/calculator/): 100% Lead + 75% Trail fusion stat simulator, tier list, best builds, and hero unlocks.
 - [Enshrouded Hub & Blast Furnace Calculator](https://dropcodex.com/enshrouded/calculator/): Patch v1.0.2.5 crafting calculator, Flame Altar Lv.2–11 gates, Metal Scraps farm routes, Best Bow tier list, and Ghost Glider recipe.
+- [Main Sequence Patch 0.1.0.117 Holiday Event Hub & 60Hz Factory Calculator](https://dropcodex.com/main-sequence/): Interactive Patch 0.1.0.117 Holiday Event & module unlock checklist (Snowglobe, Christmas Tree Module, Santa's Sleigh, Station Shield Generator), 3x Biosample ratios, and 60Hz MW production calculator across 74 items.
+- [Main Sequence 60Hz Ratio & MW Calculator](https://dropcodex.com/main-sequence/calculator/): Exact Refinery, Enrichment Chamber, Growth Chamber, and Supercomputer machine counts and 48 MW reactor sizing for Patch 0.1.0.117.
 - [Age of Spirits Codes & Hero Tier List](https://dropcodex.com/age-of-spirits/guides/codes-and-hero-tier-list/): Dec 2026 verified redeem code status and Rally vs. Expedition hero tier list.
 
 ## Directories & Site Info

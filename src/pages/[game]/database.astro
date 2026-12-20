@@ -404,14 +404,20 @@ const datasetSchema = [
       let sortField = '';
       let sortAsc = false;
 
+      function matchesTerms(hay, rawQ) {
+        const terms = rawQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        if (terms.length === 0) return true;
+        return terms.every((t) => hay.includes(t));
+      }
+
       function applyFilters() {
-        const q = (input ? input.value : '').trim().toLowerCase();
+        const q = input ? input.value : '';
         const rar = raritySel ? raritySel.value : 'ALL';
         let visible = 0;
         rows.forEach((r) => {
           const catOk = activeCat === 'ALL' || r.getAttribute('data-cat') === activeCat;
           const rarOk = rar === 'ALL' || r.getAttribute('data-rarity') === rar;
-          const hayOk = !q || (r.getAttribute('data-hay') || '').includes(q);
+          const hayOk = matchesTerms(r.getAttribute('data-hay') || '', q);
           const show = catOk && rarOk && hayOk;
           r.style.display = show ? '' : 'none';
           if (show) visible++;
@@ -460,9 +466,9 @@ const datasetSchema = [
       const codeRows = Array.from(document.querySelectorAll('#code-tbody tr'));
       if (codeInput) {
         codeInput.addEventListener('input', () => {
-          const q = codeInput.value.trim().toLowerCase();
+          const q = codeInput.value || '';
           codeRows.forEach((r) => {
-            r.style.display = !q || (r.getAttribute('data-codehay') || '').includes(q) ? '' : 'none';
+            r.style.display = matchesTerms(r.getAttribute('data-codehay') || '', q) ? '' : 'none';
           });
         });
       }

@@ -3,26 +3,40 @@ import type { GameGuide } from './types';
 export const guidesPart1A: GameGuide[] = [
   {
     gameSlug: 'main-sequence',
-    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Patch 0.1.0.114',
-    metaDescription: 'Complete Main Sequence production engineering guide (UE5 Build #26148731 + Patch 0.1.0.114): master 60Hz belt ratios, 200% yield 1:4 enriched smelting, 48 MW fusion reactor sizing, and closed-loop Xeno Biotech.',
-    eyebrow: 'Patch 0.1.0.114 Verified · UE5 Build #26148731',
-    updatedDate: '2026-12-05',
-    verifiedAgainst: 'Main Sequence Early Access Build #26148731 + Steam Patches 0.1.0.113–0.1.0.114',
-    readingMinutes: 9,
+    title: 'Main Sequence 60Hz Orbital Factory Guide: 1:4 Enriched Smelting, 48 MW Grid Math & Patch 0.1.0.117 Holiday Event',
+    metaDescription: 'Unofficial Main Sequence factory guide (checked Dec 20, 2026 for Patch 0.1.0.117 Holiday Event): Snowglobe and Santa\'s Sleigh unlocks, 3x Biosample ratios, 1:4 enriched smelting, and 48 MW fusion grids.',
+    eyebrow: 'Unofficial Fan Guide · Patch 0.1.0.117 (Holiday Event)',
+    updatedDate: '2026-12-20',
+    verifiedAgainst: 'Main Sequence Early Access Patch 0.1.0.117 (Holiday Event Update, checked Dec 20, 2026)',
+    readingMinutes: 10,
     executiveSummary: [
-      'Switching raw ore lines to 1:4 Enriched Smelting doubles ingot output per mined node (200% ore efficiency) while cutting orbital extractor power draw by nearly 38% per finished plate.',
-      'All simulation ticks run on a deterministic 60Hz clock: machine throughput equals (60 / craftTimeSec) × outputQty items per minute, meaning fractional machine counts always bottleneck downstream assemblers unless rounded up.',
-      'Size power blocks in discrete 48 MW Fusion Reactor increments and keep peak assembler load below 85% (40.8 MW per reactor) so belt restarts never brown out coolant or fuel injectors.',
-      'Xeno Biotech modules recycle organic byproduct slurry internally—always prime the loop with a single manual biomass seed stack, then lock overflow valves so backpressure never stalls centrifuge outputs.'
+      'Patch 0.1.0.117 (Dec 19, 2026) adds the Holiday Event at the Trading Outpost (Warp Drive required): buy the Snowglobe and Christmas Tree Module, feed presents for decorations, and unlock Santa\'s Sleigh at the Ship Hangar once Quantum Science is researched.',
+      'Four permanent modules joined the base game in 0.1.0.117: Ship Corridor 1x1 (Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1/2x2 (research), and Station Shield Generator (research).',
+      'Biosample Collector speed is now 3x faster with a 50:25:25 ratio, and Xenobacteria, Xenoeukarya, and Xenoarchaea stack to 100. Multisensor was removed from abandoned station unlocks, so late-game factories must build the Supercomputer + Encoded Simulation Matrix chain.',
+      'Switching raw ore lines to 1:4 Enriched Smelting doubles plate output per mined node (200% yield), and keeping 48 MW Fusion Reactor grids under 85% load (40.8 MW per reactor) prevents brownouts during restarts.'
     ],
     sections: [
       {
-        id: 'tick-rate-and-belt-math',
-        heading: '1. How the 60Hz Orbital Tick Clock Governs Machine Ratios',
+        id: 'holiday-event-and-patch-0117',
+        heading: '1. Patch 0.1.0.117 Holiday Event, New Modules & Balance Changes',
         paragraphs: [
-          'Every extractor, smelter, chemical wash vat, and orbital assembler in Main Sequence advances its internal progress bar on a fixed 60Hz simulation step verified for Early Access Build #26097974 tables (Build #26148731). Unlike casual builders that round cycle times on screen, Main Sequence enforces exact tick completion before ejecting items onto logistics rails. If a recipe specifies a 4.0-second cycle with an output quantity of 1, a single machine produces exactly 15.0 units per minute at 100% uptime.',
-          'Most mid-game factory stalls happen not because a player misread the recipe ingredients, but because inserter transfer latency or belt lane saturation leaves a machine idle for 6 to 12 ticks every cycle. A 10-tick ejection delay on a fast 2.0-second recipe silently shaves 8.3% off real throughput, starving every high-tier circuit and hull plate assembler downstream. When planning a 60-unit-per-minute bus in our 60Hz Ratio Calculator, treat exact integer ratios as the theoretical floor and build one spare upstream smelter per eight machines whenever two ingredients share a split manifold.',
-          'Direct-insertion pairs outperform long manifold buses for high-volume intermediates such as copper wire, iron rods, and enriched mineral dust. Placing one crusher directly nose-to-tail into two enriched furnaces eliminates rail contention completely and keeps frame times rock steady as your orbital station scales past several hundred active structures. Patches 0.1.0.113–0.1.0.114 (Dec 2–4, 2026) further added conveyor belt item actor pooling, fixed slow-motion assembler animations on long recipes, enabled remote Dock editing from the Fleet Overview, and optimized ship collision checks to eliminate large-station lag.'
+          'The Holiday Event Update (Patch 0.1.0.117, Dec 19, 2026) splits into limited-time festive unlocks and permanent station upgrades. To start the event, research and build the Warp Drive, fly to a Trading Outpost, and pick up the Snowglobe (for manufacturing Basic and Rare Presents) alongside the Christmas Tree Module. Place the Christmas Tree Module on a station and supply it with presents to unlock the Large Present and Fir Tree decorations; mining drones also receive Santa hats during the event.',
+          'Players who have reached Quantum Science in the tech tree can buy the Santa\'s Sleigh fighter and construct it at the Ship Hangar Module. The hangar UI was reworked in the same update, and fighter tooltips now display the updated fighter build costs directly. One launch heads-up: several players on Steam Discussions reported right after 0.1.0.117 went live that the Christmas Tree Module or Rare Present option was missing from their Trading Outpost or Snowglobe list, so check for follow-up hotfixes if your save only shows the Snowglobe.',
+          'Outside the holiday items, Patch 0.1.0.117 adds four permanent building pieces: Ship Corridor 1x1 (unlocked with Ship Decorations 1), Station Corridor 2x2 (Trading Outpost), Elevator Extension 1x1 and 2x2 (research), and the Station Shield Generator (research). It also fixes the power overview display overflowing into negative numbers, mining drones sticking to an old resource after changing target in the drone bay, fighters teleporting or drifting off while docking/undocking, and removes the research requirement for picking Relic Shards in logistics filters.'
+        ],
+        bullets: [
+          'Biosample buff: Collector speed is 3x faster, collection ratio is now 50:25:25, and all three Xeno cultures stack to 100.',
+          'Multisensor progression fix: Multisensor no longer unlocks from abandoned stations—plan 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.',
+          'Trading Outpost fixes: Redesigned UI, fixed station level display, and fixed trades failing to refresh after a purchase.'
+        ]
+      },
+      {
+        id: 'tick-rate-and-belt-math',
+        heading: '2. How the 60Hz Orbital Tick Clock Governs Machine Ratios',
+        paragraphs: [
+          'Every extractor, smelter, chemical wash vat, and orbital assembler in Main Sequence advances its progress bar on a fixed 60Hz simulation step checked against Build #26097974 and Patch 0.1.0.117. Main Sequence waits for exact tick completion before ejecting items onto logistics rails. If a recipe takes 4.0 seconds with an output of 1, a single machine produces 15.0 units per minute at 100% uptime.',
+          'Most mid-game factory stalls happen because inserter transfer delay or belt saturation leaves a machine idle for 6 to 12 ticks per cycle. A 10-tick delay on a 2.0-second recipe cuts 8.3% off real throughput, starving downstream circuits and hull plates. When planning a 60-unit-per-minute bus in the 60Hz Ratio Calculator, treat exact integer ratios as the floor and add one spare upstream smelter per eight machines when two ingredients share a split manifold.',
+          'Direct-insertion pairs outperform long manifold buses for high-volume intermediates. Earlier patches (0.1.0.113–0.1.0.114) added conveyor belt item actor pooling, fixed slow-motion assembler animations on long recipes, enabled remote Dock editing from the Fleet Overview, and fixed ship collision lag near large stations.'
         ],
         bullets: [
           'Formula: Items/min per machine = (60 ÷ craftTimeSec) × outputQty.',
@@ -32,61 +46,60 @@ export const guidesPart1A: GameGuide[] = [
       },
       {
         id: 'enriched-smelting-math',
-        heading: '2. Why 1:4 Enriched Smelting Doubles Node Lifespan (Worked Comparison)',
+        heading: '3. Why 1:4 Enriched Smelting Doubles Node Lifespan (Worked Comparison)',
         paragraphs: [
-          'Early in a sector run, direct 1:1 dry smelting feels convenient because you simply wire an orbital mining rig straight into a row of basic arc furnaces. The trap appears as soon as you unlock multi-component structural frames and electromagnetic coils: raw asteroid veins have finite extraction bandwidth per docking port, so brute-forcing 120 ingots per minute via dry smelting forces you to colonize twice as many asteroid anchors and defend twice the perimeter.',
-          'In-game recipe ratios confirm that the Enriched Ore Wash + Blast Smelting chain converts 1 unit of raw ore plus chemical reagent into enriched dust that smelts at a 2.0x net ingot yield across a 1:4 washer-to-furnace ratio. Let us walk through a concrete 60 Ingot/min production block to see the exact machine and megawatt trade-off before tearing up your starter bus.',
-          'Under standard dry smelting (4s cycle, 1 ore → 1 ingot, 180 kW per furnace), producing 60 ingots/min consumes 60 raw ore/min across 4 furnaces drawing 720 kW, plus 4 mining rigs drawing 1,600 kW—totaling 2,320 kW and exhausting four docking slots. Switching to the 1:4 Enriched line requires only 30 raw ore/min (2 mining rigs = 800 kW), 1 Chemical Ore Washer (420 kW), and 4 Enriched Furnaces (880 kW total)—delivering the exact same 60 ingots/min for 2,100 kW while freeing two entire asteroid mining ports for rare titanium orhelium-3 extraction!'
+          'Early in a sector run, direct 1:1 dry smelting feels convenient because you wire a mining rig straight into basic refineries. The bottleneck shows up once you start mass-producing structural frames and coils: asteroid veins have limited docking space, so brute-forcing 120 plates per minute with 1:1 smelting forces you to hold twice as many asteroid anchors.',
+          'Routing raw Titanium, Nickel, or Cobalt ore through an Enrichment Chamber (3 Raw Ore → 2 Enriched Ore in 1.5s) and feeding 4 Refineries (1 Enriched Ore → 3 Plates in 3.0s) doubles output per ore (200% yield) at a clean 1:4 machine ratio (36 MW combined). Even on a 60-plate/min starter block, switching from 1:1 smelting to the enriched chain cuts raw ore demand in half and frees up mining ports for Iridium or Lonsdaleite.'
         ],
         table: {
-          caption: 'Worked Comparison: 60 Ingots/Min Dry Smelting vs. 1:4 Enriched Smelting (Build #26148731)',
-          headers: ['Metric', 'Standard 1:1 Dry Smelting', '1:4 Enriched Wash Chain', 'Net Engineering Delta'],
+          caption: 'Worked Comparison: 60 Plates/Min Standard Smelting vs. 1:4 Enriched Chain (Patch 0.1.0.117)',
+          headers: ['Metric', 'Standard 1:1 Smelting', '1:4 Enriched Chain', 'Net Difference'],
           rows: [
             ['Raw Ore Consumed / Min', '60.0 Ore / min', '30.0 Ore / min', '-50% Raw Ore Demand (200% Yield)'],
             ['Asteroid Extractor Slots', '4 Extractor Rigs', '2 Extractor Rigs', 'Frees 2 Orbital Ports'],
-            ['Processing Footprint', '4× Basic Furnaces', '1× Washer + 4× Furnaces', '+1 Machine Footprint'],
+            ['Processing Footprint', '4× Basic Refineries', '1× Enrichment + 4× Refineries', '+1 Machine Footprint'],
             ['Total Continuous Power', '2.32 MW', '2.10 MW', '-220 kW Saved at 60/min'],
-            ['Recommended Transition Point', 'First 20 minutes only', 'Mandatory from Tier 2 onward', 'Upgrade before Heavy Frames']
+            ['Recommended Transition Point', 'First 20 minutes only', 'Switch by Tier 2', 'Upgrade before Heavy Frames']
           ]
         }
       },
       {
         id: 'reactor-grid-sizing',
-        heading: '3. Sizing 48 MW Fusion Grids & Preventing Cold-Restart Blackouts',
+        heading: '4. Sizing 48 MW Fusion Grids & Preventing Cold-Restart Blackouts',
         paragraphs: [
-          'Solar arrays and early chemical generators bridge your first smelter bank, but mid-to-endgame orbital manufacturing revolves around the 48 MW Fusion Reactor module. Each reactor requires continuous fuel cell injection and active cryo-coolant circulation—both of which are powered electrically. If you connect 49 MW of assemblers to a single 48 MW grid without circuit isolation, voltage sag slows fuel inserters and coolant pumps simultaneously, triggering a cascading thermal trip that kills the entire station.',
-          'Professional station layouts isolate power into two separate buses using priority power switches. Bus A ("Life Support & Fuel") wires your fuel-rod assemblers, helium extractors, and reactor coolant pumps directly to the reactor terminals first; Bus B ("Main Factory Load") connects smelting arrays, science labs, and shipyard fabricators behind an 85% load threshold breaker. Whenever you expand a production wing in our Main Sequence Calculator, watch the "48 MW Reactors Needed" KPI pill: the moment theoretical draw crosses 0.85× reactors (40.8 MW), lay the foundation and fuel loop for your next 48 MW core before flipping on the new assemblers.'
+          'Solar arrays and early generators cover your first smelter bank, while mid-to-endgame stations rely on 48 MW Fusion Reactors. Each reactor needs steady fuel injection and cryo-coolant circulation, both powered by the grid. Overloading a 48 MW grid without circuit isolation slows down fuel inserters and coolant pumps at the same time, tripping the station.',
+          'Split power into two buses with priority switches. Wire fuel-rod assemblers, extractors, and coolant pumps onto Bus A directly off the reactor; put smelting arrays, science labs, and fabricators on Bus B behind an 85% load limit (40.8 MW per reactor). Patch 0.1.0.117 also fixed the power overview display overflowing into negative numbers, making high-MW grids easier to audit directly in-game.'
         ]
       },
       {
         id: 'xeno-biotech-closed-loops',
-        heading: '4. Balancing Closed-Loop Xeno Biotech Without Byproduct Deadlocks',
+        heading: '5. Balancing Closed-Loop Xeno Biotech After the 3x Biosample Buff',
         paragraphs: [
-          'Tier 3 Xeno Biotech recipes introduce circular recipes where centrifuges output both high-grade bio-polymers and residual organic sludge that feeds back into upstream nutrient vats. In a naive loop, if external fresh water or carbon tops off the nutrient vat before recycled sludge re-enters, the sludge return pipe backs up to 100%, halting the centrifuge even while your bio-polymer storage chest sits empty.',
-          'Eliminate biotech deadlocks permanently with a top-up priority junction: feed recycled sludge into the primary inline port of the nutrient mixer, and route fresh mined carbon/ice water through a valve gated to open only when the recycle buffer tank drops below 35%. Once primed with 50 starter biomass, the loop runs indefinitely for hours without manual flushing.'
+          'Tier 3 Xeno Biotech chains output both bio-polymers and Biomass byproduct that cycles back into Growth Chambers. If fresh inputs top off the chamber before recycled Biomass returns, the return belt backs up and stalls the line while downstream storage sits empty.',
+          'Give recycled Biomass priority on the input junction and gate fresh input behind a low-buffer check. With Patch 0.1.0.117 making Biosample Collectors 3x faster, setting the collection ratio to 50:25:25, and raising Xenobacteria, Xenoeukarya, and Xenoarchaea stack sizes to 100, seeding and moving your starter cultures takes a fraction of the old haul trips.'
         ]
       },
       {
         id: 'sector-expansion-roadmap',
-        heading: '5. Step-by-Step Orbital Sector Expansion Roadmap (First 3 Hours)',
+        heading: '6. Step-by-Step Orbital Sector Expansion Roadmap (First 3 Hours)',
         paragraphs: [
-          'Phase 1 (0–30 min): Anchor basic Iron and Copper extractors on adjacent docking ports, build a temporary 4-smelter dry array with a 4-tile washer gap left open in front, and rush basic Structural Plates plus Logistic Splitters. Phase 2 (30–75 min): Unlock Chemical Ore Washing, retrofit both starter buses into 1:4 Enriched Smelting (immediately doubling ingot output without adding new asteroid rigs), and automate circuit boards into storage buffers.',
-          'Phase 3 (75–130 min): Construct your first isolated 48 MW Fusion Reactor block—wiring helium/fuel-cell assemblers and cryo-coolant pumps onto a dedicated priority switch before bridging the main factory bus. Phase 4 (130–180 min): Seed your first closed-loop Xeno Biotech centrifuge line using a 35% recycle-priority top-up valve, then scale orbital heavy frames at 30–60/min using our 60Hz Ratio Calculator.'
+          'Phase 1 (0–30 min): Anchor basic ore extractors on nearby docking ports, build a starter smelter row with room left in front for an Enrichment Chamber, and automate Structural Plates plus Splitters. Phase 2 (30–75 min): Retrofit starter buses into 1:4 Enriched Smelting and buffer circuit boards while pushing toward Warp Drive so you can reach a Trading Outpost for Station Corridor 2x2 and Holiday Event items.',
+          'Phase 3 (75–130 min): Stand up an isolated 48 MW Fusion Reactor block with fuel and coolant on a dedicated switch, unlock Station Shield Generator and Elevator Extensions via research, and build your first closed-loop Xeno Biotech line. Phase 4 (130–180 min): Scale Encoded Simulation Matrices (5 Supercomputers per Multisensor Advanced Assembler) and unlock Quantum Science if you want to build the Santa\'s Sleigh fighter at your Ship Hangar.'
         ]
       }
     ],
     pitfalls: [
       {
-        title: 'Chaining more than 12 smelters onto a Tier 1 belt',
-        fix: 'A full Tier 1 belt caps out well before 12 fast furnaces can pull ore; split into two parallel 6-furnace lanes or upgrade logistics rails before extending the manifold.'
+        title: 'Expecting Multisensors from abandoned station unlocks in Patch 0.1.0.117',
+        fix: 'Patch 0.1.0.117 removed Multisensor as an abandoned station unlock—budget 5 Supercomputers (18 MW each) per full-speed Multisensor Advanced Assembler.'
       },
       {
         title: 'Wiring Fusion Reactor fuel assemblers onto the main factory grid',
-        fix: 'Keep fuel cell and coolant pumps on an isolated micro-grid backed by a small battery bank so main-bus overloads never starve reactor restart.'
+        fix: 'Keep fuel cell and coolant pumps on an isolated micro-grid backed by a battery bank so main-bus spikes never stall a reactor restart.'
       },
       {
         title: 'Delaying Enriched Smelting until endgame',
-        fix: 'Retrofitting cramped dry-smelting spaghetti costs triple the time—leave a 4-tile washer gap ahead of every starter furnace row from minute one.'
+        fix: 'Retrofitting cramped 1:1 smelting costs triple the time—leave a gap ahead of every starter furnace row from minute one.'
       }
     ]
   },

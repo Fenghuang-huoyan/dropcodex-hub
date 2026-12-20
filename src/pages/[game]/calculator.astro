@@ -1130,6 +1130,39 @@ const schemas = [
   <!-- ===================================================================== -->
   <!-- MULTI-STEP RECURSIVE MATERIAL / 60HZ FACTORY PLANNER (No Fake Negs!)  -->
   <!-- ===================================================================== -->
+  {game.slug === 'main-sequence' && (
+    <div class="panel" style="margin-bottom:1.15rem;">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">PATCH 0.1.0.117 BALANCE QUICK-LOAD · DEC 20, 2026</span>
+          <h2 class="panel-title">Holiday Event Update — Biotech 3x Speed &amp; Multisensor Crafting Shift</h2>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+          <button type="button" class="btn btn-xs btn-outline ms-quick-item" data-item="multisensor" data-rate="10">Multisensor (10/m)</button>
+          <button type="button" class="btn btn-xs btn-outline ms-quick-item" data-item="encoded-simulation-matrix" data-rate="20">Encoded Matrix (20/m)</button>
+          <button type="button" class="btn btn-xs btn-outline ms-quick-item" data-item="xenobacteria" data-rate="60">Xenobacteria (60/m)</button>
+          <a class="btn btn-xs" href="/main-sequence/">Holiday Checklist →</a>
+        </div>
+      </div>
+      <div class="panel-body" style="padding-top:0.75rem; padding-bottom:0.75rem;">
+        <div class="stat-strip" style="margin-bottom:0;">
+          <div class="stat-pill">
+            <span>Biosample Collector</span>
+            <strong style="color:var(--emerald);">3x Speed · 50:25:25 Ratio</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Xeno Culture Stack Cap</span>
+            <strong style="color:var(--sky);">100 Base Stack Size</strong>
+          </div>
+          <div class="stat-pill">
+            <span>Multisensor Unlock Change</span>
+            <strong style="color:var(--accent-bright);">Craft Only (5× Supercomputers)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
   {!hideGenericBom && (
     <div class="panel">
       <div class="panel-head">
@@ -1401,7 +1434,7 @@ const schemas = [
     </section>
   )}
 
-  <script is:inline define:vars={{ serializedItems, serializedDbPool, isFactoryRateMode, mwUnitLabel, kwUnitLabel }}>
+  <script is:inline define:vars={{ serializedItems, serializedDbPool, isFactoryRateMode, mwUnitLabel, kwUnitLabel, gameSlug: game.slug }}>
     const items = JSON.parse(serializedItems);
     const itemMap = new Map(items.map((i) => [i.id, i]));
     const targetSel = document.getElementById('calc-target-item');
@@ -1424,14 +1457,42 @@ const schemas = [
     }
 
     if (targetSel && rateInput) {
+      const CALC_STORE_KEY = `dc:calc:${gameSlug}`;
       const params = new URLSearchParams(window.location.search);
       const urlItem = params.get('item');
       const urlRate = params.get('rate');
-      if (urlItem && itemMap.has(urlItem)) {
+      let restored = false;
+      try {
+        const hm = (window.location.hash || '').match(/p=([^&]+)/);
+        if (hm) {
+          const parts = decodeURIComponent(hm[1]).split(':');
+          if (parts[0] && itemMap.has(parts[0])) {
+            targetSel.value = parts[0];
+            restored = true;
+          }
+          if (parts[1] && Number.isFinite(parseFloat(parts[1]))) {
+            rateInput.value = parts[1];
+            restored = true;
+          }
+        }
+      } catch {}
+      if (!restored && urlItem && itemMap.has(urlItem)) {
         targetSel.value = urlItem;
+        restored = true;
       }
-      if (urlRate && Number.isFinite(parseFloat(urlRate))) {
+      if (!restored && urlRate && Number.isFinite(parseFloat(urlRate))) {
         rateInput.value = urlRate;
+        restored = true;
+      }
+      if (!restored) {
+        try {
+          const rawSaved = window.localStorage.getItem(CALC_STORE_KEY);
+          if (rawSaved) {
+            const parsed = JSON.parse(rawSaved);
+            if (parsed.item && itemMap.has(parsed.item)) targetSel.value = parsed.item;
+            if (parsed.rate && Number.isFinite(parseFloat(parsed.rate))) rateInput.value = String(parsed.rate);
+          }
+        } catch {}
       }
 
       function compute() {
@@ -1457,9 +1518,13 @@ const schemas = [
         if (!rootItem) return;
 
         try {
+          window.localStorage.setItem(CALC_STORE_KEY, JSON.stringify({ item: targetId, rate: qty }));
+        } catch {}
+        try {
           const nextUrl = new URL(window.location.href);
           nextUrl.searchParams.set('item', targetId);
           nextUrl.searchParams.set('rate', String(qty));
+          nextUrl.hash = `p=${encodeURIComponent(targetId)}:${encodeURIComponent(String(qty))}`;
           window.history.replaceState({}, '', nextUrl.toString());
         } catch {}
 
@@ -1574,10 +1639,21 @@ const schemas = [
         });
       });
 
+      document.querySelectorAll('.ms-quick-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = btn.getAttribute('data-item');
+          const rt = btn.getAttribute('data-rate');
+          if (it && itemMap.has(it)) targetSel.value = it;
+          if (rt) rateInput.value = rt;
+          compute();
+        });
+      });
+
       const copyBtn = document.getElementById('calc-copy-link');
       copyBtn?.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(window.location.href);
+          const shareUrl = `${window.location.origin}${window.location.pathname}#p=${encodeURIComponent(targetSel.value)}:${encodeURIComponent(rateInput.value)}`;
+          await navigator.clipboard.writeText(shareUrl);
           const orig = copyBtn.textContent;
           copyBtn.textContent = 'Copied!';
           setTimeout(() => { copyBtn.textContent = orig; }, 1600);

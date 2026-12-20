@@ -3,6 +3,7 @@ import HubLayout from '../../layouts/HubLayout.astro';
 import GameHero from '../../components/GameHero.astro';
 import Icon from '../../components/Icon.astro';
 import { gamesRegistry, type GameModule } from '../../data/games';
+import { getRelatedPcTools, isWithinNewWindow } from '../../data/tools.registry';
 import { getTopicGuidesByGame } from '../../data/topic-guides';
 import { hubConfig } from '../../config/hub.config.mjs';
 import { breadcrumb, faqPage, present } from '../../lib/schema';
@@ -20,7 +21,7 @@ interface Props {
 const { game } = Astro.props;
 const topicGuides = getTopicGuidesByGame(game.slug);
 const seo = game.seo;
-const pageTitle = seo?.overviewTitle ?? `${game.title} Companion Workbench, Calculator & Database — ${hubConfig.brandName}`;
+const pageTitle = seo?.overviewTitle ?? `${game.title} Calculator, Database & Guides — ${hubConfig.brandName}`;
 const pageDesc = seo?.overviewDesc ?? game.summary;
 const showMap = game.hasRealMap !== false;
 const lookupHeading = seo?.quickLookupHeading ?? `${game.title} — Verified Codes, Gates & Quick Breakpoints`;
@@ -60,9 +61,12 @@ const primaryToolCta =
                 ? 'Open 26 Job Hats & Turret Material Planner →'
                 : `Launch ${seo?.calcCardTitle ?? 'Interactive Calculator'} →`;
 
+const relatedTools = game.slug === 'main-sequence' ? getRelatedPcTools(game.slug, 4) : [];
+
 const schemas = [
   breadcrumb([
     { name: hubConfig.brandName, path: '/' },
+    { name: 'Games', path: '/games/' },
     { name: game.title, path: `/${game.slug}/` },
   ]),
   faqPage(game.playerFaqs, `FAQPage /${game.slug}/`),
@@ -75,6 +79,16 @@ const schemas = [
   ogImage={game.art.header}
   jsonLd={schemas}
 >
+  {game.slug === 'main-sequence' && (
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="tool-breadcrumb-sep">/</span>
+      <a href="/games/">Games</a>
+      <span class="tool-breadcrumb-sep">/</span>
+      <span style="color:var(--text); font-weight:600;">{game.title}</span>
+    </nav>
+  )}
+
   <GameHero
     game={game}
     active="overview"
@@ -113,13 +127,68 @@ const schemas = [
     </section>
   )}
 
-  <!-- Instant Workbench Command Strip (Zero Empty Nav Shell — Immediate Utility) -->
+  {game.slug === 'main-sequence' && (
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label="Main Sequence Patch 0.1.0.117 Holiday Event Checklist">
+      <div class="panel-head">
+        <div>
+          <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">PATCH 0.1.0.117 · UNOFFICIAL FAN TOOL · CHECKED DEC 20, 2026</span>
+          <h2 class="panel-title">Holiday Event &amp; New Station Modules Checklist</h2>
+          <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
+            Track all limited-time Holiday Event unlocks and permanent 0.1.0.117 modules. Progress saves automatically in your browser.
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem;">
+          <span id="ms-chk-count" class="badge rarity-Rare">0 / 8 (0.0%)</span>
+          <button id="ms-chk-share" type="button" class="btn btn-xs">Copy Share Link</button>
+          <button id="ms-chk-reset" type="button" class="btn btn-xs btn-outline">Reset</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div style="height:6px; border-radius:999px; background:var(--bg-rail); border:1px solid var(--border); overflow:hidden; margin-bottom:0.85rem;">
+          <div id="ms-chk-bar" style="height:100%; width:0%; background:var(--emerald); transition:width 0.18s ease;"></div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:0.55rem; margin-bottom:0.8rem;">
+          {[
+            { id: 'warp-outpost', label: 'Unlock Warp Drive & reach a Trading Outpost', meta: 'Holiday Event prereq' },
+            { id: 'snowglobe', label: 'Buy Snowglobe at the Trading Outpost', meta: 'Makes Basic & Rare Presents' },
+            { id: 'presents', label: 'Produce Basic & Rare Presents', meta: 'Feed to Christmas Tree Module' },
+            { id: 'tree-module', label: 'Build Christmas Tree Module & unlock decorations', meta: 'Large Present + Fir Tree' },
+            { id: 'santas-sleigh', label: "Unlock Quantum Science & build Santa's Sleigh", meta: 'Purchase & build at Ship Hangar' },
+            { id: 'shield-gen', label: 'Research Station Shield Generator', meta: 'Permanent 0.1.0.117 module' },
+            { id: 'elev-ext', label: 'Research Elevator Extension 1x1 & 2x2', meta: 'Permanent 0.1.0.117 modules' },
+            { id: 'corridors', label: 'Unlock Ship Corridor 1x1 & Station Corridor 2x2', meta: 'Ship Dec 1 + Trading Outpost' },
+          ].map((step) => (
+            <label style="display:flex; align-items:flex-start; gap:0.55rem; padding:0.6rem 0.72rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer;">
+              <input
+                type="checkbox"
+                class="ms-evt-chk"
+                data-step={step.id}
+                style="margin-top:0.18rem; width:16px; height:16px; flex-shrink:0; accent-color:var(--emerald);"
+              />
+              <span style="min-width:0;">
+                <strong style="display:block; font-size:0.83rem; line-height:1.35; color:var(--text);">{step.label}</strong>
+                <span style="display:block; font-size:0.74rem; color:var(--text-dim); margin-top:0.1rem;">{step.meta}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.65rem 0.8rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); font-size:0.78rem; color:var(--text-dim);">
+          <span>
+            <strong style="color:var(--text);">Launch note (Dec 19–20):</strong> Some Steam players reported the Christmas Tree Module or Rare Present recipe missing right after 0.1.0.117 went live. Check Steam for hotfixes if your trader only shows the Snowglobe.
+          </span>
+          <a class="btn btn-xs" href="/main-sequence/calculator/">Open 60Hz Ratio &amp; MW Calc →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Instant Command Strip (Zero Empty Nav Shell — Immediate Utility) -->
   <div class="panel" style="margin-bottom:1.15rem;">
     <div class="panel-head">
       <div>
         <h2 class="panel-title">
           <Icon name="calc" size={16} />
-          <span>{seo?.calcCardTitle ?? `${game.title} Interactive Workbench`}</span>
+          <span>{seo?.calcCardTitle ?? `${game.title} Interactive Planner`}</span>
         </h2>
         <div style="font-size:0.78rem; color:var(--text-dim); margin-top:0.15rem;">
           {seo?.calcCardDesc ?? game.summary}
@@ -356,13 +425,40 @@ const schemas = [
     </div>
   </section>
 
+  {game.slug === 'main-sequence' && (
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label="How to use the Main Sequence Holiday Checklist and 60Hz Planner">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <Icon name="bolt" size={16} />
+          <span>How to Use the Main Sequence Holiday Checklist &amp; 60Hz Planner</span>
+        </h2>
+      </div>
+      <div class="panel-body">
+        <div class="tool-guide-grid">
+          <div class="tool-guide-step">
+            <h3>1. Check off Patch 0.1.0.117 unlocks</h3>
+            <p>Tick each Holiday Event and permanent module step as you unlock Warp Drive, reach a Trading Outpost, buy the Snowglobe, and build Santa's Sleigh. Your ticks save automatically in this browser and can be shared with co-op teammates via Copy Share Link.</p>
+          </div>
+          <div class="tool-guide-step">
+            <h3>2. Plan 60Hz factory ratios &amp; MW draw</h3>
+            <p>Open the 60Hz Calculator for any of the 74 items (including Multisensor and Xeno cultures) to get exact Refinery, Enrichment Chamber, Growth Chamber, and Supercomputer counts alongside 48 MW Fusion Reactor totals.</p>
+          </div>
+          <div class="tool-guide-step">
+            <h3>3. Filter the 74-item table by keyword</h3>
+            <p>Type multiple words separated by spaces (for example <code>enriched titanium</code> or <code>supercomputer 18</code>) in either search box to narrow down recipes, facilities, or Patch 0.1.0.117 unlock rules.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- Community-Sourced Player Pain Points & Solved Questions (FAQ Schema Backed) -->
   {game.playerFaqs && game.playerFaqs.length > 0 && (
-    <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Most Asked Questions`}>
+    <section class="panel" style="margin-bottom:1.15rem;" aria-label={`${game.title} Frequently Asked Questions`}>
       <div class="panel-head">
         <div>
           <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">COMMUNITY HURDLES SOLVED</span>
-          <h2 class="panel-title">{game.title} — Most Searched Mechanics &amp; Progression Answers</h2>
+          <h2 class="panel-title">{game.title} — Frequently Asked Questions &amp; Mechanics</h2>
         </div>
       </div>
       <div class="panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:0.9rem;">
@@ -394,13 +490,56 @@ const schemas = [
     </section>
   )}
 
+  {relatedTools.length >= 2 && (
+    <section class="dir-section" aria-label="More PC Game Tools" data-more-tools="1">
+      <div class="dir-section-head">
+        <h2 class="dir-section-title">
+          <Icon name="grid" size={18} />
+          <span>More PC Game Tools</span>
+        </h2>
+        <a class="dir-section-link" href="/games/">Browse all games →</a>
+      </div>
+      <div class="cover-grid-4">
+        {relatedTools.map((rel) => {
+          const isNew = isWithinNewWindow(rel.launchedAt);
+          return (
+            <a class="cover-card" href={rel.href} data-related-tool={rel.slug}>
+              <div class="cover-card-media">
+                <img
+                  src={rel.cover}
+                  alt={rel.gameTitle}
+                  width="460"
+                  height="215"
+                  loading="lazy"
+                  decoding="async"
+                />
+                {isNew && <span class="badge-new">NEW</span>}
+                <span class="badge-kind">{rel.typeBadge}</span>
+              </div>
+              <div class="cover-card-body">
+                <h3 class="cover-card-title">{rel.gameTitle}</h3>
+                <p class="cover-card-sub">{rel.cardSubtitle}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
   <script is:inline>
+    function matchesAllTerms(hay, query) {
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (terms.length === 0) return true;
+      return terms.every((t) => hay.includes(t));
+    }
+
     const codeSearch = document.getElementById('ov-code-search');
     const codeRows = Array.from(document.querySelectorAll('#ov-code-tbody tr'));
     codeSearch?.addEventListener('input', () => {
-      const q = codeSearch.value.trim().toLowerCase();
+      const q = codeSearch.value || '';
       codeRows.forEach((tr) => {
-        tr.style.display = !q || (tr.getAttribute('data-codehay') || '').includes(q) ? '' : 'none';
+        tr.style.display = matchesAllTerms(tr.getAttribute('data-codehay') || '', q) ? '' : 'none';
       });
     });
 
@@ -422,10 +561,10 @@ const schemas = [
     let curCat = 'ALL';
 
     function filterOvItems() {
-      const q = itemSearch ? itemSearch.value.trim().toLowerCase() : '';
+      const q = itemSearch ? itemSearch.value : '';
       itemRows.forEach((tr) => {
         const cMatch = curCat === 'ALL' || tr.getAttribute('data-cat') === curCat;
-        const qMatch = !q || (tr.getAttribute('data-hay') || '').includes(q);
+        const qMatch = matchesAllTerms(tr.getAttribute('data-hay') || '', q);
         tr.style.display = cMatch && qMatch ? '' : 'none';
       });
     }
@@ -442,4 +581,74 @@ const schemas = [
     });
     itemSearch?.addEventListener('input', filterOvItems);
   </script>
+
+  {game.slug === 'main-sequence' && (
+    <script is:inline>
+      // Main Sequence Patch 0.1.0.117 Holiday Event & Module Checklist (browser save + #p= share link)
+      const msChecks = Array.from(document.querySelectorAll('.ms-evt-chk'));
+      if (msChecks.length > 0) {
+        const MS_KEY = 'dc:ms:0117:checklist';
+        const msCount = document.getElementById('ms-chk-count');
+        const msBar = document.getElementById('ms-chk-bar');
+        const msShare = document.getElementById('ms-chk-share');
+        const msReset = document.getElementById('ms-chk-reset');
+
+        function encodeMask() {
+          return msChecks.map((c) => (c.checked ? '1' : '0')).join('');
+        }
+        function applyMask(mask) {
+          if (!mask || mask.length !== msChecks.length) return;
+          msChecks.forEach((c, idx) => { c.checked = mask[idx] === '1'; });
+        }
+        function renderMsProgress(save) {
+          const done = msChecks.filter((c) => c.checked).length;
+          const pct = ((done / msChecks.length) * 100).toFixed(1);
+          if (msCount) msCount.textContent = `${done} / ${msChecks.length} (${pct}%)`;
+          if (msBar) msBar.style.width = `${pct}%`;
+          if (save) {
+            try { window.localStorage.setItem(MS_KEY, encodeMask()); } catch {}
+          }
+        }
+
+        let restoredFromHash = false;
+        try {
+          const h = window.location.hash || '';
+          const m = h.match(/p=([01]{8})/);
+          if (m) {
+            applyMask(m[1]);
+            restoredFromHash = true;
+          }
+        } catch {}
+        if (!restoredFromHash) {
+          try {
+            const saved = window.localStorage.getItem(MS_KEY);
+            if (saved && /^[01]{8}$/.test(saved)) applyMask(saved);
+          } catch {}
+        }
+        renderMsProgress(restoredFromHash);
+
+        msChecks.forEach((c) => c.addEventListener('change', () => renderMsProgress(true)));
+        msReset?.addEventListener('click', () => {
+          msChecks.forEach((c) => { c.checked = false; });
+          renderMsProgress(true);
+          try {
+            if (window.location.hash.includes('p=')) {
+              window.history.replaceState({}, '', window.location.pathname + window.location.search);
+            }
+          } catch {}
+        });
+        msShare?.addEventListener('click', async () => {
+          const mask = encodeMask();
+          const url = `${window.location.origin}${window.location.pathname}#p=${mask}`;
+          try { window.history.replaceState({}, '', `${window.location.pathname}#p=${mask}`); } catch {}
+          try {
+            await navigator.clipboard.writeText(url);
+            const orig = msShare.textContent;
+            msShare.textContent = 'Copied!';
+            setTimeout(() => { msShare.textContent = orig; }, 1500);
+          } catch {}
+        });
+      }
+    </script>
+  )}
 </HubLayout>
