@@ -668,11 +668,11 @@ export const queensDomainTopics: TopicGuide[] = [
     topicSlug: 'where-to-go-progression-route',
     targetQuery: 'queens domain where to go',
     evidenceSource: "US Google Autocomplete 8-Query Cluster ('queens domain where to go first / after first boss / mausoleum / storm gem / ancient world / ending 1')",
-    title: "Queen's Domain Where to Go Next — Full Zone Order & Post-Boss Route Map",
-    h1: "Queen's Domain Progression Order: Exact Where-to-Go Route After Every Major Boss",
+    title: "Queen's Domain Where to Go Next (After Tower of Knowledge & Ending 1 Route)",
+    h1: "Queen's Domain Where to Go Next: Zone Order After Tower of Knowledge & Ending 1",
     metaDescription:
-      "Never get lost in Queen's Domain: exact zone progression order from Isle of Neasied and first boss through Obmuer Temple, Tower of Knowledge, Deimpo Mausoleum, Ancient World, and post-Ending 1 routes.",
-    updatedDate: '2026-12-11',
+      "Exact Queen's Domain zone order and where to go after Tower of Knowledge, Storm Gem, Deimpo Mausoleum, Ancient World, and Ending 1—plus every boss exit trigger.",
+    updatedDate: '2026-12-21',
     verifiedAgainst: 'v1.0 Build #24491318 · Main Story & True Ending Progression Sequence',
     quickAnswerTitle: '30-Second Master Route — Exact Area Order From Start to Post-Ending 1',
     quickAnswerSummary:

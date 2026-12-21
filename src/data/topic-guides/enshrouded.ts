@@ -139,6 +139,11 @@ export const enshroudedTopics: TopicGuide[] = [
         locationOrCombo: 'High-Altitude Frost Tier · Patch #2 Buffed',
         effectOrRequirement: 'Drops high-tier Crypt blocks, legendary weapons, and the Gem of Necromancy (added/verified in Patch v1.0.2.0+).',
       },
+      {
+        item: 'Rune Farming (Side Bonus in Wells & Halls)',
+        locationOrCombo: 'Salvage High-Tier Chest Drops & Boss Loot',
+        effectOrRequirement: 'Clearing Elixir Wells and Hollow Halls coffins yields surplus Epic/Legendary weapons—salvage duplicates for fast Runes to fund upgrades and Flame Altar respecs.',
+      },
     ],
     sections: [
       {

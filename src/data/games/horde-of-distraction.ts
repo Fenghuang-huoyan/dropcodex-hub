@@ -17,9 +17,9 @@ export const hordeOfDistractionModule: GameModule = {
   calcStyle: 'economy',
   unitSuffix: ' Gold',
   seo: {
-    overviewTitle: 'Horde of Distraction Skill Tree, Affixes & Secret Cow Level — DropCodex',
+    overviewTitle: 'Horde of Distraction Skill Tree Gold Calculator & Affixes Database — DropCodex',
     overviewDesc:
-      'Patch-verified Horde of Distraction database (AppID 4167640): all 19 upgrade costs (1,712,547 Gold total), 5 talent branches, 15 gear affixes, Demon Boss stats, and Cow Crown unlock.',
+      'Patch-verified Horde of Distraction workbench (AppID 4167640): all 19 skill tree upgrade costs (1,712,547 Gold total), 5 talent branches, 15 gear affixes, Demon Boss stats, and full Cow Level guide link.',
     calcTitle: 'Horde of Distraction Skill Tree Gold & Build Calculator — DropCodex',
     calcDesc:
       'Interactive 19-node Horde of Distraction Skill Tree planner with exact Gold scaling formulas, auto-fulfilled prerequisites, Coin Damage +10% cap math, and Chain Lightning / Pyromancer DPS comparisons.',

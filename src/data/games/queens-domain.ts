@@ -17,9 +17,9 @@ export const queensDomainModule: GameModule = {
   calcStyle: 'economy',
   unitSuffix: ' pts',
   seo: {
-    overviewTitle: "Queen's Domain Weapon Evolution List, Secret Codes & Monument Map — DropCodex",
+    overviewTitle: "Queen's Domain Weapon Evolution List, Damage Calculation & Secret Codes — DropCodex",
     overviewDesc:
-      "Queen's Domain v1.0 build planner: all 8 Rusted weapon evolutions, Holy Sword Endu → Akunra path, 26 Lv.25 secret weapon codes, Umbada's Duck Shop prices, and Crystal Monument map.",
+      "Queen's Domain v1.01.08 build planner: weapon damage calculation (+3% per level, stamina scaling), all 8 Rusted evolutions, Zerkhander (code ZERK) & 26 secret weapon codes, Duck Shop prices, and Crystal Monument map.",
     calcTitle: "Queen's Domain Weapon Evolution XP & Umbada Shop Coin Calculator — DropCodex",
     calcDesc:
       "Plan exact 100-XP weapon level blocks for Rusted evolutions, Endu → Soul Bound → True Holy Sword Akunra upgrades, and Treasure coin runs for Brutal Amulet & Plasma Sword.",
