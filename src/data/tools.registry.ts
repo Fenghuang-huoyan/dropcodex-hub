@@ -75,6 +75,32 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout — 4-col Home grid)
   // =========================================================================
   {
+    slug: 'astrovein',
+    kind: 'tool',
+    homeSection: 'tools',
+    filterGroup: 'calculator',
+    typeBadge: 'Power & Mining Calc',
+    gameTitle: 'Astrovein',
+    shortTitle: 'Astrovein',
+    toolTitle: 'Power Routing Calc, Cargo Raid Timer & 15-Weapon Tech Tracker',
+    cardSubtitle: '4-Rail Power · Cargo Timer · 15 Weapons',
+    href: '/astrovein/',
+    cover: '/images/astrovein/header.jpg',
+    steamAppId: 5250940,
+    platform: 'PC (Steam)',
+    launchedAt: '2026-12-21',
+    verifiedAt: '2026-12-21',
+    verifiedDisplay: 'Dec 21, 2026',
+    versionLabel: 'Steam App 5250940 · Launch / Demo 1.0.3',
+    summary:
+      'Balance Mining, Weapon, Shield, and Repair power sliders, time your cargo hold fill before alien warships strike, and track all 15 weapon tech chain unlocks, 4 captains, and 17 ores.',
+    searchKeywords:
+      'astrovein power routing calculator mining weapon shield repair cargo hold timer offline stance balanced greedy escort weapon tech chains ore laser giga laser mass railgun siege driver seeker missiles plasma lance starheart cannon photon torpedo helios beam captains chen vera zizi kale kepler-22b proxima reach 17 ores',
+    indexable: true,
+    hasIndexableHub: false,
+    hasIndexableGuide: false,
+  },
+  {
     slug: 'alices-desktop-adventure',
     kind: 'tool',
     homeSection: 'tools',
@@ -155,7 +181,7 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   {
     slug: 'deforest-a-planet',
     kind: 'tool',
-    homeSection: 'tools',
+    homeSection: 'hubs',
     filterGroup: 'tracker',
     typeBadge: 'Achievement Tracker',
     gameTitle: 'Deforest a Planet',

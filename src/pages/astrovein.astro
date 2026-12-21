@@ -1,0 +1,705 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+
+interface TrackItem {
+  id: string;
+  cat: 'weapons' | 'modules' | 'captains' | 'sectors';
+  group: string;
+  label: string;
+  note: string;
+}
+
+const trackItems: TrackItem[] = [
+  // Weapon Tech Chains — 5 chains x 3 tiers (15)
+  { id: 'W_ORE_LASER', cat: 'weapons', group: 'Laser Chain · T1', label: 'Ore Laser', note: 'Starter Laser chain mount for early mining and light defense.' },
+  { id: 'W_PULSE_AMP', cat: 'weapons', group: 'Laser Chain · T2', label: 'Pulse Amplifier', note: 'Mid-tier Laser upgrade. Reach Lv3 to unlock Giga Laser.' },
+  { id: 'W_GIGA_LASER', cat: 'weapons', group: 'Laser Chain · T3', label: 'Giga Laser', note: 'Top Laser chain mount (25P draw, x3.85 damage factor, 12 shots/s, 3 affix slots at Lv20).' },
+
+  { id: 'W_MASS_RAIL', cat: 'weapons', group: 'Kinetic Chain · T1', label: 'Mass Railgun', note: 'Entry kinetic weapon for picking off early raiding ships.' },
+  { id: 'W_COIL_OVER', cat: 'weapons', group: 'Kinetic Chain · T2', label: 'Coil Overdrive', note: 'Tier 2 kinetic railgun upgrade in the Mass Railgun line.' },
+  { id: 'W_SIEGE_DRV', cat: 'weapons', group: 'Kinetic Chain · T3', label: 'Siege Driver', note: 'Heavy Tier 3 kinetic cannon at the top of the railgun line.' },
+
+  { id: 'W_SEEKER_MSL', cat: 'weapons', group: 'Missile Chain · T1', label: 'Seeker Missiles', note: 'Guided Tier 1 missile launcher for tracking moving raiders.' },
+  { id: 'W_SWARM_CSK', cat: 'weapons', group: 'Missile Chain · T2', label: 'Swarm Casket', note: 'Tier 2 multi-missile pod in the Seeker Missiles line.' },
+  { id: 'W_ANNIHILATOR', cat: 'weapons', group: 'Missile Chain · T3', label: 'Annihilator Pods', note: 'Tier 3 missile battery at the end of the Swarm Casket chain.' },
+
+  { id: 'W_PLASMA_LNC', cat: 'weapons', group: 'Plasma Chain · T1', label: 'Plasma Lance', note: 'Tier 1 thermal weapon mount starting the plasma branch.' },
+  { id: 'W_FUSION_TRC', cat: 'weapons', group: 'Plasma Chain · T2', label: 'Fusion Torch', note: 'Tier 2 plasma upgrade leading toward Starheart Cannon.' },
+  { id: 'W_STARHEART', cat: 'weapons', group: 'Plasma Chain · T3', label: 'Starheart Cannon', note: 'Tier 3 heavy plasma cannon at the top of the Fusion Torch chain.' },
+
+  { id: 'W_PHOTON_TORP', cat: 'weapons', group: 'Photon Chain · T1', label: 'Photon Torpedo', note: 'Tier 1 photon launcher (16-round salvo shown on turret HUD).' },
+  { id: 'W_PHOTON_LAT', cat: 'weapons', group: 'Photon Chain · T2', label: 'Photon Lattice', note: 'Tier 2 photon system linking into Helios Beam.' },
+  { id: 'W_HELIOS_BEAM', cat: 'weapons', group: 'Photon Chain · T3', label: 'Helios Beam', note: 'Tier 3 focused beam weapon at the end of the Photon chain.' },
+
+  // Ship Hull & Core Modules (10)
+  { id: 'M_SCOUT_T1', cat: 'modules', group: 'Hull', label: 'Scout (Tier 1) Full Fit', note: 'Starter hull: 3 module slots, 2 weapon mounts, 1 shield slot, Lv5 module cap.' },
+  { id: 'M_MAIN_GUN', cat: 'modules', group: 'Core Branch', label: 'Main Gun', note: 'Primary hull weapon branch on the Ship Loadout tree.' },
+  { id: 'M_SCANNER', cat: 'modules', group: 'Utility Branch', label: 'Scanner', note: 'Sensor branch for spotting incoming raiders and sector contacts.' },
+  { id: 'M_FOCUS_LENS', cat: 'modules', group: 'Utility Branch', label: 'Focus Lens Array', note: 'Optics module slot connected to the hull module grid.' },
+  { id: 'M_DAMAGE_CTRL', cat: 'modules', group: 'Repair Bay', label: 'Damage Control Team', note: 'Repair Bay branch module. Toggle Auto-repair modules in Damage Control.' },
+  { id: 'M_WELD_PLATE', cat: 'modules', group: 'Repair Bay', label: 'Weld Plating', note: 'Hull armor and repair reinforcement under the Repair Bay branch.' },
+  { id: 'M_NANITE_SWM', cat: 'modules', group: 'Repair Bay', label: 'Nanite Swarm', note: 'Continuous in-combat hull repair module under Repair Bay.' },
+  { id: 'M_PIRATE_SHD', cat: 'modules', group: 'Shield Branch', label: 'Pirate Shield', note: 'Defensive shield option under the Shield module branch.' },
+  { id: 'M_ABSORBER_FLD', cat: 'modules', group: 'Shield Branch', label: 'Absorber Field', note: 'High-impact mitigation shield under the Shield branch.' },
+  { id: 'M_REGEN_VEIL', cat: 'modules', group: 'Shield Branch', label: 'Regen Veil', note: 'Shield recharge focused module under the Shield branch.' },
+
+  // Captains Roster (4)
+  { id: 'C_CHEN', cat: 'captains', group: 'Captain', label: 'Chen', note: 'Recruitable captain. Signature skills unlock at Lv2, Lv6, Lv14, Lv26, and Lv50.' },
+  { id: 'C_VERA', cat: 'captains', group: 'Captain · +15% Weapon DPS', label: 'Vera', note: 'Passive: Weapon DPS +15%. Skills: Main Gun (Lv2), Overdrive x2 dmg (Lv6), Focus Slash (Lv14), Prism Array -30% dmg taken (Lv26), Slipstream Dash (Lv50).' },
+  { id: 'C_ZIZI', cat: 'captains', group: 'Captain', label: 'Zizi', note: 'Recruitable captain. Can hold on-duty command or rotate in as a sub.' },
+  { id: 'C_KALE', cat: 'captains', group: 'Captain', label: 'Kale', note: 'Recruitable captain. Levels up over time while holding active sectors.' },
+
+  // Star Map Systems & Cradle Planets (6)
+  { id: 'S_KEPLER', cat: 'sectors', group: 'Cradle System · 1/5', label: 'Kepler-22b', note: 'Starting planet with Standard x1.2 modifier and Homeport Service.' },
+  { id: 'S_PROXIMA', cat: 'sectors', group: 'Cradle System · 2/5', label: 'Proxima Reach', note: 'Second Cradle System jump. Pick off single ships for early crystals before clearing.' },
+  { id: 'S_TERRA', cat: 'sectors', group: 'Cradle System · 3/5', label: 'Terra Nova', note: 'Third Cradle System planet along the starter route.' },
+  { id: 'S_NEBULA', cat: 'sectors', group: 'Cradle System · 4/5', label: 'Nebula Deep', note: 'Fourth Cradle System planet with tougher defender waves.' },
+  { id: 'S_HALLEY', cat: 'sectors', group: 'Cradle System · 5/5', label: "Halley's Rest", note: 'Final Cradle System planet before pushing out to the Frontier.' },
+  { id: 'S_FRONTIER', cat: 'sectors', group: 'Star Map · System 2', label: 'Frontier System (6 Planets)', note: 'Second star system containing 6 deeper planets and rarer ores.' },
+];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Balance Your 4-Rail Power Split and Check Main Gun Survival',
+    body: 'Pick one of the HUD presets (MINE, WAR, SHLD, or Early Scout) or drag the Mining, Weapon, Shield, and Repair sliders. Plug in your HUD ore rate, cargo cap, current shield capacity, and the enemy heaviest main gun warning to see how fast your hold fills and whether your shield can absorb a hit.',
+  },
+  {
+    heading: '2. Match Your Logout Stance to Your AFK Window',
+    body: 'Enter how many hours you plan to stay away, toggle Overclock (+50% idle income) if active, and switch between Balanced, Greedy, and Escort stances. The planner warns you if your cargo hold will hit 100% before you return.',
+  },
+  {
+    heading: '3. Track Weapons, Captains, Ores, and Share Across PCs',
+    body: 'Check off unlocked weapons across all 5 tech chains, log ship modules, captains, and Cradle System planets, and step your 17 special ores counter. Your checklist saves automatically in this browser, and Copy Share Link packs your progress into a single URL.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'How does Auto-Cast affect Captain skills in Astrovein?',
+    answer:
+      'Turning Auto-Cast ON runs your captain skills automatically at x0.8 effectiveness (a 20% reduction compared to timing casts manually). Leaving Auto-Cast on works well for background farming, while switching to manual timing helps during heavy warship raids.',
+  },
+  {
+    question: 'What happens when I jump to another planet during an assault warning?',
+    answer:
+      'As of Demo 1.0.3, jumping to another planet during an assault warning cancels that incoming raid instead of pulling you into combat mid-jump. If your HUD warns that your shield will not hold the enemy heaviest main gun, jump out and upgrade first.',
+  },
+  {
+    question: 'How do I take manual control of turrets?',
+    answer:
+      'Press M anytime to jump into a turret directly. Use Tab to cycle between mounted weapons, aim with the mouse, and hold left-click to fire while watching barrel heat so the gun does not overheat.',
+  },
+  {
+    question: 'Do Catalyst Affixes disappear after a Prestige reset?',
+    answer:
+      'No. According to the official Astrovein manual, a prestige reset clears module levels in exchange for permanent bonuses, while Catalyst Affixes rolled during mining carry over permanently.',
+  },
+  {
+    question: 'How should I choose between Balanced, Greedy, and Escort offline stances?',
+    answer:
+      'Greedy raises offline output but alien warships take a cut of unattended cargo, while Escort mines slower with lower raid loss and Balanced sits between them. If your hold already fills before you come back, Escort avoids wasting ore to raiders.',
+  },
+];
+---
+
+<ToolLayout
+  slug="astrovein"
+  title="Astrovein — Power Routing Calculator, Cargo Timer & Weapon Tech Tracker | DropCodex"
+  description="Plan Astrovein 4-rail power splits (Mining, Weapon, Shield, Repair), time your cargo hold fill and shield survival, and track all 15 weapon tech chain unlocks, 4 captains, and 17 ores."
+  h1="Astrovein: Power Routing Calculator & Loadout Tracker"
+  subtitle="Test Mining/Weapon/Shield/Repair power splits, check shield survival against enemy main guns, and track all 15 weapons, 4 captains, and 17 ores."
+  howToHeading="How to Use the Astrovein Power Calculator & Loadout Tracker"
+  howToSteps={howToSteps}
+  faqHeading="Astrovein — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#tracker" class="btn btn-xs btn-outline">Tech Tracker ↓</a>
+    <button type="button" id="av-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="av-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <!-- Tool 1: Above-the-Fold 4-Rail Power Routing, Cargo Hold & Raid Survival Calculator -->
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Astrovein Power Routing and Cargo Calculator">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Preset Bar -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+          <span style="font-size:0.76rem; color:var(--text-dim); margin-right:0.15rem;">HUD Presets:</span>
+          <button type="button" class="btn btn-xs av-preset" data-preset="mine">MINE (70/10/10/10)</button>
+          <button type="button" class="btn btn-xs btn-outline av-preset" data-preset="war">WAR (0/50/36/14)</button>
+          <button type="button" class="btn btn-xs btn-outline av-preset" data-preset="shld">SHLD (0/25/55/20)</button>
+          <button type="button" class="btn btn-xs btn-outline av-preset" data-preset="early">Early Scout (0/78/0/22)</button>
+          <button type="button" class="btn btn-xs btn-outline av-preset" data-preset="balanced">Balanced (40/25/20/15)</button>
+        </div>
+        <span id="av-power-sum" class="badge" style="font-size:0.74rem;">Grid Share: 100%</span>
+      </div>
+
+      <!-- 4-Rail Power Sliders -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.65rem; margin-bottom:0.9rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.8rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.35rem;">
+            <strong style="color:#4ade80;">MINING</strong>
+            <span id="v-mining" style="font-family:monospace;">70%</span>
+          </div>
+          <input id="p-mining" type="range" min="0" max="100" value="70" aria-label="Mining power percentage" style="width:100%; accent-color:#4ade80;" />
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.8rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.35rem;">
+            <strong style="color:#f87171;">WEAPON</strong>
+            <span id="v-weapon" style="font-family:monospace;">10%</span>
+          </div>
+          <input id="p-weapon" type="range" min="0" max="100" value="10" aria-label="Weapon power percentage" style="width:100%; accent-color:#f87171;" />
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.8rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.35rem;">
+            <strong style="color:#c084fc;">SHIELD</strong>
+            <span id="v-shield" style="font-family:monospace;">10%</span>
+          </div>
+          <input id="p-shield" type="range" min="0" max="100" value="10" aria-label="Shield power percentage" style="width:100%; accent-color:#c084fc;" />
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.8rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.35rem;">
+            <strong style="color:#60a5fa;">REPAIR</strong>
+            <span id="v-repair" style="font-family:monospace;">10%</span>
+          </div>
+          <input id="p-repair" type="range" min="0" max="100" value="10" aria-label="Repair power percentage" style="width:100%; accent-color:#60a5fa;" />
+        </div>
+      </div>
+
+      <!-- Ship Numbers & Offline Stance Inputs -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap:0.65rem; margin-bottom:0.8rem;">
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Base Mining Rate (ore/s at 100%)</span>
+          <input id="in-rate" class="input" type="number" min="1" step="10" value="350" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Cargo Hold Cap (ore)</span>
+          <input id="in-cargo" class="input" type="number" min="100" step="1000" value="1200000" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Current Cargo Filled (ore)</span>
+          <input id="in-filled" class="input" type="number" min="0" step="1000" value="200000" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Your Shield Capacity</span>
+          <input id="in-shield" class="input" type="number" min="0" step="500" value="407000" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Enemy Heaviest Main Gun</span>
+          <input id="in-enemy" class="input" type="number" min="0" step="500" value="15000" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Planned AFK Window (hours)</span>
+          <input id="in-afk" class="input" type="number" min="0.5" max="72" step="0.5" value="8" />
+        </label>
+      </div>
+
+      <!-- Toggles & Stance Selector -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem 1rem; align-items:center; margin-bottom:0.9rem; font-size:0.8rem; color:var(--text-dim);">
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="in-overclock" />
+          <span>Overclock active (+50% idle income)</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="in-autocast" checked />
+          <span>Captain Auto-Cast ON (x0.8 skill potency)</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.4rem;">
+          <span>Logout Stance:</span>
+          <select id="in-stance" class="input" style="padding:0.25rem 0.5rem; width:auto; font-size:0.8rem;">
+            <option value="balanced">Balanced (1.0x haul est.)</option>
+            <option value="greedy">Greedy (1.25x haul / raider cut est.)</option>
+            <option value="escort">Escort (0.75x haul, safer est.)</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Live Calculation Readout Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem;">
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Effective Output &amp; Time to Full Hold</div>
+          <strong id="out-fill-time" style="display:block; font-size:1.4rem; color:var(--accent-bright); margin-top:0.15rem;">1h 08m</strong>
+          <span id="out-rate-sub" style="font-size:0.76rem; color:var(--text-dim);">245 ore/s · 882,000 ore/hr</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Main Gun Shield Check</div>
+          <strong id="out-shield-verdict" style="display:block; font-size:1.15rem; color:#4ade80; margin-top:0.2rem;">Shield absorbs main gun</strong>
+          <span id="out-shield-sub" style="font-size:0.76rem; color:var(--text-dim);">407K shield vs 15K heaviest hit (27.1x buffer)</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">AFK Window &amp; Stance Note</div>
+          <strong id="out-afk-verdict" style="display:block; font-size:1.05rem; margin-top:0.2rem;">Hold caps before 8h AFK ends</strong>
+          <span id="out-afk-sub" style="font-size:0.75rem; color:var(--text-dim);">Switch to Escort or expand cargo so raiders do not tax a sitting hold.</span>
+        </div>
+      </div>
+
+      <div style="font-size:0.73rem; color:var(--text-muted); margin-top:0.65rem; line-height:1.45;">
+        Note: Overclock (+50%), Auto-Cast (x0.8), and shield-vs-main-gun checks come from live Astrovein HUD readouts. Offline stance multipliers (Balanced 1.0x, Greedy 1.25x, Escort 0.75x) are editable rough estimates until full release patch notes publish exact rates.
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Weapon Tech Chains, Modules, Captains, Sectors & 17-Ore Tracker -->
+  <section class="panel" id="tracker" style="scroll-margin-top:4.5rem;" aria-label="Astrovein Weapon Tech Chains and Progression Tracker">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Weapon Tech Chains, Captains &amp; 17-Ore Tracker</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Track all 15 weapons across 5 tech chains, ship modules, 4 captains, Cradle System planets, and your 17 special ores.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Top Counters Row -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">
+            <strong style="font-size:0.96rem;"><span id="av-done">0</span> / 35 Unlocks (<span id="av-pct">0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="av-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.73rem; color:var(--text-dim); margin-top:0.35rem;">
+            Covers 15 weapons, 10 modules, 4 captains, and 6 sectors
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Special Ores Found</div>
+            <strong style="font-size:1.15rem;"><span id="av-ores">0</span> / 17 Ores</strong>
+            <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.1rem;">Across Cradle, Frontier &amp; deep belts</div>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-shrink:0;">
+            <button type="button" class="btn btn-xs btn-outline" id="ore-minus" aria-label="Decrease discovered ores">-1</button>
+            <button type="button" class="btn btn-xs" id="ore-plus" aria-label="Increase discovered ores">+1</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Prestige &amp; Catalyst Counter</div>
+            <strong style="font-size:1.15rem;">Prestige <span id="av-prestige">0</span></strong>
+            <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.1rem;">Catalyst affixes carry over resets</div>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-shrink:0;">
+            <button type="button" class="btn btn-xs btn-outline" id="pr-minus" aria-label="Decrease prestige count">-1</button>
+            <button type="button" class="btn btn-xs" id="pr-plus" aria-label="Increase prestige count">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Hide Completed -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="av-search"
+          class="input"
+          placeholder="Filter unlocks (e.g. giga laser, vera, proxima, shield, nanite)..."
+          aria-label="Filter Astrovein weapons, modules, captains, and sectors"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="av-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <!-- Category Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs av-filter" data-cat="all">All (35)</button>
+        <button type="button" class="btn btn-xs btn-outline av-filter" data-cat="weapons">Weapon Chains (15)</button>
+        <button type="button" class="btn btn-xs btn-outline av-filter" data-cat="modules">Ship Modules (10)</button>
+        <button type="button" class="btn btn-xs btn-outline av-filter" data-cat="captains">Captains (4)</button>
+        <button type="button" class="btn btn-xs btn-outline av-filter" data-cat="sectors">Star Map &amp; Planets (6)</button>
+      </div>
+
+      <!-- 35-Item Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {trackItems.map((item) => (
+          <label
+            class="card av-card"
+            data-id={item.id}
+            data-cat={item.cat}
+            data-search={`${item.label} ${item.group} ${item.note} ${item.cat}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="av-box" data-id={item.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{item.label}</strong>
+                <span class="badge" style="font-size:0.67rem; white-space:nowrap;">{item.group}</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {item.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'astrovein_tool_state_v1';
+    const PRESETS: Record<string, [number, number, number, number]> = {
+      mine: [70, 10, 10, 10],
+      war: [0, 50, 36, 14],
+      shld: [0, 25, 55, 20],
+      early: [0, 78, 0, 22],
+      balanced: [40, 25, 20, 15],
+    };
+
+    interface ToolState {
+      done: Record<string, boolean>;
+      ores: number;
+      prestige: number;
+      rails: [number, number, number, number];
+      rate: number;
+      cargo: number;
+      filled: number;
+      shield: number;
+      enemy: number;
+      afk: number;
+      overclock: boolean;
+      autocast: boolean;
+      stance: string;
+    }
+
+    let state: ToolState = {
+      done: {},
+      ores: 0,
+      prestige: 0,
+      rails: [70, 10, 10, 10],
+      rate: 350,
+      cargo: 1200000,
+      filled: 200000,
+      shield: 407000,
+      enemy: 15000,
+      afk: 8,
+      overclock: false,
+      autocast: true,
+      stance: 'balanced',
+    };
+
+    try {
+      const hash = window.location.hash || '';
+      const mp = hash.match(/p=([A-Za-z0-9,_]+)/);
+      const mo = hash.match(/ores=(\d+)/);
+      const mpr = hash.match(/pr=(\d+)/);
+      const mr = hash.match(/r=(\d+),(\d+),(\d+),(\d+)/);
+      if (mp || mo || mpr || mr) {
+        if (mp && mp[1]) mp[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        if (mo) state.ores = Math.min(17, Math.max(0, Number(mo[1]) || 0));
+        if (mpr) state.prestige = Math.max(0, Number(mpr[1]) || 0);
+        if (mr) state.rails = [Number(mr[1]), Number(mr[2]), Number(mr[3]), Number(mr[4])];
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            done: parsed?.done || {},
+            ores: Math.min(17, Math.max(0, Number(parsed?.ores) || 0)),
+            prestige: Math.max(0, Number(parsed?.prestige) || 0),
+            rails: Array.isArray(parsed?.rails) && parsed.rails.length === 4 ? parsed.rails : state.rails,
+          };
+        }
+      }
+    } catch {}
+
+    const sliderIds = ['p-mining', 'p-weapon', 'p-shield', 'p-repair'] as const;
+    const labelIds = ['v-mining', 'v-weapon', 'v-shield', 'v-repair'] as const;
+    const sliders = sliderIds.map((id) => document.getElementById(id) as HTMLInputElement | null);
+    const labels = labelIds.map((id) => document.getElementById(id));
+    const sumBadge = document.getElementById('av-power-sum');
+    const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.av-preset'));
+
+    const inRate = document.getElementById('in-rate') as HTMLInputElement | null;
+    const inCargo = document.getElementById('in-cargo') as HTMLInputElement | null;
+    const inFilled = document.getElementById('in-filled') as HTMLInputElement | null;
+    const inShield = document.getElementById('in-shield') as HTMLInputElement | null;
+    const inEnemy = document.getElementById('in-enemy') as HTMLInputElement | null;
+    const inAfk = document.getElementById('in-afk') as HTMLInputElement | null;
+    const inOverclock = document.getElementById('in-overclock') as HTMLInputElement | null;
+    const inAutocast = document.getElementById('in-autocast') as HTMLInputElement | null;
+    const inStance = document.getElementById('in-stance') as HTMLSelectElement | null;
+
+    const outFillTime = document.getElementById('out-fill-time');
+    const outRateSub = document.getElementById('out-rate-sub');
+    const outShieldVerdict = document.getElementById('out-shield-verdict');
+    const outShieldSub = document.getElementById('out-shield-sub');
+    const outAfkVerdict = document.getElementById('out-afk-verdict');
+    const outAfkSub = document.getElementById('out-afk-sub');
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.av-box'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.av-filter'));
+    const searchInput = document.getElementById('av-search') as HTMLInputElement | null;
+    const hideDone = document.getElementById('av-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('av-done');
+    const pctEl = document.getElementById('av-pct');
+    const barEl = document.getElementById('av-bar');
+    const oresEl = document.getElementById('av-ores');
+    const prestigeEl = document.getElementById('av-prestige');
+    const shareBtn = document.getElementById('av-share-btn');
+    const resetBtn = document.getElementById('av-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function fmtNum(n: number): string {
+      if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+      if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
+      return String(Math.round(n));
+    }
+
+    function fmtHours(hours: number): string {
+      if (!Number.isFinite(hours) || hours <= 0) return 'Hold full';
+      if (hours >= 999) return '999h+';
+      const totalMins = Math.ceil(hours * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h <= 0) return `${m}m`;
+      return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    }
+
+    function syncInputsFromState() {
+      sliders.forEach((el, idx) => {
+        if (el) el.value = String(state.rails[idx]);
+      });
+      if (inRate) inRate.value = String(state.rate);
+      if (inCargo) inCargo.value = String(state.cargo);
+      if (inFilled) inFilled.value = String(state.filled);
+      if (inShield) inShield.value = String(state.shield);
+      if (inEnemy) inEnemy.value = String(state.enemy);
+      if (inAfk) inAfk.value = String(state.afk);
+      if (inOverclock) inOverclock.checked = state.overclock;
+      if (inAutocast) inAutocast.checked = state.autocast;
+      if (inStance) inStance.value = state.stance;
+    }
+
+    function updateCalc() {
+      const rawRails = sliders.map((el, i) => Math.max(0, Number(el?.value ?? state.rails[i]) || 0)) as [number, number, number, number];
+      state.rails = rawRails;
+      const total = rawRails[0] + rawRails[1] + rawRails[2] + rawRails[3];
+      const norm = total > 0 ? rawRails.map((v) => (v / total) * 100) : [25, 25, 25, 25];
+
+      labels.forEach((lbl, idx) => {
+        if (lbl) lbl.textContent = `${Math.round(norm[idx])}%`;
+      });
+      if (sumBadge) {
+        sumBadge.textContent = total === 100 ? 'Grid Share: 100%' : `Raw ${total}% → Normalized 100%`;
+      }
+
+      state.rate = Math.max(1, Number(inRate?.value) || 1);
+      state.cargo = Math.max(100, Number(inCargo?.value) || 100);
+      state.filled = Math.max(0, Number(inFilled?.value) || 0);
+      state.shield = Math.max(0, Number(inShield?.value) || 0);
+      state.enemy = Math.max(0, Number(inEnemy?.value) || 0);
+      state.afk = Math.max(0.5, Number(inAfk?.value) || 1);
+      state.overclock = Boolean(inOverclock?.checked);
+      state.autocast = Boolean(inAutocast?.checked);
+      state.stance = inStance?.value || 'balanced';
+
+      const mineShare = norm[0] / 100;
+      const ocMult = state.overclock ? 1.5 : 1.0;
+      const stanceMult = state.stance === 'greedy' ? 1.25 : state.stance === 'escort' ? 0.75 : 1.0;
+      const effRateSec = state.rate * mineShare * ocMult;
+      const effRateHr = effRateSec * 3600;
+      const remainingCargo = Math.max(0, state.cargo - state.filled);
+      const fillHours = effRateHr > 0 ? remainingCargo / effRateHr : Infinity;
+
+      if (outFillTime) {
+        outFillTime.textContent = effRateSec <= 0 ? 'Mining at 0%' : remainingCargo <= 0 ? 'Hold full' : fmtHours(fillHours);
+      }
+      if (outRateSub) {
+        outRateSub.textContent = effRateSec <= 0
+          ? 'Route power to Mining to resume ore income'
+          : `${effRateSec.toFixed(1)} ore/s · ${fmtNum(effRateHr)} ore/hr${state.overclock ? ' (Overclock +50%)' : ''}`;
+      }
+
+      if (outShieldVerdict && outShieldSub) {
+        if (state.enemy <= 0) {
+          outShieldVerdict.textContent = 'No hostile threat entered';
+          outShieldVerdict.style.color = 'var(--text)';
+          outShieldSub.textContent = 'Enter the enemy heaviest main gun value from your combat bar.';
+        } else if (state.shield <= 0) {
+          outShieldVerdict.textContent = 'Shield 0 WILL NOT hold';
+          outShieldVerdict.style.color = '#f87171';
+          outShieldSub.textContent = `Enemy hit ~${fmtNum(state.enemy)}. Fit a Shield module, rely on manual evasion, or jump to cancel the assault.`;
+        } else if (state.shield < state.enemy) {
+          outShieldVerdict.textContent = 'WILL NOT hold main gun';
+          outShieldVerdict.style.color = '#f87171';
+          outShieldSub.textContent = `${fmtNum(state.shield)} shield < ${fmtNum(state.enemy)} hit. Upgrade shield, use Vera Prism Array (-30%), or jump out.`;
+        } else {
+          const ratio = state.shield / state.enemy;
+          outShieldVerdict.textContent = 'Shield absorbs main gun';
+          outShieldVerdict.style.color = '#4ade80';
+          outShieldSub.textContent = `${fmtNum(state.shield)} shield vs ${fmtNum(state.enemy)} hit (${ratio.toFixed(1)}x buffer). Auto-Cast skills run at ${state.autocast ? 'x0.8' : 'x1.0 manual'}.`;
+        }
+      }
+
+      if (outAfkVerdict && outAfkSub) {
+        const offlineRateHr = effRateHr * stanceMult;
+        const offlineFillHours = offlineRateHr > 0 ? remainingCargo / offlineRateHr : Infinity;
+        const projectedHaul = Math.min(remainingCargo, offlineRateHr * state.afk);
+        if (effRateSec <= 0) {
+          outAfkVerdict.textContent = 'Switch off WAR/SHLD before logout';
+          outAfkSub.textContent = 'Mining power is 0%. Tap MINE or Balanced before logging off so your captain keeps digging.';
+        } else if (offlineFillHours < state.afk) {
+          outAfkVerdict.textContent = `Hold caps in ${fmtHours(offlineFillHours)} (< ${state.afk}h AFK)`;
+          outAfkSub.textContent = `Est. +${fmtNum(projectedHaul)} ore cap. Pick Escort stance or expand cargo so raiders do not tax a full hold.`;
+        } else {
+          outAfkVerdict.textContent = `Est. +${fmtNum(projectedHaul)} ore in ${state.afk}h`;
+          outAfkSub.textContent = `${state.stance.charAt(0).toUpperCase() + state.stance.slice(1)} stance keeps mining all ${state.afk}h without hitting your ${fmtNum(state.cargo)} cap.`;
+        }
+      }
+
+      save();
+    }
+
+    function renderTracker() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.av-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+        }
+      });
+      const pct = Math.round((count / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (oresEl) oresEl.textContent = String(state.ores);
+      if (prestigeEl) prestigeEl.textContent = String(state.prestige);
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset || 'mine';
+        const vals = PRESETS[key] || PRESETS.mine;
+        state.rails = [...vals] as [number, number, number, number];
+        sliders.forEach((el, idx) => { if (el) el.value = String(vals[idx]); });
+        presetBtns.forEach((b) => b.classList.toggle('btn-outline', b !== btn));
+        updateCalc();
+      });
+    });
+
+    sliders.forEach((el) => el?.addEventListener('input', updateCalc));
+    [inRate, inCargo, inFilled, inShield, inEnemy, inAfk, inOverclock, inAutocast, inStance].forEach((el) => {
+      el?.addEventListener('input', updateCalc);
+      el?.addEventListener('change', updateCalc);
+    });
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        renderTracker();
+      });
+    });
+
+    document.getElementById('ore-plus')?.addEventListener('click', () => {
+      state.ores = Math.min(17, state.ores + 1);
+      save();
+      renderTracker();
+    });
+    document.getElementById('ore-minus')?.addEventListener('click', () => {
+      state.ores = Math.max(0, state.ores - 1);
+      save();
+      renderTracker();
+    });
+    document.getElementById('pr-plus')?.addEventListener('click', () => {
+      state.prestige += 1;
+      save();
+      renderTracker();
+    });
+    document.getElementById('pr-minus')?.addEventListener('click', () => {
+      state.prestige = Math.max(0, state.prestige - 1);
+      save();
+      renderTracker();
+    });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        renderTracker();
+      });
+    });
+    searchInput?.addEventListener('input', renderTracker);
+    hideDone?.addEventListener('change', renderTracker);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const parts = [];
+      if (ids.length) parts.push('p=' + ids.join(','));
+      if (state.ores > 0) parts.push('ores=' + state.ores);
+      if (state.prestige > 0) parts.push('pr=' + state.prestige);
+      parts.push('r=' + state.rails.join(','));
+      const url = `${window.location.origin}${window.location.pathname}${parts.length ? '#' + parts.join('&') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      } catch {
+        window.location.hash = parts.join('&');
+        shareBtn.textContent = 'URL Updated!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state = {
+        done: {},
+        ores: 0,
+        prestige: 0,
+        rails: [70, 10, 10, 10],
+        rate: 350,
+        cargo: 1200000,
+        filled: 200000,
+        shield: 407000,
+        enemy: 15000,
+        afk: 8,
+        overclock: false,
+        autocast: true,
+        stance: 'balanced',
+      };
+      try { localStorage.removeItem(KEY); } catch {}
+      syncInputsFromState();
+      updateCalc();
+      renderTracker();
+    });
+
+    syncInputsFromState();
+    updateCalc();
+    renderTracker();
+  </script>
+</ToolLayout>

@@ -2,6 +2,7 @@
 > Unofficial fan-built PC game achievement trackers, browser checklists, interactive maps, and progression calculators.
 
 ## Featured PC Game Tools
+- [Astrovein Power Routing Calculator & 15-Weapon Tech Tracker](https://dropcodex.com/astrovein/): Interactive 4-rail power split simulator (Mining/Weapon/Shield/Repair), cargo hold fill & enemy main-gun shield check, offline stance planner, and tracker for all 15 weapon tech chain unlocks, 4 captains, and 17 ores.
 - [Alice's Desktop Adventure 26-Achievement & Stage 1–40 Tracker](https://dropcodex.com/alices-desktop-adventure/): Interactive Steam achievement checklist across all 26 launch achievements (Stages 1–40, Forge & Shop milestones) and desktop idle forging stone & gold session planner.
 - [777 HERO 324-Achievement Tracker & Hidden Hints](https://dropcodex.com/777-hero/): Interactive checklist for all 324 Steam achievements (including 304 hidden hints with spoiler blur), Golem's Heart lock warning, and pachinko dry-streak odds calculator.
 - [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement checklist, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone automation profit calculator.
