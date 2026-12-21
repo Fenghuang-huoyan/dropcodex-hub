@@ -1,0 +1,478 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+
+interface AchItem {
+  id: string;
+  cat: 'basics' | 'workshop' | 'early' | 'late';
+  label: string;
+  pct: number;
+  note: string;
+  stage?: number;
+}
+
+const achievements: AchItem[] = [
+  // Combat & Basics (6)
+  { id: 'FIRST_MONSTER', cat: 'basics', label: 'Into the Wild', pct: 40.0, note: 'Defeat your first monster.' },
+  { id: 'LEVEL_2', cat: 'basics', label: 'A Growing Start', pct: 40.0, note: 'Reach Level 2.' },
+  { id: 'SKILL_UPGRADE', cat: 'basics', label: 'Skill Basics', pct: 40.0, note: 'Upgrade a skill for the first time.' },
+  { id: 'GOLD_PICKUP', cat: 'basics', label: 'Coin Collector', pct: 40.0, note: 'Pick up your first coin dropped in battle.' },
+  { id: 'MISC_PICKUP', cat: 'basics', label: 'Scavenger', pct: 40.0, note: 'Pick up your first miscellaneous item.' },
+  { id: 'ATTR_UPGRADE', cat: 'basics', label: 'Attribute Basics', pct: 20.0, note: 'Spend attribute points for the first time.' },
+
+  // Forge, Salvage & Shop (4)
+  { id: 'EQUIP_REVEAL', cat: 'workshop', label: 'First Spoils', pct: 40.0, note: 'Open and reveal your first piece of equipment.' },
+  { id: 'EQUIP_SALVAGE', cat: 'workshop', label: 'Nothing Goes to Waste', pct: 40.0, note: 'Salvage equipment for the first time in the Forge window.' },
+  { id: 'EQUIP_FORGE', cat: 'workshop', label: 'First Sparks', pct: 40.0, note: 'Forge equipment for the first time.' },
+  { id: 'MISC_SELL', cat: 'workshop', label: 'Worth the Sale', pct: 20.0, note: 'Sell a miscellaneous item for the first time in the Shop window.' },
+
+  // Early Stages 1-5 (9)
+  { id: 'STAGE_1', cat: 'early', label: 'A First Step', pct: 40.0, stage: 1, note: 'Complete Stage 1.' },
+  { id: 'STAGE_2', cat: 'early', label: 'Settling In', pct: 40.0, stage: 2, note: 'Complete Stage 2.' },
+  { id: 'STAGE_3', cat: 'early', label: 'The Path Clears', pct: 40.0, stage: 3, note: 'Complete Stage 3.' },
+  { id: 'STAGE_3_MAT', cat: 'early', label: "Journey's Hoard", pct: 40.0, stage: 3, note: 'Complete Stage 3 (Stage 3 materials milestone).' },
+  { id: 'STAGE_3_FORGE', cat: 'early', label: 'Ready for the Road', pct: 40.0, stage: 3, note: 'Complete Stage 3 (Stage 3 forge milestone).' },
+  { id: 'STAGE_4', cat: 'early', label: 'Before the Elite', pct: 20.0, stage: 4, note: 'Complete Stage 4.' },
+  { id: 'STAGE_4_FORGE', cat: 'early', label: 'Prepare for the Elite', pct: 20.0, stage: 4, note: 'Complete Stage 4 (Stage 4 forge milestone).' },
+  { id: 'STAGE_5', cat: 'early', label: 'Elite Exit', pct: 20.0, stage: 5, note: 'Complete Stage 5.' },
+  { id: 'STAGE_5_MAT', cat: 'early', label: 'Elite Spoils', pct: 20.0, stage: 5, note: 'Complete Stage 5 (Stage 5 materials milestone).' },
+
+  // Bosses & Late Stages 10-40 (7)
+  { id: 'STAGE_10', cat: 'late', label: 'The Boss Falls', pct: 20.0, stage: 10, note: 'Complete Stage 10.' },
+  { id: 'STAGE_15', cat: 'late', label: 'Deep into the Wild', pct: 20.0, stage: 15, note: 'Complete Stage 15.' },
+  { id: 'STAGE_20', cat: 'late', label: 'Halfway There', pct: 20.0, stage: 20, note: 'Complete Stage 20.' },
+  { id: 'STAGE_25', cat: 'late', label: 'Wilds Expedition', pct: 20.0, stage: 25, note: 'Complete Stage 25.' },
+  { id: 'STAGE_30', cat: 'late', label: 'Beyond the Perilous Peaks', pct: 20.0, stage: 30, note: 'Complete Stage 30.' },
+  { id: 'STAGE_35', cat: 'late', label: 'A New Path on an Old Road', pct: 20.0, stage: 35, note: 'Complete Stage 35.' },
+  { id: 'STAGE_40', cat: 'late', label: "Journey's End", pct: 20.0, stage: 40, note: 'Complete Stage 40.' },
+];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Track All 26 Achievements & Your Stage Wall',
+    body: 'Check off any completed Steam achievements below, or step your Current Stage counter from Stage 1 up to Stage 40 to see your next major Elite or Boss milestone at a glance.',
+  },
+  {
+    heading: '2. Plan Background Forge & Gold Sessions',
+    body: 'Enter the forging stone cost shown in your Equipment Workshop, how many crafts you plan to roll, and your observed hourly drops to estimate how long Alice needs to idle in the corner of your screen.',
+  },
+  {
+    heading: '3. Keep Your Checklist Across PCs with One Link',
+    body: 'Your checked achievements and current stage stay saved in your browser automatically. Click Copy Share Link anytime to generate a link that restores your exact progress on another computer.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: "How many Steam achievements are in Alice's Desktop Adventure?",
+    answer:
+      "The launch release has 26 Steam achievements (verified Dec 21, 2026): 6 early combat and leveling basics, 4 workshop and shop actions, 9 Stage 1–5 progression and forge/material milestones, and 7 late-stage milestones running every 5 stages from Stage 10 up to Stage 40 (Journey's End).",
+  },
+  {
+    question: 'Why are there multiple achievements tied to Stage 3, Stage 4, and Stage 5?',
+    answer:
+      "Steam lists paired milestone unlocks around the early Elite wall: Stage 3 tracks The Path Clears alongside Journey's Hoard and Ready for the Road; Stage 4 pairs Before the Elite with Prepare for the Elite; and Stage 5 pairs Elite Exit with Elite Spoils. Clearing those stages while keeping your forging and loot pickups up covers all of them.",
+  },
+  {
+    question: 'Can you keep Shop and Forge open at the same time?',
+    answer:
+      'Yes. Buy and Sell live in the Shop window, while Forge and Salvage sit in the separate Forge window, and both windows can stay open together. Clicking the organize button in your backpack or storage merges matching material stacks automatically.',
+  },
+  {
+    question: 'Does muting the game in the background slow down idle drops?',
+    answer:
+      'No. Turning on Mute in background under Settings > Audio silences music, SFX, and UI sounds while another window has focus, while Alice keeps fighting, leveling, and collecting loot normally.',
+  },
+  {
+    question: 'Which drops go to your Steam Inventory and Market?',
+    answer:
+      'Ordinary gear drops stay in-game and change Alice\'s look, while idle play can also drop outfits and exclusive gear sets with stat bonuses into your Steam Inventory. You can trade those on the Steam Market or craft extra set pieces in-game into higher-tier gear.',
+  },
+];
+---
+
+<ToolLayout
+  slug="alices-desktop-adventure"
+  title="Alice's Desktop Adventure — 26-Achievement Tracker & Idle Forge Calc | DropCodex"
+  description="Track all 26 Alice's Desktop Adventure Steam achievements and Stage 1–40 milestones in your browser, plus estimate idle time for forging stones and gold goals."
+  h1="Alice's Desktop Adventure: 26-Achievement & Stage 1–40 Tracker"
+  subtitle="Check off all 26 Steam achievements, log your current stage from 1 to 40, and estimate idle time for forging stones and gold."
+  howToHeading="How to Use the Alice's Desktop Adventure Tracker & Idle Planner"
+  howToSteps={howToSteps}
+  faqHeading="Alice's Desktop Adventure — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#idle-calc" class="btn btn-xs btn-outline">Idle Forge Calc ↓</a>
+    <button type="button" id="ada-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="ada-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Alice's Desktop Adventure 26-Achievement Checklist">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Progress Bar + Current Stage 1-40 Counter -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.4rem; margin-bottom:0.4rem;">
+            <strong style="font-size:1rem;"><span id="ada-done">0</span> / 26 Achievements (<span id="ada-pct">0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="ada-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.4rem;">
+            Steam global unlock rates verified Dec 21, 2026
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Current Stage Progress</div>
+            <strong style="font-size:1.15rem;">Stage <span id="ada-stage">1</span> / 40</strong>
+            <div id="ada-next-wall" style="font-size:0.73rem; color:var(--text-dim); margin-top:0.15rem;">Next milestone: Stage 3 (The Path Clears)</div>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-shrink:0;">
+            <button type="button" class="btn btn-xs btn-outline" id="stage-minus" aria-label="Decrease current stage">-1</button>
+            <button type="button" class="btn btn-xs" id="stage-plus" aria-label="Increase current stage">+1</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; flex-direction:column; justify-content:center;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Quick Stage Sync</div>
+          <div style="font-size:0.8rem; color:var(--text); margin-top:0.15rem; line-height:1.35;">
+            Check off every stage achievement up to Stage <strong id="ada-sync-num">1</strong> in one tap.
+          </div>
+          <div style="margin-top:0.45rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="stage-sync-btn">Mark Stages ≤ <span id="ada-sync-btn-num">1</span> Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Hide Completed -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="ada-search"
+          class="input"
+          placeholder="Filter achievements (e.g. stage 10, forge, elite, salvage)..."
+          aria-label="Filter Alice's Desktop Adventure achievements"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="ada-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs ada-filter" data-cat="all">All (26)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="basics">Combat &amp; Growth (6)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="workshop">Forge &amp; Shop (4)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="early">Early Stages 1–5 (9)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="late">Stages 10–40 (7)</button>
+      </div>
+
+      <!-- 26-Achievement Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {achievements.map((a) => (
+          <label
+            class="card ada-card"
+            data-id={a.id}
+            data-cat={a.cat}
+            data-stage={a.stage ?? ''}
+            data-search={`${a.label} ${a.note} ${a.cat} ${a.stage ? `stage ${a.stage}` : ''}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="ada-box" data-id={a.id} data-stage={a.stage ?? ''} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct.toFixed(1)}%</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {a.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Desktop Idle Forge & Gold Session Planner -->
+  <section class="panel" id="idle-calc" style="scroll-margin-top:4.5rem;" aria-label="Idle Forge Stone and Gold Session Planner">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Desktop Idle Forge &amp; Gold Session Planner</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Plug in your current Forge stone cost and observed hourly idle drops to see when to check back on Alice.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Forging Stones per Craft</span>
+          <input id="c-stone-cost" class="input" type="number" min="1" value="10" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Crafts Planned</span>
+          <input id="c-crafts" class="input" type="number" min="1" value="5" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Stones Already Owned</span>
+          <input id="c-owned" class="input" type="number" min="0" value="12" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Observed Stones / Hour</span>
+          <input id="c-stone-hr" class="input" type="number" min="1" value="15" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Gold Goal (Remaining)</span>
+          <input id="c-gold-goal" class="input" type="number" min="0" step="100" value="5000" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Observed Gold / Hour</span>
+          <input id="c-gold-hr" class="input" type="number" min="1" step="50" value="1800" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Stones Left to Farm</div>
+          <strong id="o-stones" style="display:block; font-size:1.5rem; color:var(--accent-bright); margin-top:0.2rem;">38 stones</strong>
+          <span id="o-stone-time" style="font-size:0.76rem; color:#4ade80;">~2h 32m idle at 15/hr</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Time to Gold Goal</div>
+          <strong id="o-gold-time" style="display:block; font-size:1.5rem; margin-top:0.2rem;">2h 47m</strong>
+          <span id="o-gold-sub" style="font-size:0.76rem; color:var(--text-dim);">5,000 gold remaining at 1,800/hr</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Desktop Setup Note</div>
+          <strong id="o-tip" style="display:block; font-size:0.96rem; margin-top:0.25rem;">Keep Shop &amp; Forge open side by side</strong>
+          <span id="o-tip-sub" style="font-size:0.75rem; color:var(--text-dim);">Sell misc items in Shop, salvage unwanted gear in Forge, and merge stacks with backpack organize.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'ada_26_tracker_v1';
+    const MILESTONES: Array<{ stage: number; label: string }> = [
+      { stage: 1, label: 'Stage 1 (A First Step)' },
+      { stage: 2, label: 'Stage 2 (Settling In)' },
+      { stage: 3, label: 'Stage 3 (The Path Clears)' },
+      { stage: 4, label: 'Stage 4 (Before the Elite)' },
+      { stage: 5, label: 'Stage 5 (Elite Exit)' },
+      { stage: 10, label: 'Stage 10 (The Boss Falls)' },
+      { stage: 15, label: 'Stage 15 (Deep into the Wild)' },
+      { stage: 20, label: 'Stage 20 (Halfway There)' },
+      { stage: 25, label: 'Stage 25 (Wilds Expedition)' },
+      { stage: 30, label: 'Stage 30 (Beyond the Perilous Peaks)' },
+      { stage: 35, label: 'Stage 35 (A New Path on an Old Road)' },
+      { stage: 40, label: "Stage 40 (Journey's End)" },
+    ];
+
+    let state: { done: Record<string, boolean>; stage: number } = { done: {}, stage: 1 };
+
+    try {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_]+)/);
+      const ms = hash.match(/st=(\d+)/);
+      if (m || ms) {
+        if (m && m[1]) m[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        if (ms) state.stage = Math.min(40, Math.max(1, Number(ms[1]) || 1));
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            done: parsed?.done || {},
+            stage: Math.min(40, Math.max(1, Number(parsed?.stage) || 1)),
+          };
+        }
+      }
+    } catch {}
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.ada-box'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.ada-filter'));
+    const searchInput = document.getElementById('ada-search') as HTMLInputElement | null;
+    const hideDone = document.getElementById('ada-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('ada-done');
+    const pctEl = document.getElementById('ada-pct');
+    const barEl = document.getElementById('ada-bar');
+    const stageEl = document.getElementById('ada-stage');
+    const nextWallEl = document.getElementById('ada-next-wall');
+    const syncNumEl = document.getElementById('ada-sync-num');
+    const syncBtnNumEl = document.getElementById('ada-sync-btn-num');
+    const shareBtn = document.getElementById('ada-share-btn');
+    const resetBtn = document.getElementById('ada-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function render() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.ada-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+        }
+      });
+      const pct = Math.round((count / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (stageEl) stageEl.textContent = String(state.stage);
+      if (syncNumEl) syncNumEl.textContent = String(state.stage);
+      if (syncBtnNumEl) syncBtnNumEl.textContent = String(state.stage);
+      if (nextWallEl) {
+        const next = MILESTONES.find((m) => m.stage > state.stage);
+        nextWallEl.textContent = next ? `Next milestone: ${next.label}` : "All 40 stage milestones reached!";
+      }
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        render();
+      });
+    });
+
+    document.getElementById('stage-plus')?.addEventListener('click', () => {
+      state.stage = Math.min(40, state.stage + 1);
+      save();
+      render();
+    });
+    document.getElementById('stage-minus')?.addEventListener('click', () => {
+      state.stage = Math.max(1, state.stage - 1);
+      save();
+      render();
+    });
+    document.getElementById('stage-sync-btn')?.addEventListener('click', () => {
+      boxes.forEach((b) => {
+        const st = Number(b.dataset.stage || 0);
+        const id = b.dataset.id || '';
+        if (st > 0 && st <= state.stage && id) {
+          state.done[id] = true;
+        }
+      });
+      save();
+      render();
+    });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        render();
+      });
+    });
+    searchInput?.addEventListener('input', render);
+    hideDone?.addEventListener('change', render);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const parts = [];
+      if (ids.length) parts.push('p=' + ids.join(','));
+      if (state.stage > 1) parts.push('st=' + state.stage);
+      const url = `${window.location.origin}${window.location.pathname}${parts.length ? '#' + parts.join('&') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      } catch {
+        window.location.hash = parts.join('&');
+        shareBtn.textContent = 'URL Updated!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 2000);
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state = { done: {}, stage: 1 };
+      try { localStorage.removeItem(KEY); } catch {}
+      render();
+    });
+    render();
+
+    function fmtHours(hours: number): string {
+      if (hours <= 0) return 'Ready now';
+      const totalMins = Math.ceil(hours * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h <= 0) return `${m}m`;
+      return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    }
+
+    function updateCalc() {
+      const stoneCost = Math.max(1, Number((document.getElementById('c-stone-cost') as HTMLInputElement)?.value) || 1);
+      const crafts = Math.max(1, Number((document.getElementById('c-crafts') as HTMLInputElement)?.value) || 1);
+      const owned = Math.max(0, Number((document.getElementById('c-owned') as HTMLInputElement)?.value) || 0);
+      const stoneHr = Math.max(1, Number((document.getElementById('c-stone-hr') as HTMLInputElement)?.value) || 1);
+      const goldGoal = Math.max(0, Number((document.getElementById('c-gold-goal') as HTMLInputElement)?.value) || 0);
+      const goldHr = Math.max(1, Number((document.getElementById('c-gold-hr') as HTMLInputElement)?.value) || 1);
+
+      const totalNeeded = stoneCost * crafts;
+      const missingStones = Math.max(0, totalNeeded - owned);
+      const stoneHours = missingStones / stoneHr;
+      const goldHours = goldGoal / goldHr;
+
+      const sEl = document.getElementById('o-stones');
+      const stEl = document.getElementById('o-stone-time');
+      const gEl = document.getElementById('o-gold-time');
+      const gsEl = document.getElementById('o-gold-sub');
+      const tipEl = document.getElementById('o-tip');
+      const tipSub = document.getElementById('o-tip-sub');
+
+      if (sEl) sEl.textContent = missingStones > 0 ? `${missingStones.toLocaleString()} stones` : 'Enough stones';
+      if (stEl) {
+        stEl.textContent = missingStones > 0
+          ? `~${fmtHours(stoneHours)} idle at ${stoneHr.toLocaleString()}/hr`
+          : `Covers all ${crafts} craft${crafts > 1 ? 's' : ''} (${totalNeeded.toLocaleString()} needed)`;
+      }
+      if (gEl) gEl.textContent = fmtHours(goldHours);
+      if (gsEl) {
+        gsEl.textContent = goldGoal > 0
+          ? `${goldGoal.toLocaleString()} gold left at ${goldHr.toLocaleString()}/hr`
+          : 'No extra gold needed for this batch';
+      }
+      if (tipEl && tipSub) {
+        if (missingStones === 0) {
+          tipEl.textContent = 'Ready to forge — check backpack space first';
+          tipSub.textContent = 'Hover the forging stone slot in the Equipment Workshop to confirm exact stack counts before rolling.';
+        } else if (stoneHours > goldHours && stoneHours >= 4) {
+          tipEl.textContent = 'Salvage spare drops instead of selling everything';
+          tipSub.textContent = 'Your forging stone timer is the longer wait. Salvaging weak gear in the Forge closes the gap faster.';
+        } else {
+          tipEl.textContent = 'Keep Shop & Forge open side by side';
+          tipSub.textContent = 'Sell misc drops in Shop, salvage unwanted gear in Forge, and leave Mute in background on while idling.';
+        }
+      }
+    }
+
+    ['c-stone-cost', 'c-crafts', 'c-owned', 'c-stone-hr', 'c-gold-goal', 'c-gold-hr'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updateCalc);
+    });
+    updateCalc();
+  </script>
+</ToolLayout>

@@ -72,8 +72,34 @@ export const TOPUP_ALLOWED_SLUGS = new Set(['marvel-rivals', 'hero-clash', 'age-
 
 const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   // =========================================================================
-  // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout)
+  // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout — 4-col Home grid)
   // =========================================================================
+  {
+    slug: 'alices-desktop-adventure',
+    kind: 'tool',
+    homeSection: 'tools',
+    filterGroup: 'tracker',
+    typeBadge: 'Achievement Tracker',
+    gameTitle: "Alice's Desktop Adventure",
+    shortTitle: "Alice's Desktop Adventure",
+    toolTitle: '26-Achievement Tracker, Stage 1–40 Checklist & Idle Forge Calc',
+    cardSubtitle: '26 Achievements · Stage 1–40 · Idle Forge Calc',
+    href: '/alices-desktop-adventure/',
+    cover: '/images/alices-desktop-adventure/header.jpg',
+    steamAppId: 4828800,
+    platform: 'PC (Steam)',
+    launchedAt: '2026-12-21',
+    verifiedAt: '2026-12-21',
+    verifiedDisplay: 'Dec 21, 2026',
+    versionLabel: 'Steam App 4828800 · v1.0 Launch',
+    summary:
+      'Track all 26 Steam achievements and Stage 1–40 milestones (Elites, Bosses, and Forge/Material clears), plus estimate idle time for forging stones and gold.',
+    searchKeywords:
+      'alices desktop adventure alice desktop adventure 26 steam achievements stage 40 idle rpg forging stones salvage shop calculator',
+    indexable: true,
+    hasIndexableHub: false,
+    hasIndexableGuide: false,
+  },
   {
     slug: '777-hero',
     kind: 'tool',
@@ -154,12 +180,12 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   },
 
   // =========================================================================
-  // 2. INDEXABLE PC SINGLE-PAGE CALCULATOR (4th slot on Home 4-col grid; >30d = no NEW badge)
+  // 2. INDEXABLE PC SINGLE-PAGE CALCULATOR (Now in More Game Hubs so Home top 4-col grid stays a clean 4-card row)
   // =========================================================================
   {
     slug: 'no-asteroids',
     kind: 'hub',
-    homeSection: 'tools',
+    homeSection: 'hubs',
     filterGroup: 'calculator',
     typeBadge: 'Calculator',
     gameTitle: 'No Asteroids',
