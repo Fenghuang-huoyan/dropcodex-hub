@@ -1,19 +1,26 @@
 ---
 import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
 import { HERO777_ACHIEVEMENTS, type Hero777Cat } from '../data/hero777Achievements';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
 
-const totalCount = HERO777_ACHIEVEMENTS.length;
-const hiddenCount = HERO777_ACHIEVEMENTS.filter((a) => a.hidden).length;
+const live777 = getLiveAchievementMeta('777-hero');
+const merged777 = HERO777_ACHIEVEMENTS.map((a) => {
+  const apiKey = `ACH_${String(a.num).padStart(3, '0')}`;
+  return { ...a, pct: live777.percentages[apiKey] ?? a.pct };
+});
+
+const totalCount = merged777.length;
+const hiddenCount = merged777.filter((a) => a.hidden).length;
 
 const catCounts: Record<Hero777Cat, number> = {
-  bosses: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'bosses').length,
-  pachinko: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'pachinko').length,
-  builds: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'builds').length,
-  ranks: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'ranks').length,
-  secrets: HERO777_ACHIEVEMENTS.filter((a) => a.cat === 'secrets').length,
+  bosses: merged777.filter((a) => a.cat === 'bosses').length,
+  pachinko: merged777.filter((a) => a.cat === 'pachinko').length,
+  builds: merged777.filter((a) => a.cat === 'builds').length,
+  ranks: merged777.filter((a) => a.cat === 'ranks').length,
+  secrets: merged777.filter((a) => a.cat === 'secrets').length,
 };
 
-const initialList = [...HERO777_ACHIEVEMENTS].sort((a, b) => b.pct - a.pct || a.num - b.num);
+const initialList = [...merged777].sort((a, b) => b.pct - a.pct || a.num - b.num);
 
 const howToSteps: HowToStep[] = [
   {
@@ -49,7 +56,7 @@ const faqs: FaqEntry[] = [
   {
     question: 'Does checking achievements here require logging into Steam?',
     answer:
-      'No. Progress stays in your own browser storage with no Steam login or account link. Global unlock rates and official numbering (#001 to #324) were verified against Steam App 5457010 on Dec 18, 2026.',
+      `No. Progress stays in your own browser storage with no Steam login or account link. Global unlock rates and official numbering (#001 to #324) are synced from Steam App 5457010 (last updated ${live777.verifiedDisplay}).`,
   },
 ];
 ---
@@ -82,7 +89,7 @@ const faqs: FaqEntry[] = [
       <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; margin-bottom:0.85rem;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.4rem;">
           <strong style="font-size:0.98rem;"><span id="h7-done">0</span> / {totalCount} Achievements (<span id="h7-pct">0%</span>)</strong>
-          <span style="font-size:0.76rem; color:var(--text-dim);">Steam global unlock rates checked Dec 18, 2026</span>
+          <span style="font-size:0.76rem; color:var(--text-dim);">Steam global unlock rates synced {live777.verifiedDisplay}</span>
         </div>
         <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
           <div id="h7-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>

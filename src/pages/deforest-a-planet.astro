@@ -1,5 +1,8 @@
 ---
 import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const liveDap = getLiveAchievementMeta('deforest-a-planet');
 
 interface AchievementRow {
   id: string;
@@ -46,7 +49,7 @@ const allAchievements: AchievementRow[] = [
     return list;
   }),
   ...milestones,
-];
+].map((a) => ({ ...a, pct: liveDap.percentages[a.id] ?? a.pct }));
 
 const howToSteps: HowToStep[] = [
   {

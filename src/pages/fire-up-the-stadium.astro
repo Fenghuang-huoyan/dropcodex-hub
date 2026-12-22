@@ -1,5 +1,8 @@
 ---
 import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const liveFus = getLiveAchievementMeta('fire-up-the-stadium');
 
 interface AchItem {
   id: string;
@@ -36,7 +39,7 @@ const achievements: AchItem[] = [
   { id: 'RAIL_LOOP', cat: 'automation', label: 'Full Circle', pct: 30.8, note: 'Close your rails into a continuous loop.' },
   { id: 'OVERDRIVE_10', cat: 'torch', label: 'Overdrive!', pct: 30.2, note: 'Restore 10 seats during a single Overdrive.' },
   { id: 'MACHINES_10', cat: 'automation', label: 'Is This Even Legal?', pct: 29.9, note: 'Run 10 automated machines at the same time (rarest unlock).' },
-];
+].map((a) => ({ ...a, pct: liveFus.percentages[a.id] ?? a.pct }));
 
 const howToSteps: HowToStep[] = [
   {

@@ -1,5 +1,20 @@
 ---
 import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const liveAda = getLiveAchievementMeta('alices-desktop-adventure');
+const ADA_API_MAP: Record<string, string> = {
+  MISC_PICKUP: 'achievement.miscellaneous_pickup',
+  MISC_SELL: 'achievement.miscellaneous_sell',
+  ATTR_UPGRADE: 'achievement.attribute_upgrade',
+  EQUIP_REVEAL: 'achievement.equipment_reveal',
+  EQUIP_SALVAGE: 'achievement.equipment_salvage',
+  EQUIP_FORGE: 'achievement.equipment_forge',
+  STAGE_3_MAT: 'achievement.stage_3_materials',
+  STAGE_5_MAT: 'achievement.stage_5_materials',
+};
+const liveAdaPct = (id: string, fallback: number) =>
+  liveAda.percentages[ADA_API_MAP[id] ?? `achievement.${id.toLowerCase()}`] ?? fallback;
 
 interface AchItem {
   id: string;
@@ -44,7 +59,7 @@ const achievements: AchItem[] = [
   { id: 'STAGE_30', cat: 'late', label: 'Beyond the Perilous Peaks', pct: 20.0, stage: 30, note: 'Complete Stage 30.' },
   { id: 'STAGE_35', cat: 'late', label: 'A New Path on an Old Road', pct: 20.0, stage: 35, note: 'Complete Stage 35.' },
   { id: 'STAGE_40', cat: 'late', label: "Journey's End", pct: 20.0, stage: 40, note: 'Complete Stage 40.' },
-];
+].map((a) => ({ ...a, pct: liveAdaPct(a.id, a.pct) }));
 
 const howToSteps: HowToStep[] = [
   {
@@ -65,7 +80,7 @@ const faqs: FaqEntry[] = [
   {
     question: "How many Steam achievements are in Alice's Desktop Adventure?",
     answer:
-      "The launch release has 26 Steam achievements (verified Dec 21, 2026): 6 early combat and leveling basics, 4 workshop and shop actions, 9 Stage 1–5 progression and forge/material milestones, and 7 late-stage milestones running every 5 stages from Stage 10 up to Stage 40 (Journey's End).",
+      `The launch release has 26 Steam achievements (verified ${liveAda.verifiedDisplay}): 6 early combat and leveling basics, 4 workshop and shop actions, 9 Stage 1–5 progression and forge/material milestones, and 7 late-stage milestones running every 5 stages from Stage 10 up to Stage 40 (Journey's End).`,
   },
   {
     question: 'Why are there multiple achievements tied to Stage 3, Stage 4, and Stage 5?',
@@ -119,7 +134,9 @@ const faqs: FaqEntry[] = [
             <div id="ada-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
           </div>
           <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.4rem;">
-            Steam global unlock rates verified Dec 21, 2026
+            {liveAda.showPercentages
+              ? `Steam global unlock rates synced ${liveAda.verifiedDisplay}`
+              : `Steam achievement list verified ${liveAda.verifiedDisplay} (global rates calibrating)`}
           </div>
         </div>
 
@@ -186,7 +203,9 @@ const faqs: FaqEntry[] = [
             <span style="flex:1; min-width:0;">
               <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
                 <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
-                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct.toFixed(1)}%</span>
+                {liveAda.showPercentages && (
+                  <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct.toFixed(1)}%</span>
+                )}
               </span>
               <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
                 {a.note}
