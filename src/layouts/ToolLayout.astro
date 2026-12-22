@@ -9,6 +9,7 @@ import {
   isWithinNewWindow,
   requireToolEntry,
 } from '../data/tools.registry';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
 
 export interface HowToStep {
   heading: string;
@@ -45,6 +46,9 @@ const {
 } = Astro.props;
 
 const entry = requireToolEntry(slug);
+const liveAch = getLiveAchievementMeta(slug);
+const effectiveVerifiedDisplay =
+  Object.keys(liveAch.percentages).length > 0 ? liveAch.verifiedDisplay : entry.verifiedDisplay;
 const relatedTools = getRelatedPcTools(slug, 4);
 
 const schemas = [
@@ -99,7 +103,7 @@ const schemas = [
         />
         <div style="min-width:0;">
           <span class="tool-banner-meta">
-            Unofficial fan tool · {entry.versionLabel} · Verified {entry.verifiedDisplay}
+            Unofficial fan tool · {entry.versionLabel} · Verified {effectiveVerifiedDisplay}
           </span>
           <h1>{h1}</h1>
           {subtitle && <p class="tool-banner-sub">{subtitle}</p>}
