@@ -38,8 +38,10 @@ const achievements: AchItem[] = [
   { id: 'FINALE', cat: 'restoration', label: 'Stadium Finale', pct: 31.9, note: 'Trigger the final stadium completion milestone.' },
   { id: 'RAIL_LOOP', cat: 'automation', label: 'Full Circle', pct: 30.8, note: 'Close your rails into a continuous loop.' },
   { id: 'OVERDRIVE_10', cat: 'torch', label: 'Overdrive!', pct: 30.2, note: 'Restore 10 seats during a single Overdrive.' },
-  { id: 'MACHINES_10', cat: 'automation', label: 'Is This Even Legal?', pct: 29.9, note: 'Run 10 automated machines at the same time (rarest unlock).' },
+  { id: 'MACHINES_10', cat: 'automation', label: 'Is This Even Legal?', pct: 29.9, note: 'Run 10 automated machines at the same time.' },
 ].map((a) => ({ ...a, pct: liveFus.percentages[a.id] ?? a.pct }));
+
+const rarestAch = [...achievements].sort((a, b) => a.pct - b.pct)[0];
 
 const howToSteps: HowToStep[] = [
   {
@@ -64,8 +66,7 @@ const faqs: FaqEntry[] = [
   },
   {
     question: 'What is the rarest achievement in Fire Up the Stadium?',
-    answer:
-      'Is This Even Legal? sits at 29.9% global completion on Steam and requires running 10 automated machines simultaneously. Fund your machine fleet faster by filling the four 1.5x corners before expanding along the straight stands.',
+    answer: `${rarestAch.label} currently sits at ${rarestAch.pct}% global completion on Steam (synced ${liveFus.verifiedDisplay}): ${rarestAch.note} Late-game milestones like Is This Even Legal? (10 automated machines) also go faster if you fill the four 1.5x corners before expanding along the straight stands.`,
   },
   {
     question: 'How do you unlock Keeper of Secrets and Rainy Day Fund?',
