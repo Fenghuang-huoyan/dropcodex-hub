@@ -2,10 +2,11 @@
 > Unofficial fan-built PC game achievement trackers, browser checklists, interactive maps, and progression calculators.
 
 ## Featured PC Game Tools
+- [Quadrillion Carrots 32-Achievement, 7-Zone & 10-Figurine Tracker](https://dropcodex.com/quadrillion-carrots/): Interactive Steam achievement checklist across all 32 achievements, synced 7-zone carrot clearance tracker, 10 carrot figurine counter, and harvest/robot delivery time estimator.
 - [Astrovein Power Routing Calculator & 15-Weapon Tech Tracker](https://dropcodex.com/astrovein/): Interactive 4-rail power split simulator (Mining/Weapon/Shield/Repair), cargo hold fill & enemy main-gun shield check, offline stance planner, and tracker for all 15 weapon tech chain unlocks, 4 captains, and 17 ores.
 - [Alice's Desktop Adventure 26-Achievement & Stage 1–40 Tracker](https://dropcodex.com/alices-desktop-adventure/): Interactive Steam achievement checklist across all 26 launch achievements (Stages 1–40, Forge & Shop milestones) and desktop idle forging stone & gold session planner.
 - [777 HERO 324-Achievement Tracker & Hidden Hints](https://dropcodex.com/777-hero/): Interactive checklist for all 324 Steam achievements (including 304 hidden hints with spoiler blur), Golem's Heart lock warning, and pachinko dry-streak odds calculator.
-- [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement checklist, 50 hidden stashes & 5 secret vaults counter, and 1.5x corner zone automation profit calculator.
+- [Fire Up the Stadium 26-Achievement & Stash Tracker](https://dropcodex.com/fire-up-the-stadium/): Interactive Steam achievement checklist, 50 hidden stashes & 5 secret rooms counter, and 1.5x corner zone automation profit calculator.
 - [Deforest a Planet 42-Achievement Tracker & Speed Calc](https://dropcodex.com/deforest-a-planet/): Interactive Steam achievement checklist across all 10 planets (Verdance to Kepler) and walk-vs-chop bottleneck calculator.
 - [No Asteroids Hardness & Glut Calculator](https://dropcodex.com/no-asteroids/calculator/): Update 1.0.16 mining hardness thresholds, mineral glut curves, and sell value calculator.
 
@@ -17,7 +18,6 @@
 - [Enshrouded Hub & Blast Furnace Calculator](https://dropcodex.com/enshrouded/calculator/): Patch v1.0.2.5 crafting calculator, Flame Altar Lv.2–11 gates, Metal Scraps farm routes, Best Bow tier list, and Ghost Glider recipe.
 - [Main Sequence Hotfix 0.1.0.118 Holiday Event Hub & 60Hz Factory Calculator](https://dropcodex.com/main-sequence/): Interactive Holiday Event & module unlock checklist for Hotfix 0.1.0.118 (Snowglobe, Christmas Tree Module fixed at Trading Outpost, Santa's Sleigh, Station Shield Generator), 3x Biosample ratios, and 60Hz MW production calculator across 74 items.
 - [Main Sequence 60Hz Ratio & MW Calculator](https://dropcodex.com/main-sequence/calculator/): Exact Refinery, Enrichment Chamber, Growth Chamber, and Supercomputer machine counts and 48 MW reactor sizing for Hotfix 0.1.0.118.
-- [Age of Spirits Codes & Hero Tier List](https://dropcodex.com/age-of-spirits/guides/codes-and-hero-tier-list/): Dec 2026 verified redeem code status and Rally vs. Expedition hero tier list.
 
 ## Directories & Site Info
 - [All Games & Tools Directory](https://dropcodex.com/games/)

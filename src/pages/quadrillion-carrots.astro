@@ -1,0 +1,465 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const liveQc = getLiveAchievementMeta('quadrillion-carrots');
+
+interface AchItem {
+  id: string;
+  cat: 'zones' | 'upgrades' | 'secrets' | 'challenges';
+  label: string;
+  pct: number;
+  note: string;
+}
+
+const achievements: AchItem[] = [
+  { id: 'ACH_COLLECT_FIRST_CARROT', cat: 'challenges', label: "It Ain't Much But It's Honest Work", pct: 99.1, note: 'Collect your first carrot.' },
+  { id: 'ACH_SELL_ALL_CARROTS_SKYLIGHT_CAVE', cat: 'zones', label: 'Sky-High Sales, Rock-Bottom Stock', pct: 98.1, note: 'Sell all the carrots from Skylight Cave.' },
+  { id: 'ACH_BUY_SALES_POINT', cat: 'upgrades', label: 'Your Carrots Are in Another Castle', pct: 97.7, note: 'Buy a sales point.' },
+  { id: 'ACH_DRINK_FROM_FOUNTAIN', cat: 'challenges', label: 'Sip Happens', pct: 96.7, note: 'Drink from the fountain.' },
+  { id: 'ACH_FIND_FIRST_CARROT_FIGURINE', cat: 'secrets', label: 'A Little Carrot-ature', pct: 94.0, note: 'Find your first carrot figurine.' },
+  { id: 'ACH_OPEN_CHEST', cat: 'secrets', label: 'Open Sesame!', pct: 92.7, note: 'Open a chest.' },
+  { id: 'ACH_REPAIR_ROBOT', cat: 'upgrades', label: 'Have You Tried Rebooting?', pct: 92.0, note: 'Repair a robot.' },
+  { id: 'ACH_GET_BLOWN_UP_BY_CARROT', cat: 'challenges', label: 'Carrot Attack!', pct: 89.1, note: 'Get blown up by a carrot.' },
+  { id: 'ACH_CATCH_MANDRAKE', cat: 'challenges', label: 'You can run, but you cannot hide', pct: 88.6, note: 'Catch a mandrake.' },
+  { id: 'ACH_ACTIVATE_FIRST_STONE', cat: 'secrets', label: 'Rooted in Magic', pct: 87.5, note: 'Activate the first stone.' },
+  { id: 'ACH_UNLOCK_MINING_ELEVATOR', cat: 'secrets', label: 'Mine Your Step', pct: 85.3, note: 'Unlock the mining elevator.' },
+  { id: 'ACH_STEP_ON_RAKE_TWICE', cat: 'challenges', label: 'Oops! I Did It Again', pct: 84.1, note: 'Step on a rake twice.' },
+  { id: 'ACH_SELL_ALL_CARROTS_TERRACED_HILLS', cat: 'zones', label: 'The Hills Have Carrots', pct: 84.0, note: 'Sell all the carrots from Terraced Hills.' },
+  { id: 'ACH_NEUTRALIZE_EXPLOSIVE_CARROT', cat: 'challenges', label: 'Root Neutralized', pct: 82.9, note: 'Neutralize an explosive carrot before it explodes.' },
+  { id: 'ACH_SELL_ALL_CARROTS_CLEARING', cat: 'zones', label: 'Clearly Sold Out', pct: 81.1, note: 'Sell all the carrots from The Clearing.' },
+  { id: 'ACH_REACH_MAZE_CENTER', cat: 'secrets', label: 'The Center of A-Maze-ment', pct: 80.5, note: 'Reach the center of the maze.' },
+  { id: 'ACH_SELL_ALL_CARROTS_MAZE', cat: 'zones', label: 'A-Maze-ing Sales', pct: 76.7, note: 'Sell all the carrots from The Maze.' },
+  { id: 'ACH_FULLY_UPGRADE_ALL_ROBOT_TYPES', cat: 'upgrades', label: 'Iron Perfection', pct: 76.2, note: 'Fully upgrade all robot types.' },
+  { id: 'ACH_SELL_ALL_CARROTS_LEAPING_HEIGHTS', cat: 'zones', label: 'High Hops, High Profits', pct: 76.1, note: 'Sell all the carrots from Leaping Heights.' },
+  { id: 'ACH_SELL_ALL_CARROTS_CAVE', cat: 'zones', label: 'Cave, Sell, Conquer', pct: 74.8, note: 'Sell all the carrots from Cave.' },
+  { id: 'ACH_ACTIVATE_PORTAL', cat: 'secrets', label: 'All Roots Connected', pct: 74.0, note: 'Activate the portal.' },
+  { id: 'ACH_OPEN_FINAL_GATE', cat: 'secrets', label: 'The Gate Escape', pct: 71.8, note: 'Open the final gate.' },
+  { id: 'ACH_SELL_ALL_CARROTS_GREAT_GATE', cat: 'zones', label: 'The Great Carrot Clearance', pct: 67.2, note: 'Sell all the carrots from The Great Gate.' },
+  { id: 'ACH_COLLECT_HALF_CARROT_COLLECTION', cat: 'secrets', label: 'Living on a Carrot', pct: 66.2, note: 'Collect half of the carrot collection.' },
+  { id: 'ACH_FULLY_UPGRADE_CHARACTER', cat: 'upgrades', label: 'Peak Carrot Performance', pct: 54.0, note: 'Fully upgrade character.' },
+  { id: 'ACH_USE_FIRST_AIRSTRIKE', cat: 'upgrades', label: 'Call Air Support', pct: 49.4, note: 'Use airstrike for the first time.' },
+  { id: 'ACH_OBTAIN_ALL_TOOLS', cat: 'upgrades', label: 'Armed to the Teeth', pct: 43.6, note: 'Obtain all tools.' },
+  { id: 'ACH_SELL_BOX_FROM_15_METERS', cat: 'challenges', label: 'Carrot Dunk', pct: 42.2, note: 'Sell a box of carrots from 15 meters away.' },
+  { id: 'ACH_SELL_ALL_CARROTS', cat: 'zones', label: 'Gone with the Carrots', pct: 39.5, note: 'Sell all the carrots.' },
+  { id: 'ACH_MAKE_ROBOT_ANGRY', cat: 'challenges', label: 'You Have Upset the Toaster', pct: 38.9, note: 'Make a robot angry.' },
+  { id: 'ACH_FULLY_UPGRADE_ALL_TOOLS', cat: 'upgrades', label: 'Weapons of Mass Digging', pct: 35.1, note: 'Fully upgrade all tools.' },
+  { id: 'ACH_COMPLETE_CARROT_COLLECTION', cat: 'secrets', label: 'Gotta Carrot Them All!', pct: 28.8, note: 'Complete the carrot collection.' },
+].map((a) => ({ ...a, pct: liveQc.percentages[a.id] ?? a.pct }));
+
+const rarestAch = [...achievements].sort((a, b) => a.pct - b.pct)[0];
+
+const zoneLinks = [
+  { id: 'ACH_SELL_ALL_CARROTS_SKYLIGHT_CAVE', name: 'Skylight Cave' },
+  { id: 'ACH_SELL_ALL_CARROTS_TERRACED_HILLS', name: 'Terraced Hills' },
+  { id: 'ACH_SELL_ALL_CARROTS_CLEARING', name: 'The Clearing' },
+  { id: 'ACH_SELL_ALL_CARROTS_MAZE', name: 'The Maze' },
+  { id: 'ACH_SELL_ALL_CARROTS_LEAPING_HEIGHTS', name: 'Leaping Heights' },
+  { id: 'ACH_SELL_ALL_CARROTS_CAVE', name: 'Cave' },
+  { id: 'ACH_SELL_ALL_CARROTS_GREAT_GATE', name: 'The Great Gate' },
+];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Check Off Regions & Achievements Together',
+    body: 'Clicking any of the 7 zone clear buttons (Skylight Cave through The Great Gate) automatically checks its matching Steam achievement below, so you can see which region still has leftover carrots.',
+  },
+  {
+    heading: '2. Track All 10 Carrot Figurines',
+    body: 'Use the +1 / -1 Figurine counter as you pick up collectible carrot figurines across the map toward Living on a Carrot (5/10) and Gotta Carrot Them All! (10/10).',
+  },
+  {
+    heading: '3. Compare Harvesting vs. Robot Transport Speed',
+    body: 'Enter your current harvesting rate, active transport robots, box capacity, and round-trip time to check whether digging speed or robot carrying capacity is slowing down your zone clear.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'What is the rarest achievement in Quadrillion Carrots?',
+    answer: `${rarestAch.label} currently sits at ${rarestAch.pct}% global completion on Steam (synced ${liveQc.verifiedDisplay}): ${rarestAch.note} After clearing the main 7 zones, double-check side passages and figurine spots before finishing the collection.`,
+  },
+  {
+    question: 'Which zones count toward clearing all carrots?',
+    answer:
+      'Steam tracks dedicated sell-all milestones for seven named regions: Skylight Cave, Terraced Hills, The Clearing, The Maze, Leaping Heights, Cave, and The Great Gate. Gone with the Carrots requires selling every remaining carrot across the full map.',
+  },
+  {
+    question: 'How do you unlock Carrot Dunk and You Have Upset the Toaster?',
+    answer:
+      'Carrot Dunk requires selling a packed box of carrots from at least 15 meters away (character movement and throw/jump upgrades make the distance much easier). You Have Upset the Toaster triggers when you repeatedly bother a helper robot until it gets angry.',
+  },
+  {
+    question: 'Does this tracker keep my checklist between sessions?',
+    answer:
+      'Yes. Your checked achievements, 7-zone toggles, and figurine count save automatically in your browser. Click Copy Share Link anytime to generate a link that restores the exact same checklist on another device.',
+  },
+];
+---
+
+<ToolLayout
+  slug="quadrillion-carrots"
+  title="Quadrillion Carrots — 32-Achievement, 7-Zone & Figurine Tracker | DropCodex"
+  description="Track all 32 Quadrillion Carrots Steam achievements, 7 carrot-clearing zones, and 10 carrot figurines in your browser, plus estimate harvest vs. robot transport clear time."
+  h1="Quadrillion Carrots: 32-Achievement & Zone Tracker"
+  subtitle="Track all 32 Steam achievements, 7 clearable regions, and 10 collectible carrot figurines, plus check whether harvesting or robot transport is your bottleneck."
+  howToHeading="How to Use the Quadrillion Carrots Tracker & Clear-Time Calculator"
+  howToSteps={howToSteps}
+  faqHeading="Quadrillion Carrots — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#robot-calc" class="btn btn-xs btn-outline">Robot &amp; Clear Calc ↓</a>
+    <button type="button" id="qc-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="qc-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Quadrillion Carrots Progress and Checklist">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Top Counters -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem; margin-bottom:0.9rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.4rem;">
+            <strong style="font-size:1rem;"><span id="qc-done">0</span> / 32 Achievements (<span id="qc-pct">0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="qc-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.4rem;">
+            Steam global unlock rates synced {liveQc.verifiedDisplay}
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Regions Sold Out</div>
+            <strong style="font-size:1.15rem;"><span id="qc-zones-done">0</span> / 7 Zones</strong>
+          </div>
+          <span style="font-size:0.74rem; color:var(--text-dim); text-align:right;">Synced with<br/>Zone badges</span>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Carrot Figurines</div>
+            <strong style="font-size:1.15rem;"><span id="qc-fig">0</span> / 10</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="fig-minus" aria-label="Decrease carrot figurines">-1</button>
+            <button type="button" class="btn btn-xs" id="fig-plus" aria-label="Increase carrot figurines">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Zone Quick Toggle Strip -->
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.85rem;">
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-bottom:0.45rem;">
+          Quick 7-Zone Clear Tracker (toggles the matching region achievement):
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          {zoneLinks.map((z) => (
+            <button type="button" class="btn btn-xs btn-outline qc-zone-btn" data-ach={z.id}>
+              {z.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Search + Filters -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="qc-search"
+          class="input"
+          placeholder="Filter achievements (e.g. maze, robot, rake, figurine)..."
+          aria-label="Filter Quadrillion Carrots achievements"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="qc-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs qc-filter" data-cat="all">All (32)</button>
+        <button type="button" class="btn btn-xs btn-outline qc-filter" data-cat="zones">Zone Clears (8)</button>
+        <button type="button" class="btn btn-xs btn-outline qc-filter" data-cat="upgrades">Tools &amp; Robots (7)</button>
+        <button type="button" class="btn btn-xs btn-outline qc-filter" data-cat="secrets">Figurines &amp; Secrets (9)</button>
+        <button type="button" class="btn btn-xs btn-outline qc-filter" data-cat="challenges">Challenges (8)</button>
+      </div>
+
+      <!-- 32-Achievement Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {achievements.map((a) => (
+          <label
+            class="card qc-card"
+            data-id={a.id}
+            data-cat={a.cat}
+            data-search={`${a.label} ${a.note} ${a.cat}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="qc-box" data-id={a.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct}%</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {a.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Harvest vs. Robot Transport Bottleneck Calculator -->
+  <section class="panel" id="robot-calc" style="scroll-margin-top:4.5rem;" aria-label="Harvest and Robot Transport Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Harvest vs. Robot Transport Bottleneck Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Compare how fast you dig carrots against how fast your helper robots haul packed boxes to the sales point.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Remaining Carrots in Zone</span>
+          <input id="q-rem" class="input" type="number" min="10" value="2500" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Harvest Rate (carrots / min)</span>
+          <input id="q-harv" class="input" type="number" min="1" value="180" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Active Transport Robots</span>
+          <input id="q-bots" class="input" type="number" min="1" value="3" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Carrots per Robot Trip</span>
+          <input id="q-cap" class="input" type="number" min="1" value="25" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Avg. Round-Trip Time (sec)</span>
+          <input id="q-trip" class="input" type="number" min="2" value="30" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Robot Transport Throughput</div>
+          <strong id="qo-haul" style="display:block; font-size:1.5rem; color:var(--accent-bright); margin-top:0.2rem;">150 / min</strong>
+          <span id="qo-ratio" style="font-size:0.76rem; color:var(--text-dim);">vs. 180 / min harvested</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Zone Clear Time</div>
+          <strong id="qo-time" style="display:block; font-size:1.5rem; margin-top:0.2rem;">16m 40s</strong>
+          <span id="qo-eff" style="font-size:0.76rem; color:var(--text-dim);">Limited by effective sell rate</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Next Upgrade Priority</div>
+          <strong id="qo-tip" style="display:block; font-size:0.96rem; margin-top:0.25rem;">Upgrade robot speed or capacity</strong>
+          <span id="qo-tip-sub" style="font-size:0.75rem; color:var(--text-dim);">Boxes pile up faster than robots can deliver them to the sales point.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'qc_32_tracker_v1';
+    const ZONE_IDS = [
+      'ACH_SELL_ALL_CARROTS_SKYLIGHT_CAVE',
+      'ACH_SELL_ALL_CARROTS_TERRACED_HILLS',
+      'ACH_SELL_ALL_CARROTS_CLEARING',
+      'ACH_SELL_ALL_CARROTS_MAZE',
+      'ACH_SELL_ALL_CARROTS_LEAPING_HEIGHTS',
+      'ACH_SELL_ALL_CARROTS_CAVE',
+      'ACH_SELL_ALL_CARROTS_GREAT_GATE',
+    ];
+    let state: { done: Record<string, boolean>; fig: number } = { done: {}, fig: 0 };
+
+    try {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_]+)/);
+      const mf = hash.match(/f=(\d+)/);
+      if (m || mf) {
+        if (m && m[1]) m[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        if (mf) state.fig = Math.min(10, Math.max(0, Number(mf[1]) || 0));
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            done: parsed?.done || {},
+            fig: Math.min(10, Math.max(0, Number(parsed?.fig) || 0)),
+          };
+        }
+      }
+    } catch {}
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.qc-box'));
+    const zoneBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.qc-zone-btn'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.qc-filter'));
+    const searchInput = document.getElementById('qc-search') as HTMLInputElement | null;
+    const hideDone = document.getElementById('qc-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('qc-done');
+    const pctEl = document.getElementById('qc-pct');
+    const barEl = document.getElementById('qc-bar');
+    const zonesDoneEl = document.getElementById('qc-zones-done');
+    const figEl = document.getElementById('qc-fig');
+    const shareBtn = document.getElementById('qc-share-btn');
+    const resetBtn = document.getElementById('qc-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function render() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.qc-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+        }
+      });
+
+      let zDone = 0;
+      zoneBtns.forEach((btn) => {
+        const zid = btn.dataset.ach || '';
+        const isDone = Boolean(state.done[zid]);
+        if (isDone) zDone += 1;
+        btn.classList.toggle('btn-outline', !isDone);
+      });
+
+      const pct = Math.round((count / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (zonesDoneEl) zonesDoneEl.textContent = String(zDone);
+      if (figEl) figEl.textContent = String(state.fig);
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        render();
+      });
+    });
+
+    zoneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const zid = btn.dataset.ach || '';
+        if (state.done[zid]) delete state.done[zid];
+        else state.done[zid] = true;
+        save();
+        render();
+      });
+    });
+
+    document.getElementById('fig-plus')?.addEventListener('click', () => { state.fig = Math.min(10, state.fig + 1); save(); render(); });
+    document.getElementById('fig-minus')?.addEventListener('click', () => { state.fig = Math.max(0, state.fig - 1); save(); render(); });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        render();
+      });
+    });
+    searchInput?.addEventListener('input', render);
+    hideDone?.addEventListener('change', render);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const parts = [];
+      if (ids.length) parts.push('p=' + ids.join(','));
+      if (state.fig) parts.push('f=' + state.fig);
+      const url = `${window.location.origin}${window.location.pathname}${parts.length ? '#' + parts.join('&') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+      } catch {
+        window.location.hash = parts.join('&');
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (!confirm('Reset all Quadrillion Carrots progress on this device?')) return;
+      state = { done: {}, fig: 0 };
+      save();
+      render();
+    });
+
+    // Calculator
+    const elRem = document.getElementById('q-rem') as HTMLInputElement | null;
+    const elHarv = document.getElementById('q-harv') as HTMLInputElement | null;
+    const elBots = document.getElementById('q-bots') as HTMLInputElement | null;
+    const elCap = document.getElementById('q-cap') as HTMLInputElement | null;
+    const elTrip = document.getElementById('q-trip') as HTMLInputElement | null;
+    const outHaul = document.getElementById('qo-haul');
+    const outRatio = document.getElementById('qo-ratio');
+    const outTime = document.getElementById('qo-time');
+    const outEff = document.getElementById('qo-eff');
+    const outTip = document.getElementById('qo-tip');
+    const outTipSub = document.getElementById('qo-tip-sub');
+
+    function calc() {
+      const rem = Math.max(1, Number(elRem?.value) || 2500);
+      const harv = Math.max(1, Number(elHarv?.value) || 180);
+      const bots = Math.max(1, Number(elBots?.value) || 3);
+      const cap = Math.max(1, Number(elCap?.value) || 25);
+      const tripSec = Math.max(2, Number(elTrip?.value) || 30);
+
+      const haulPerMin = Math.round((bots * cap * 60) / tripSec);
+      const eff = Math.min(harv, haulPerMin);
+      const totalSec = Math.round((rem / Math.max(1, eff)) * 60);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+
+      if (outHaul) outHaul.textContent = `${haulPerMin.toLocaleString()} / min`;
+      if (outRatio) outRatio.textContent = `vs. ${harv.toLocaleString()} / min harvested`;
+      if (outTime) outTime.textContent = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m ${secs}s`;
+      if (outEff) outEff.textContent = `Effective sell rate: ${eff.toLocaleString()} carrots/min`;
+
+      if (outTip && outTipSub) {
+        if (haulPerMin < harv * 0.9) {
+          outTip.textContent = 'Upgrade robot speed or capacity';
+          outTipSub.textContent = 'Harvested carrots pile up faster than your helper robots can haul boxes to the sales point.';
+        } else if (harv < haulPerMin * 0.9) {
+          outTip.textContent = 'Upgrade harvesting tools first';
+          outTipSub.textContent = 'Your robots have spare carrying capacity — faster tools or explosives will cut clear time directly.';
+        } else {
+          outTip.textContent = 'Harvest and transport are balanced';
+          outTipSub.textContent = 'Raise both tool power and robot speed together as you move into larger zones.';
+        }
+      }
+    }
+
+    [elRem, elHarv, elBots, elCap, elTrip].forEach((el) => el?.addEventListener('input', calc));
+    render();
+    calc();
+  </script>
+</ToolLayout>

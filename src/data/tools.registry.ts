@@ -75,6 +75,32 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout — 4-col Home grid)
   // =========================================================================
   {
+    slug: 'quadrillion-carrots',
+    kind: 'tool',
+    homeSection: 'tools',
+    filterGroup: 'tracker',
+    typeBadge: 'Achievement Tracker',
+    gameTitle: 'Quadrillion Carrots',
+    shortTitle: 'Quadrillion Carrots',
+    toolTitle: '32-Achievement Tracker, 7-Zone Clear & 10-Figurine Checklist',
+    cardSubtitle: '32 Achievements · 7 Zones · 10 Figurines',
+    href: '/quadrillion-carrots/',
+    cover: '/images/quadrillion-carrots/header.jpg',
+    steamAppId: 5152560,
+    platform: 'PC (Steam)',
+    launchedAt: '2026-12-23',
+    verifiedAt: '2026-12-23',
+    verifiedDisplay: 'Dec 23, 2026',
+    versionLabel: 'Steam App 5152560 · v1.0 Launch',
+    summary:
+      'Track all 32 Steam achievements, 7 carrot-clearing zones, and 10 collectible carrot figurines, plus estimate harvest and robot delivery clear times.',
+    searchKeywords:
+      'quadrillion carrots 32 steam achievements 10 carrot figurines skylight cave terraced hills clearing maze leaping heights great gate robot upgrade calculator',
+    indexable: true,
+    hasIndexableHub: false,
+    hasIndexableGuide: false,
+  },
+  {
     slug: 'astrovein',
     kind: 'tool',
     homeSection: 'tools',
@@ -155,7 +181,7 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   {
     slug: 'fire-up-the-stadium',
     kind: 'tool',
-    homeSection: 'tools',
+    homeSection: 'hubs',
     filterGroup: 'tracker',
     typeBadge: 'Achievement Tracker',
     gameTitle: 'Fire Up the Stadium',
