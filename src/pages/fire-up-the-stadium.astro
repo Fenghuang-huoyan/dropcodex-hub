@@ -27,7 +27,7 @@ const achievements: AchItem[] = [
   { id: 'STASH_50', cat: 'secrets', label: 'Rainy Day Fund (50 Stashes)', pct: 45.0, note: 'Find all 50 hidden stashes across the stadium.' },
   { id: 'FOCUS_20', cat: 'torch', label: 'In the Zone', pct: 42.8, note: 'Restore 20 seats in a row without leaving Focus mode.' },
   { id: 'RAILS_500', cat: 'automation', label: 'Track Layer', pct: 40.7, note: 'Place 500 rail pieces around the stands.' },
-  { id: 'VAULT_5', cat: 'secrets', label: 'Keeper of Secrets (5 Vaults)', pct: 39.8, note: 'Open all 5 concrete secret vaults beneath the stands.' },
+  { id: 'VAULT_5', cat: 'secrets', label: 'Keeper of Secrets (5 Secret Rooms)', pct: 39.8, note: 'Open all 5 secret rooms beneath the stands.' },
   { id: 'PCT_50', cat: 'restoration', label: 'Half-Time (50%)', pct: 37.9, note: 'Reach 50% total stadium restoration.' },
   { id: 'PAINT_APPLY', cat: 'secrets', label: 'Fan Section', pct: 37.6, note: 'Paint seats by hand and apply a custom design.' },
   { id: 'MONEY_100K', cat: 'automation', label: '$100K Earned', pct: 37.6, note: 'Reach $100,000 in restoration earnings.' },
@@ -45,8 +45,8 @@ const rarestAch = [...achievements].sort((a, b) => a.pct - b.pct)[0];
 
 const howToSteps: HowToStep[] = [
   {
-    heading: '1. Count Stashes, Secret Vaults & Achievements',
-    body: 'Tap +1 / -1 on the Hidden Stashes (0/50) and Secret Vaults (0/5) counters as you sweep under seating blocks, and check off any of the 26 Steam achievements below.',
+    heading: '1. Count Stashes, Secret Rooms & Achievements',
+    body: 'Tap +1 / -1 on the Hidden Stashes (0/50) and Secret Rooms (0/5) counters as you sweep under seating blocks, and check off any of the 26 Steam achievements below.',
   },
   {
     heading: '2. Prioritize the 1.5x Curved Corner Zones',
@@ -54,7 +54,7 @@ const howToSteps: HowToStep[] = [
   },
   {
     heading: '3. Back Up or Share Progress with One Link',
-    body: 'Your checked achievements, stash count, and vault count save automatically in your browser. Click Copy Share Link anytime to generate a bookmarkable link that restores your exact progress on another device.',
+    body: 'Your checked achievements, stash count, and secret room count save automatically in your browser. Click Copy Share Link anytime to generate a bookmarkable link that restores your exact progress on another device.',
   },
 ];
 
@@ -71,7 +71,7 @@ const faqs: FaqEntry[] = [
   {
     question: 'How do you unlock Keeper of Secrets and Rainy Day Fund?',
     answer:
-      'Check underneath seat rows for hidden keys (Key Keeper) and all 50 small cash stashes (Rainy Day Fund). The keys open the 5 concrete secret vaults located beneath the stands for Keeper of Secrets.',
+      'Check underneath seat rows for hidden keys (Key Keeper) and all 50 small cash stashes (Rainy Day Fund). The keys open the 5 secret rooms located beneath the stands for Keeper of Secrets.',
   },
   {
     question: 'What is the easiest way to get Keep It Hot and In the Zone?',
@@ -84,9 +84,9 @@ const faqs: FaqEntry[] = [
 <ToolLayout
   slug="fire-up-the-stadium"
   title="Fire Up the Stadium — 26-Achievement Tracker & 1.5x Corner Profit Calc | DropCodex"
-  description="Track all 26 Fire Up the Stadium Steam achievements, 50 hidden stashes, and 5 secret vaults locally in your browser. Estimate 1.5x corner zone machine earnings and remaining clear time."
+  description="Track all 26 Fire Up the Stadium Steam achievements, 50 hidden stashes, and 5 secret rooms locally in your browser. Estimate 1.5x corner zone machine earnings and remaining clear time."
   h1="Fire Up the Stadium: 26-Achievement & Stash Tracker"
-  subtitle="Track all 26 Steam achievements, 50 hidden stashes, and 5 secret vaults, plus calculate 1.5x corner zone machine payouts."
+  subtitle="Track all 26 Steam achievements, 50 hidden stashes, and 5 secret rooms, plus calculate 1.5x corner zone machine payouts."
   howToHeading="How to Use the Fire Up the Stadium Tracker & 1.5x Corner Calculator"
   howToSteps={howToSteps}
   faqHeading="Fire Up the Stadium — Frequently Asked Questions"
@@ -127,12 +127,12 @@ const faqs: FaqEntry[] = [
 
         <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
           <div>
-            <div style="font-size:0.74rem; color:var(--text-dim);">Secret Vaults Opened</div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Secret Rooms Opened</div>
             <strong style="font-size:1.15rem;"><span id="fus-vault">0</span> / 5</strong>
           </div>
           <div style="display:flex; gap:0.35rem;">
-            <button type="button" class="btn btn-xs btn-outline" id="vault-minus" aria-label="Decrease secret vaults">-1</button>
-            <button type="button" class="btn btn-xs" id="vault-plus" aria-label="Increase secret vaults">+1</button>
+            <button type="button" class="btn btn-xs btn-outline" id="vault-minus" aria-label="Decrease secret rooms">-1</button>
+            <button type="button" class="btn btn-xs" id="vault-plus" aria-label="Increase secret rooms">+1</button>
           </div>
         </div>
       </div>
@@ -143,7 +143,7 @@ const faqs: FaqEntry[] = [
           type="search"
           id="fus-search"
           class="input"
-          placeholder="Filter achievements (e.g. vault, rail, overdrive)..."
+          placeholder="Filter achievements (e.g. secret, rail, overdrive)..."
           aria-label="Filter Fire Up the Stadium achievements"
           style="flex:1 1 230px;"
         />

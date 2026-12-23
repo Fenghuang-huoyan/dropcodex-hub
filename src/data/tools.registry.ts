@@ -171,9 +171,9 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     verifiedDisplay: 'Dec 18, 2026',
     versionLabel: 'Steam App 5563270 · Update 1.0.2',
     summary:
-      'Check off all 26 Steam achievements, count 50 hidden stashes and 5 secret vaults, and calculate 1.5x corner zone automation income.',
+      'Check off all 26 Steam achievements, count 50 hidden stashes and 5 secret rooms, and calculate 1.5x corner zone automation income.',
     searchKeywords:
-      'fire up the stadium 26 steam achievements 50 hidden stashes 5 secret vaults 1.5x corner zone automation profit calculator',
+      'fire up the stadium 26 steam achievements 50 hidden stashes 5 secret rooms 1.5x corner zone automation profit calculator',
     indexable: true,
     hasIndexableHub: false,
     hasIndexableGuide: false,
