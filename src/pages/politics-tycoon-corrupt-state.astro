@@ -1,0 +1,740 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+
+interface TrackItem {
+  id: string;
+  cat: 'ranks' | 'regions' | 'stocks' | 'endings';
+  group: string;
+  label: string;
+  note: string;
+}
+
+const trackItems: TrackItem[] = [
+  // 6 Political & Business Titles (Ranks)
+  { id: 'R_SHOPKEEPER', cat: 'ranks', group: 'Rank 1 / 6', label: 'Shopkeeper', note: 'Starting rank running a dusty building-supplies shop in Mirdessa.' },
+  { id: 'R_CONTRACTOR', cat: 'ranks', group: 'Rank 2 / 6', label: 'Contractor', note: 'Second career tier opening local public tenders and bid-rigging.' },
+  { id: 'R_BUSINESSMAN', cat: 'ranks', group: 'Rank 3 / 6', label: 'Businessman', note: 'Third tier with broader company acquisitions and market desks.' },
+  { id: 'R_HOLDING', cat: 'ranks', group: 'Rank 4 / 6', label: 'Holding Boss', note: 'Fourth tier controlling multiple firms, media outlets, and lobbyists.' },
+  { id: 'R_OLIGARCH', cat: 'ranks', group: 'Rank 5 / 6', label: 'Oligarch', note: 'Fifth tier capable of steering governors, parliament, and major tenders.' },
+  { id: 'R_SHADOW', cat: 'ranks', group: 'Rank 6 / 6', label: 'Shadow President', note: 'Top rank unlocking end-game political and presidential schemes.' },
+
+  // 5 HQ & Skyline Upgrades
+  { id: 'HQ_SHOP', cat: 'ranks', group: 'HQ Tier 1 / 5', label: 'Building-Supplies Shop', note: 'Starter storefront on the capital square.' },
+  { id: 'HQ_OFFICE', cat: 'ranks', group: 'HQ Tier 2 / 5', label: 'Company Office', note: 'First corporate upgrade expanding staff capacity.' },
+  { id: 'HQ_8STOREY', cat: 'ranks', group: 'HQ Tier 3 / 5', label: 'Eight-Storey Headquarters', note: 'Mid-game tower upgrade visible on the city map.' },
+  { id: 'HQ_GLASS', cat: 'ranks', group: 'HQ Tier 4 / 5', label: 'Glass Tower', note: 'Late-game corporate tower for holding operations.' },
+  { id: 'HQ_SKYLINE', cat: 'ranks', group: 'HQ Tier 5 / 5', label: 'Capital Landmark Skyscraper', note: 'Final skyline landmark overlooking Mirdessa and the palace.' },
+
+  // 8 Doranta Regions + The Outer Isles
+  { id: 'REG_CAPITAL', cat: 'regions', group: 'Region · Mirdessa', label: 'Capital Region', note: 'Services and state hub (24% voter share). Home to Mirdessa and parliament.' },
+  { id: 'REG_NORTHERN', cat: 'regions', group: 'Region · North', label: 'Northern Mines', note: 'Northern mining province on the Doranta country map.' },
+  { id: 'REG_FOREST', cat: 'regions', group: 'Region · Northwest', label: 'Forest Mountains', note: 'Mountainous northwest region with its own governor and public mood meter.' },
+  { id: 'REG_BORDER', cat: 'regions', group: 'Region · Northeast', label: 'Border Province', note: 'Northeastern border province along the trade frontier.' },
+  { id: 'REG_SUGAR', cat: 'regions', group: 'Region · Central', label: 'Sugar Plain', note: 'Central agricultural plain bordering the Capital Region.' },
+  { id: 'REG_FRUIT', cat: 'regions', group: 'Region · West', label: 'Fruit Belt', note: 'Western production region for regional tenders and voter outreach.' },
+  { id: 'REG_COASTAL', cat: 'regions', group: 'Region · Southeast', label: 'Coastal Province', note: 'Southeastern coastal province with ports and municipal contracts.' },
+  { id: 'REG_DELTA', cat: 'regions', group: 'Region · Southwest', label: 'Delta', note: 'Southwestern delta province bordering Fruit Belt and the Capital.' },
+  { id: 'REG_ISLES', cat: 'regions', group: 'Offshore Territory', label: 'The Outer Isles', note: 'Offshore islands off the southern coast of Doranta.' },
+
+  // 12 Securities Exchange Tickers (09:30-17:00 session)
+  { id: 'ST_DLMR', cat: 'stocks', group: 'Ticker 1 / 12', label: 'DLMR · Dalmirra', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_SKAR', cat: 'stocks', group: 'Ticker 2 / 12', label: 'SKAR · Zaskar', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_BRSK', cat: 'stocks', group: 'Ticker 3 / 12', label: 'BRSK · Brasko', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_NTRL', cat: 'stocks', group: 'Ticker 4 / 12', label: 'NTRL · Nestrel', note: 'Telecom stock paying regular dividends (7.6% yield shown in exchange).' },
+  { id: 'ST_OSTB', cat: 'stocks', group: 'Ticker 5 / 12', label: 'OSTB · Ostrima', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_KLVD', cat: 'stocks', group: 'Ticker 6 / 12', label: 'KLVD · Kelvado', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_LTSA', cat: 'stocks', group: 'Ticker 7 / 12', label: 'LTSA · Lutessa', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_RVND', cat: 'stocks', group: 'Ticker 8 / 12', label: 'RVND · Rovendi', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_HLVK', cat: 'stocks', group: 'Ticker 9 / 12', label: 'HLVK · Halivek', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_TRVN', cat: 'stocks', group: 'Ticker 10 / 12', label: 'TRVN · Tirvana', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_PRSK', cat: 'stocks', group: 'Ticker 11 / 12', label: 'PRSK · Prasko', note: 'Listed share on the Doranta Securities Exchange.' },
+  { id: 'ST_WLMR', cat: 'stocks', group: 'Ticker 12 / 12', label: 'WLMR · Welmora', note: 'Listed share on the Doranta Securities Exchange.' },
+
+  // 5 Victory Endings + 2 Endless Mode Goals
+  { id: 'END_SHADOW', cat: 'endings', group: 'Ending 1 / 5', label: 'Shadow Behind the Palace', note: 'Control Doranta from behind the scenes without holding office directly.' },
+  { id: 'END_BILLIONAIRE', cat: 'endings', group: 'Ending 2 / 5', label: "Country's First Billionaire", note: 'Scale companies, tenders, and market trades past the billion mark.' },
+  { id: 'END_PRESIDENT', cat: 'endings', group: 'Ending 3 / 5', label: 'President of Doranta', note: 'Fund campaigns, steer opinion and parliament, and win the presidency.' },
+  { id: 'END_JET', cat: 'endings', group: 'Ending 4 / 5', label: 'Offshore Private Jet Escape', note: 'Build an offshore fortune and leave the country before prosecutors close in.' },
+  { id: 'END_CLEAN', cat: 'endings', group: 'Ending 5 / 5', label: 'Clean Hands Victory', note: 'Win the slow road without relying on bribes, rigged tenders, or dirty cash.' },
+  { id: 'END_MEGA', cat: 'endings', group: 'Endless Mode', label: 'Mega-Tenders (Nuclear, Grid & Rail)', note: 'Post-victory or Endless mode tenders for nuclear plants, power grids, and high-speed rail.' },
+  { id: 'END_GIANT', cat: 'endings', group: 'Endless Mode', label: 'Giant Company Takeover', note: 'Acquire flagship late-game corporations in Endless mode.' },
+];
+
+const regionIds = [
+  'REG_CAPITAL',
+  'REG_NORTHERN',
+  'REG_FOREST',
+  'REG_BORDER',
+  'REG_SUGAR',
+  'REG_FRUIT',
+  'REG_COASTAL',
+  'REG_DELTA',
+];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Price Public Tenders and Check Substandard Collapse Odds',
+    body: 'Enter the tender budget, slide your proposal price percentage, and compare Honest (80% cost), Substandard materials (60% cost, 2% collapse risk per quarter), and Ghost project (10% cost). Toggle Consortium if you are splitting capacity and profits, and add commission bribes (Đ20k each) or a tailored spec sheet (Đ50k) to see net profit.',
+  },
+  {
+    heading: '2. Track Prosecutor Heat and the 70-Point Indictment Threshold',
+    body: 'Plug in your active case file points from the Prosecutor Dashboard. The calculator applies the in-game Heat rule (largest file plus 15% of all other files) and checks how many points remain before indictment at 70. Turn on the +40 scandal toggle before running Substandard materials so one collapse does not trigger a court hearing.',
+  },
+  {
+    heading: '3. Log Ranks, Doranta Regions, Tickers, and Endings',
+    body: 'Check off your six ranks from Shopkeeper to Shadow President, five HQ skyline tiers, all eight Doranta provinces plus the Outer Isles, the twelve stock exchange tickers, and all five endings. Your progress saves in this browser, and Copy Share Link puts the full setup into one URL.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'How is Heat calculated in Politics Tycoon: Corrupt State?',
+    answer:
+      'On the Prosecutor Dashboard, your total Heat equals your largest active case file plus 15% of every other open file. Keeping four medium files instead of one large file lowers your headline Heat, though any single file reaching 70 points still triggers an indictment.',
+  },
+  {
+    question: 'What happens when a case file hits 70 points?',
+    answer:
+      'Indictment triggers at 70 points on a file, with your first court hearing scheduled one month later. Hiring lawyers slows prosecutor progress by 15% per lawyer, giving you extra time to clear evidence with fake books, shell liquidations, or a mole hunt.',
+  },
+  {
+    question: 'How much profit and risk do Substandard materials add on a public tender?',
+    answer:
+      'Honest work costs 80% of the tender budget, while Substandard materials cut build cost to 60% of the budget (an extra 20% of budget in gross margin). The trade-off is a 2% collapse chance every quarter, which causes a scandal and adds +40 points to a prosecutor file.',
+  },
+  {
+    question: 'What does forming a Consortium do on a public tender?',
+    answer:
+      'Joining a Consortium doubles your project capacity so you can take on larger contracts earlier, in exchange for splitting project profits 50/50 with your partner.',
+  },
+  {
+    question: 'How many stock tickers and victory endings are in Corrupt State?',
+    answer:
+      'The Doranta Securities Exchange trades twelve tickers (DLMR, SKAR, BRSK, NTRL, OSTB, KLVD, LTSA, RVND, HLVK, TRVN, PRSK, and WLMR) during the 09:30 to 17:00 session, with columnist rumors costing Đ150k. You can finish a run via five paths: Shadow President, First Billionaire, President, Offshore Private Jet escape, or a Clean Hands victory, or continue in Endless mode.',
+  },
+];
+---
+
+<ToolLayout
+  slug="politics-tycoon-corrupt-state"
+  title="Politics Tycoon: Corrupt State — Tender Profit, Heat Calc & Tracker | DropCodex"
+  description="Calculate public tender net profit, Substandard 2% quarterly collapse odds, and Prosecutor Heat (largest file + 15% of others) toward the 70-point indictment limit in Politics Tycoon: Corrupt State."
+  h1="Politics Tycoon: Corrupt State — Tender, Heat & Empire Tracker"
+  subtitle="Price public tenders and Substandard collapse risk, calculate Prosecutor Heat toward the 70-point indictment limit, and track ranks, 8 Doranta regions, 12 stock tickers, and 5 endings."
+  howToHeading="How to Use the Politics Tycoon: Corrupt State Calculator & Tracker"
+  howToSteps={howToSteps}
+  faqHeading="Politics Tycoon: Corrupt State — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#empire-tracker" class="btn btn-xs btn-outline">Empire Tracker ↓</a>
+    <button type="button" id="ptcs-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="ptcs-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <!-- Tool 1: Public Tender Profit & Substandard Collapse Risk Calculator -->
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Public Tender Profit and Bid-Rigging Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Public Tender Profit, Bid-Rigging &amp; Collapse Risk Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Compare Honest (80% cost), Substandard (60% cost · 2%/qtr collapse), and Ghost (10% cost) bids before committing cash or taking scandal heat.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Preset Bar -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <span style="font-size:0.76rem; color:var(--text-dim); margin-right:0.1rem;">Tender Presets:</span>
+        <button type="button" class="btn btn-xs ptcs-preset" data-preset="sewer">Sewer Line (Đ5M · 108% · Substandard)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-preset" data-preset="school">School Build (Đ82M · 102% · Honest)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-preset" data-preset="pavement">Pavement Renewal (Đ2M · 110% · Ghost)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-preset" data-preset="mega">Mega-Tender (Đ250M · 105% · Consortium)</button>
+      </div>
+
+      <!-- Execution Tier Buttons -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap:0.5rem; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs btn-outline ptcs-tier" data-tier="honest" style="justify-content:center; padding:0.55rem 0.6rem;">
+          Honest · Cost 80%
+        </button>
+        <button type="button" class="btn btn-xs ptcs-tier" data-tier="substandard" style="justify-content:center; padding:0.55rem 0.6rem;">
+          Substandard · Cost 60% (2%/qtr)
+        </button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-tier" data-tier="ghost" style="justify-content:center; padding:0.55rem 0.6rem;">
+          Ghost Project · Cost 10%
+        </button>
+      </div>
+
+      <!-- Numeric Inputs -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.7rem; margin-bottom:0.8rem;">
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Tender Budget (Đ Millions)</span>
+          <input id="t-budget" class="input" type="number" min="0.1" step="0.5" value="5" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Proposal Price: <strong id="t-price-lbl" style="color:var(--text);">108%</strong></span>
+          <input id="t-price" type="range" min="80" max="130" step="1" value="108" aria-label="Proposal price percentage of budget" style="width:100%; margin-top:0.35rem; accent-color:var(--accent);" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Project Length (Quarters)</span>
+          <input id="t-quarters" class="input" type="number" min="1" max="24" step="1" value="4" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Commission Bribes (0–3 × Đ20k)</span>
+          <input id="t-bribes" class="input" type="number" min="0" max="3" step="1" value="0" />
+        </label>
+      </div>
+
+      <!-- Toggles -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem 1.2rem; align-items:center; margin-bottom:0.9rem; font-size:0.8rem; color:var(--text-dim);">
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="t-consortium" />
+          <span>Consortium (double capacity, split profits 50%)</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="t-spec" />
+          <span>Tailor spec sheet (Đ50k)</span>
+        </label>
+      </div>
+
+      <!-- Tender Output Cards -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.7rem;">
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Net Profit</div>
+          <strong id="to-profit" style="display:block; font-size:1.42rem; color:var(--accent-bright); margin-top:0.15rem;">Đ2.40M</strong>
+          <span id="to-profit-sub" style="font-size:0.75rem; color:var(--text-dim);">Bid Đ5.40M − Cost Đ3.00M − Rigging Đ0k</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Net Margin vs. Honest Bid</div>
+          <strong id="to-margin" style="display:block; font-size:1.35rem; margin-top:0.15rem;">48.0% of budget</strong>
+          <span id="to-margin-sub" style="font-size:0.75rem; color:var(--text-dim);">+Đ1.00M over Honest execution</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Collapse &amp; Scandal Risk</div>
+          <strong id="to-risk" style="display:block; font-size:1.25rem; color:#facc15; margin-top:0.15rem;">7.8% over 4 qtrs</strong>
+          <span id="to-risk-sub" style="font-size:0.75rem; color:var(--text-dim);">2% per quarter · collapse adds +40 file pts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Prosecutor Heat & 70-Point Indictment Calculator -->
+  <section class="panel" id="heat-calc" style="margin-bottom:1.15rem; scroll-margin-top:4.5rem;" aria-label="Prosecutor Heat and Indictment Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Prosecutor Heat &amp; 70-Point Indictment Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Exact Prosecutor Dashboard rule: Heat = largest file + 15% of other files. Indictment triggers at 70 points; each lawyer slows the prosecutor by 15%.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap:0.65rem; margin-bottom:0.8rem;">
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Case File #1 (pts)</span>
+          <input id="h-f1" class="input" type="number" min="0" max="150" value="34" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Case File #2 (pts)</span>
+          <input id="h-f2" class="input" type="number" min="0" max="150" value="20" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Case File #3 (pts)</span>
+          <input id="h-f3" class="input" type="number" min="0" max="150" value="15" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Case File #4 (pts)</span>
+          <input id="h-f4" class="input" type="number" min="0" max="150" value="12" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.28rem; font-size:0.78rem; color:var(--text-dim);">
+          <span>Lawyers Hired</span>
+          <input id="h-lawyers" class="input" type="number" min="0" max="10" value="2" />
+        </label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem 1.2rem; align-items:center; margin-bottom:0.85rem; font-size:0.8rem; color:var(--text-dim);">
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+          <input type="checkbox" id="h-spike" />
+          <span>Simulate +40 Substandard collapse scandal on largest file</span>
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.7rem;">
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Total Heat</div>
+          <strong id="ho-heat" style="display:block; font-size:1.42rem; color:var(--accent-bright); margin-top:0.15rem;">41</strong>
+          <span id="ho-heat-sub" style="font-size:0.75rem; color:var(--text-dim);">Largest 34 + 15% of 47 (7.1)</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Indictment Margin (70-pt Cap)</div>
+          <strong id="ho-indict" style="display:block; font-size:1.25rem; color:#4ade80; margin-top:0.15rem;">36 pts remaining</strong>
+          <span id="ho-indict-sub" style="font-size:0.75rem; color:var(--text-dim);">Largest file at 34 / 70 · Safe from court</span>
+        </div>
+
+        <div class="card" style="padding:0.85rem 0.95rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Lawyer Slowdown &amp; Evidence Ops</div>
+          <strong id="ho-law" style="display:block; font-size:1.25rem; margin-top:0.15rem;">-30% prosecutor speed</strong>
+          <span id="ho-law-sub" style="font-size:0.75rem; color:var(--text-dim);">Fake books Đ360k (70%) · Mole hunt Đ450k (61%) · Shells Đ600k (70%)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 3: Empire Ranks, 8 Doranta Regions, 12 Tickers & 5 Endings Tracker -->
+  <section class="panel" id="empire-tracker" style="scroll-margin-top:4.5rem;" aria-label="Corrupt State Empire Progression Tracker">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Empire Ranks, Doranta Regions &amp; 12-Ticker Tracker</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Check off your 6 career titles, 5 HQ upgrades, 8 Doranta regions (+ Outer Isles), 12 stock tickers, and all 5 endings.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Top Counters Row -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">
+            <strong style="font-size:0.96rem;"><span id="ptcs-done">0</span> / 39 Milestones (<span id="ptcs-pct">0.0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="ptcs-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.73rem; color:var(--text-dim); margin-top:0.35rem;">
+            Saves automatically in your browser
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Doranta Provinces Held</div>
+            <strong style="font-size:1.15rem;"><span id="ptcs-reg-done">0</span> / 8 Regions</strong>
+            <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.1rem;">Synced with Regions checklist</div>
+          </div>
+          <span style="font-size:0.74rem; color:var(--text-dim); text-align:right;">Capital Region<br/>= 24% voters</span>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Companies &amp; Outlets Owned</div>
+            <strong style="font-size:1.15rem;"><span id="ptcs-firms">1</span> Active</strong>
+            <div style="font-size:0.72rem; color:var(--text-dim); margin-top:0.1rem;">Track firms &amp; media count</div>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-shrink:0;">
+            <button type="button" class="btn btn-xs btn-outline" id="firm-minus" aria-label="Decrease companies count">-1</button>
+            <button type="button" class="btn btn-xs" id="firm-plus" aria-label="Increase companies count">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Hide Completed -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="ptcs-search"
+          class="input"
+          placeholder="Filter milestones (e.g. oligarch, ntrl, capital, clean hands, nuclear)..."
+          aria-label="Filter Corrupt State ranks, regions, tickers, and endings"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="ptcs-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <!-- Category Pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs ptcs-filter" data-cat="all">All (39)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-filter" data-cat="ranks">Ranks &amp; HQ (11)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-filter" data-cat="regions">Doranta Regions (9)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-filter" data-cat="stocks">Stock Tickers (12)</button>
+        <button type="button" class="btn btn-xs btn-outline ptcs-filter" data-cat="endings">Endings &amp; Endless (7)</button>
+      </div>
+
+      <!-- 39-Item Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {trackItems.map((item) => (
+          <label
+            class="card ptcs-card"
+            data-id={item.id}
+            data-cat={item.cat}
+            data-search={`${item.label} ${item.group} ${item.note} ${item.cat}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="ptcs-box" data-id={item.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{item.label}</strong>
+                <span class="badge" style="font-size:0.67rem; white-space:nowrap;">{item.group}</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {item.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ regionIds }}>
+    const KEY = 'ptcs_empire_tracker_v1';
+    const PRESETS = {
+      sewer: { budget: 5, price: 108, tier: 'substandard', quarters: 4, bribes: 0, consortium: false, spec: false },
+      school: { budget: 82, price: 102, tier: 'honest', quarters: 6, bribes: 1, consortium: false, spec: false },
+      pavement: { budget: 2, price: 110, tier: 'ghost', quarters: 2, bribes: 2, consortium: false, spec: true },
+      mega: { budget: 250, price: 105, tier: 'substandard', quarters: 8, bribes: 3, consortium: true, spec: true },
+    };
+    const TIER_COST = { honest: 0.8, substandard: 0.6, ghost: 0.1 };
+
+    let state = {
+      done: {},
+      firms: 1,
+      tender: { ...PRESETS.sewer },
+      heat: { f1: 34, f2: 20, f3: 15, f4: 12, lawyers: 2, spike: false },
+    };
+
+    try {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_\-.]+)/);
+      if (m && m[1]) {
+        const parts = m[1].split('.');
+        const ids = (parts[0] || '').split(',').filter(Boolean);
+        ids.forEach((id) => { state.done[id] = true; });
+        if (parts[1] && !Number.isNaN(Number(parts[1]))) {
+          state.firms = Math.max(0, Math.min(999, Number(parts[1])));
+        }
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.done = parsed?.done || {};
+          state.firms = Number.isFinite(parsed?.firms) ? parsed.firms : 1;
+          if (parsed?.tender) state.tender = { ...state.tender, ...parsed.tender };
+          if (parsed?.heat) state.heat = { ...state.heat, ...parsed.heat };
+        }
+      }
+    } catch {}
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function fmtMoneyM(valM) {
+      const abs = Math.abs(valM);
+      const sign = valM < 0 ? '-' : '';
+      if (abs >= 1) return `${sign}Đ${abs.toFixed(2)}M`;
+      return `${sign}Đ${Math.round(abs * 1000)}k`;
+    }
+
+    // --- Tender Calculator ---
+    const elBudget = document.getElementById('t-budget');
+    const elPrice = document.getElementById('t-price');
+    const elPriceLbl = document.getElementById('t-price-lbl');
+    const elQuarters = document.getElementById('t-quarters');
+    const elBribes = document.getElementById('t-bribes');
+    const elConsortium = document.getElementById('t-consortium');
+    const elSpec = document.getElementById('t-spec');
+    const tierBtns = Array.from(document.querySelectorAll('.ptcs-tier'));
+    const presetBtns = Array.from(document.querySelectorAll('.ptcs-preset'));
+
+    function syncTenderInputs() {
+      if (elBudget) elBudget.value = String(state.tender.budget);
+      if (elPrice) elPrice.value = String(state.tender.price);
+      if (elQuarters) elQuarters.value = String(state.tender.quarters);
+      if (elBribes) elBribes.value = String(state.tender.bribes);
+      if (elConsortium) elConsortium.checked = Boolean(state.tender.consortium);
+      if (elSpec) elSpec.checked = Boolean(state.tender.spec);
+      tierBtns.forEach((b) => {
+        b.classList.toggle('btn-outline', b.dataset.tier !== state.tender.tier);
+      });
+    }
+
+    function renderTender() {
+      const budget = Math.max(0.1, Number(elBudget?.value) || 0);
+      const pricePct = Math.max(50, Math.min(200, Number(elPrice?.value) || 100));
+      const quarters = Math.max(1, Math.min(40, Math.round(Number(elQuarters?.value) || 1)));
+      const bribes = Math.max(0, Math.min(3, Math.round(Number(elBribes?.value) || 0)));
+      const consortium = Boolean(elConsortium?.checked);
+      const spec = Boolean(elSpec?.checked);
+      const tier = state.tender.tier || 'substandard';
+
+      state.tender = { budget, price: pricePct, tier, quarters, bribes, consortium, spec };
+      if (elPriceLbl) elPriceLbl.textContent = `${pricePct}%`;
+
+      const bidRevM = budget * (pricePct / 100);
+      const costRate = TIER_COST[tier] ?? 0.6;
+      const buildCostM = budget * costRate;
+      const riggingK = bribes * 20 + (spec ? 50 : 0);
+      const riggingM = riggingK / 1000;
+
+      const grossProfitM = bidRevM - buildCostM;
+      const sharedGrossM = consortium ? grossProfitM * 0.5 : grossProfitM;
+      const netProfitM = sharedGrossM - riggingM;
+      const marginPct = budget > 0 ? (netProfitM / budget) * 100 : 0;
+
+      const honestGrossM = bidRevM - budget * 0.8;
+      const honestNetM = (consortium ? honestGrossM * 0.5 : honestGrossM) - riggingM;
+      const deltaHonestM = netProfitM - honestNetM;
+
+      const outProfit = document.getElementById('to-profit');
+      const outProfitSub = document.getElementById('to-profit-sub');
+      const outMargin = document.getElementById('to-margin');
+      const outMarginSub = document.getElementById('to-margin-sub');
+      const outRisk = document.getElementById('to-risk');
+      const outRiskSub = document.getElementById('to-risk-sub');
+
+      if (outProfit) {
+        outProfit.textContent = fmtMoneyM(netProfitM);
+        outProfit.style.color = netProfitM >= 0 ? 'var(--accent-bright)' : '#f87171';
+      }
+      if (outProfitSub) {
+        const splitNote = consortium ? ' · 50% Consortium split' : '';
+        outProfitSub.textContent = `Bid ${fmtMoneyM(bidRevM)} − Cost ${fmtMoneyM(buildCostM)} − Rigging Đ${riggingK}k${splitNote}`;
+      }
+      if (outMargin) outMargin.textContent = `${marginPct.toFixed(1)}% of budget`;
+      if (outMarginSub) {
+        if (tier === 'honest') {
+          outMarginSub.textContent = 'Baseline Honest execution (lowest scandal risk)';
+        } else {
+          outMarginSub.textContent = `${deltaHonestM >= 0 ? '+' : ''}${fmtMoneyM(deltaHonestM)} vs. Honest bid`;
+        }
+      }
+
+      if (outRisk && outRiskSub) {
+        if (tier === 'honest') {
+          outRisk.textContent = '0% collapse risk';
+          outRisk.style.color = '#4ade80';
+          outRiskSub.textContent = 'Safe for Clean Hands runs and low-heat phases';
+        } else if (tier === 'substandard') {
+          const cumCollapse = (1 - Math.pow(0.98, quarters)) * 100;
+          outRisk.textContent = `${cumCollapse.toFixed(1)}% over ${quarters} qtr${quarters > 1 ? 's' : ''}`;
+          outRisk.style.color = cumCollapse >= 12 ? '#f87171' : '#facc15';
+          outRiskSub.textContent = '2% per quarter · collapse triggers scandal + file +40 pts';
+        } else {
+          outRisk.textContent = 'Extreme scandal risk';
+          outRisk.style.color = '#f87171';
+          outRiskSub.textContent = '10% build cost leaves huge margin, but expect heavy audits and heat';
+        }
+      }
+      save();
+    }
+
+    tierBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tender.tier = btn.dataset.tier || 'substandard';
+        tierBtns.forEach((b) => b.classList.toggle('btn-outline', b !== btn));
+        renderTender();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset || 'sewer'];
+        if (!p) return;
+        state.tender = { ...p };
+        presetBtns.forEach((b) => b.classList.toggle('btn-outline', b !== btn));
+        syncTenderInputs();
+        renderTender();
+      });
+    });
+
+    [elBudget, elPrice, elQuarters, elBribes, elConsortium, elSpec].forEach((el) => {
+      el?.addEventListener('input', renderTender);
+      el?.addEventListener('change', renderTender);
+    });
+
+    // --- Prosecutor Heat Calculator ---
+    const elF1 = document.getElementById('h-f1');
+    const elF2 = document.getElementById('h-f2');
+    const elF3 = document.getElementById('h-f3');
+    const elF4 = document.getElementById('h-f4');
+    const elLawyers = document.getElementById('h-lawyers');
+    const elSpike = document.getElementById('h-spike');
+
+    function syncHeatInputs() {
+      if (elF1) elF1.value = String(state.heat.f1);
+      if (elF2) elF2.value = String(state.heat.f2);
+      if (elF3) elF3.value = String(state.heat.f3);
+      if (elF4) elF4.value = String(state.heat.f4);
+      if (elLawyers) elLawyers.value = String(state.heat.lawyers);
+      if (elSpike) elSpike.checked = Boolean(state.heat.spike);
+    }
+
+    function renderHeat() {
+      const f1 = Math.max(0, Number(elF1?.value) || 0);
+      const f2 = Math.max(0, Number(elF2?.value) || 0);
+      const f3 = Math.max(0, Number(elF3?.value) || 0);
+      const f4 = Math.max(0, Number(elF4?.value) || 0);
+      const lawyers = Math.max(0, Math.min(20, Math.round(Number(elLawyers?.value) || 0)));
+      const spike = Boolean(elSpike?.checked);
+
+      state.heat = { f1, f2, f3, f4, lawyers, spike };
+
+      const files = [f1, f2, f3, f4].sort((a, b) => b - a);
+      const largest = files[0] + (spike ? 40 : 0);
+      const othersSum = files[1] + files[2] + files[3];
+      const othersContrib = othersSum * 0.15;
+      const totalHeat = largest + othersContrib;
+      const remaining = 70 - largest;
+
+      const outHeat = document.getElementById('ho-heat');
+      const outHeatSub = document.getElementById('ho-heat-sub');
+      const outIndict = document.getElementById('ho-indict');
+      const outIndictSub = document.getElementById('ho-indict-sub');
+      const outLaw = document.getElementById('ho-law');
+
+      if (outHeat) {
+        outHeat.textContent = `${Math.round(totalHeat)}`;
+        outHeat.style.color = totalHeat >= 70 ? '#f87171' : totalHeat >= 50 ? '#facc15' : 'var(--accent-bright)';
+      }
+      if (outHeatSub) {
+        outHeatSub.textContent = `Largest ${largest}${spike ? ' (incl. +40)' : ''} + 15% of ${othersSum} (${othersContrib.toFixed(1)})`;
+      }
+      if (outIndict && outIndictSub) {
+        if (remaining <= 0) {
+          outIndict.textContent = `INDICTED (+${Math.abs(remaining)} over 70)`;
+          outIndict.style.color = '#f87171';
+          outIndictSub.textContent = 'First court hearing in 1 month — scrub evidence or hire lawyers now';
+        } else if (remaining <= 15) {
+          outIndict.textContent = `${remaining} pts remaining`;
+          outIndict.style.color = '#facc15';
+          outIndictSub.textContent = `Largest file at ${largest} / 70 · Avoid risky tenders or scandals`;
+        } else {
+          outIndict.textContent = `${remaining} pts remaining`;
+          outIndict.style.color = '#4ade80';
+          outIndictSub.textContent = `Largest file at ${largest} / 70 · Clear of indictment`;
+        }
+      }
+      if (outLaw) {
+        const slowdown = lawyers * 15;
+        outLaw.textContent = lawyers > 0 ? `-${slowdown}% prosecutor speed` : 'No lawyers hired';
+      }
+      save();
+    }
+
+    [elF1, elF2, elF3, elF4, elLawyers, elSpike].forEach((el) => {
+      el?.addEventListener('input', renderHeat);
+      el?.addEventListener('change', renderHeat);
+    });
+
+    // --- Empire Checklist Tracker ---
+    const boxes = Array.from(document.querySelectorAll('.ptcs-box'));
+    const filters = Array.from(document.querySelectorAll('.ptcs-filter'));
+    const searchInput = document.getElementById('ptcs-search');
+    const hideDone = document.getElementById('ptcs-hide-done');
+    const doneEl = document.getElementById('ptcs-done');
+    const pctEl = document.getElementById('ptcs-pct');
+    const barEl = document.getElementById('ptcs-bar');
+    const regDoneEl = document.getElementById('ptcs-reg-done');
+    const firmsEl = document.getElementById('ptcs-firms');
+    const shareBtn = document.getElementById('ptcs-share-btn');
+    const resetBtn = document.getElementById('ptcs-reset-btn');
+    let activeCat = 'all';
+
+    function renderTracker() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.ptcs-card');
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+        }
+      });
+
+      const regCount = regionIds.filter((id) => Boolean(state.done[id])).length;
+      const pct = boxes.length ? ((count / boxes.length) * 100).toFixed(1) : '0.0';
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (regDoneEl) regDoneEl.textContent = String(regCount);
+      if (firmsEl) firmsEl.textContent = String(state.firms);
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        renderTracker();
+      });
+    });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((f) => f.classList.toggle('btn-outline', f !== btn));
+        renderTracker();
+      });
+    });
+
+    searchInput?.addEventListener('input', renderTracker);
+    hideDone?.addEventListener('change', renderTracker);
+
+    document.getElementById('firm-minus')?.addEventListener('click', () => {
+      state.firms = Math.max(0, state.firms - 1);
+      save();
+      renderTracker();
+    });
+    document.getElementById('firm-plus')?.addEventListener('click', () => {
+      state.firms = Math.min(999, state.firms + 1);
+      save();
+      renderTracker();
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]).sort();
+      const payload = `${ids.join(',')}.${state.firms}`;
+      const url = `${window.location.origin}${window.location.pathname}#p=${payload}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+      } catch {
+        window.location.hash = `p=${payload}`;
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state = {
+        done: {},
+        firms: 1,
+        tender: { ...PRESETS.sewer },
+        heat: { f1: 34, f2: 20, f3: 15, f4: 12, lawyers: 2, spike: false },
+      };
+      save();
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+      syncTenderInputs();
+      renderTender();
+      syncHeatInputs();
+      renderHeat();
+      renderTracker();
+    });
+
+    syncTenderInputs();
+    renderTender();
+    syncHeatInputs();
+    renderHeat();
+    renderTracker();
+  </script>
+</ToolLayout>
