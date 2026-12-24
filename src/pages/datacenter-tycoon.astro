@@ -1,0 +1,472 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const liveDct = getLiveAchievementMeta('datacenter-tycoon');
+
+interface AchItem {
+  id: string;
+  cat: 'hardware' | 'revenue' | 'ai' | 'coop';
+  label: string;
+  pct: number;
+  note: string;
+}
+
+const achievements: AchItem[] = [
+  { id: 'ACH_FIRST_RACK', cat: 'hardware', label: 'Hello, Rack', pct: 98.6, note: 'Place your first server rack.' },
+  { id: 'ACH_FIRST_GPU', cat: 'hardware', label: 'Number Cruncher', pct: 98.1, note: 'Install a GPU in a server rack.' },
+  { id: 'ACH_FIRST_PRODUCT', cat: 'ai', label: 'Ship It', pct: 94.7, note: 'Launch your first AI product.' },
+  { id: 'ACH_REPAIR_1', cat: 'hardware', label: 'Turn It Off and On Again', pct: 87.5, note: 'Finish your first repair job.' },
+  { id: 'ACH_VIRAL', cat: 'ai', label: 'Gone Viral', pct: 80.0, note: 'Launch a product that goes viral.' },
+  { id: 'ACH_FIRST_MODEL', cat: 'ai', label: 'Homegrown AI', pct: 79.0, note: 'Train your first own AI model.' },
+  { id: 'ACH_LEVEL_SEED', cat: 'revenue', label: 'Seed Round', pct: 78.1, note: 'Reach company level 3.' },
+  { id: 'ACH_FIVE_PRODUCTS', cat: 'ai', label: 'Product Lineup', pct: 78.0, note: 'Have five AI products live at the same time.' },
+  { id: 'ACH_FIRST_HIRE', cat: 'ai', label: 'First Hire', pct: 77.9, note: 'Hire your first employee.' },
+  { id: 'ACH_PLATFORM', cat: 'ai', label: 'Platform Founder', pct: 76.9, note: 'Launch your own AI platform.' },
+  { id: 'ACH_WAREHOUSE', cat: 'hardware', label: 'Moving Out', pct: 74.3, note: 'Move into the Old Warehouse.' },
+  { id: 'ACH_TIER_3', cat: 'hardware', label: 'Upgrade Path', pct: 72.6, note: 'Own a tier 3 server rack.' },
+  { id: 'ACH_LEVEL_SERIES_A', cat: 'revenue', label: 'Series A', pct: 72.3, note: 'Reach company level 4.' },
+  { id: 'ACH_FULL_RACK', cat: 'hardware', label: 'Fully Loaded', pct: 71.9, note: 'Fill every slot of a rack.' },
+  { id: 'ACH_LIQUID', cat: 'hardware', label: 'Keep It Cool', pct: 65.1, note: 'Run a liquid-cooled server rack.' },
+  { id: 'ACH_BOTS', cat: 'ai', label: 'Robot Crew', pct: 64.1, note: 'Build a bot station.' },
+  { id: 'ACH_CAMPAIGN', cat: 'ai', label: 'Ad Campaign', pct: 63.5, note: 'Run a marketing campaign for your AI platform.' },
+  { id: 'ACH_OVERDRIVE', cat: 'ai', label: 'Overclocked', pct: 62.5, note: 'Charge the overdrive with a round of Prompt Sprint.' },
+  { id: 'ACH_INCOME_1M', cat: 'revenue', label: 'First Million', pct: 56.5, note: 'Earn $1,000,000 in total.' },
+  { id: 'ACH_RACKS_10', cat: 'hardware', label: 'Server Room', pct: 54.9, note: 'Run 10 racks.' },
+  { id: 'ACH_FULL_TEAM', cat: 'ai', label: 'Dream Team', pct: 54.4, note: 'Employ a project manager, a marketer, a developer and a researcher at the same time.' },
+  { id: 'ACH_TIER_5', cat: 'hardware', label: 'Top of the Line', pct: 54.3, note: 'Own a tier 5 server rack.' },
+  { id: 'ACH_LOGISTICS', cat: 'hardware', label: 'Room to Grow', pct: 51.2, note: 'Move into the Logistics Hall.' },
+  { id: 'ACH_REPAIR_25', cat: 'hardware', label: 'On Call', pct: 49.6, note: 'Finish 25 repair jobs.' },
+  { id: 'ACH_COOP', cat: 'coop', label: 'Better Together', pct: 48.7, note: 'Play with a friend.' },
+  { id: 'ACH_INCOME_5M', cat: 'revenue', label: 'High Roller', pct: 47.3, note: 'Earn $5,000,000 in total.' },
+  { id: 'ACH_LEVEL_UNICORN', cat: 'revenue', label: 'Unicorn', pct: 45.2, note: 'Reach company level 7.' },
+  { id: 'ACH_INCOME_10M', cat: 'revenue', label: 'Eight Figures', pct: 42.6, note: 'Earn $10,000,000 in total.' },
+  { id: 'ACH_COFFEE', cat: 'coop', label: 'Caffeinated', pct: 40.3, note: 'Grab a drink for a speed boost.' },
+  { id: 'ACH_HOARDER', cat: 'ai', label: 'Hoarder', pct: 38.0, note: 'Store 1,000,000 tokens.' },
+  { id: 'ACH_RACKS_25', cat: 'hardware', label: 'Server Farm', pct: 37.1, note: 'Run 25 racks.' },
+  { id: 'ACH_INCOME_20M', cat: 'revenue', label: 'Big League', pct: 37.1, note: 'Earn $20,000,000 in total.' },
+  { id: 'ACH_RAID_BOSS', cat: 'ai', label: 'RAID Boss', pct: 35.5, note: 'Ride out a drive failure with RAID or erasure coding, without locking a single token.' },
+  { id: 'ACH_DEEP_FREEZE', cat: 'hardware', label: 'Deep Freeze', pct: 32.8, note: 'Cool your racks with a running cooling tower.' },
+  { id: 'ACH_INCOME_50M', cat: 'revenue', label: 'Diamond Class', pct: 30.1, note: 'Earn $50,000,000 in total.' },
+  { id: 'ACH_DATACENTER', cat: 'hardware', label: 'The Real Deal', pct: 28.3, note: 'Move into the Datacenter Hall.' },
+  { id: 'ACH_FIVE_NINES', cat: 'revenue', label: 'Five Nines', pct: 27.5, note: 'Fulfill a cloud contract with a 99.5% SLA.' },
+  { id: 'ACH_OUTFIT', cat: 'coop', label: 'Dress Code', pct: 27.4, note: 'Change your outfit at the wardrobe.' },
+  { id: 'ACH_REACTOR', cat: 'hardware', label: 'Going Nuclear', pct: 26.9, note: 'Build a micro reactor.' },
+  { id: 'ACH_LEAD_LINED', cat: 'ai', label: 'Lead Lined', pct: 26.4, note: 'Run a micro reactor while your team works and no staff place is in its radiation zone.' },
+  { id: 'ACH_DEBT_FREE', cat: 'revenue', label: 'Debt Free', pct: 25.8, note: 'Pay off a bank loan.' },
+  { id: 'ACH_INCOME_100M', cat: 'revenue', label: 'Nine Figures', pct: 23.0, note: 'Earn $100,000,000 in total.' },
+  { id: 'ACH_IMMERSION', cat: 'hardware', label: 'Deep Dive', pct: 22.1, note: 'Build an immersion tank.' },
+  { id: 'ACH_GEN_5', cat: 'ai', label: 'Frontier Model', pct: 21.4, note: 'Train a Gen 5 model.' },
+  { id: 'ACH_HANDCRAFTED', cat: 'hardware', label: 'Handcrafted', pct: 17.6, note: 'Build a server blade by hand at the server crafting table.' },
+  { id: 'ACH_HYPERSCALER', cat: 'revenue', label: 'Hyperscaler', pct: 16.5, note: 'Reach company level 11.' },
+  { id: 'ACH_SWARM', cat: 'ai', label: 'Swarm', pct: 15.3, note: 'Fully upgrade a bot hub.' },
+  { id: 'ACH_LEVEL_AGI', cat: 'revenue', label: 'AGI Lab', pct: 12.3, note: 'Reach company level 12.' },
+  { id: 'ACH_INCOME_1B', cat: 'revenue', label: 'Ten Figures', pct: 8.9, note: 'Earn $1,000,000,000 in total.' },
+  { id: 'ACH_TO_THE_MOON', cat: 'revenue', label: 'To the Moon', pct: 8.2, note: 'Sell a coin for at least three times the price it was mined at.' },
+  { id: 'ACH_SINGULARITY', cat: 'ai', label: 'Singularity', pct: 7.0, note: 'Complete Project AGI.' },
+  { id: 'ACH_FULL_SQUAD', cat: 'coop', label: 'Full House', pct: 5.5, note: 'Play with four players.' },
+  { id: 'ACH_PONG', cat: 'coop', label: 'Table Tennis Champion', pct: 5.3, note: 'Beat a friend at Ping on the arcade machine.' },
+].map((a) => ({ ...a, pct: liveDct.percentages[a.id] ?? a.pct }));
+
+const rarestAch = [...achievements].sort((a, b) => a.pct - b.pct)[0];
+
+const facilityMilestones = [
+  { id: 'ACH_WAREHOUSE', label: 'Old Warehouse' },
+  { id: 'ACH_LOGISTICS', label: 'Logistics Hall' },
+  { id: 'ACH_DATACENTER', label: 'Datacenter Hall' },
+  { id: 'ACH_DEEP_FREEZE', label: 'Cooling Tower' },
+  { id: 'ACH_IMMERSION', label: 'Immersion Tank' },
+  { id: 'ACH_REACTOR', label: 'Micro Reactor' },
+];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Check Off Facilities and Achievements Together',
+    body: 'Use the quick facility strip to mark moves from the Garage into the Old Warehouse, Logistics Hall, and Datacenter Hall, plus major cooling and power upgrades. Each button stays in sync with its Steam achievement below.',
+  },
+  {
+    heading: '2. Size Your Power, Cooling Tower, and SLA Margin',
+    body: 'Enter your rack count, per-rack draw, power supply, and cooling capacity in the calculator below. It checks whether your hall has enough thermal headroom and shows how many seconds of downtime break a 99.5% SLA cloud contract.',
+  },
+  {
+    heading: '3. Keep Your Checklist Across Devices',
+    body: 'Progress saves automatically in your browser. Click Copy Share Link anytime to restore the same checklist on another PC or phone.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'What is the rarest achievement in DataCenter Tycoon?',
+    answer: `${rarestAch.label} currently sits at ${rarestAch.pct}% global completion on Steam (synced ${liveDct.verifiedDisplay}): ${rarestAch.note} Multiplayer milestones like Full House (4 players) and late-game runs like Singularity (Project AGI) also sit below 8%.`,
+  },
+  {
+    question: 'How much downtime is allowed for the Five Nines (99.5% SLA) achievement?',
+    answer:
+      'Five Nines requires fulfilling a cloud contract with a 99.5% SLA. At 99.5% uptime, every 10 minutes of contract time allows only 3 seconds of downtime, and a 30-minute contract allows 9 seconds. Keep backup power, active cooling, and RAID or erasure coding online before accepting tight SLA contracts.',
+  },
+  {
+    question: 'How do you unlock Lead Lined when building a micro reactor?',
+    answer:
+      'Place the micro reactor away from desks and workstations so no employee seat falls inside its radiation zone while your team is actively working. Check staff placement before powering the reactor on.',
+  },
+  {
+    question: 'How do you trigger RAID Boss without losing tokens?',
+    answer:
+      'Configure RAID or erasure coding on your storage before a drive fails so the array absorbs the fault without locking any stored tokens.',
+  },
+];
+---
+
+<ToolLayout
+  slug="datacenter-tycoon"
+  title="DataCenter Tycoon — 53-Achievement Tracker, Cooling & 99.5% SLA Calc | DropCodex"
+  description="Track all 53 DataCenter Tycoon Steam achievements, facility moves, and cooling upgrades in your browser. Calculate rack power load, cooling headroom, and 99.5% SLA downtime limits."
+  h1="DataCenter Tycoon: 53-Achievement & Power/SLA Tracker"
+  subtitle="Track all 53 Steam achievements and facility milestones, then check rack power headroom, cooling tower capacity, and 99.5% SLA downtime budgets."
+  howToHeading="How to Use the DataCenter Tycoon Tracker & Power/SLA Calculator"
+  howToSteps={howToSteps}
+  faqHeading="DataCenter Tycoon — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#power-sla-calc" class="btn btn-xs btn-outline">Power &amp; SLA Calc ↓</a>
+    <button type="button" id="dct-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="dct-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="DataCenter Tycoon Achievement Progress">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Top Summary Row -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.4rem;">
+            <strong style="font-size:1rem;"><span id="dct-done">0</span> / 53 Achievements (<span id="dct-pct">0.0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="dct-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.4rem;">
+            Steam global unlock rates synced {liveDct.verifiedDisplay}
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Hall &amp; Infrastructure Milestones</div>
+            <strong style="font-size:1.12rem;"><span id="dct-fac-done">0</span> / 6 Unlocked</strong>
+          </div>
+          <span style="font-size:0.74rem; color:var(--text-dim); text-align:right;">Synced with<br/>checklist below</span>
+        </div>
+      </div>
+
+      <!-- Facility & Cooling Quick Strip -->
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.7rem 0.9rem; margin-bottom:0.85rem;">
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-bottom:0.45rem;">
+          Quick Facility, Cooling &amp; Power Milestones:
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          {facilityMilestones.map((m) => (
+            <button type="button" class="btn btn-xs btn-outline dct-fac-btn" data-ach={m.id}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Search + Filters -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="dct-search"
+          class="input"
+          placeholder="Filter achievements (e.g. cooling tower, sla, reactor, raid, agi)..."
+          aria-label="Filter DataCenter Tycoon achievements"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="dct-hide-done" />
+          <span>Hide completed</span>
+        </label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs dct-filter" data-cat="all">All (53)</button>
+        <button type="button" class="btn btn-xs btn-outline dct-filter" data-cat="hardware">Hardware &amp; Cooling (17)</button>
+        <button type="button" class="btn btn-xs btn-outline dct-filter" data-cat="revenue">Revenue &amp; Levels (15)</button>
+        <button type="button" class="btn btn-xs btn-outline dct-filter" data-cat="ai">AI, RAID &amp; Staff (16)</button>
+        <button type="button" class="btn btn-xs btn-outline dct-filter" data-cat="coop">Co-op &amp; Extras (5)</button>
+      </div>
+
+      <!-- 53-Achievement Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {achievements.map((a) => (
+          <label
+            class="card dct-card"
+            data-id={a.id}
+            data-cat={a.cat}
+            data-search={`${a.label} ${a.note} ${a.cat}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="dct-box" data-id={a.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct}%</span>
+              </span>
+              <span style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {a.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Rack Power, Cooling Headroom & 99.5% SLA Downtime Calculator -->
+  <section class="panel" id="power-sla-calc" style="scroll-margin-top:4.5rem;" aria-label="Rack Power, Cooling and SLA Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Rack Power, Cooling Headroom &amp; 99.5% SLA Calculator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Check power draw and cooling tower margin before expanding racks, and calculate exact downtime limits for Five Nines (99.5% SLA).
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Active Server Racks</span>
+          <input id="dc-racks" class="input" type="number" min="1" value="10" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Avg. Load per Rack (kW)</span>
+          <input id="dc-kw" class="input" type="number" min="0.5" step="0.5" value="12" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Total Power Supply (kW)</span>
+          <input id="dc-supply" class="input" type="number" min="1" value="150" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Total Cooling Capacity (kW)</span>
+          <input id="dc-cool" class="input" type="number" min="1" value="135" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Cloud Contract Length (min)</span>
+          <input id="dc-mins" class="input" type="number" min="1" value="30" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Contract SLA Target (%)</span>
+          <input id="dc-sla" class="input" type="number" min="90" max="99.99" step="0.1" value="99.5" />
+        </label>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.75rem;">
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Power Load &amp; Headroom</div>
+          <strong id="dco-power" style="display:block; font-size:1.42rem; color:var(--accent-bright); margin-top:0.2rem;">120 kW (80.0%)</strong>
+          <span id="dco-power-sub" style="font-size:0.76rem; color:var(--text-dim);">+30.0 kW spare power capacity</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Cooling Headroom</div>
+          <strong id="dco-cool" style="display:block; font-size:1.42rem; margin-top:0.2rem;">+15.0 kW</strong>
+          <span id="dco-cool-sub" style="font-size:0.76rem; color:var(--text-dim);">88.9% of cooling capacity used</span>
+        </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Max Allowed SLA Downtime</div>
+          <strong id="dco-sla" style="display:block; font-size:1.42rem; margin-top:0.2rem;">9.0 sec</strong>
+          <span id="dco-sla-sub" style="font-size:0.76rem; color:var(--text-dim);">For a 30-min contract at 99.5% SLA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'dct_53_tracker_v1';
+    let state: { done: Record<string, boolean> } = { done: {} };
+
+    try {
+      const hash = window.location.hash || '';
+      const m = hash.match(/p=([A-Za-z0-9,_]+)/);
+      if (m && m[1]) {
+        m[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { done: parsed?.done || {} };
+        }
+      }
+    } catch {}
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.dct-box'));
+    const facBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.dct-fac-btn'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.dct-filter'));
+    const searchInput = document.getElementById('dct-search') as HTMLInputElement | null;
+    const hideDone = document.getElementById('dct-hide-done') as HTMLInputElement | null;
+    const doneEl = document.getElementById('dct-done');
+    const pctEl = document.getElementById('dct-pct');
+    const barEl = document.getElementById('dct-bar');
+    const facDoneEl = document.getElementById('dct-fac-done');
+    const shareBtn = document.getElementById('dct-share-btn');
+    const resetBtn = document.getElementById('dct-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function render() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      let count = 0;
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.dct-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+        }
+      });
+
+      let fDone = 0;
+      facBtns.forEach((btn) => {
+        const aid = btn.dataset.ach || '';
+        const isDone = Boolean(state.done[aid]);
+        if (isDone) fDone += 1;
+        btn.classList.toggle('btn-outline', !isDone);
+      });
+
+      const pct = (count / boxes.length) * 100;
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
+      if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+      if (facDoneEl) facDoneEl.textContent = String(fDone);
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        render();
+      });
+    });
+
+    facBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const aid = btn.dataset.ach || '';
+        if (state.done[aid]) delete state.done[aid];
+        else state.done[aid] = true;
+        save();
+        render();
+      });
+    });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        render();
+      });
+    });
+    searchInput?.addEventListener('input', render);
+    hideDone?.addEventListener('change', render);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const url = `${window.location.origin}${window.location.pathname}${ids.length ? '#p=' + ids.join(',') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+      } catch {
+        window.location.hash = ids.length ? 'p=' + ids.join(',') : '';
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (!confirm('Reset all DataCenter Tycoon progress on this device?')) return;
+      state = { done: {} };
+      save();
+      render();
+    });
+
+    // Power, Cooling & SLA Calculator
+    const elRacks = document.getElementById('dc-racks') as HTMLInputElement | null;
+    const elKw = document.getElementById('dc-kw') as HTMLInputElement | null;
+    const elSupply = document.getElementById('dc-supply') as HTMLInputElement | null;
+    const elCool = document.getElementById('dc-cool') as HTMLInputElement | null;
+    const elMins = document.getElementById('dc-mins') as HTMLInputElement | null;
+    const elSla = document.getElementById('dc-sla') as HTMLInputElement | null;
+    const outPower = document.getElementById('dco-power');
+    const outPowerSub = document.getElementById('dco-power-sub');
+    const outCool = document.getElementById('dco-cool');
+    const outCoolSub = document.getElementById('dco-cool-sub');
+    const outSla = document.getElementById('dco-sla');
+    const outSlaSub = document.getElementById('dco-sla-sub');
+
+    function calc() {
+      const racks = Math.max(1, Number(elRacks?.value) || 10);
+      const kwEach = Math.max(0.1, Number(elKw?.value) || 12);
+      const supply = Math.max(1, Number(elSupply?.value) || 150);
+      const cool = Math.max(1, Number(elCool?.value) || 135);
+      const mins = Math.max(1, Number(elMins?.value) || 30);
+      const sla = Math.min(99.99, Math.max(50, Number(elSla?.value) || 99.5));
+
+      const load = racks * kwEach;
+      const powerPct = (load / supply) * 100;
+      const powerMargin = supply - load;
+      const coolMargin = cool - load;
+      const coolPct = (load / cool) * 100;
+      const downtimeSec = mins * 60 * (1 - sla / 100);
+
+      if (outPower) outPower.textContent = `${load.toFixed(1)} kW (${powerPct.toFixed(1)}%)`;
+      if (outPowerSub) {
+        if (powerMargin < 0) {
+          outPowerSub.textContent = `Overloaded by ${Math.abs(powerMargin).toFixed(1)} kW — add power capacity or a micro reactor.`;
+        } else if (powerPct > 85) {
+          outPowerSub.textContent = `+${powerMargin.toFixed(1)} kW left — tight margin for spikes or expansion.`;
+        } else {
+          outPowerSub.textContent = `+${powerMargin.toFixed(1)} kW spare power capacity.`;
+        }
+      }
+
+      if (outCool) outCool.textContent = `${coolMargin >= 0 ? '+' : ''}${coolMargin.toFixed(1)} kW`;
+      if (outCoolSub) {
+        if (coolMargin < 0) {
+          outCoolSub.textContent = `Short ${Math.abs(coolMargin).toFixed(1)} kW — racks will heat up; add liquid racks, a cooling tower, or immersion.`;
+        } else if (coolPct > 85) {
+          outCoolSub.textContent = `${coolPct.toFixed(1)}% cooling load — add extra cooling before expanding.`;
+        } else {
+          outCoolSub.textContent = `${coolPct.toFixed(1)}% of cooling capacity used.`;
+        }
+      }
+
+      if (outSla) {
+        outSla.textContent = downtimeSec >= 60
+          ? `${Math.floor(downtimeSec / 60)}m ${(downtimeSec % 60).toFixed(0)}s`
+          : `${downtimeSec.toFixed(1)} sec`;
+      }
+      if (outSlaSub) {
+        outSlaSub.textContent = `For a ${mins}-min contract at ${sla}% SLA (${(100 - sla).toFixed(2)}% max outage).`;
+      }
+    }
+
+    [elRacks, elKw, elSupply, elCool, elMins, elSla].forEach((el) => el?.addEventListener('input', calc));
+    render();
+    calc();
+  </script>
+</ToolLayout>

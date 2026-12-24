@@ -1,0 +1,465 @@
+---
+import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
+import { getLiveAchievementMeta } from '../lib/steamAchievements';
+
+const livePots = getLiveAchievementMeta('put-out-the-sun');
+
+interface AchItem {
+  id: string;
+  cat: 'progress' | 'stations' | 'combos' | 'coop';
+  label: string;
+  pct: number;
+  note: string;
+  secret?: boolean;
+}
+
+const achievements: AchItem[] = [
+  { id: 'ACH_FIRST_STEP', cat: 'progress', label: 'One Small Step', pct: 99.1, note: 'Walk on the sun for the first time.' },
+  { id: 'ACH_SPIT_SUN', cat: 'progress', label: 'Spat on the Sun', pct: 97.6, note: 'Spit on the sun for the first time.' },
+  { id: 'ACH_MILLIONAIRE', cat: 'stations', label: 'Millionaire', pct: 85.4, note: 'Have 1M credits in the team bank.' },
+  { id: 'ACH_OUTPOST_FIRST', cat: 'stations', label: 'Home Away From Home', pct: 85.4, note: 'Open your first station.' },
+  { id: 'ACH_SUN_RALLY', cat: 'combos', label: 'Sun Rally', pct: 78.6, note: 'Drive a vehicle on the sun.', secret: true },
+  { id: 'ACH_ASH', cat: 'coop', label: 'Reduced to Ash', pct: 77.8, note: 'Turn to ash.' },
+  { id: 'ACH_BILLIONAIRE', cat: 'stations', label: 'Billionaire', pct: 73.2, note: 'Have 1B credits in the team bank.' },
+  { id: 'ACH_FLEET', cat: 'stations', label: 'Fleet Commander', pct: 71.9, note: 'Own eight water drones.' },
+  { id: 'ACH_SUN_10', cat: 'progress', label: 'Dimmer Switch', pct: 64.8, note: 'Put out 10% of the sun.' },
+  { id: 'ACH_OUTPOST_ALL', cat: 'stations', label: 'Surrounded', pct: 64.4, note: 'Open all five stations.' },
+  { id: 'ACH_SUN_50', cat: 'progress', label: 'Half-Baked', pct: 56.4, note: 'Put out half of the sun.' },
+  { id: 'ACH_DOUBLE_COMBO', cat: 'combos', label: 'Double Combo', pct: 56.3, note: 'Spray your water gun and spit at the same time.', secret: true },
+  { id: 'ACH_COLLAPSE', cat: 'progress', label: 'The Collapse', pct: 51.9, note: "Trigger the sun's final collapse." },
+  { id: 'ACH_VICTORY', cat: 'progress', label: 'Put Out The Sun', pct: 51.8, note: 'Put out the sun.' },
+  { id: 'ACH_ALL_WEAPONS', cat: 'stations', label: 'Full Arsenal', pct: 51.8, note: 'Own every water weapon.' },
+  { id: 'ACH_TRIPLE_COMBO', cat: 'combos', label: 'Triple Wombo Combo', pct: 30.3, note: 'Spray, spit and pee at the same time.', secret: true },
+  { id: 'ACH_TURRET_WALL', cat: 'stations', label: 'Turret Wall', pct: 27.4, note: 'Place all 24 water turrets.' },
+  { id: 'ACH_SUN_DANCE', cat: 'combos', label: 'Sun Dance', pct: 19.6, note: 'Dance on the surface of the sun.', secret: true },
+  { id: 'ACH_ROULETTE_GREEN', cat: 'combos', label: 'Green Zero', pct: 14.8, note: 'Win a bet on green at the roulette.', secret: true },
+  { id: 'ACH_SOLO', cat: 'coop', label: 'Lone Star', pct: 7.4, note: 'Put out the sun alone.' },
+  { id: 'ACH_FULL_CREW', cat: 'coop', label: 'Full Crew', pct: 0.4, note: 'Put out the sun with a crew of six.' },
+].map((a) => ({ ...a, pct: livePots.percentages[a.id] ?? a.pct }));
+
+const rarestAch = [...achievements].sort((a, b) => a.pct - b.pct)[0];
+
+const howToSteps: HowToStep[] = [
+  {
+    heading: '1. Count Stations, Drones, and Turrets as You Build',
+    body: 'Use the +1 / -1 counters for Stations (0/5), Water Drones (0/8), and Water Turrets (0/24). Hitting 1 station, 5 stations, 8 drones, or 24 turrets automatically checks the matching Steam achievement below.',
+  },
+  {
+    heading: '2. Plan Green Zero Roulette Spins and Cooling Time',
+    body: 'Use the calculator below to see your cumulative odds of hitting Green Zero over a set number of spins, or plug in your current sun-cooling rate to estimate time left to 10%, 50%, and 100%.',
+  },
+  {
+    heading: '3. Share Your Checklist With Your Co-op Crew',
+    body: 'All checkboxes and counters save automatically in your browser. Click Copy Share Link to send your progress to teammates or move it to another device.',
+  },
+];
+
+const faqs: FaqEntry[] = [
+  {
+    question: 'What is the rarest achievement in Put Out The Sun?',
+    answer: `${rarestAch.label} currently sits at ${rarestAch.pct}% global completion on Steam (synced ${livePots.verifiedDisplay}): ${rarestAch.note} Lone Star (solo completion) is the second rarest achievement.`,
+  },
+  {
+    question: 'How do you unlock Double Combo and Triple Wombo Combo?',
+    answer:
+      'Double Combo unlocks when you spray your water gun and spit at the same time. Triple Wombo Combo unlocks when you spray, spit, and pee at the same time.',
+  },
+  {
+    question: 'How many stations, drones, and turrets do you need for 100%?',
+    answer:
+      'Steam tracks three build caps: open all 5 stations (Surrounded), own 8 water drones (Fleet Commander), and place all 24 water turrets (Turret Wall), plus own every water weapon (Full Arsenal).',
+  },
+  {
+    question: 'What are the odds of unlocking Green Zero at the roulette table?',
+    answer:
+      'On a single-zero wheel (1/37 per spin, 2.70%), you have a 50% chance of hitting green within 26 spins and an 80% chance within 59 spins. On a double-zero wheel (2/38, 5.26%), 50% takes 13 spins.',
+  },
+];
+---
+
+<ToolLayout
+  slug="put-out-the-sun"
+  title="Put Out The Sun — 21-Achievement Tracker, 24 Turrets & Roulette Odds | DropCodex"
+  description="Track all 21 Put Out The Sun Steam achievements, 5 stations, 8 water drones, and 24 turrets in your browser. Estimate Green Zero roulette odds and sun-cooling clear time."
+  h1="Put Out The Sun: 21-Achievement & Turret Tracker"
+  subtitle="Track all 21 Steam achievements, 5 stations, 8 drones, and 24 turrets, plus estimate Green Zero roulette odds and remaining sun-cooling time."
+  howToHeading="How to Use the Put Out The Sun Tracker & Roulette Calculator"
+  howToSteps={howToSteps}
+  faqHeading="Put Out The Sun — Frequently Asked Questions"
+  faqs={faqs}
+>
+  <Fragment slot="actions">
+    <a href="#roulette-cool-calc" class="btn btn-xs btn-outline">Roulette &amp; Cooling Calc ↓</a>
+    <button type="button" id="pots-share-btn" class="btn btn-xs">Copy Share Link</button>
+    <button type="button" id="pots-reset-btn" class="btn btn-xs btn-outline">Reset</button>
+  </Fragment>
+
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Put Out The Sun Progress and Counters">
+    <div class="panel-body" style="padding:1rem 1.15rem;">
+      <!-- Top Progress + Counters -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.4rem;">
+            <strong style="font-size:1rem;"><span id="pots-done">0</span> / 21 Achievements (<span id="pots-pct">0%</span>)</strong>
+          </div>
+          <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+            <div id="pots-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.4rem;">
+            Steam global unlock rates synced {livePots.verifiedDisplay}
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Stations Opened</div>
+            <strong style="font-size:1.15rem;"><span id="pots-stations">0</span> / 5</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="st-minus" aria-label="Decrease stations">-1</button>
+            <button type="button" class="btn btn-xs" id="st-plus" aria-label="Increase stations">+1</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Water Drones</div>
+            <strong style="font-size:1.15rem;"><span id="pots-drones">0</span> / 8</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="dr-minus" aria-label="Decrease water drones">-1</button>
+            <button type="button" class="btn btn-xs" id="dr-plus" aria-label="Increase water drones">+1</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.95rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--text-dim);">Water Turrets</div>
+            <strong style="font-size:1.15rem;"><span id="pots-turrets">0</span> / 24</strong>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button type="button" class="btn btn-xs btn-outline" id="tu-minus" aria-label="Decrease water turrets">-1</button>
+            <button type="button" class="btn btn-xs" id="tu-plus" aria-label="Increase water turrets">+1</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Filters -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.65rem;">
+        <input
+          type="search"
+          id="pots-search"
+          class="input"
+          placeholder="Filter achievements (e.g. combo, roulette, turret, solo, dance)..."
+          aria-label="Filter Put Out The Sun achievements"
+          style="flex:1 1 230px;"
+        />
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="pots-hide-done" />
+          <span>Hide completed</span>
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.8rem; color:var(--text-dim); cursor:pointer;">
+          <input type="checkbox" id="pots-blur-secrets" />
+          <span>Blur combo hints</span>
+        </label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
+        <button type="button" class="btn btn-xs pots-filter" data-cat="all">All (21)</button>
+        <button type="button" class="btn btn-xs btn-outline pots-filter" data-cat="progress">Sun Progress (6)</button>
+        <button type="button" class="btn btn-xs btn-outline pots-filter" data-cat="stations">Stations &amp; Gear (7)</button>
+        <button type="button" class="btn btn-xs btn-outline pots-filter" data-cat="combos">Combos &amp; Roulette (5)</button>
+        <button type="button" class="btn btn-xs btn-outline pots-filter" data-cat="coop">Co-op &amp; Solo (3)</button>
+      </div>
+
+      <!-- 21-Achievement Grid -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
+        {achievements.map((a) => (
+          <label
+            class="card pots-card"
+            data-id={a.id}
+            data-cat={a.cat}
+            data-secret={a.secret ? '1' : '0'}
+            data-search={`${a.label} ${a.note} ${a.cat}`.toLowerCase()}
+            style="padding:0.65rem 0.8rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; background:var(--bg-deep);"
+          >
+            <input type="checkbox" class="pots-box" data-id={a.id} style="margin-top:0.2rem; width:16px; height:16px; accent-color:var(--accent);" />
+            <span style="flex:1; min-width:0;">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                <strong style="font-size:0.88rem; color:var(--text);">{a.label}</strong>
+                <span class="badge" style="font-size:0.68rem; white-space:nowrap;">{a.pct}%</span>
+              </span>
+              <span class="pots-note" style="display:block; font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem; line-height:1.35;">
+                {a.note}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool 2: Green Zero Roulette Odds & Sun-Cooling Time Estimator -->
+  <section class="panel" id="roulette-cool-calc" style="scroll-margin-top:4.5rem;" aria-label="Roulette Odds and Sun Cooling Calculator">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">Green Zero Roulette Odds &amp; Sun-Cooling Time Estimator</h2>
+        <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+          Estimate how many roulette spins it takes to land Green Zero, and check how long your current setup needs to extinguish the sun.
+        </div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:1rem;">
+        <!-- Roulette Odds Box -->
+        <div class="card" style="padding:0.9rem 1rem; background:var(--bg-deep);">
+          <h3 style="margin:0 0 0.65rem; font-size:0.95rem;">Green Zero Roulette Odds</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:0.6rem; margin-bottom:0.8rem;">
+            <label style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem; color:var(--text-dim);">
+              <span>Wheel Type</span>
+              <select id="roul-wheel" class="input">
+                <option value="37" selected>Single Zero (1/37)</option>
+                <option value="19">Double Zero (2/38)</option>
+              </select>
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem; color:var(--text-dim);">
+              <span>Planned Spins</span>
+              <input id="roul-spins" class="input" type="number" min="1" max="500" value="25" />
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem; color:var(--text-dim);">
+              <span>Bet per Spin</span>
+              <input id="roul-bet" class="input" type="number" min="1" value="100" />
+            </label>
+          </div>
+          <div style="font-size:0.84rem; display:grid; gap:0.3rem;">
+            <div>Hit Green Zero at least once: <strong id="roul-hit" style="color:var(--accent-bright);">49.6%</strong></div>
+            <div>Worst-case budget for <span id="roul-spins-out">25</span> spins: <strong id="roul-budget">2,500 credits</strong></div>
+            <div style="font-size:0.75rem; color:var(--text-dim);" id="roul-expected">Average spins per green hit: 37</div>
+          </div>
+        </div>
+
+        <!-- Sun-Cooling Clear Time Box -->
+        <div class="card" style="padding:0.9rem 1rem; background:var(--bg-deep);">
+          <h3 style="margin:0 0 0.65rem; font-size:0.95rem;">Sun-Cooling Clear Time</h3>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:0.6rem; margin-bottom:0.8rem;">
+            <label style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem; color:var(--text-dim);">
+              <span>Sun Put Out So Far (%)</span>
+              <input id="sun-now" class="input" type="number" min="0" max="99.9" step="0.5" value="15" />
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.25rem; font-size:0.78rem; color:var(--text-dim);">
+              <span>Cooling Rate (% / min)</span>
+              <input id="sun-rate" class="input" type="number" min="0.05" step="0.1" value="1.5" />
+            </label>
+          </div>
+          <div style="font-size:0.84rem; display:grid; gap:0.3rem;">
+            <div>Time to Half-Baked (50%): <strong id="sun-half">23m 20s</strong></div>
+            <div>Time to Full Collapse (100%): <strong id="sun-full" style="color:var(--accent-bright);">56m 40s</strong></div>
+            <div style="font-size:0.75rem; color:var(--text-dim);" id="sun-note">Based on steady cooling rate; adding drones and turrets cuts this down.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const KEY = 'pots_21_tracker_v1';
+    let state: { done: Record<string, boolean>; st: number; dr: number; tu: number } = {
+      done: {},
+      st: 0,
+      dr: 0,
+      tu: 0,
+    };
+
+    try {
+      const hash = window.location.hash || '';
+      const mp = hash.match(/p=([A-Za-z0-9,_]+)/);
+      const ms = hash.match(/s=(\d+)/);
+      const md = hash.match(/d=(\d+)/);
+      const mt = hash.match(/t=(\d+)/);
+      if (mp || ms || md || mt) {
+        if (mp && mp[1]) mp[1].split(',').filter(Boolean).forEach((id) => { state.done[id] = true; });
+        if (ms) state.st = Math.min(5, Math.max(0, Number(ms[1]) || 0));
+        if (md) state.dr = Math.min(8, Math.max(0, Number(md[1]) || 0));
+        if (mt) state.tu = Math.min(24, Math.max(0, Number(mt[1]) || 0));
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } else {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            done: parsed?.done || {},
+            st: Math.min(5, Math.max(0, Number(parsed?.st) || 0)),
+            dr: Math.min(8, Math.max(0, Number(parsed?.dr) || 0)),
+            tu: Math.min(24, Math.max(0, Number(parsed?.tu) || 0)),
+          };
+        }
+      }
+    } catch {}
+
+    const boxes = Array.from(document.querySelectorAll<HTMLInputElement>('.pots-box'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.pots-filter'));
+    const searchInput = document.getElementById('pots-search') as HTMLInputElement | null;
+    const hideDone = document.getElementById('pots-hide-done') as HTMLInputElement | null;
+    const blurSecrets = document.getElementById('pots-blur-secrets') as HTMLInputElement | null;
+    const doneEl = document.getElementById('pots-done');
+    const pctEl = document.getElementById('pots-pct');
+    const barEl = document.getElementById('pots-bar');
+    const stEl = document.getElementById('pots-stations');
+    const drEl = document.getElementById('pots-drones');
+    const tuEl = document.getElementById('pots-turrets');
+    const shareBtn = document.getElementById('pots-share-btn');
+    const resetBtn = document.getElementById('pots-reset-btn');
+    let activeCat = 'all';
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function syncCountersToAchievements() {
+      if (state.st >= 1) state.done['ACH_OUTPOST_FIRST'] = true;
+      if (state.st >= 5) state.done['ACH_OUTPOST_ALL'] = true;
+      if (state.dr >= 8) state.done['ACH_FLEET'] = true;
+      if (state.tu >= 24) state.done['ACH_TURRET_WALL'] = true;
+    }
+
+    function render() {
+      const terms = (searchInput?.value || '')
+        .toLowerCase()
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      const shouldBlur = Boolean(blurSecrets?.checked);
+      let count = 0;
+
+      boxes.forEach((b) => {
+        const id = b.dataset.id || '';
+        const checked = Boolean(state.done[id]);
+        b.checked = checked;
+        if (checked) count += 1;
+        const card = b.closest('.pots-card') as HTMLElement | null;
+        if (card) {
+          card.style.opacity = checked ? '0.62' : '1';
+          const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+          const hideOk = !hideDone?.checked || !checked;
+          const hay = card.dataset.search || '';
+          const termOk = terms.length === 0 || terms.every((t) => hay.includes(t));
+          card.style.display = catOk && hideOk && termOk ? 'flex' : 'none';
+          const noteEl = card.querySelector('.pots-note') as HTMLElement | null;
+          if (noteEl) {
+            const blurThis = shouldBlur && card.dataset.secret === '1' && !checked;
+            noteEl.style.filter = blurThis ? 'blur(4px)' : 'none';
+          }
+        }
+      });
+
+      const pct = Math.round((count / boxes.length) * 100);
+      if (doneEl) doneEl.textContent = String(count);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (stEl) stEl.textContent = String(state.st);
+      if (drEl) drEl.textContent = String(state.dr);
+      if (tuEl) tuEl.textContent = String(state.tu);
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        const id = b.dataset.id || '';
+        if (b.checked) state.done[id] = true;
+        else delete state.done[id];
+        save();
+        render();
+      });
+    });
+
+    document.getElementById('st-plus')?.addEventListener('click', () => { state.st = Math.min(5, state.st + 1); syncCountersToAchievements(); save(); render(); });
+    document.getElementById('st-minus')?.addEventListener('click', () => { state.st = Math.max(0, state.st - 1); save(); render(); });
+    document.getElementById('dr-plus')?.addEventListener('click', () => { state.dr = Math.min(8, state.dr + 1); syncCountersToAchievements(); save(); render(); });
+    document.getElementById('dr-minus')?.addEventListener('click', () => { state.dr = Math.max(0, state.dr - 1); save(); render(); });
+    document.getElementById('tu-plus')?.addEventListener('click', () => { state.tu = Math.min(24, state.tu + 1); syncCountersToAchievements(); save(); render(); });
+    document.getElementById('tu-minus')?.addEventListener('click', () => { state.tu = Math.max(0, state.tu - 1); save(); render(); });
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        filters.forEach((x) => x.classList.toggle('btn-outline', x !== btn));
+        render();
+      });
+    });
+    searchInput?.addEventListener('input', render);
+    hideDone?.addEventListener('change', render);
+    blurSecrets?.addEventListener('change', render);
+
+    shareBtn?.addEventListener('click', async () => {
+      const ids = Object.keys(state.done).filter((k) => state.done[k]);
+      const parts = [];
+      if (ids.length) parts.push('p=' + ids.join(','));
+      if (state.st) parts.push('s=' + state.st);
+      if (state.dr) parts.push('d=' + state.dr);
+      if (state.tu) parts.push('t=' + state.tu);
+      const url = `${window.location.origin}${window.location.pathname}${parts.length ? '#' + parts.join('&') : ''}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => { shareBtn.textContent = 'Copy Share Link'; }, 1800);
+      } catch {
+        window.location.hash = parts.join('&');
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (!confirm('Reset all Put Out The Sun progress on this device?')) return;
+      state = { done: {}, st: 0, dr: 0, tu: 0 };
+      save();
+      render();
+    });
+
+    // Calculators
+    const elWheel = document.getElementById('roul-wheel') as HTMLSelectElement | null;
+    const elSpins = document.getElementById('roul-spins') as HTMLInputElement | null;
+    const elBet = document.getElementById('roul-bet') as HTMLInputElement | null;
+    const outHit = document.getElementById('roul-hit');
+    const outSpins = document.getElementById('roul-spins-out');
+    const outBudget = document.getElementById('roul-budget');
+    const outExp = document.getElementById('roul-expected');
+
+    const elSunNow = document.getElementById('sun-now') as HTMLInputElement | null;
+    const elSunRate = document.getElementById('sun-rate') as HTMLInputElement | null;
+    const outHalf = document.getElementById('sun-half');
+    const outFull = document.getElementById('sun-full');
+
+    function fmtMins(minsVal: number): string {
+      if (minsVal <= 0) return 'Done';
+      const totalSec = Math.round(minsVal * 60);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (h > 0) return `${h}h ${m}m`;
+      return `${m}m ${s}s`;
+    }
+
+    function calc() {
+      const denom = Math.max(2, Number(elWheel?.value) || 37);
+      const spins = Math.max(1, Number(elSpins?.value) || 25);
+      const bet = Math.max(1, Number(elBet?.value) || 100);
+      const pSingle = 1 / denom;
+      const hitChance = (1 - Math.pow(1 - pSingle, spins)) * 100;
+
+      if (outHit) outHit.textContent = `${hitChance.toFixed(1)}%`;
+      if (outSpins) outSpins.textContent = String(spins);
+      if (outBudget) outBudget.textContent = `${(spins * bet).toLocaleString()} credits`;
+      if (outExp) outExp.textContent = `Average spins per green hit: ${denom}`;
+
+      const nowPct = Math.min(100, Math.max(0, Number(elSunNow?.value) || 0));
+      const rate = Math.max(0.01, Number(elSunRate?.value) || 1.5);
+      const toHalf = Math.max(0, 50 - nowPct) / rate;
+      const toFull = Math.max(0, 100 - nowPct) / rate;
+      if (outHalf) outHalf.textContent = fmtMins(toHalf);
+      if (outFull) outFull.textContent = fmtMins(toFull);
+    }
+
+    [elWheel, elSpins, elBet, elSunNow, elSunRate].forEach((el) => el?.addEventListener('input', calc));
+    elWheel?.addEventListener('change', calc);
+    render();
+    calc();
+  </script>
+</ToolLayout>
