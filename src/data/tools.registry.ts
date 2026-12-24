@@ -75,32 +75,6 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   // 1. NEW STANDALONE SINGLE-PAGE PC GAME TOOLS (ToolLayout — 4-col Home grid)
   // =========================================================================
   {
-    slug: 'politics-tycoon-corrupt-state',
-    kind: 'tool',
-    homeSection: 'tools',
-    filterGroup: 'calculator',
-    typeBadge: 'Tender & Heat Calc',
-    gameTitle: 'Politics Tycoon: Corrupt State',
-    shortTitle: 'Corrupt State',
-    toolTitle: 'Tender Profit, Prosecutor Heat (70-Pt) & Doranta Empire Tracker',
-    cardSubtitle: 'Tender Profit · Heat Calc · 12 Tickers & 5 Endings',
-    href: '/politics-tycoon-corrupt-state/',
-    cover: '/images/politics-tycoon-corrupt-state/header.jpg',
-    steamAppId: 5624770,
-    platform: 'PC (Steam)',
-    launchedAt: '2026-12-24',
-    verifiedAt: '2026-12-24',
-    verifiedDisplay: 'Dec 24, 2026',
-    versionLabel: 'Steam App 5624770 · Launch / Demo',
-    summary:
-      'Calculate public tender net profit, Substandard 2% quarterly collapse risk, and Prosecutor Heat toward the 70-point indictment limit, plus track all 6 ranks, 8 Doranta regions, 12 stock tickers, and 5 endings.',
-    searchKeywords:
-      'politics tycoon corrupt state doranta mirdessa public tenders substandard materials 2 percent collapse risk ghost project consortium prosecutor heat indictment 70 points lawyers 15 percent 12 stock tickers ntrl dlmr skar brsk ostb klvd ltsa rvnd hlvk trvn prsk wlmr clean hands ending shadow president',
-    indexable: true,
-    hasIndexableHub: false,
-    hasIndexableGuide: false,
-  },
-  {
     slug: 'datacenter-tycoon',
     kind: 'tool',
     homeSection: 'tools',
@@ -181,7 +155,7 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
   {
     slug: 'astrovein',
     kind: 'tool',
-    homeSection: 'hubs',
+    homeSection: 'tools',
     filterGroup: 'calculator',
     typeBadge: 'Power & Mining Calc',
     gameTitle: 'Astrovein',

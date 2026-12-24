@@ -2,7 +2,6 @@
 > Unofficial fan-built PC game achievement trackers, browser checklists, interactive maps, and progression calculators.
 
 ## Featured PC Game Tools
-- [Politics Tycoon: Corrupt State Tender Profit, Heat Calc & Empire Tracker](https://dropcodex.com/politics-tycoon-corrupt-state/): Interactive public tender profit and Substandard 2% quarterly collapse risk calculator, Prosecutor Heat (largest file + 15% of others) and 70-point indictment calculator, plus browser-saved tracker for 6 ranks, 5 HQ tiers, 8 Doranta regions, 12 stock tickers, and 5 victory endings.
 - [DataCenter Tycoon 53-Achievement Tracker & Power/Cooling SLA Calc](https://dropcodex.com/datacenter-tycoon/): Interactive Steam achievement checklist across all 53 Update 1.0.2b achievements, 4 facility move milestones (Old Warehouse to Datacenter Hall), plus rack power, cooling headroom, and 99.5% SLA downtime calculator.
 - [Put Out The Sun 21-Achievement Tracker, 24 Turrets & Roulette Odds Calc](https://dropcodex.com/put-out-the-sun/): Interactive Steam achievement checklist across all 21 co-op achievements, 5 stations / 8 drones / 24 turrets counters, Green Zero roulette odds estimator, and sun-cooling time calculator.
 - [Quadrillion Carrots 32-Achievement, 7-Zone & 10-Figurine Tracker](https://dropcodex.com/quadrillion-carrots/): Interactive Steam achievement checklist across all 32 achievements, synced 7-zone carrot clearance tracker, 10 carrot figurine counter, and harvest/robot delivery time estimator.
