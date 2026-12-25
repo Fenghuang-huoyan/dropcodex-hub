@@ -1,6 +1,7 @@
 ---
 import ToolLayout, { type FaqEntry, type HowToStep } from '../layouts/ToolLayout.astro';
 import { HERO777_ACHIEVEMENTS, type Hero777Cat } from '../data/hero777Achievements';
+import { HERO777_AREAS, HERO777_AREAS_SOURCE_URL } from '../data/hero777Areas';
 import { getLiveAchievementMeta } from '../lib/steamAchievements';
 
 const live777 = getLiveAchievementMeta('777-hero');
@@ -22,29 +23,9 @@ const catCounts: Record<Hero777Cat, number> = {
 
 const initialList = [...merged777].sort((a, b) => b.pct - a.pct || a.num - b.num);
 
-const areaOddsList = [
-  { id: 'a1', label: 'Area 1 — Genesis Village (Candy Panda)', normal: 33, rush: 49 },
-  { id: 'a2', label: 'Area 2 — Meadow (Hell Hound)', normal: 49, rush: 49 },
-  { id: 'a3', label: 'Area 3 — Quiet Riverside (Giant Crab)', normal: 75, rush: 49 },
-  { id: 'a4', label: 'Area 4 — Misty Lake (Serpenti)', normal: 99, rush: 49 },
-  { id: 'a5', label: 'Area 5 — Abandoned Mine (B.O.B)', normal: 149, rush: 49 },
-  { id: 'a6', label: 'Area 6 — Forgotten Forest of Illusions (Phantom Weasel)', normal: 199, rush: 49 },
-  { id: 'a7', label: 'Area 7 — Giant Spore Grove (Dreamgazer)', normal: 219, rush: 49 },
-  { id: 'a8', label: 'Area 8 — Aether Spring & Golem Lake (Gigant Molten Golem)', normal: 500, rush: 49 },
-  { id: 'a9', label: 'Area 9 — Valley of Glass Runes (Arcadinus)', normal: 319, rush: 49 },
-  { id: 'a10', label: 'Area 10 — Roots of the World Tree (Embla)', normal: 349, rush: 49 },
-  { id: 'a11', label: 'Area 11 — Frozen Snowfield (Riskera)', normal: 399, rush: 49 },
-  { id: 'a12', label: 'Area 12 — Forgotten Golden Mint (Mr. Gold)', normal: 999, rush: 50 },
-  { id: 'a13', label: 'Area 13 — Hall of Mirrors (Shadow)', normal: 499, rush: 49 },
-  { id: 'a14', label: 'Area 14 — Cathedral of the Wheel of Fate (Celestia)', normal: 249, rush: 49 },
-  { id: 'a15', label: 'Area 15 — Archive of Forgotten Memories (Archsage)', normal: 555, rush: 49 },
-  { id: 'a16', label: 'Area 16 — Milky Way Forest (Ortus)', normal: 599, rush: 49 },
-  { id: 'a17', label: 'Area 17 — Fading Star Bridge (Bane)', normal: 629, rush: 49 },
-  { id: 'a18', label: "Area 18 — Witch's Castle Gate (Zerves)", normal: 666, rush: 49 },
-  { id: 'a19', label: "Area 19 — Witch's Castle Corridor (Nihilion)", normal: 666, rush: 49 },
-  { id: 'a20', label: 'Area 20 — The Unwithering Cathedral (Vesperion)', normal: 666, rush: 49 },
-  { id: 'a21', label: "Area 21 — Summit of the Witch's Castle (Medea / Oblivia)", normal: 666, rush: 49 },
-];
+const firstArea = HERO777_AREAS[0];
+const lastArea = HERO777_AREAS[HERO777_AREAS.length - 1];
+const area12 = HERO777_AREAS.find((a) => a.area === 12) ?? lastArea;
 
 const howToSteps: HowToStep[] = [
   {
@@ -56,8 +37,8 @@ const howToSteps: HowToStep[] = [
     body: 'Every checked achievement saves automatically in your browser with no sign-in required. Click Copy Share Link anytime to pack all 324 checkboxes into a compact URL you can open on another PC or share with friends.',
   },
   {
-    heading: '3. Check Area Win Odds & Dry Streaks',
-    body: 'Pick any of the 21 areas (from Area 1 Genesis Village at 1/33 to Area 12 Forgotten Golden Mint at 1/999 and Areas 18–21 at 1/666) or switch to RUSH mode (1/49, or 1/50 in Area 12). You can also type your own denominator after Win Odds upgrades and optionally enter your measured spins per minute to estimate runtime.',
+    heading: '3. Check Area Win Odds, RUSH Entry & Dry Streaks',
+    body: `Pick any of the ${HERO777_AREAS.length} areas (from Area ${firstArea.area} ${firstArea.name} at 1/${firstArea.normalDenom} to Area ${area12.area} ${area12.name} at 1/${area12.normalDenom} and Area ${lastArea.area} at 1/${lastArea.normalDenom}) to load its base normal odds, RUSH win odds, and RUSH entry rate. It calculates both your dry-streak hit chance and average normal spins per RUSH.`,
   },
 ];
 
@@ -206,11 +187,17 @@ const faqs: FaqEntry[] = [
     <div class="panel-body" style="padding:1rem 1.15rem;">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
         <div>
-          <label for="h7-area" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Area (Base Travel Odds)</label>
+          <label for="h7-area" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Area (Base Travel Odds &amp; RUSH Entry)</label>
           <select id="h7-area" class="input" aria-label="Select 777 HERO area">
-            {areaOddsList.map((ar) => (
-              <option value={ar.id} data-normal={ar.normal} data-rush={ar.rush} selected={ar.id === 'a4'}>
-                {ar.label} — 1/{ar.normal}
+            {HERO777_AREAS.map((ar) => (
+              <option
+                value={ar.id}
+                data-normal={ar.normalDenom}
+                data-rush={ar.rushDenom}
+                data-entry={ar.rushEntryPct}
+                selected={ar.id === 'a4'}
+              >
+                Area {ar.area} — {ar.name} ({ar.boss}) · 1/{ar.normalDenom} · {ar.rushEntryPct}% RUSH
               </option>
             ))}
             <option value="custom">Custom / Upgraded Odds (enter manually)</option>
@@ -225,10 +212,14 @@ const faqs: FaqEntry[] = [
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
         <div>
           <label for="h7-denom" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Win Odds Denominator (1 in X)</label>
           <input id="h7-denom" class="input" type="number" min="1" step="1" value="99" />
+        </div>
+        <div>
+          <label for="h7-entry" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">RUSH Entry Rate (%)</label>
+          <input id="h7-entry" class="input" type="number" min="1" max="100" step="1" value="80" />
         </div>
         <div>
           <label for="h7-spins" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Total Spins / Draws</label>
@@ -236,14 +227,18 @@ const faqs: FaqEntry[] = [
         </div>
         <div>
           <label for="h7-spm" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Your Spins / Min (optional)</label>
-          <input id="h7-spm" class="input" type="number" min="1" step="1" value="" placeholder="Enter your in-game speed" />
+          <input id="h7-spm" class="input" type="number" min="1" step="1" value="" placeholder="Enter your speed" />
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.65rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap:0.65rem;">
         <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
           <div style="font-size:0.74rem; color:var(--text-dim);">Chance of &ge; 1 Hit</div>
           <div id="h7-out-hit" style="font-size:1.25rem; font-weight:700; color:var(--accent); margin-top:0.15rem;">63.40%</div>
+        </div>
+        <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Avg. Normal Spins / RUSH</div>
+          <div id="h7-out-rush-avg" style="font-size:1.25rem; font-weight:700; color:var(--accent); margin-top:0.15rem;">124 spins</div>
         </div>
         <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
           <div style="font-size:0.74rem; color:var(--text-dim);">Expected Hits</div>
@@ -260,7 +255,7 @@ const faqs: FaqEntry[] = [
       </div>
 
       <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.75rem; line-height:1.45;">
-        Source: Base win odds for Areas 1–21 and RUSH rates (1/49 standard; 1/50 in Area 12) from the in-game Travel window and <a href="https://allthings.how/777-hero-win-odds-and-rush-rates-for-every-area/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">All Things How's 777 HERO area odds table</a>. If you have Win Odds upgrades or titles active, edit the denominator manually.
+        Source: Base win odds, RUSH win rates (1/49 standard; 1/50 in Area 12), and RUSH entry rates for Areas 1–{HERO777_AREAS.length} from the in-game Travel window and <a href={HERO777_AREAS_SOURCE_URL} target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">All Things How's 777 HERO Win Odds &amp; RUSH Rates table</a>. Avg. Normal Spins / RUSH = Normal Denominator &divide; RUSH Entry Rate.
       </div>
     </div>
   </section>
@@ -485,9 +480,11 @@ const faqs: FaqEntry[] = [
       const areaSelect = document.getElementById('h7-area');
       const modeBtns = Array.from(document.querySelectorAll('.h7-mode-btn'));
       const denomIn = document.getElementById('h7-denom');
+      const entryIn = document.getElementById('h7-entry');
       const spinsIn = document.getElementById('h7-spins');
       const spmIn = document.getElementById('h7-spm');
       const outHit = document.getElementById('h7-out-hit');
+      const outRushAvg = document.getElementById('h7-out-rush-avg');
       const outExp = document.getElementById('h7-out-exp');
       const out90 = document.getElementById('h7-out-90');
       const outTime = document.getElementById('h7-out-time');
@@ -500,10 +497,12 @@ const faqs: FaqEntry[] = [
         const val = calcMode === 'rush' ? (opt.dataset.rush || '49') : (opt.dataset.normal || '99');
         if (denomIn) denomIn.value = val;
         if (spinsIn) spinsIn.value = val;
+        if (entryIn && opt.dataset.entry) entryIn.value = opt.dataset.entry;
       }
 
       function updateCalc() {
         const denom = Math.max(1, parseFloat(denomIn && denomIn.value ? denomIn.value : '99') || 99);
+        const entryPct = Math.min(100, Math.max(1, parseFloat(entryIn && entryIn.value ? entryIn.value : '80') || 80));
         const spins = Math.max(1, parseFloat(spinsIn && spinsIn.value ? spinsIn.value : '99') || 99);
         const rawSpm = spmIn && spmIn.value ? parseFloat(spmIn.value) : NaN;
         const p = 1 / denom;
@@ -511,7 +510,18 @@ const faqs: FaqEntry[] = [
         const expHits = spins * p;
         const spins90 = p >= 1 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - p));
 
+        // Average normal spins per RUSH uses area's normal denominator (or current denominator in normal mode) / entry rate
+        let normalDenomForRush = denom;
+        if (calcMode === 'rush' && areaSelect && areaSelect.value !== 'custom') {
+          const opt = areaSelect.options[areaSelect.selectedIndex];
+          if (opt && opt.dataset.normal) {
+            normalDenomForRush = Math.max(1, parseFloat(opt.dataset.normal) || denom);
+          }
+        }
+        const avgNormalPerRush = Math.round(normalDenomForRush / (entryPct / 100));
+
         if (outHit) outHit.textContent = (hitProb * 100).toFixed(2) + '%';
+        if (outRushAvg) outRushAvg.textContent = avgNormalPerRush.toLocaleString() + ' spins';
         if (outExp) outExp.textContent = expHits.toFixed(2);
         if (out90) out90.textContent = spins90.toLocaleString() + ' spins';
         if (outTime) {
@@ -555,7 +565,7 @@ const faqs: FaqEntry[] = [
           updateCalc();
         });
       }
-      [spinsIn, spmIn].forEach((el) => {
+      [entryIn, spinsIn, spmIn].forEach((el) => {
         if (el) el.addEventListener('input', updateCalc);
       });
 
