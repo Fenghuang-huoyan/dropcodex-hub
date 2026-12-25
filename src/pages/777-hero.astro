@@ -24,7 +24,7 @@ const initialList = [...merged777].sort((a, b) => b.pct - a.pct || a.num - b.num
 
 const areaOddsList = [
   { id: 'a1', label: 'Area 1 — Genesis Village (Candy Panda)', normal: 33, rush: 49 },
-  { id: 'a2', label: 'Area 2 — Meadow (Doggy)', normal: 49, rush: 49 },
+  { id: 'a2', label: 'Area 2 — Meadow (Hell Hound)', normal: 49, rush: 49 },
   { id: 'a3', label: 'Area 3 — Quiet Riverside (Giant Crab)', normal: 75, rush: 49 },
   { id: 'a4', label: 'Area 4 — Misty Lake (Serpenti)', normal: 99, rush: 49 },
   { id: 'a5', label: 'Area 5 — Abandoned Mine (B.O.B)', normal: 149, rush: 49 },
@@ -32,8 +32,18 @@ const areaOddsList = [
   { id: 'a7', label: 'Area 7 — Giant Spore Grove (Dreamgazer)', normal: 219, rush: 49 },
   { id: 'a8', label: 'Area 8 — Aether Spring & Golem Lake (Gigant Molten Golem)', normal: 500, rush: 49 },
   { id: 'a9', label: 'Area 9 — Valley of Glass Runes (Arcadinus)', normal: 319, rush: 49 },
+  { id: 'a10', label: 'Area 10 — Roots of the World Tree (Embla)', normal: 349, rush: 49 },
   { id: 'a11', label: 'Area 11 — Frozen Snowfield (Riskera)', normal: 399, rush: 49 },
   { id: 'a12', label: 'Area 12 — Forgotten Golden Mint (Mr. Gold)', normal: 999, rush: 50 },
+  { id: 'a13', label: 'Area 13 — Hall of Mirrors (Shadow)', normal: 499, rush: 49 },
+  { id: 'a14', label: 'Area 14 — Cathedral of the Wheel of Fate (Celestia)', normal: 249, rush: 49 },
+  { id: 'a15', label: 'Area 15 — Archive of Forgotten Memories (Archsage)', normal: 555, rush: 49 },
+  { id: 'a16', label: 'Area 16 — Milky Way Forest (Ortus)', normal: 599, rush: 49 },
+  { id: 'a17', label: 'Area 17 — Fading Star Bridge (Bane)', normal: 629, rush: 49 },
+  { id: 'a18', label: "Area 18 — Witch's Castle Gate (Zerves)", normal: 666, rush: 49 },
+  { id: 'a19', label: "Area 19 — Witch's Castle Corridor (Nihilion)", normal: 666, rush: 49 },
+  { id: 'a20', label: 'Area 20 — The Unwithering Cathedral (Vesperion)', normal: 666, rush: 49 },
+  { id: 'a21', label: "Area 21 — Summit of the Witch's Castle (Medea / Oblivia)", normal: 666, rush: 49 },
 ];
 
 const howToSteps: HowToStep[] = [
@@ -47,7 +57,7 @@ const howToSteps: HowToStep[] = [
   },
   {
     heading: '3. Check Area Win Odds & Dry Streaks',
-    body: 'Pick an area (from Area 1 Genesis Village at 1/33 up to Area 12 Forgotten Golden Mint at 1/999) or switch to RUSH mode (1/49, or 1/50 in Area 12). You can also type your own denominator after Win Odds upgrades and optionally enter your measured spins per minute to estimate runtime.',
+    body: 'Pick any of the 21 areas (from Area 1 Genesis Village at 1/33 to Area 12 Forgotten Golden Mint at 1/999 and Areas 18–21 at 1/666) or switch to RUSH mode (1/49, or 1/50 in Area 12). You can also type your own denominator after Win Odds upgrades and optionally enter your measured spins per minute to estimate runtime.',
   },
 ];
 
@@ -250,7 +260,7 @@ const faqs: FaqEntry[] = [
       </div>
 
       <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.75rem; line-height:1.45;">
-        Source: Base area win odds and RUSH rates (1/49 standard; 1/50 in Area 12) from the in-game Travel window and All Things How's 777 HERO area odds table. If you have Win Odds upgrades, titles, or are in another area, edit the denominator manually.
+        Source: Base win odds for Areas 1–21 and RUSH rates (1/49 standard; 1/50 in Area 12) from the in-game Travel window and <a href="https://allthings.how/777-hero-win-odds-and-rush-rates-for-every-area/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); text-decoration:underline;">All Things How's 777 HERO area odds table</a>. If you have Win Odds upgrades or titles active, edit the denominator manually.
       </div>
     </div>
   </section>
