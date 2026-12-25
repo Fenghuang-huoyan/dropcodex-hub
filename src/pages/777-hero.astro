@@ -22,6 +22,20 @@ const catCounts: Record<Hero777Cat, number> = {
 
 const initialList = [...merged777].sort((a, b) => b.pct - a.pct || a.num - b.num);
 
+const areaOddsList = [
+  { id: 'a1', label: 'Area 1 — Genesis Village (Candy Panda)', normal: 33, rush: 49 },
+  { id: 'a2', label: 'Area 2 — Meadow (Doggy)', normal: 49, rush: 49 },
+  { id: 'a3', label: 'Area 3 — Quiet Riverside (Giant Crab)', normal: 75, rush: 49 },
+  { id: 'a4', label: 'Area 4 — Misty Lake (Serpenti)', normal: 99, rush: 49 },
+  { id: 'a5', label: 'Area 5 — Abandoned Mine (B.O.B)', normal: 149, rush: 49 },
+  { id: 'a6', label: 'Area 6 — Forgotten Forest of Illusions (Phantom Weasel)', normal: 199, rush: 49 },
+  { id: 'a7', label: 'Area 7 — Giant Spore Grove (Dreamgazer)', normal: 219, rush: 49 },
+  { id: 'a8', label: 'Area 8 — Aether Spring & Golem Lake (Gigant Molten Golem)', normal: 500, rush: 49 },
+  { id: 'a9', label: 'Area 9 — Valley of Glass Runes (Arcadinus)', normal: 319, rush: 49 },
+  { id: 'a11', label: 'Area 11 — Frozen Snowfield (Riskera)', normal: 399, rush: 49 },
+  { id: 'a12', label: 'Area 12 — Forgotten Golden Mint (Mr. Gold)', normal: 999, rush: 50 },
+];
+
 const howToSteps: HowToStep[] = [
   {
     heading: '1. Filter 324 Achievements & Blur Spoilers',
@@ -32,8 +46,8 @@ const howToSteps: HowToStep[] = [
     body: 'Every checked achievement saves automatically in your browser with no sign-in required. Click Copy Share Link anytime to pack all 324 checkboxes into a compact URL you can open on another PC or share with friends.',
   },
   {
-    heading: '3. Plan AFK Spins in the Pachinko Odds Calculator',
-    body: 'Jump to the calculator below to check dry-streak chances across Sweet (1/99), Light-Mid (1/199), and Middle (1/319) cabinets, plus how many AFK minutes you need for a 90% hit probability.',
+    heading: '3. Check Area Win Odds & Dry Streaks',
+    body: 'Pick an area (from Area 1 Genesis Village at 1/33 up to Area 12 Forgotten Golden Mint at 1/999) or switch to RUSH mode (1/49, or 1/50 in Area 12). You can also type your own denominator after Win Odds upgrades and optionally enter your measured spins per minute to estimate runtime.',
   },
 ];
 
@@ -49,9 +63,9 @@ const faqs: FaqEntry[] = [
       'To earn a Single-RUSH clear, trigger your RUSH directly from a normal win while the area boss is at 95% HP or higher, then finish the boss before that RUSH ends. Once an area is cleared, you can resummon its boss anytime to retry.',
   },
   {
-    question: 'Why does 99 spins on a 1/99 machine only have a 63.4% hit rate?',
+    question: 'Why does 99 spins in Area 4 (1/99) only have a 63.4% hit rate?',
     answer:
-      'Each spin rolls independently using 1 - (1 - p)^n. Rolling N = 1/p times converges toward 1 - 1/e (roughly 63.2%), which is the exact math gag referenced by Achievement #004. On a 1/99 machine, reaching a 90% chance of at least one hit takes 227 spins.',
+      'Each spin rolls independently using 1 - (1 - p)^n. Rolling N = 1/p times converges toward 1 - 1/e (roughly 63.2%), which is the math gag behind Achievement #004. At 1/99 base odds (Area 4 Misty Lake), reaching a 90% chance of at least one hit takes 227 spins.',
   },
   {
     question: 'Does checking achievements here require logging into Steam?',
@@ -169,20 +183,41 @@ const faqs: FaqEntry[] = [
     </div>
   </section>
 
-  <!-- Pachinko RUSH & Drop Odds Calculator -->
-  <section id="odds-calc" class="panel" style="scroll-margin-top:4.5rem;" aria-label="Pachinko Hit and Dry-Streak Odds Calculator">
+  <!-- Area Win & RUSH Odds Calculator -->
+  <section id="odds-calc" class="panel" style="scroll-margin-top:4.5rem;" aria-label="Area Win and RUSH Odds Calculator">
     <div class="panel-head">
       <div>
-        <h2 class="panel-title">Pachinko Hit &amp; Dry-Streak Odds Calculator</h2>
+        <h2 class="panel-title">Area Win &amp; RUSH Dry-Streak Odds Calculator</h2>
         <div style="font-size:0.77rem; color:var(--text-dim); margin-top:0.15rem;">
-          Calculate your cumulative hit chance within N spins using <code>1 - (1 - p)^n</code> and estimate AFK runtime.
+          Select an area to load its base normal or RUSH win odds, or type your own denominator after upgrades, using <code>1 - (1 - p)^n</code>.
         </div>
       </div>
     </div>
     <div class="panel-body" style="padding:1rem 1.15rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
+        <div>
+          <label for="h7-area" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Area (Base Travel Odds)</label>
+          <select id="h7-area" class="input" aria-label="Select 777 HERO area">
+            {areaOddsList.map((ar) => (
+              <option value={ar.id} data-normal={ar.normal} data-rush={ar.rush} selected={ar.id === 'a4'}>
+                {ar.label} — 1/{ar.normal}
+              </option>
+            ))}
+            <option value="custom">Custom / Upgraded Odds (enter manually)</option>
+          </select>
+        </div>
+        <div>
+          <span style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Roll Mode</span>
+          <div style="display:flex; gap:0.4rem;">
+            <button type="button" id="h7-mode-normal" class="btn btn-xs h7-mode-btn" data-mode="normal">Normal Mode</button>
+            <button type="button" id="h7-mode-rush" class="btn btn-xs btn-outline h7-mode-btn" data-mode="rush">RUSH Mode (1/49 · Area 12: 1/50)</button>
+          </div>
+        </div>
+      </div>
+
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.7rem; margin-bottom:0.85rem;">
         <div>
-          <label for="h7-denom" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Base Odds (1 in X)</label>
+          <label for="h7-denom" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Win Odds Denominator (1 in X)</label>
           <input id="h7-denom" class="input" type="number" min="1" step="1" value="99" />
         </div>
         <div>
@@ -190,16 +225,9 @@ const faqs: FaqEntry[] = [
           <input id="h7-spins" class="input" type="number" min="1" step="10" value="99" />
         </div>
         <div>
-          <label for="h7-spm" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Spins per Minute (AFK)</label>
-          <input id="h7-spm" class="input" type="number" min="1" step="1" value="20" />
+          <label for="h7-spm" style="display:block; font-size:0.78rem; color:var(--text-dim); margin-bottom:0.25rem;">Your Spins / Min (optional)</label>
+          <input id="h7-spm" class="input" type="number" min="1" step="1" value="" placeholder="Enter your in-game speed" />
         </div>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;">
-        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="99" data-spins="99">Sweet (1/99 · 99 spins)</button>
-        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="199" data-spins="199">Light-Mid (1/199 · 199 spins)</button>
-        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="319" data-spins="319">Middle (1/319 · 319 spins)</button>
-        <button type="button" class="btn btn-xs btn-outline h7-preset" data-denom="319" data-spins="638">2x Dry Streak (1/319 · 638)</button>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.65rem;">
@@ -216,9 +244,13 @@ const faqs: FaqEntry[] = [
           <div id="h7-out-90" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">227 spins</div>
         </div>
         <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:8px; padding:0.75rem 0.85rem;">
-          <div style="font-size:0.74rem; color:var(--text-dim);">AFK Time Needed</div>
-          <div id="h7-out-time" style="font-size:1.25rem; font-weight:700; margin-top:0.15rem;">5.0 min</div>
+          <div style="font-size:0.74rem; color:var(--text-dim);">Estimated Time</div>
+          <div id="h7-out-time" style="font-size:1.05rem; font-weight:700; margin-top:0.2rem; color:var(--text-dim);">Enter spins/min</div>
         </div>
+      </div>
+
+      <div style="font-size:0.74rem; color:var(--text-dim); margin-top:0.75rem; line-height:1.45;">
+        Source: Base area win odds and RUSH rates (1/49 standard; 1/50 in Area 12) from the in-game Travel window and All Things How's 777 HERO area odds table. If you have Win Odds upgrades, titles, or are in another area, edit the denominator manually.
       </div>
     </div>
   </section>
@@ -439,7 +471,9 @@ const faqs: FaqEntry[] = [
         });
       }
 
-      // Odds Calculator
+      // Area Win & RUSH Odds Calculator
+      const areaSelect = document.getElementById('h7-area');
+      const modeBtns = Array.from(document.querySelectorAll('.h7-mode-btn'));
       const denomIn = document.getElementById('h7-denom');
       const spinsIn = document.getElementById('h7-spins');
       const spmIn = document.getElementById('h7-spm');
@@ -447,35 +481,72 @@ const faqs: FaqEntry[] = [
       const outExp = document.getElementById('h7-out-exp');
       const out90 = document.getElementById('h7-out-90');
       const outTime = document.getElementById('h7-out-time');
+      let calcMode = 'normal';
+
+      function syncAreaToInputs() {
+        if (!areaSelect || areaSelect.value === 'custom') return;
+        const opt = areaSelect.options[areaSelect.selectedIndex];
+        if (!opt) return;
+        const val = calcMode === 'rush' ? (opt.dataset.rush || '49') : (opt.dataset.normal || '99');
+        if (denomIn) denomIn.value = val;
+        if (spinsIn) spinsIn.value = val;
+      }
 
       function updateCalc() {
         const denom = Math.max(1, parseFloat(denomIn && denomIn.value ? denomIn.value : '99') || 99);
         const spins = Math.max(1, parseFloat(spinsIn && spinsIn.value ? spinsIn.value : '99') || 99);
-        const spm = Math.max(1, parseFloat(spmIn && spmIn.value ? spmIn.value : '20') || 20);
+        const rawSpm = spmIn && spmIn.value ? parseFloat(spmIn.value) : NaN;
         const p = 1 / denom;
         const hitProb = p >= 1 ? 1 : 1 - Math.pow(1 - p, spins);
         const expHits = spins * p;
         const spins90 = p >= 1 ? 1 : Math.ceil(Math.log(0.1) / Math.log(1 - p));
-        const mins = spins / spm;
 
         if (outHit) outHit.textContent = (hitProb * 100).toFixed(2) + '%';
         if (outExp) outExp.textContent = expHits.toFixed(2);
         if (out90) out90.textContent = spins90.toLocaleString() + ' spins';
         if (outTime) {
-          outTime.textContent = mins >= 60 ? (mins / 60).toFixed(1) + ' hr' : mins.toFixed(1) + ' min';
+          if (Number.isFinite(rawSpm) && rawSpm > 0) {
+            const mins = spins / rawSpm;
+            outTime.style.color = '';
+            outTime.textContent = mins >= 60 ? (mins / 60).toFixed(1) + ' hr' : mins.toFixed(1) + ' min';
+          } else {
+            outTime.style.color = 'var(--text-dim)';
+            outTime.textContent = 'Enter spins/min';
+          }
         }
       }
 
-      [denomIn, spinsIn, spmIn].forEach((el) => {
-        if (el) el.addEventListener('input', updateCalc);
-      });
-
-      document.querySelectorAll('.h7-preset').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (denomIn) denomIn.value = btn.dataset.denom || '99';
-          if (spinsIn) spinsIn.value = btn.dataset.spins || '99';
+      if (areaSelect) {
+        areaSelect.addEventListener('change', () => {
+          syncAreaToInputs();
           updateCalc();
         });
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          calcMode = btn.dataset.mode || 'normal';
+          modeBtns.forEach((b) => b.classList.toggle('btn-outline', b !== btn));
+          if (areaSelect && areaSelect.value === 'custom') {
+            if (calcMode === 'rush' && denomIn) {
+              denomIn.value = '49';
+              if (spinsIn) spinsIn.value = '49';
+            }
+          } else {
+            syncAreaToInputs();
+          }
+          updateCalc();
+        });
+      });
+
+      if (denomIn) {
+        denomIn.addEventListener('input', () => {
+          if (areaSelect) areaSelect.value = 'custom';
+          updateCalc();
+        });
+      }
+      [spinsIn, spmIn].forEach((el) => {
+        if (el) el.addEventListener('input', updateCalc);
       });
 
       loadState();
