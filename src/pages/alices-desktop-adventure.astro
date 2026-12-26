@@ -26,9 +26,11 @@ interface AchItem {
 }
 
 const achievements: AchItem[] = [
-  // Combat & Basics (6)
+  // Combat & Basics (8)
   { id: 'FIRST_MONSTER', cat: 'basics', label: 'Into the Wild', pct: 40.0, note: 'Defeat your first monster.' },
   { id: 'LEVEL_2', cat: 'basics', label: 'A Growing Start', pct: 40.0, note: 'Reach Level 2.' },
+  { id: 'LEVEL_50', cat: 'basics', label: 'Seasoned Adventurer', pct: 12.7, note: 'Reach Level 50.' },
+  { id: 'LEVEL_100', cat: 'basics', label: 'Centurion of Wonderland', pct: 2.9, note: 'Reach Level 100.' },
   { id: 'SKILL_UPGRADE', cat: 'basics', label: 'Skill Basics', pct: 40.0, note: 'Upgrade a skill for the first time.' },
   { id: 'GOLD_PICKUP', cat: 'basics', label: 'Coin Collector', pct: 40.0, note: 'Pick up your first coin dropped in battle.' },
   { id: 'MISC_PICKUP', cat: 'basics', label: 'Scavenger', pct: 40.0, note: 'Pick up your first miscellaneous item.' },
@@ -60,19 +62,23 @@ const achievements: AchItem[] = [
   { id: 'STAGE_35', cat: 'late', label: 'A New Path on an Old Road', pct: 20.0, stage: 35, note: 'Complete Stage 35.' },
   { id: 'STAGE_40', cat: 'late', label: "Journey's End", pct: 20.0, stage: 40, note: 'Complete Stage 40.' },
 
-  // Cycles & Collection (7)
+  // Cycles, Sets & Collection (11)
   { id: 'CYCLE_2', cat: 'endgame', label: 'Back to Wonderland', pct: 11.1, note: 'Enter Cycle 2.' },
   { id: 'CYCLE_3', cat: 'endgame', label: 'Mirror Recursion', pct: 7.4, note: 'Enter Cycle 3.' },
   { id: 'CYCLE_5', cat: 'endgame', label: 'Eternal Wanderer', pct: 1.3, note: 'Enter Cycle 5.' },
+  { id: 'CYCLE_7', cat: 'endgame', label: 'Seventh Reverie', pct: 0.7, note: 'Enter Cycle 7.' },
+  { id: 'FULL_LEGENDARY_GEAR', cat: 'endgame', label: 'Clad in Legend', pct: 6.2, note: 'Equip Legendary or higher regular gear in all 8 equipment slots.' },
+  { id: 'DREAM_SET_5', cat: 'endgame', label: 'Dreamforged Resonance', pct: 3.0, note: 'Equip all 5 Dreamforged pieces from the same set.' },
   { id: 'COLLECTION_30', cat: 'endgame', label: 'Budding Gallery', pct: 6.1, note: 'Collect 30 marketable Fashion or Dreamforged items in your Collection.' },
   { id: 'COLLECTION_80', cat: 'endgame', label: 'Dream Collector', pct: 0.1, note: 'Collect 80 marketable Fashion or Dreamforged items in your Collection.' },
+  { id: 'COLLECTION_150', cat: 'endgame', label: 'Grand Dream Archivist', pct: 0.1, note: 'Collect 150 unique tradable Fashion or Dreamforged items in your Album.' },
   { id: 'SPECIAL_FINISH_1', cat: 'endgame', label: 'First Shimmer', pct: 5.5, note: 'Own at least 1 Fashion or Dreamforged item with a special finish.' },
   { id: 'ASTRAL_FINISH_1', cat: 'endgame', label: 'Astral Descent', pct: 0.0, note: 'Own at least 1 Fashion or Dreamforged item with the Astral finish.' },
 ].map((a) => ({ ...a, pct: liveAdaPct(a.id, a.pct) }));
 
 const howToSteps: HowToStep[] = [
   {
-    heading: '1. Track All 33 Achievements & Your Stage Wall',
+    heading: '1. Track All 39 Achievements & Your Stage Wall',
     body: 'Check off any completed Steam achievements below, or step your Current Stage counter from Stage 1 up to Stage 40 to see your next major Elite or Boss milestone at a glance.',
   },
   {
@@ -89,7 +95,7 @@ const faqs: FaqEntry[] = [
   {
     question: "How many Steam achievements are in Alice's Desktop Adventure?",
     answer:
-      `There are 33 Steam achievements (verified ${liveAda.verifiedDisplay}): 6 early combat and leveling basics, 4 workshop and shop actions, 9 Stage 1–5 progression and forge/material milestones, 7 late-stage milestones from Stage 10 up to Stage 40 (Journey's End), and 7 Cycles & Collection milestones covering Cycle 2/3/5 and Fashion/Dreamforged finishes.`,
+      `There are 39 Steam achievements (verified ${liveAda.verifiedDisplay}): 8 combat and leveling basics (up to Level 100), 4 workshop and shop actions, 9 Stage 1–5 progression and forge/material milestones, 7 late-stage milestones from Stage 10 up to Stage 40 (Journey's End), and 11 endgame milestones covering Cycles 2–7, full Legendary/Dreamforged sets, and Collection finishes.`,
   },
   {
     question: 'Why are there multiple achievements tied to Stage 3, Stage 4, and Stage 5?',
@@ -116,10 +122,10 @@ const faqs: FaqEntry[] = [
 
 <ToolLayout
   slug="alices-desktop-adventure"
-  title="Alice's Desktop Adventure — 33-Achievement Tracker & Idle Forge Calc | DropCodex"
-  description="Track all 33 Alice's Desktop Adventure Steam achievements, Stage 1–40 milestones, and Cycles & Collection unlocks in your browser, plus estimate idle time for forging stones and gold."
-  h1="Alice's Desktop Adventure: 33-Achievement & Stage 1–40 Tracker"
-  subtitle="Check off all 33 Steam achievements (including Cycles 2–5 and Collection finishes), log your current stage from 1 to 40, and estimate idle time for forging stones and gold."
+  title="Alice's Desktop Adventure — 39-Achievement Tracker & Idle Forge Calc | DropCodex"
+  description="Track all 39 Alice's Desktop Adventure Steam achievements, Stage 1–40 milestones, Cycles 2–7, and Collection unlocks in your browser, plus estimate idle time for forging stones and gold."
+  h1="Alice's Desktop Adventure: 39-Achievement & Stage 1–40 Tracker"
+  subtitle="Check off all 39 Steam achievements (including Cycles 2–7, Dreamforged sets, and Collection finishes), log your current stage from 1 to 40, and estimate idle time for forging stones and gold."
   howToHeading="How to Use the Alice's Desktop Adventure Tracker & Idle Planner"
   howToSteps={howToSteps}
   faqHeading="Alice's Desktop Adventure — Frequently Asked Questions"
@@ -131,13 +137,13 @@ const faqs: FaqEntry[] = [
     <button type="button" id="ada-reset-btn" class="btn btn-xs btn-outline">Reset</button>
   </Fragment>
 
-  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Alice's Desktop Adventure 33-Achievement Checklist">
+  <section class="panel" style="margin-bottom:1.15rem;" aria-label="Alice's Desktop Adventure 39-Achievement Checklist">
     <div class="panel-body" style="padding:1rem 1.15rem;">
       <!-- Progress Bar + Current Stage 1-40 Counter -->
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:0.7rem; margin-bottom:0.9rem;">
         <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:10px; padding:0.8rem 0.95rem;">
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.4rem; margin-bottom:0.4rem;">
-            <strong style="font-size:1rem;"><span id="ada-done">0</span> / 33 Achievements (<span id="ada-pct">0%</span>)</strong>
+            <strong style="font-size:1rem;"><span id="ada-done">0</span> / 39 Achievements (<span id="ada-pct">0%</span>)</strong>
           </div>
           <div style="height:10px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
             <div id="ada-bar" style="height:100%; width:0%; background:var(--accent); transition:width 0.2s ease;"></div>
@@ -190,15 +196,15 @@ const faqs: FaqEntry[] = [
 
       <!-- Category Filter Pills -->
       <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; margin-bottom:0.85rem;">
-        <button type="button" class="btn btn-xs ada-filter" data-cat="all">All (33)</button>
-        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="basics">Combat &amp; Growth (6)</button>
+        <button type="button" class="btn btn-xs ada-filter" data-cat="all">All (39)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="basics">Combat &amp; Growth (8)</button>
         <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="workshop">Forge &amp; Shop (4)</button>
         <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="early">Early Stages 1–5 (9)</button>
         <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="late">Stages 10–40 (7)</button>
-        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="endgame">Cycles &amp; Collection (7)</button>
+        <button type="button" class="btn btn-xs btn-outline ada-filter" data-cat="endgame">Cycles, Sets &amp; Collection (11)</button>
       </div>
 
-      <!-- 33-Achievement Grid -->
+      <!-- 39-Achievement Grid -->
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 275px), 1fr)); gap:0.55rem;">
         {achievements.map((a) => (
           <label
