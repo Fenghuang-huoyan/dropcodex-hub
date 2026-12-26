@@ -250,85 +250,85 @@ export const guidesPart2: GameGuide[] = [
   },
   {
     gameSlug: 'dungeonbound',
-    title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Secret Unlocks Guide (v1.0.22)',
-    metaDescription: 'Patch-verified Dungeonbound strategy guide (Build #26936414, Patch v1.0.22): exact Lead 100% + Trail 75% fusion math, 16 set bonuses, 9 quest weapons, and The Kidd unlock.',
-    eyebrow: 'PATCH v1.0.22 VERIFIED · FUSION RULES & UNLOCK MILESTONES',
-    updatedDate: '2026-12-01',
-    verifiedAgainst: 'Godot 4.7.2 Build #26936414 · Patch v1.0.22 (The Kidd & Co-op Forge)',
+    title: 'Dungeonbound Forge Math, 16-Set Breakpoints & Patch v1.0.35 Unlocks Guide',
+    metaDescription: 'Unofficial Dungeonbound Patch v1.0.35 strategy guide: Lead 100% + Trail 75% fusion math, 16 restored set bonuses, The Cleric & 8 returning hero unlocks, Co-op Incremental rules, and balance changes.',
+    eyebrow: 'PATCH v1.0.35 · FUSION RULES, CO-OP INCREMENTAL & HERO UNLOCKS',
+    updatedDate: '2026-12-27',
+    verifiedAgainst: 'Patch v1.0.35 (Dec 26, 2026 — Co-op Incremental, The Cleric & 8 Returning Heroes)',
     readingMinutes: 8,
     executiveSummary: [
-      'Fusion Slot Order Costs 25% Stats: At the Fusion Forge, Lead Slot A retains 100% of its stats while Trail Slot B transfers 75%. Always put your highest-stat stat-stick in Lead Slot A.',
-      'Twin Triggers & Shared Clocks: Fusing two timed items with different effects merges them onto a single clock running at (Clock_A + Clock_B) × 0.5s; matching on-hit statuses multiply chance and average stacks by 1.25x (FUSE_FACTOR).',
-      '3-Tag Cap & [4 / 6 / 8] Set Tiers: Every fused item keeps at most 3 unique set tags (Lead tags take priority). Reaching 4, 6, or 8 total tag counts across equipped gear unlocks Tier 1–3 set multipliers.',
-      'Secret Heroes & 9 Quest Weapons: Inflict 6 distinct statuses in one battle to unlock The Kidd (v1.0.22 Hex jester); beat 25 Jerrys to unlock Jerry; complete 9 cumulative milestones across runs to add Sanguine Rapier, Emberbreaker, and Gildmarch Scepter to your loot pool.'
+      'Patch v1.0.35 Expansion: Play 2–4 player Co-op Incremental under Play > Incremental > Co-op, unlock The Cleric (co-op battle win + 1,000 Regen HP solo), reclaim 8 returning pre-1.0 heroes via quests, and run all 6 restored set tags (Vampiric, Dragon, Undead, Metal, Wind, Haunted).',
+      'v1.0.35 Climb Balance: Runs now start with 220 Gold, Max HP scales per floor from Floor 5 onward, and losing a heart reduces item growth by 25% instead of halting growth completely.',
+      'Fusion Slot Order Costs 25% Stats: At the Fusion Forge, Lead Slot A keeps 100% of its stats while Trail Slot B transfers 75%. Put your highest-stat anchor in Lead Slot A.',
+      '3-Tag Cap & Twin Triggers: Fused items keep up to 3 unique set tags (Lead tags first), average mismatched timed clocks with a 1.0s floor, and boost matching on-hit statuses by 1.25x.'
     ],
     sections: [
       {
         id: 'fusion-forge-exact-formulas',
         heading: '1. Exact Fusion Forge Math: Why Lead vs. Trail Slot Order Matters',
         paragraphs: [
-          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and accidentally throw away a quarter of their primary weapon or armor scaling. At the Fusion Forge, Lead Slot A retains 100% while Trail Slot B contributes 75%. For every integer stat (HP, Attack, Armor, Thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the resulting fused piece computes round(Stat_A + Stat_B × 0.75).',
-          'Worked Example: Suppose you fuse Titan’s Breastplate (+234 Max HP, +60 Block) with a utility Rare chest (+30 Max HP, +20 Block, timed heal trigger). Placing Titan’s Breastplate in Lead Slot A yields round(234 + 30 × 0.75) = 257 Max HP and round(60 + 20 × 0.75) = 75 Block. Reversing the two slots drops your result to round(30 + 234 × 0.75) = 206 Max HP and round(20 + 60 × 0.75) = 65 Block—costing you 51 Max HP and 10 Block from the exact same two items!',
-          'Trigger & Tag Inheritance Rules: Beyond raw stats, Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger migrates into trigger2 (unless both triggers are identical, in which case their effect amounts add together cleanly). When both parents use timed triggers with different effects or unequal cooldowns, the combined cooldown averages their intervals via max(1.0s, (Clock_A + Clock_B) × 0.5) seconds. Finally, the fused item inherits up to 3 unique set tags (reading Lead Slot A’s tags first, then Trail Slot B’s), takes max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and rolls a hidden 10% chance for +1 Multicast (20% on Colossal Mega Anvils).'
+          'Most players treat the Fusion Forge in Dungeonbound as a symmetric 50/50 combiner and throw away a quarter of their main weapon or armor scaling. Lead Slot A keeps 100% while Trail Slot B contributes 75%. For every integer stat (HP, Attack, Armor, Thorns) and floating-point stat (Crit, Dodge, Multi Trigger, Lifesteal, Speed, status bonus damage), the fused piece computes round(Stat_A + Stat_B × 0.75).',
+          'Worked Example: Suppose you fuse Titan’s Breastplate (+234 Max HP, +60 Block) with a utility Rare chest (+30 Max HP, +20 Block, timed heal trigger). Putting Titan’s Breastplate in Lead Slot A gives round(234 + 30 × 0.75) = 257 Max HP and round(60 + 20 × 0.75) = 75 Block. Swapping the two slots drops the result to round(30 + 234 × 0.75) = 206 Max HP and round(20 + 60 × 0.75) = 65 Block—a loss of 51 Max HP and 10 Block from the same two items.',
+          'Trigger & Tag Inheritance Rules: Lead Slot A keeps its primary trigger in Slot 1 while Trail Slot B’s active trigger moves into the secondary slot (identical triggers stack their values). When both parents have timed triggers with different effects or timers, the shared cooldown averages to max(1.0s, (Clock_A + Clock_B) × 0.5). Fused pieces keep up to 3 unique set tags (Lead tags first), inherit max(Level_A, Level_B) and max(Rarity_A, Rarity_B), and roll a 10% chance for +1 Multicast (20% on Colossal Anvils).'
         ],
         bullets: [
           'Same On-Hit Status (1.25x Merge): Merging two Burn or two Poison weapons sets chance to min(100%, max(Chance_A, Chance_B) × 1.25) and stacks to ceil((Stacks_A + Stacks_B) / 2 × 1.25).',
-          'Rarity-Up Anvil (1.25x Multiplier): Upgrading an item’s rarity tier multiplies scalable stats by 1.25x without consuming a second parent item.',
+          'Rarity-Up Anvil (1.25x Multiplier): Upgrading an item’s rarity tier multiplies scalable stats by 1.25x without consuming a second item.',
           'Blessing Shrine (+10% Stat Bonus): Grants +10% to flat stats or rolls a 25% chance to add a 20% on-hit status (Burn, Poison, Bleed, Freeze, or Vulnerable) scaling up to 10 stacks on deep floors.',
-          'Curse Altar (+50% Stat Bonus): Grants a massive +50% stat share (plus +15% per climb floor) paired with one randomized bane—high risk, massive Tempo spike.'
+          'Curse Altar (+50% Stat Bonus): Grants +50% stat share (plus +15% per climb floor) paired with one randomized bane.'
         ]
       },
       {
         id: 'sixteen-set-bonuses-table',
-        heading: '2. All 16 Set Bonuses & [4 / 6 / 8] Breakpoint Tiers',
+        heading: '2. All 16 Set Bonuses (6 Restored in Patch v1.0.35) & [4 / 6 / 8] Tiers',
         paragraphs: [
-          'All 16 equipment sets share three breakpoint tiers at 4, 6, and 8 matching pieces. Whenever your equipped inventory reaches 4, 6, or 8 matching tags, that set activates Tier 1, Tier 2, or Tier 3 scaling. Keep in mind a critical client note: percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before equipment—making flat +Dmg/Lifesteal sets stronger early and % Multi Trigger / % Crit sets stronger once weapon slots scale.'
+          'Patch v1.0.35 brought back six item types that had been cut earlier—Vampiric, Dragon, Undead, Metal, Wind, and Haunted—each with its own set bonus. All 16 equipment sets share three breakpoint tiers at 4, 6, and 8 matching pieces. Percentage-of-base modifiers (such as Dragon +12% of base Dmg or Arcane +8% of base Dmg) multiply your hero’s innate base stats before gear, so flat +Dmg and Lifesteal sets feel stronger early while % Multi Trigger and % Crit sets pull ahead later.'
         ],
         table: {
-          caption: 'All 16 Set Tag Bonuses (4 / 6 / 8 Tag Breakpoints)',
+          caption: 'All 16 Set Tag Bonuses (4 / 6 / 8 Tag Breakpoints — v1.0.35 Restored Pool)',
           headers: ['Set Tag', 'Tier 1 Base Effect (Scales at 4 / 6 / 8 Pieces)', 'Best Hero & Build Synergy'],
           rows: [
             ['Lightning', '+8% Multi Trigger', 'Rogue dual-wield, Mage burst, and timed trigger engines'],
-            ['Vampiric', '+2 Dmg, +5% of base Dmg, +10% Lifesteal', 'Sustain bruisers, Sanguine Rapier, and deep endless climbs'],
-            ['Holy', '25% of your healing also smites your foe, +4% Luck', 'Paladin & The King Regen/Heal-to-Damage conversion builds'],
-            ['Dragon / Demon', 'Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit', 'Restricted elite/boss drop tags for high-crit burst boards'],
-            ['Metal / Earth', 'Metal: +8% Block Chance (+5 Block & 2 Resilient in Roguelike) · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen heal', 'Joshua (Warrior) & Paladin unbreakable Block/Thorns walls'],
+            ['Vampiric (Restored v1.0.35)', '+2 Dmg, +5% of base Dmg, +10% Lifesteal', 'Sustain bruisers, Sanguine Rapier, Lilith, and long Floor 5+ climbs'],
+            ['Holy', '25% of your healing also smites your foe, +4% Luck', 'Paladin, The Cleric, and The King healing-to-damage builds'],
+            ['Dragon (Restored) / Demon', 'Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit', 'Elite/boss drop tags for high-crit burst boards'],
+            ['Metal (Restored) / Earth', 'Metal: +8% Block Chance (+5 Block & 2 Resilient in Roguelike) · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen heal', 'Knight, Sindri, and Paladin Block/Thorns walls'],
             ['Fire / Poison / Frost', '+10% chance to inflict Burn / Poison / Freeze on hit', 'Alchemist status stacking & unlocking The Kidd (6 statuses)'],
-            ['Undead / Haunted', 'Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror on hit, +3% vs Terrified', 'Max-HP Thorns tanks & Pumpkin Head Terror boards'],
-            ['Arcane / Wind / Beast', 'Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd', 'Archer tempo volleys & Draft Arena speed-control openers'],
+            ['Undead / Haunted (Both Restored)', 'Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror on hit, +3% vs Terrified', 'Max-HP Thorns tanks, Spartacus, & Pumpkin Head Terror boards'],
+            ['Arcane / Wind (Restored) / Beast', 'Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd', 'Fujin speed openers, Archer volleys, & Draft Arena tempo'],
             ['Neutral', '+1 Dmg, +10 Max HP, +1 Block, +3% of base Dmg, Max HP and Block', 'Flexible hybrid tag on rings, utility gear & Prospector’s Kit']
           ]
         }
       },
       {
         id: 'quest-weapons-and-secret-heroes',
-        heading: '3. Unlocking All 9 Hidden Quest Weapons, The Kidd (v1.0.22) & Jerry',
+        heading: '3. Patch v1.0.35 Hero Unlocks (Cleric, 8 Returning Heroes, Incremental) & 9 Quest Weapons',
         paragraphs: [
-          'Nine powerful weapons and trinkets never appear in your shop or drop tables until you complete their corresponding milestone across cumulative runs. Prioritize fusing 15 items across early runs to unlock Emberbreaker, inflicting 500 cumulative statuses to unlock Venom Claw, and killing 500 enemies for Sanguine Rapier. Deeper milestones unlock Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector’s Kit (50 upgrades), and Storm Sabre (curse 15 items). For Perfection (reaching Item Level 10 to unlock Bedrock Axe), hoard Legendary Prism of Ascension gems (2% drop chance from gem rewards) alongside anvil upgrades on a single carry weapon.',
-          'To unlock Patch v1.0.22’s jester hero The Kidd in a single run, pick Rogue or Alchemist and assemble six distinct status sources before a tanky Act 2/3 boss: Poison (Jade gem or Poison dagger), Burn (Fire Opal or Torch/Fire wand), Bleed (Bloodstone or Bleed blade), Freeze (Frost ring/wand), Vulnerable (Curse/Blessing roll or heavy mace), and Slow/Blind/Stun. The moment six unique status icons tick on the same enemy in one battle, The Kidd unlocks permanently along with his Deck of Cards starter and Hex rupture pool.'
+          'Patch v1.0.35 expands the roster in three places at once. The Cleric unlocks separately per mode: win a co-op battle for co-op play, and heal 1,000 HP with Regen in solo climbs for solo play (she brings six personal items, two co-op only). Eight cut pre-1.0 heroes return—Pyrrha (Flame Knight), Medea (Stormcaller), Spartacus (Revenant), Fujin (Gale Dancer), Nyx (Enchanter), Lilith (Blood Countess), Sindri (Armored Dwarf), and Wildheart—each behind a quest that unlocks right away if you already met it. Every hero now carries a unique passive and starting relic. In Incremental Mode, a Rogue quest starts a chain unlocking The Tamer (added in v1.0.33 with 35 Pets), Albus, Makken, and the Valkyrie in order.',
+          'The nine cumulative quest weapons remain account-wide unlocks across runs: Emberbreaker (15 fusions), Venom Claw (500 statuses), Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector’s Kit (50 upgrades), Storm Sabre (15 curses), and Bedrock Axe (Item Level 10). Twenty-three missing Steam achievements were also added in v1.0.35 (95 total) with credit for already-finished quests. To unlock The Kidd, stack six distinct statuses on a single target in one fight; to unlock Jerry, beat 25 Jerrys.'
         ]
       },
       {
         id: 'draft-arena-and-socket-gems',
-        heading: '4. Socket Gem Odds & Draft Arena / Co-op Forge Strategy',
+        heading: '4. Co-op Incremental Mode, Balance Changes & Socket Gem Odds',
         paragraphs: [
-          'Every gem drop first rolls two independent jackpot checks on every gem drop: a 2% chance for Prism of Ascension (+1 permanent item level) and a 3% chance for Echo Crystal (+1 Multicast). Note that since Patch v1.0.18, Echo Chime gains +1 Multicast every 2 levels and forging no longer stacks duplicate Echo Chime multicasts—making natural Echo Crystals and the 10%/20% forge multicast roll even more valuable.',
-          'In daily Draft Arena (v1.0.18–v1.0.22), save at least one of your three shared rerolls for Floor 2+ four-choice draft picks or Draft Shrines rather than burning all three on the hero screen. In Co-op Runs, coordinate tags before entering the Co-op Forge (v1.0.21+): because every player’s submitted item returns forged with the rest of the party’s pieces, feeding complementary status triggers without exceeding the 3-tag ceiling creates absurdly dense endgame boards.'
+          'Co-op Incremental Mode (Play > Incremental > Co-op) lets 2 to 4 players run all of Incremental Mode together. Each player picks a different hero with separate gear and skill trees, unlocking a dungeon opens it for everyone, items can be gifted in both dungeons and the Hub, and hosts can drop in a Jerry bot who levels up and wears loot he wins. Party saves stay separate from solo saves and live on the host; mid-dungeon saves are not supported yet, so leaving early keeps Gold and loot while resetting the dungeon.',
+          'On the balance side in v1.0.35, climbs start with 220 Gold, both sides gain Max HP each floor from Floor 5 onward, and losing a heart reduces item growth by 25% on that floor instead of stopping growth completely. Divine Spark now spends half your Regen each time it smites, Slime Box copies stay at level 1, the strongest Bleed, Hex, and Regen sources were toned down, and seven relics were buffed. For socket gems, every drop still rolls a 2% chance for Prism of Ascension (+1 item level) and a 3% chance for Echo Crystal (+1 Multicast); Void Realm rivals no longer repeat every run, and Options > Online lets you hide rivals by region or turn Jerrys off in PvE Only climbs.'
         ]
       }
     ],
     pitfalls: [
       {
         title: 'Placing your high-stat Legendary in Trail Slot B instead of Lead Slot A at the Forge',
-        fix: 'Trail Slot B loses 25% of all base stats (75% secondary share). Always put the biggest stat-stick in Lead Slot A and the utility trigger piece in Trail Slot B.'
+        fix: 'Trail Slot B loses 25% of all base stats (75% secondary share). Put your biggest stat anchor in Lead Slot A and the utility trigger piece in Trail Slot B.'
       },
       {
-        title: 'Trying to stack Echo Chime Multicast via repeated forging',
-        fix: 'Patch v1.0.18 disabled forging multicast stacking on Echo Chime (it now scales +1 Multicast every 2 item levels instead). Use Prism of Ascension gems or anvil upgrades to level it.'
+        title: 'Running Divine Spark without enough Regen or expecting Slime Box copies to level up (v1.0.35)',
+        fix: 'In Patch v1.0.35, Divine Spark consumes half your Regen every time it smites and Slime Box copies stay at level 1. Pair Divine Spark with steady Regen generators or Cleric/Holy healing.'
       },
       {
-        title: 'Diluting fused items across 5+ random set tags',
-        fix: 'Fused items cap at 3 unique set tags (inheriting Lead Slot A tags first). Plan around tight 4-piece and 6-piece set breakpoints like Lightning + Vampiric or Metal + Earth.'
+        title: 'Switching hosts or quitting mid-dungeon in Co-op Incremental Mode',
+        fix: 'The host keeps the shared Co-op Incremental save, so always continue with the same host. If you quit mid-dungeon you keep Gold and loot, but the dungeon starts over.'
       }
     ]
   },

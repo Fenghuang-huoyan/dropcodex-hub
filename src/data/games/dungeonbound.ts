@@ -720,61 +720,69 @@ export const dungeonboundModule: GameModule = {
   "slug": "dungeonbound",
   "title": "Dungeonbound",
   "steamAppId": 5200620,
-  "statusBadge": "DEC 2026 NEW CHARACTER UPDATE · 125K+ SOLD",
-  "releaseLabel": "Patch-Verified · Dec 2026 New Character Update",
-  "engine": "688 Active Items, 16 Sets & Fusion Forge Math",
+  "statusBadge": "PATCH v1.0.35 · CLERIC & CO-OP INCREMENTAL",
+  "releaseLabel": "Unofficial Fan Tool · Patch v1.0.35 (Checked Dec 27, 2026)",
+  "engine": "Patch v1.0.35 Co-op Incremental, Hero Unlocks & Fusion Forge Math",
   "genre": "Inventory Autobattler · Forge Roguelike",
   "officialStoreUrl": "https://store.steampowered.com/app/5200620/Dungeonbound/",
   "priceLabel": "$11.99 USD · 125,000+ Sold (~12k Daily Players)",
-  "summary": "Patch-verified Dungeonbound forge & build workbench (updated for the Dec 2026 New Character Update & 1-month milestone): exact Lead (100%) + Trail (0.75x) fusion stat inheritance, 1.25x twin-status multiplier, 16 Set [4/6/8] breakpoints, all 9 hidden quest reward weapons, and The Kidd / Jerry hero unlocks.",
+  "summary": "Unofficial fan reference and forge planner for Dungeonbound Patch v1.0.35 (Dec 26, 2026): track The Cleric, 8 returning heroes, and 2–4 player Co-op Incremental unlocks, check v1.0.35 balance changes, and test 100% Lead + 75% Trail fusion stats across all 16 restored set bonuses.",
   "hasRealMap": false,
   "hasPlayerTrading": false,
   "calcStyle": "economy",
   "unitSuffix": " Score",
   "seo": {
-    "overviewTitle": "Dungeonbound Forge Calculator, Item Database, Sets & Unlocks (Dec 2026) — DropCodex",
-    "overviewDesc": "Patch-verified Dungeonbound build workbench (Dec 2026 New Character Update): exact Lead + 0.75x Trail fusion formula, all 9 quest weapon unlocks, The Kidd & Jerry hero unlocks, and 16 set bonuses.",
-    "calcTitle": "Dungeonbound Fusion Forge Simulator & 16-Set Breakpoint Calculator — DropCodex",
-    "calcDesc": "Simulate exact Dungeonbound Forge fusions (100% Lead + 75% Trail stats, merged clocks, 1.25x status scaling, 3-tag cap) and compare Lead/Trail swap order before forging.",
-    "calcHeading": "Dungeonbound — Dual-Slot Fusion Forge & Set Simulator",
-    "calcCardTitle": "Dual-Slot Fusion Forge & Set Simulator",
-    "calcCardDesc": "Compare Lead (100%) vs Trail (75%) fusion order, merged trigger timers, 1.25x status multipliers, and 4/6/8 set breakpoints.",
-    "dbTitle": "Dungeonbound Item Database: 96 Weapons, Quest Gear, Tomes & Gems — DropCodex",
-    "dbDesc": "Sortable Dungeonbound database verified against live builds: exact stat scores, grid cell counts, set tags, and quest unlock requirements.",
-    "dbCardDesc": "Filter 96 verified weapons, shields, armor, permanent stat tomes, socket gems, and quest-exclusive legendaries.",
+    "overviewTitle": "Dungeonbound Forge Calculator, Patch v1.0.35 Unlocks, Sets & Guides — DropCodex",
+    "overviewDesc": "Unofficial Dungeonbound Patch v1.0.35 tool: track The Cleric, 8 returning heroes, and Co-op Incremental mode unlocks, review v1.0.35 balance changes, and simulate Lead + 75% Trail fusions across all 16 set bonuses.",
+    "calcTitle": "Dungeonbound Fusion Forge Simulator & 16-Set Calculator (v1.0.35) — DropCodex",
+    "calcDesc": "Simulate Dungeonbound Patch v1.0.35 Forge fusions (100% Lead + 75% Trail stats, merged clocks, 1.25x status scaling, 3-tag cap) across all 16 restored set bonuses and compare swap order before forging.",
+    "calcHeading": "Dungeonbound — Dual-Slot Fusion Forge & 16-Set Simulator (v1.0.35)",
+    "calcCardTitle": "Dual-Slot Fusion Forge & 16-Set Simulator",
+    "calcCardDesc": "Compare Lead (100%) vs. Trail (75%) fusion order, merged trigger timers, 1.25x status scaling, and 4/6/8 set breakpoints including the 6 restored v1.0.35 item types.",
+    "dbTitle": "Dungeonbound Item Database: 96 Weapons, Quest Gear, Tomes & Gems (v1.0.35) — DropCodex",
+    "dbDesc": "Sortable Dungeonbound database updated for Patch v1.0.35: stat scores, grid cell counts, restored set tags, and quest unlock requirements.",
+    "dbCardDesc": "Filter 96 weapons, shields, armor, stat tomes, socket gems, and quest-exclusive legendaries.",
     "mapTitle": "Dungeonbound Act Progression & Encounter Guide — DropCodex",
     "mapDesc": "Act 1–6 dungeon climb progression, shrine odds, and encounter rules.",
     "mapCardDesc": "Explore Act 1–6 climb thresholds and shrine encounter rules.",
     "valuesTitle": "Dungeonbound Item Stat Score Benchmarks — DropCodex",
     "valuesDesc": "Item stat score benchmarks across Common to Legendary gear.",
-    "quickLookupHeading": "Verified Quest Weapon Unlocks, Secret Heroes (The Kidd / Jerry) & Forge Rules"
+    "quickLookupHeading": "Patch v1.0.35 Hero Unlocks (Cleric, 8 Returning Heroes, Co-op Incremental) & Forge Rules"
   },
   "introParagraphs": [
-    "Verified against Dungeonbound Steam Build #26936414 and synced through official Patch v1.0.22 (The Kidd), this reference documents the exact in-game math governing item fusions, shrine rolls, set bonuses, and hidden quest rewards.",
-    "Why Fusion Order Costs 25% of Your Stats: At the Fusion Forge, the secondary stat transfer rate is 0.75 (75%). Your Lead item (Slot A) keeps 100% of its flat and percentage stats, while your Trail item (Slot B) contributes 75% of its stats (rounded to nearest integer for HP/Dmg/Block/Thorns) plus its secondary trigger or passive group. Always place your highest-stat stat-stick in Lead Slot A and your utility trigger piece in Trail Slot B!",
-    "Twin Triggers, Merged Clocks & 1.25x Status Scaling: Fusing two timed items with different effects (or unequal cooldowns) merges both onto a shared clock running at max(1.0s, (Clock_A + Clock_B) * 0.5) seconds (1.0s minimum floor). Fusing two items with the exact same trigger and equal timers stacks their amounts additively, while matching on-hit statuses scale by 1.25x: max(Chance_A, Chance_B) * 1.25 chance and ceil((Stacks_A + Stacks_B) / 2 * 1.25) stacks. Every Fusion Forge also rolls a hidden 10% chance for +1 Multicast (20% on Colossal Anvils).",
-    "Patch v1.0.22 Meta (The Kidd, Draft Arena & Co-op Forge): Unlock the jester hero The Kidd by inflicting 6 distinct status effects in a single battle (introducing the Hex rupture mechanic and 8 jester items), or unlock Jerry by defeating 25 rival Jerrys. In Co-op Forge (v1.0.21+), every party member contributes one item and receives back a multi-forged piece carrying everyone's traits."
+    "Updated for Dungeonbound Patch v1.0.35 (released Dec 26, 2026) and v1.0.33 (The Tamer & 35 Pets), this unofficial fan reference tracks the new hero unlocks, Co-op Incremental rules, returning set tags, and Fusion Forge math.",
+    "What Changed in Patch v1.0.35: All of Incremental Mode now supports 2 to 4 players under Play > Incremental > Co-op, with separate party saves kept by the host, item trading in dungeons and the Hub, and optional Jerry bots to fill empty slots. The Cleric joins as a healer with six dedicated items (two co-op only), 8 cut pre-1.0 heroes return with individual quests and unique passives plus starting relics, and six removed item types (Vampiric, Dragon, Undead, Metal, Wind, and Haunted) are back with set bonuses.",
+    "Patch v1.0.35 Balance & Progression Shifts: Climbs now start with 220 Gold, and both sides gain Max HP per floor starting from Floor 5 so Floor 8 fights last past two swings. Losing a heart now slows item growth by 25% on that floor instead of stopping growth altogether. Divine Spark spends half your Regen on each smite, Slime Box copies stay at level 1, the strongest Bleed, Hex, and Regen sources were toned down, and seven relics received buffs. Twenty-three missing Steam achievements were also added (95 total), counting quests you already finished.",
+    "Why Fusion Order Costs 25% of Your Stats: At the Fusion Forge, Lead Slot A keeps 100% of its flat and percentage stats, while Trail Slot B passes 75% (rounded to the nearest integer for HP, Dmg, Block, and Thorns) plus its secondary trigger. Put your highest-stat anchor in Lead Slot A and your utility piece in Trail Slot B. Fusing two timed items with different effects or timers merges them onto a shared clock of max(1.0s, (Clock_A + Clock_B) * 0.5), matching on-hit statuses scale by 1.25x, and every forge rolls a 10% chance for +1 Multicast (20% on Colossal Anvils)."
   ],
   "playerFaqs": [
     {
+      "question": "How do you unlock The Cleric in Dungeonbound Patch v1.0.35?",
+      "answer": "You unlock The Cleric separately for co-op and solo play. Win a co-op battle to unlock her in co-op, and heal 1,000 HP with Regen during solo climbs to unlock her for solo runs. In co-op, half of her healing also goes to the most injured teammate with extra Block; solo, her self-healing is stronger and converts part of it into Block. She also adds six personal items (two exclusive to co-op)."
+    },
+    {
+      "question": "How does 2–4 player Co-op Incremental Mode work, and how are saves stored?",
+      "answer": "Open Play > Incremental > Co-op for 2 to 4 players. Everyone picks a different hero with their own skill tree and gear, unlocking a dungeon opens it for the whole party, and you can hand items to teammates in both the Hub and dungeons. Missing a teammate? The host can add a Jerry bot who levels up and equips loot he wins. The party save stays separate from your solo save and is stored by the host, so keep the same host to continue. You cannot resume mid-dungeon yet—leaving early keeps your Gold and loot, but the dungeon restarts."
+    },
+    {
+      "question": "Which 8 heroes and 6 item types returned in Patch v1.0.35?",
+      "answer": "Eight heroes removed right before 1.0 are back, each tied to a quest (and immediately waiting if you already completed it): Pyrrha (Flame Knight), Medea (Stormcaller), Spartacus (Revenant), Fujin (Gale Dancer), Nyx (Enchanter), Lilith (Blood Countess), Sindri (Armored Dwarf), and Wildheart. Every hero now also carries a unique passive and starting relic. Six item types returned with set bonuses too: Vampiric, Dragon, Undead, Metal, Wind, and Haunted."
+    },
+    {
+      "question": "How do you unlock The Tamer, Albus, Makken, and Valkyrie in Incremental Mode?",
+      "answer": "In Patch v1.0.35, The Tamer (added in v1.0.33 with 35 Pets), Albus, Makken, and the Valkyrie are playable in Incremental Mode. They unlock sequentially one after another, starting with a quest for the Rogue."
+    },
+    {
       "question": "Does item order matter when fusing two items at the Forge in Dungeonbound?",
-      "answer": "Yes—hugely! In Dungeonbound fusion math, Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, whereas Trail Slot B only transfers 75% of its stats. Furthermore, the fused item keeps at most 3 unique set tags (taking Slot A's tags first, then Slot B's) and takes the higher Rarity and Level of the two parents."
+      "answer": "Yes. Lead Slot A retains 100% of its Dmg, Max HP, Block, Speed, Crit, and Multi Trigger, while Trail Slot B transfers 75% of its stats. The fused piece keeps at most 3 unique set tags (Lead Slot A tags first, then Trail Slot B) and inherits the higher Rarity and Level."
     },
     {
-      "question": "How do you unlock the secret heroes The Kidd (v1.0.22) and Jerry?",
-      "answer": "To unlock The Kidd (added in Patch v1.0.22), inflict 6 different status effects on an enemy within a single battle—combine Poison, Burn, Bleed, Freeze, Vulnerable, and Stun/Slow/Blind via multi-tag weapons or status gems (Fire Opal, Jade, Bloodstone). To unlock Jerry (added in v1.0.14), defeat 25 Jerry encounters across PvE climbs or rival floors."
+      "question": "How do you unlock The Kidd, Jerry, and the 9 hidden Quest Reward weapons?",
+      "answer": "Unlock The Kidd by inflicting 6 different status effects in one battle, and unlock Jerry by defeating 25 rival Jerry encounters. The 9 cumulative quest weapons unlock across runs: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector's Kit (50 item upgrades), Bedrock Axe (reach Item Level 10), Venom Claw (500 statuses inflicted), Emberbreaker (15 item fusions), and Storm Sabre (15 cursed items)."
     },
     {
-      "question": "How do you unlock all 9 hidden Quest Reward Legendary & Epic weapons?",
-      "answer": "Completing 9 cumulative in-game achievement milestones permanently unlocks these weapons in your loot pool: Sanguine Rapier (500 kills), Bear Claw (2,000 kills), Galeforce Trident (10 boss kills), Hoardmaster Scepter (clear all 5 dungeons), Prospector's Kit (upgrade items 50 times), Bedrock Axe (reach Item Level 10), Venom Claw (inflict 500 statuses), Emberbreaker (fuse 15 items), and Storm Sabre (curse 15 items)."
-    },
-    {
-      "question": "How do the 16 Set Bonuses scale at 4, 6, and 8 pieces?",
-      "answer": "Set breakpoints at 4, 6, and 8 matching items activate Tier 1, Tier 2, and Tier 3 multipliers across all 16 tags (Neutral, Fire, Frost, Lightning, Poison, Holy, Vampiric, Arcane, Earth, Wind, Dragon, Demon, Undead, Beast, Metal, and Haunted). Percentage-of-base bonuses (such as Dragon +12% base Dmg or Earth +15% base Block) multiply your hero's innate base stats before gear."
-    },
-    {
-      "question": "What are the drop odds for Prism of Ascension (+1 Level) and Echo Crystal (+1 Multicast) gems?",
-      "answer": "In Dungeonbound gem drops, every gem drop rolls a flat 2% chance to become a Legendary Prism of Ascension (+1 item level) and a 3% chance to become an Epic Echo Crystal (+1 Multicast). Standard stat gems scale across Common/Uncommon/Rare/Epic/Legendary by [1, 2, 3, 5, 8]x."
+      "question": "What changed with heart loss, Floor 5 HP scaling, Divine Spark, and Slime Box in v1.0.35?",
+      "answer": "Climbs start with 220 Gold, and from Floor 5 onward both you and your opponent gain extra Max HP each floor to stop Floor 8 fights from ending in two hits. Losing a heart now reduces item growth by 25% on that floor instead of halting growth completely. Divine Spark now spends half your Regen every time it smites, and Slime Box copies remain at level 1."
     }
   ],
   "art": {
@@ -2040,18 +2048,74 @@ export const dungeonboundModule: GameModule = {
   "tradeValues": [],
   "quickCodes": [
     {
+      "target": "The Cleric (Co-op Unlock)",
+      "regionOrUnlock": "Patch v1.0.35 Hero Unlock",
+      "codeOrCombo": "Win 1 Co-op Battle",
+      "type": "Progression Gate",
+      "note": "Healer hero: in co-op, half of her healing also goes to the most hurt teammate plus Block. Brings 6 personal items (2 co-op only)."
+    },
+    {
+      "target": "The Cleric (Solo Unlock)",
+      "regionOrUnlock": "Patch v1.0.35 Hero Unlock",
+      "codeOrCombo": "Heal 1,000 HP with Regen in Solo Climbs",
+      "type": "Progression Gate",
+      "note": "Solo Cleric heals for more and converts part of her healing into Block. Unlocked separately from her co-op unlock."
+    },
+    {
+      "target": "Co-op Incremental Mode (2–4P)",
+      "regionOrUnlock": "Patch v1.0.35 Mode Entry",
+      "codeOrCombo": "Play > Incremental > Co-op",
+      "type": "Progression Gate",
+      "note": "Separate host-stored party save, shared dungeon unlocks, item gifting in Hub/dungeons, optional Jerry bots. No mid-dungeon resume yet."
+    },
+    {
+      "target": "8 Returning Heroes (v1.0.35)",
+      "regionOrUnlock": "Individual Hero Quests",
+      "codeOrCombo": "Pyrrha · Medea · Spartacus · Fujin · Nyx · Lilith · Sindri · Wildheart",
+      "type": "Progression Gate",
+      "note": "Pre-1.0 heroes restored with renamed titles (Flame Knight, Stormcaller, Revenant, Gale Dancer, Enchanter, Blood Countess, Armored Dwarf, Wildheart). Already-completed quests count immediately."
+    },
+    {
+      "target": "Incremental Mode Roster Chain",
+      "regionOrUnlock": "Patch v1.0.35 Incremental Quests",
+      "codeOrCombo": "Rogue Quest -> Tamer -> Albus -> Makken -> Valkyrie",
+      "type": "Progression Gate",
+      "note": "Unlocks The Tamer, Albus, Makken, and the Valkyrie sequentially for Incremental Mode starting from a Rogue quest."
+    },
+    {
+      "target": "The Tamer & 35 Pets",
+      "regionOrUnlock": "Patch v1.0.33 Update",
+      "codeOrCombo": "35 Total Pets (6 via Quests)",
+      "type": "Progression Gate",
+      "note": "Pet-focused hero added in v1.0.33; Basilisk grows the foe's highest stat at Battle Start. Now also playable in Incremental Mode (v1.0.35)."
+    },
+    {
+      "target": "6 Restored Set Tags (v1.0.35)",
+      "regionOrUnlock": "Patch v1.0.35 Item Pool",
+      "codeOrCombo": "Vampiric · Dragon · Undead · Metal · Wind · Haunted",
+      "type": "Forge / Gem Rule",
+      "note": "All six cut item types returned in v1.0.35 with full set bonuses alongside the 10 active tags."
+    },
+    {
+      "target": "Patch v1.0.35 Climb & Balance Rules",
+      "regionOrUnlock": "Patch v1.0.35 Balance",
+      "codeOrCombo": "220 Start Gold · Floor 5+ HP Growth · -25% Heart Loss Penalty",
+      "type": "Forge / Gem Rule",
+      "note": "Max HP scales per floor from Floor 5; losing a heart reduces item growth by 25% instead of 100%; Divine Spark spends half Regen per smite; Slime Box copies stay Lv.1."
+    },
+    {
       "target": "The Kidd (Secret Jester Hero)",
-      "regionOrUnlock": "Patch v1.0.22 Hero Unlock",
+      "regionOrUnlock": "Patch v1.0.22+ Hero Unlock",
       "codeOrCombo": "Inflict 6 Different Statuses in 1 Battle",
       "type": "Progression Gate",
-      "note": "Starts with Deck of Cards; unlocks Hex status (ruptures when HP <= Hex stacks) & 8 jester items."
+      "note": "Starts with Deck of Cards; unlocks Hex status (ruptures when HP <= Hex stacks) and 8 jester items."
     },
     {
       "target": "Jerry (Secret Rival Hero)",
-      "regionOrUnlock": "Patch v1.0.14+ Hero Unlock",
+      "regionOrUnlock": "Hero Unlock",
       "codeOrCombo": "Defeat 25 Jerry Encounters",
       "type": "Progression Gate",
-      "note": "Jerry spawns on PvE climb rival floors; defeating 25 permanently unlocks Jerry."
+      "note": "Jerry spawns on PvE climb rival floors (can be toggled off in PvE Only climbs since v1.0.35); defeating 25 unlocks Jerry."
     },
     {
       "target": "Fusion Lead vs Trail Rule",
@@ -2072,70 +2136,70 @@ export const dungeonboundModule: GameModule = {
       "regionOrUnlock": "Quest: Butcher",
       "codeOrCombo": "Kill 500 Enemies",
       "type": "Quest Unlock",
-      "note": "Unlocks Sanguine Rapier in global run loot & shop pools [in-game unlock milestones: kill_500]."
+      "note": "Unlocks Sanguine Rapier in global run loot and shop pools."
     },
     {
-      "target": "Bear Claw (ursine_ripper)",
+      "target": "Bear Claw",
       "regionOrUnlock": "Quest: Exterminator",
       "codeOrCombo": "Kill 2,000 Enemies",
       "type": "Quest Unlock",
-      "note": "Unlocks Beast claw powerhouse Bear Claw [in-game unlock milestones: kill_2000 -> ursine_ripper]."
+      "note": "Unlocks the Legendary Beast claw Bear Claw in your global loot pool."
     },
     {
       "target": "Galeforce Trident",
       "regionOrUnlock": "Quest: Regicide",
       "codeOrCombo": "Kill 10 Bosses",
       "type": "Quest Unlock",
-      "note": "Unlocks Wind spear Galeforce Trident [in-game unlock milestones: bosses_10]."
+      "note": "Unlocks the Wind spear Galeforce Trident."
     },
     {
-      "target": "Hoardmaster Scepter (gildmarch_scepter)",
+      "target": "Hoardmaster Scepter",
       "regionOrUnlock": "Quest: Dungeonbound",
       "codeOrCombo": "Clear All 5 Main Dungeons",
       "type": "Quest Unlock",
-      "note": "Unlocks Dragon wand Hoardmaster Scepter; clearing Act 5 also opens Dungeon 6 (The Void Realm) [clear_all]."
+      "note": "Unlocks the Dragon scepter Hoardmaster Scepter; clearing all 5 dungeons also opens Dungeon 6 (The Void Realm)."
     },
     {
-      "target": "Bedrock Axe (foundation_cleaver)",
+      "target": "Bedrock Axe",
       "regionOrUnlock": "Quest: Perfection",
       "codeOrCombo": "Upgrade Any Item to Level 10",
       "type": "Quest Unlock",
-      "note": "Unlocks Legendary Earth axe Bedrock Axe; combine anvil upgrades + Prism of Ascension gems [item_lv10]."
+      "note": "Unlocks the Legendary Earth axe Bedrock Axe; combine anvil upgrades with Prism of Ascension gems."
     },
     {
       "target": "Emberbreaker",
       "regionOrUnlock": "Quest: Master Melder",
       "codeOrCombo": "Fuse 15 Items at the Forge",
       "type": "Quest Unlock",
-      "note": "Cumulative across runs; unlocks Fire heavy mace Emberbreaker [in-game unlock milestones: fuse_15]."
+      "note": "Cumulative across runs; unlocks the Fire mace Emberbreaker."
     },
     {
-      "target": "Storm Sabre (stormbound_sabre)",
+      "target": "Storm Sabre",
       "regionOrUnlock": "Quest: Hexbound",
       "codeOrCombo": "Curse 15 Items at Curse Altars",
       "type": "Quest Unlock",
-      "note": "Unlocks Legendary Lightning sword Storm Sabre (+92 Dmg, 35% Stun) [in-game unlock milestones: curse_15]."
+      "note": "Unlocks the Legendary Lightning sword Storm Sabre (+92 Dmg, 35% Stun)."
     },
     {
-      "target": "Venom Claw (septic_reaver)",
+      "target": "Venom Claw",
       "regionOrUnlock": "Quest: Plaguebringer",
       "codeOrCombo": "Inflict 500 Status Effects",
       "type": "Quest Unlock",
-      "note": "Unlocks Poison claw Venom Claw (45% 7x Poison); fastest farmed on Alchemist or Rogue [inflict_500]."
+      "note": "Unlocks the Poison claw Venom Claw (45% chance for 7 Poison); fastest farmed on Alchemist or Rogue."
     },
     {
       "target": "Prospector's Kit",
       "regionOrUnlock": "Quest: Master Smith",
       "codeOrCombo": "Upgrade Items 50 Times",
       "type": "Quest Unlock",
-      "note": "Economy & upgrade scaling trinket unlock [in-game unlock milestones: upgrades_50]."
+      "note": "Unlocks the economy and upgrade-scaling trinket Prospector's Kit."
     },
     {
       "target": "Prism of Ascension / Echo Crystal",
       "regionOrUnlock": "Socket Gem Jackpot Odds",
       "codeOrCombo": "2% Prism (+1 Lv) · 3% Echo (+1 Multicast)",
       "type": "Forge / Gem Rule",
-      "note": "Rolled before normal stat/status gems regardless of drop rarity tier."
+      "note": "Rolled before normal stat or status gems regardless of drop rarity tier."
     }
   ]
 };

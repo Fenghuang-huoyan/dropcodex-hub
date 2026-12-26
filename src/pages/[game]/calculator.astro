@@ -1283,14 +1283,15 @@ const schemas = [
       <div class="panel" style="margin-bottom:1.15rem;">
         <div class="panel-head">
           <div>
-            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">FUSION MATH · 100% LEAD + 75% SECONDARY</span>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">PATCH v1.0.35 · UNOFFICIAL FAN TOOL · CHECKED DEC 27, 2026</span>
             <h2 class="panel-title">Dual-Slot Fusion Forge Simulator (Lead 100% vs. Trail 75% Order Solver)</h2>
             <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-              Compare exact Lead (Slot A) + Trail (Slot B) stat rounding, merged trigger clocks, 1.25x status scaling, and 3-tag inheritance before forging.
+              Compare Lead (Slot A) + Trail (Slot B) stat rounding, merged trigger clocks, 1.25x status scaling, and 3-tag inheritance across all 16 restored v1.0.35 set tags. Your picks save automatically in this browser.
             </div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
             <button type="button" id="db-swap-btn" class="btn btn-xs">⇄ Swap Lead &amp; Trail Order</button>
+            <button type="button" id="db-share-btn" class="btn btn-xs btn-outline">Copy Share Link</button>
           </div>
         </div>
 
@@ -1357,8 +1358,11 @@ const schemas = [
       <div class="panel" style="margin-bottom:1.15rem;">
         <div class="panel-head">
           <div>
-            <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">SET BONUS TIERS · [4, 6, 8]</span>
+            <span class="badge rarity-Epic" style="margin-bottom:0.2rem;">SET BONUS TIERS · [4, 6, 8] · 6 TAGS RESTORED IN v1.0.35</span>
             <h2 class="panel-title">All 16 Set Tag Breakpoints &amp; Shrine Multiplier Reference</h2>
+            <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
+              Patch v1.0.35 brought back Vampiric, Dragon, Undead, Metal, Wind, and Haunted item types with full set bonuses.
+            </div>
           </div>
         </div>
         <div class="table-scroll">
@@ -1372,15 +1376,15 @@ const schemas = [
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>⚡ Lightning</strong></td><td>4 / 6 / 8</td><td>+8% Multi Trigger</td><td style="color:var(--text-dim);">Top DPS multiplier for Rogue dual-wield &amp; fast timed triggers.</td></tr>
-              <tr><td><strong>🩸 Vampiric</strong></td><td>4 / 6 / 8</td><td>+2 Dmg, +5% base Dmg, +10% Lifesteal</td><td style="color:var(--text-dim);">Pairs with Sanguine Rapier (500-kill quest) for sustain climbs.</td></tr>
-              <tr><td><strong>✨ Holy</strong></td><td>4 / 6 / 8</td><td>25% of healing smites foe, +4% Luck</td><td style="color:var(--text-dim);">Converts Paladin &amp; Regen stacks into direct bypass smite damage.</td></tr>
-              <tr><td><strong>🐉 Dragon / 😈 Demon</strong></td><td>4 / 6 / 8</td><td>Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit</td><td style="color:var(--text-dim);">Restricted elite/boss drop tags; keep in Lead Slot A to preserve tag.</td></tr>
-              <tr><td><strong>🛡️ Metal / 🪨 Earth</strong></td><td>4 / 6 / 8</td><td>Metal: +5 Block, +20% base Block, 2 Resilient · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen</td><td style="color:var(--text-dim);">Core tank engine for Joshua (Warrior) &amp; Paladin Thorns scaling.</td></tr>
-              <tr><td><strong>🔥 Fire / 🧪 Poison / ❄️ Frost</strong></td><td>4 / 6 / 8</td><td>+10% chance on hit to inflict Burn / Poison / Freeze</td><td style="color:var(--text-dim);">Combine all three + Bleed/Vulnerable/Slow in 1 battle to unlock The Kidd!</td></tr>
-              <tr><td><strong>💀 Undead / 🎃 Haunted</strong></td><td>4 / 6 / 8</td><td>Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror, +3% vs Terrified</td><td style="color:var(--text-dim);">Undead converts Titan’s Breastplate HP directly into flat Thorns.</td></tr>
-              <tr><td><strong>🔮 Arcane / 🌪️ Wind / 🐾 Beast</strong></td><td>4 / 6 / 8</td><td>Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd</td><td style="color:var(--text-dim);">Speed &amp; Dodge tempo sets for Archer &amp; Mage school builds.</td></tr>
-              <tr><td><strong>⚖️ Neutral</strong></td><td>4 / 6 / 8</td><td>+1 Dmg, +10 Max HP, +1 Block, +3% of base Dmg, Max HP &amp; Block</td><td style="color:var(--text-dim);">Balanced hybrid set on rings, utility tools &amp; Prospector’s Kit.</td></tr>
+              <tr><td><strong>⚡ Lightning</strong></td><td>4 / 6 / 8</td><td>+8% Multi Trigger</td><td style="color:var(--text-dim);">Top DPS multiplier for Rogue dual-wield and fast timed triggers.</td></tr>
+              <tr><td><strong>🩸 Vampiric</strong></td><td>4 / 6 / 8</td><td>+2 Dmg, +5% base Dmg, +10% Lifesteal</td><td style="color:var(--text-dim);">Restored in v1.0.35; pairs with Sanguine Rapier and Lilith for sustain climbs.</td></tr>
+              <tr><td><strong>✨ Holy</strong></td><td>4 / 6 / 8</td><td>25% of healing smites foe, +4% Luck</td><td style="color:var(--text-dim);">Pairs with Paladin and The Cleric; note Divine Spark spends half your Regen per smite in v1.0.35.</td></tr>
+              <tr><td><strong>🐉 Dragon / 😈 Demon</strong></td><td>4 / 6 / 8</td><td>Dragon: +12% base Dmg, +5% Crit · Demon: +3 Dmg, +6% base Dmg, +5% Crit</td><td style="color:var(--text-dim);">Dragon restored in v1.0.35; keep preferred tag in Lead Slot A to protect the 3-tag cap.</td></tr>
+              <tr><td><strong>🛡️ Metal / 🪨 Earth</strong></td><td>4 / 6 / 8</td><td>Metal: +5 Block, +20% base Block, 2 Resilient · Earth: +3 Block, +15% base Block, +12% base HP, +1 Regen</td><td style="color:var(--text-dim);">Metal restored in v1.0.35; core tank engine for Knight, Sindri, and Paladin.</td></tr>
+              <tr><td><strong>🔥 Fire / 🧪 Poison / ❄️ Frost</strong></td><td>4 / 6 / 8</td><td>+10% chance on hit to inflict Burn / Poison / Freeze</td><td style="color:var(--text-dim);">Combine with Bleed, Vulnerable, and Slow/Stun in 1 battle to unlock The Kidd.</td></tr>
+              <tr><td><strong>💀 Undead / 🎃 Haunted</strong></td><td>4 / 6 / 8</td><td>Undead: +4 Thorns + 1.5% Max HP as Thorns · Haunted: +2 Dmg, +4% base Dmg, +6% Terror, +3% vs Terrified</td><td style="color:var(--text-dim);">Both restored in v1.0.35; Undead scales Thorns from high-HP shields and armor.</td></tr>
+              <tr><td><strong>🔮 Arcane / 🌪️ Wind / 🐾 Beast</strong></td><td>4 / 6 / 8</td><td>Arcane: +8% base Dmg, +5% Crit, +3% Dodge · Wind: +2 Spd, +4% Spd · Beast: +5% Crit, +1 Spd, +2% Spd</td><td style="color:var(--text-dim);">Wind restored in v1.0.35; speed and dodge tempo for Fujin, Archer, and Mage boards.</td></tr>
+              <tr><td><strong>⚖️ Neutral</strong></td><td>4 / 6 / 8</td><td>+1 Dmg, +10 Max HP, +1 Block, +3% of base Dmg, Max HP &amp; Block</td><td style="color:var(--text-dim);">Balanced hybrid set on rings, utility tools, and Prospector’s Kit.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2091,9 +2095,35 @@ const schemas = [
     const dbTrailSel = document.getElementById('db-trail-sel');
     const dbShrineSel = document.getElementById('db-shrine-mod');
     const dbSwapBtn = document.getElementById('db-swap-btn');
+    const dbShareBtn = document.getElementById('db-share-btn');
     if (dbLeadSel && dbTrailSel && dbShrineSel) {
+      const DB_CALC_KEY = 'dc:db:forge:state';
       const dbPool = JSON.parse(serializedDbPool || '[]');
       const dbById = new Map(dbPool.map((x) => [x.id, x]));
+      const validMods = new Set(['none', 'rarity', 'bless', 'curse']);
+
+      function applyDbState(raw) {
+        if (!raw) return false;
+        const parts = raw.split(',');
+        if (parts.length < 2) return false;
+        const [leadId, trailId, mod] = parts;
+        let changed = false;
+        if (dbById.has(leadId)) { dbLeadSel.value = leadId; changed = true; }
+        if (dbById.has(trailId)) { dbTrailSel.value = trailId; changed = true; }
+        if (mod && validMods.has(mod)) { dbShrineSel.value = mod; }
+        return changed;
+      }
+
+      let restoredFromHash = false;
+      try {
+        const m = (window.location.hash || '').match(/p=([a-z0-9_,-]+)/i);
+        if (m) restoredFromHash = applyDbState(m[1]);
+      } catch {}
+      if (!restoredFromHash) {
+        try {
+          applyDbState(window.localStorage.getItem(DB_CALC_KEY) || '');
+        } catch {}
+      }
 
       function simFuse(a, b, mod) {
         const mult = mod === 'rarity' ? 1.25 : mod === 'bless' ? 1.1 : mod === 'curse' ? 1.5 : 1.0;
@@ -2130,7 +2160,7 @@ const schemas = [
         return { atk, hp, armor, crit, multi, speed, tags, statusNote, clockNote };
       }
 
-      function updateDbForge() {
+      function updateDbForge(save = true) {
         const a = dbById.get(dbLeadSel.value) || dbPool[0];
         const b = dbById.get(dbTrailSel.value) || dbPool[1] || dbPool[0];
         if (!a || !b) return;
@@ -2154,18 +2184,34 @@ const schemas = [
         }
         document.getElementById('db-out-notes').textContent =
           `Fused Result: ${b.name.split(' ')[0]} ${a.name} | Speed: ${cur.speed >= 0 ? '+' : ''}${cur.speed} · Multi: ${cur.multi.toFixed(1)}% | ${cur.clockNote} | ${cur.statusNote} | +10% Forge Roll for +1 Multicast.`;
+        if (save) {
+          try { window.localStorage.setItem(DB_CALC_KEY, `${a.id},${b.id},${mod}`); } catch {}
+        }
       }
 
-      [dbLeadSel, dbTrailSel, dbShrineSel].forEach((el) => el.addEventListener('change', updateDbForge));
+      [dbLeadSel, dbTrailSel, dbShrineSel].forEach((el) => el.addEventListener('change', () => updateDbForge(true)));
       if (dbSwapBtn) {
         dbSwapBtn.addEventListener('click', () => {
           const tmp = dbLeadSel.value;
           dbLeadSel.value = dbTrailSel.value;
           dbTrailSel.value = tmp;
-          updateDbForge();
+          updateDbForge(true);
         });
       }
-      updateDbForge();
+      if (dbShareBtn) {
+        dbShareBtn.addEventListener('click', async () => {
+          const payload = `${dbLeadSel.value},${dbTrailSel.value},${dbShrineSel.value}`;
+          const url = `${window.location.origin}${window.location.pathname}#p=${payload}`;
+          try { window.history.replaceState({}, '', `${window.location.pathname}#p=${payload}`); } catch {}
+          try {
+            await navigator.clipboard.writeText(url);
+            const orig = dbShareBtn.textContent;
+            dbShareBtn.textContent = 'Copied!';
+            setTimeout(() => { dbShareBtn.textContent = orig; }, 1500);
+          } catch {}
+        });
+      }
+      updateDbForge(restoredFromHash);
     }
 
     // --- Age of Spirits Split-Pack Optimizer ---
