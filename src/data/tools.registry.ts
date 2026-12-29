@@ -193,13 +193,13 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     steamAppId: 4828800,
     platform: 'PC (Steam)',
     launchedAt: '2026-12-21',
-    verifiedAt: '2026-12-21',
-    verifiedDisplay: 'Dec 21, 2026',
-    versionLabel: 'Steam App 4828800 · v1.0 Launch',
+    verifiedAt: '2026-12-29',
+    verifiedDisplay: 'Dec 29, 2026',
+    versionLabel: 'Steam App 4828800 · v1.1+ Synced',
     summary:
-      'Track all 26 Steam achievements and Stage 1–40 milestones (Elites, Bosses, and Forge/Material clears), plus estimate idle time for forging stones and gold.',
+      'Track all 39 Steam achievements and Stage 1–40 milestones (Elites, Bosses, Cycles 2–7, and Forge/Material clears), plus estimate idle time for forging stones and gold.',
     searchKeywords:
-      'alices desktop adventure alice desktop adventure 26 steam achievements stage 40 idle rpg forging stones salvage shop calculator',
+      'alices desktop adventure alice desktop adventure 39 steam achievements stage 40 cycles 2 7 idle rpg forging stones salvage shop calculator',
     indexable: true,
     hasIndexableHub: false,
     hasIndexableGuide: false,
