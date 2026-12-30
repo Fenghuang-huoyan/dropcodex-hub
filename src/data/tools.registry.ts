@@ -89,9 +89,9 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     steamAppId: 5458740,
     platform: 'PC (Steam)',
     launchedAt: '2026-12-24',
-    verifiedAt: '2026-12-24',
-    verifiedDisplay: 'Dec 24, 2026',
-    versionLabel: 'Steam App 5458740 · Update 1.0.2b',
+    verifiedAt: '2026-12-30',
+    verifiedDisplay: 'Dec 30, 2026',
+    versionLabel: 'Steam App 5458740 · Update 1.0.3',
     summary:
       'Track all 53 DataCenter Tycoon Steam achievements and 4 facility upgrades, plus calculate rack power load, cooling headroom, and 99.5% SLA downtime budgets.',
     searchKeywords:
@@ -195,7 +195,7 @@ const RAW_TOOLS_REGISTRY: ToolRegistryEntry[] = [
     launchedAt: '2026-12-21',
     verifiedAt: '2026-12-29',
     verifiedDisplay: 'Dec 29, 2026',
-    versionLabel: 'Steam App 4828800 · v1.1+ Synced',
+    versionLabel: 'Steam App 4828800 · Achievements Synced',
     summary:
       'Track all 39 Steam achievements and Stage 1–40 milestones (Elites, Bosses, Cycles 2–7, and Forge/Material clears), plus estimate idle time for forging stones and gold.',
     searchKeywords:

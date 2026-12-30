@@ -86,7 +86,7 @@ const howToSteps: HowToStep[] = [
   },
   {
     heading: '2. Size Your Power, Cooling Tower, and SLA Margin',
-    body: 'Enter your rack count, per-rack draw, power supply, and cooling capacity in the calculator below. It checks whether your hall has enough thermal headroom and shows how many seconds of downtime break a 99.5% SLA cloud contract.',
+    body: 'Enter your hall racks, per-rack draw, power supply, cooling capacity, and cloud contract racks below. The calculator checks thermal headroom, converts SLA targets into total allowed rack-seconds, and shows how long a single rack can go offline before breaching a 99.5% SLA.',
   },
   {
     heading: '3. Keep Your Checklist Across Devices',
@@ -100,9 +100,9 @@ const faqs: FaqEntry[] = [
     answer: `${rarestAch.label} currently sits at ${rarestAch.pct}% global completion on Steam (synced ${liveDct.verifiedDisplay}): ${rarestAch.note} Multiplayer milestones like Full House (4 players) and late-game runs like Singularity (Project AGI) also sit below 8%.`,
   },
   {
-    question: 'How much downtime is allowed for the Five Nines (99.5% SLA) achievement?',
+    question: 'How do SLA downtime, pay penalties, and contract termination work in DataCenter Tycoon?',
     answer:
-      'Five Nines requires fulfilling a cloud contract with a 99.5% SLA. At 99.5% uptime, every 10 minutes of contract time allows only 3 seconds of downtime, and a 30-minute contract allows 9 seconds. Keep backup power, active cooling, and RAID or erasure coding online before accepting tight SLA contracts.',
+      'Cloud contract availability is measured in rack-seconds across the racks assigned to that contract. On a 30-minute (1,800-second) 99.5% SLA contract using 4 racks (7,200 rack-seconds), the allowed downtime budget is 36 rack-seconds: 9 seconds if all 4 racks lose power together, or up to 36 seconds if only 1 rack drops offline while the other 3 keep running. Finishing below target deducts 2% of contract pay per 1 percentage point missed, and if measured SLA falls 15 percentage points below target after 25% of the contract duration has passed, the customer terminates the contract.',
   },
   {
     question: 'How do you unlock Lead Lined when building a micro reactor?',
@@ -227,16 +227,16 @@ const faqs: FaqEntry[] = [
   <section class="panel" id="power-sla-calc" style="scroll-margin-top:4.5rem;" aria-label="Rack Power, Cooling and SLA Calculator">
     <div class="panel-head">
       <div>
-        <h2 class="panel-title">Rack Power, Cooling Headroom &amp; 99.5% SLA Calculator</h2>
+        <h2 class="panel-title">Rack Power, Cooling Headroom &amp; 99.5% SLA Calculator (Update 1.0.3)</h2>
         <div style="font-size:0.76rem; color:var(--text-dim); margin-top:0.15rem;">
-          Check power draw and cooling tower margin before expanding racks, and calculate exact downtime limits for Five Nines (99.5% SLA).
+          Check power draw and cooling tower margin before expanding racks, and calculate rack-second downtime budgets and single-rack outage limits for cloud contracts.
         </div>
       </div>
     </div>
     <div class="panel-body">
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap:0.75rem; margin-bottom:1rem;">
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
-          <span>Active Server Racks</span>
+          <span>Active Hall Racks</span>
           <input id="dc-racks" class="input" type="number" min="1" value="10" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
@@ -252,7 +252,11 @@ const faqs: FaqEntry[] = [
           <input id="dc-cool" class="input" type="number" min="1" value="135" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
-          <span>Cloud Contract Length (min)</span>
+          <span>Contract Racks</span>
+          <input id="dc-contract-racks" class="input" type="number" min="1" value="4" />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
+          <span>Contract Length (min)</span>
           <input id="dc-mins" class="input" type="number" min="1" value="30" />
         </label>
         <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.8rem; color:var(--text-dim);">
@@ -261,22 +265,31 @@ const faqs: FaqEntry[] = [
         </label>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.75rem;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap:0.75rem; margin-bottom:0.85rem;">
         <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
           <div style="font-size:0.74rem; color:var(--text-dim);">Power Load &amp; Headroom</div>
-          <strong id="dco-power" style="display:block; font-size:1.42rem; color:var(--accent-bright); margin-top:0.2rem;">120 kW (80.0%)</strong>
-          <span id="dco-power-sub" style="font-size:0.76rem; color:var(--text-dim);">+30.0 kW spare power capacity</span>
+          <strong id="dco-power" style="display:block; font-size:1.36rem; color:var(--accent-bright); margin-top:0.2rem;">120.0 kW (80.0%)</strong>
+          <span id="dco-power-sub" style="font-size:0.76rem; color:var(--text-dim);">+30.0 kW spare power capacity.</span>
         </div>
         <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
           <div style="font-size:0.74rem; color:var(--text-dim);">Cooling Headroom</div>
-          <strong id="dco-cool" style="display:block; font-size:1.42rem; margin-top:0.2rem;">+15.0 kW</strong>
-          <span id="dco-cool-sub" style="font-size:0.76rem; color:var(--text-dim);">88.9% of cooling capacity used</span>
+          <strong id="dco-cool" style="display:block; font-size:1.36rem; margin-top:0.2rem;">+15.0 kW</strong>
+          <span id="dco-cool-sub" style="font-size:0.76rem; color:var(--text-dim);">88.9% of cooling capacity used.</span>
         </div>
         <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
-          <div style="font-size:0.74rem; color:var(--text-dim);">Max Allowed SLA Downtime</div>
-          <strong id="dco-sla" style="display:block; font-size:1.42rem; margin-top:0.2rem;">9.0 sec</strong>
-          <span id="dco-sla-sub" style="font-size:0.76rem; color:var(--text-dim);">For a 30-min contract at 99.5% SLA</span>
+          <div style="font-size:0.74rem; color:var(--text-dim);">Allowed Downtime (Rack-Sec)</div>
+          <strong id="dco-sla" style="display:block; font-size:1.36rem; margin-top:0.2rem;">36.0 rack-sec</strong>
+          <span id="dco-sla-sub" style="font-size:0.76rem; color:var(--text-dim);">Out of 7,200 rack-sec (9.0s full blackout)</span>
         </div>
+        <div class="card" style="padding:0.85rem 1rem; background:var(--bg-deep);">
+          <div style="font-size:0.74rem; color:var(--text-dim);">Single-Rack Max Downtime</div>
+          <strong id="dco-single-rack" style="display:block; font-size:1.36rem; color:var(--emerald); margin-top:0.2rem;">36.0 sec</strong>
+          <span id="dco-single-sub" style="font-size:0.76rem; color:var(--text-dim);">If 1 of 4 contract racks drops offline</span>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-deep); border:1px solid var(--border); border-radius:9px; padding:0.7rem 0.9rem; font-size:0.78rem; color:var(--text-dim); line-height:1.5;">
+        <strong style="color:var(--text);">SLA Penalty &amp; Termination Rules (Update 1.0.3):</strong> Finishing below your SLA target deducts <strong style="color:var(--text);">2% of contract pay per 1 percentage point missed</strong>. Once <strong style="color:var(--text);">25% of the contract duration</strong> has elapsed, falling <strong style="color:var(--text);">15 percentage points below the SLA target</strong> causes the customer to terminate the contract early. Reference: <a href="https://github.com/UndercoverLama/DataCenterTycoon-Modding/blob/HEAD/Reference.md" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright); text-decoration:underline;">Official DataCenter Tycoon Modding Reference</a>.
       </div>
     </div>
   </section>
@@ -409,6 +422,7 @@ const faqs: FaqEntry[] = [
     const elKw = document.getElementById('dc-kw') as HTMLInputElement | null;
     const elSupply = document.getElementById('dc-supply') as HTMLInputElement | null;
     const elCool = document.getElementById('dc-cool') as HTMLInputElement | null;
+    const elContractRacks = document.getElementById('dc-contract-racks') as HTMLInputElement | null;
     const elMins = document.getElementById('dc-mins') as HTMLInputElement | null;
     const elSla = document.getElementById('dc-sla') as HTMLInputElement | null;
     const outPower = document.getElementById('dco-power');
@@ -417,12 +431,24 @@ const faqs: FaqEntry[] = [
     const outCoolSub = document.getElementById('dco-cool-sub');
     const outSla = document.getElementById('dco-sla');
     const outSlaSub = document.getElementById('dco-sla-sub');
+    const outSingleRack = document.getElementById('dco-single-rack');
+    const outSingleSub = document.getElementById('dco-single-sub');
+
+    function fmtSec(sec: number): string {
+      if (sec >= 60) {
+        const m = Math.floor(sec / 60);
+        const s = Math.round(sec % 60);
+        return `${m}m ${s}s`;
+      }
+      return `${sec.toFixed(1)} sec`;
+    }
 
     function calc() {
       const racks = Math.max(1, Number(elRacks?.value) || 10);
       const kwEach = Math.max(0.1, Number(elKw?.value) || 12);
       const supply = Math.max(1, Number(elSupply?.value) || 150);
       const cool = Math.max(1, Number(elCool?.value) || 135);
+      const contractRacks = Math.max(1, Math.round(Number(elContractRacks?.value) || 4));
       const mins = Math.max(1, Number(elMins?.value) || 30);
       const sla = Math.min(99.99, Math.max(50, Number(elSla?.value) || 99.5));
 
@@ -431,7 +457,13 @@ const faqs: FaqEntry[] = [
       const powerMargin = supply - load;
       const coolMargin = cool - load;
       const coolPct = (load / cool) * 100;
-      const downtimeSec = mins * 60 * (1 - sla / 100);
+
+      const totalSec = mins * 60;
+      const totalRackSec = contractRacks * totalSec;
+      const outageShare = 1 - sla / 100;
+      const allowedRackSec = totalRackSec * outageShare;
+      const fullBlackoutSec = totalSec * outageShare;
+      const singleRackMaxSec = Math.min(totalSec, allowedRackSec);
 
       if (outPower) outPower.textContent = `${load.toFixed(1)} kW (${powerPct.toFixed(1)}%)`;
       if (outPowerSub) {
@@ -456,16 +488,22 @@ const faqs: FaqEntry[] = [
       }
 
       if (outSla) {
-        outSla.textContent = downtimeSec >= 60
-          ? `${Math.floor(downtimeSec / 60)}m ${(downtimeSec % 60).toFixed(0)}s`
-          : `${downtimeSec.toFixed(1)} sec`;
+        outSla.textContent = `${allowedRackSec.toFixed(1)} rack-sec`;
       }
       if (outSlaSub) {
-        outSlaSub.textContent = `For a ${mins}-min contract at ${sla}% SLA (${(100 - sla).toFixed(2)}% max outage).`;
+        outSlaSub.textContent = `Out of ${totalRackSec.toLocaleString('en-US')} rack-sec (${fmtSec(fullBlackoutSec)} if all ${contractRacks} drop).`;
+      }
+      if (outSingleRack) {
+        outSingleRack.textContent = fmtSec(singleRackMaxSec);
+      }
+      if (outSingleSub) {
+        outSingleSub.textContent = contractRacks === 1
+          ? `1 contract rack assigned (${mins}m at ${sla}% SLA).`
+          : `If 1 of ${contractRacks} contract racks goes offline.`;
       }
     }
 
-    [elRacks, elKw, elSupply, elCool, elMins, elSla].forEach((el) => el?.addEventListener('input', calc));
+    [elRacks, elKw, elSupply, elCool, elContractRacks, elMins, elSla].forEach((el) => el?.addEventListener('input', calc));
     render();
     calc();
   </script>

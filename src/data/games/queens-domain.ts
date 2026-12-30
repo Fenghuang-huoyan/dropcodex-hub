@@ -11,7 +11,7 @@ export const queensDomainModule: GameModule = {
   officialStoreUrl: 'https://store.steampowered.com/app/1799840/Queens_Domain/',
   priceLabel: 'Free Steam Demo (#4081520) · 5,100+ Peak CCU',
   summary:
-    "Complete Queen's Domain v1.01.08 workbench (synced with Dec 2026 patch: Mossy Golem spawn fix, The Call From Beyond skull tracker in Challenges menu, Mask of Second Sight charm toggle, Poenir pathfinding & Endu left-hand fixes): calculate Rusted-to-God weapon evolution chains (1 Damage = 1 XP, +3% per level), Treasure-to-Coin shop unlocks at Umbada's Islet, all 26 Lv.25 secret weapon codes, and 31 Crystal Monument fast-travel nodes.",
+    "Complete Queen's Domain v1.01.08 workbench (synced with Dec 2026 patch: Mossy Golem spawn fix, The Call From Beyond skull tracker in Challenges menu, Mask of Second Sight charm toggle, Poenir pathfinding & Endu left-hand fixes): calculate Rusted-to-God weapon evolution chains (MAX Lv.10 / 900 XP evolutions, +30% to +300% level caps), Treasure-to-Coin shop unlocks at Umbada's Islet, all 26 Lv.25 secret weapon codes, and 31 Crystal Monument fast-travel nodes.",
   hasRealMap: true,
   hasPlayerTrading: false,
   calcStyle: 'economy',
@@ -22,11 +22,11 @@ export const queensDomainModule: GameModule = {
       "Queen's Domain v1.01.08 build planner: weapon damage calculation (+3% per level, stamina scaling), all 8 Rusted evolutions, Zerkhander (code ZERK) & 26 secret weapon codes, Duck Shop prices, and Crystal Monument map.",
     calcTitle: "Queen's Domain Weapon Evolution XP & Umbada Shop Coin Calculator — DropCodex",
     calcDesc:
-      "Plan exact 100-XP weapon level blocks for Rusted evolutions, Endu → Soul Bound → True Holy Sword Akunra upgrades, and Treasure coin runs for Brutal Amulet & Plasma Sword.",
+      "Plan Queen's Domain weapon leveling (~1.5 XP per second of charge bar on hit, Spirit Oil 250-XP boosts, 900 XP MAX Lv.10 Rusted evolutions) and compare checkable Treasure sell values against Umbada's Shop cart.",
     calcHeading: "Queen's Domain v1.0 — Weapon Evolution & Coin Planner",
     calcCardTitle: 'Weapon Evolution & Shop Coin Planner',
     calcCardDesc:
-      'Break down cumulative damage XP blocks for Lv.9 Rusted evolutions and Treasure coin hauls for Umbada Duck Figurine gear.',
+      'Plan 900-XP MAX Lv.10 Rusted evolutions, charge-bar XP & Spirit Oil boosts, and checkable Treasure coin hauls for Umbada Duck Figurine gear.',
     dbTitle: "Queen's Domain All Weapons, Evolutions, Duck Shop & 26 Secret Codes — DropCodex",
     dbDesc:
       "Searchable Queen's Domain v1.0 database: Rusted weapon evolution stats, +30% / +75% level caps, Umbada's Shop Duck unlocks, and all 26 secret weapon codes (ZERK, FLYKNIGHT, HEMPIE).",
@@ -42,26 +42,26 @@ export const queensDomainModule: GameModule = {
     quickLookupHeading: 'All 26 Verified Secret Weapon Codes (Lv.25 / +75% Cap) & Duck Gates',
   },
   introParagraphs: [
-    "Weapon XP & Evolution math (v1.0 verified): Every weapon in Queen's Domain levels independently via combat damage dealt (1 Damage = 1 Weapon XP, and as of v1.0 overkill hits grant the full damage value in XP even past an enemy's remaining HP). Standard weapons require 100 XP per level and gain +3% damage per level (capping at Lv.10 for +30%). All 8 Rusted / Wooden starter arms cap at Lv.9 (+24%, 800 cumulative damage XP) to evolve into named legendary weapons, while unlocking clean 10-Coin shop counterparts at Umbada's Islet.",
-    "Damage type syntax & movement tech: Weapons listing two types joined by '+' (such as Pierce + Slash on Puwema's Wind Dancer) apply both types simultaneously on every swing (enemy resistances stack additively), whereas '/' splits types between Primary (LMB/RT) and Secondary (RMB/LT) attacks. For traversal, Holy Sword Endu and Soul Bound Endu chain up to 5x Wind Dashes (10x on True Holy Sword Akunra), Pandora Blade scales to Lv.100 (+300%) while preserving jump momentum, and secret weapon Zerkhander (code: ZERK) provides the fastest ground-reset dash.",
-    "Umbada's Shop & Treasure economy: Treasures have zero quest or crafting uses and exist solely to be sold for Coins (Gold Fish Treasure = 22c, Golden Crab = 21c, Stake of Wodaso = 20c, Fortune Lamp = 16c). Handing the Silver, Golden, Mechanical, and Ancient Stone Duck Figurines to Umbada unlocks priority power spikes including the Brutal Amulet (+25% Power, 24 Coins), Warding Amulet (+25% Damage Resistance, 20 Coins), Vampiric Scimitar (42 Coins), and Plasma Sword (35 Coins).",
+    "Weapon XP & MAX evolution: Weapons earn XP from charge-bar time spent on landed swings rather than damage or kills. Each swing that hits counts once (hitting multiple enemies does not multiply XP; AoE gives half) for ~1.5 XP per second of charge bar. Training Band and Extravagant Hourglass add +50% XP each (+100% together); Spirit Oil adds a flat 250 XP (2.5 levels, 15c) unaffected by accessories. Levels cost 100 XP (+3% per level to +24% at Lv.9, then cap × 3% at MAX: +30% Lv.10, +75% Lv.25, +300% Lv.100). All 8 Rusted weapons and Wooden Club evolve at MAX (Lv.10, 900 XP from Lv.1) and unlock 10c clean shop variants.",
+    "Damage types & traversal: Dual '+' types (like Pierce + Slash) hit with both at once using the 50% / 50% average of the two resistances, while '/' splits normal vs. special attacks. Holy Sword Endu chains 5x Wind Dashes (10x on True Holy Sword Akunra), Pandora Blade scales from Power 5 to 20 at MAX Lv.100 (+300%), and Zerkhander (code: ZERK) gives a fast ground-reset dash.",
+    "Umbada's Shop & Treasures: World Treasures are one-time pickups with no quest or craft uses—sell them all for Coins (Gold Crown 60c, Silver Crown 40c, Wingcast 32c, Statuettes 25c, Gold Fish 22c, Golden Crab 21c, Stake of Wodaso 20c) toward Brutal Amulet (+25% Dmg, 24c), Warding Amulet (25% DR, 20c), Vampiric Scimitar (42c), and Plasma Sword (35c).",
   ],
   playerFaqs: [
     {
-      question: "Why does early-game combat feel so slow and deal almost zero damage?",
-      answer: "Weapon damage in Queen's Domain scales dynamically with how full your yellow Stamina bar is—swinging on an empty bar deals wet-noodle damage. Wait for full Stamina, hold attack until the bar turns blue for heavy charged hits, match enemy weaknesses (Slash, Pierce, Impact), and smash every pot/crate/urn for hidden healing herbs."
+      question: "Why does early-game combat feel slow and deal low damage?",
+      answer: "Damage scales with how full your yellow Stamina bar is. Wait for a full bar, hold until it turns blue for charged swings, match Slash/Pierce/Impact weaknesses, and break pots and crates for healing herbs."
     },
     {
-      question: "How do Rusted Weapons evolve and does overkill damage count toward Weapon XP?",
-      answer: "Every 1 point of damage dealt equals 1 Weapon XP (and in v1.0, overkill damage counts in full!). Standard weapons cap at Lv.10 (+30%), while all 8 Rusted/Wooden weapons evolve at Lv.9 (800 cumulative damage XP) into legendary boss-tier arms (such as Wodaso's Holy Lightning Power 22 and Jigeki's Rot Power 20) and unlock clean 10-Coin shop versions at Umbada's Islet."
+      question: "How do Rusted Weapons evolve and how is Weapon XP earned?",
+      answer: "Each landed attack counts once and earns ~1.5 Weapon XP per second of charge bar spent (+50% each from Training Band and Extravagant Hourglass; Spirit Oil adds a flat 250 XP). All 8 Rusted weapons and Wooden Club evolve at MAX (Lv.10, 900 XP from Lv.1) into legendary arms like Wodaso's Holy Lightning (Pow 22) and Jigeki's Rot (Pow 20), unlocking 10-Coin clean variants at Umbada's Shop."
     },
     {
-      question: "Should I hoard Treasures for quests or sell them at Umbada's Shop?",
-      answer: "Sell all Treasures immediately—none of them are used for quests or crafting. Rush the Silver Duck Figurine to buy the Brutal Amulet (+25% Power, 24 Coins) and Warding Amulet (+25% Damage Resistance, 20 Coins)."
+      question: "Should I keep Treasures for quests or sell them at Umbada's Shop?",
+      answer: "Sell every Treasure—none are used for quests or crafting. Hand in the Silver Duck Figurine early for Brutal Amulet (+25% Damage, 24c) and Warding Amulet (25% Damage Reduction, 20c)."
     },
     {
       question: "How do the 26 Secret Weapon Codes work?",
-      answer: "Entering verified developer codes (such as ZERK for the Zerkhander dash blade or FLYKNIGHT for Saurian Wing) unlocks special weapons that scale up to Level 25 (+75% bonus damage). Filter or copy all 26 codes directly in the quick reference table."
+      answer: "Entering Grimoire codes (such as ZERK for Zerkhander or FLYKNIGHT for Saurian Wing) unlocks guest weapons that scale to MAX Lv.25 (+75% Power). All 26 codes are listed in the quick reference table."
     }
   ],
   art: {
@@ -79,13 +79,13 @@ export const queensDomainModule: GameModule = {
       id: 'qd-xp-block',
       icon: '⚔️',
       iconUrl: '/images/games/queens-domain/items/ancient_coin.png',
-      name: '100 Combat Damage XP Block (+1 Weapon Level · +3% Dmg)',
+      name: '100 Weapon XP Block (+1 Weapon Level)',
       category: 'Progression Unit',
       rarity: 'Common',
       baseValue: 10,
       craftTimeSec: 2,
       powerKw: 0,
-      biomeOrSource: '1 Damage = 1 XP (v1.0 Overkill Counts in Full · 8 Blocks = Lv.9 Evolution)',
+      biomeOrSource: '~1.5 XP per second of charge bar on hit (9 Blocks = 900 XP from Lv.1 to MAX Lv.10)',
     },
     {
       id: 'qd-treasure-crab',
@@ -109,7 +109,7 @@ export const queensDomainModule: GameModule = {
       baseValue: 22,
       craftTimeSec: 2,
       powerKw: 0,
-      biomeOrSource: 'Erma Egg Collection Reward · Highest Single-Slot Coin Haul',
+      biomeOrSource: 'Erma Egg Collection Reward (Safe to Sell)',
     },
     {
       id: 'qd-treasure-stake',
@@ -141,7 +141,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-holy-sword-endu',
       icon: '🗡️',
       iconUrl: '/images/games/queens-domain/items/holy_sword_endu.png',
-      name: 'Holy Sword Endu (Power 10 → 12.4 Lv.9 · 5x Wind Dash)',
+      name: 'Holy Sword Endu (Power 10 → 13 MAX Lv.10 · 5x Wind Dash)',
       category: 'Base Weapon',
       rarity: 'Rare',
       baseValue: 100,
@@ -153,7 +153,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-shortsword',
       icon: '🗡️',
       iconUrl: '/images/games/queens-domain/items/rusted_short_sword.png',
-      name: 'Rusted Short Sword (Power 7 → 8.68 Lv.9 · Slash)',
+      name: 'Rusted Short Sword (Power 7 → 9.1 MAX Lv.10 · Slash)',
       category: 'Rusted Base',
       rarity: 'Common',
       baseValue: 70,
@@ -165,7 +165,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-spear',
       icon: '🔱',
       iconUrl: '/images/games/queens-domain/items/rusted_spear.png',
-      name: 'Rusted Spear (Power 5 → 6.2 Lv.9 · Fast Pierce)',
+      name: 'Rusted Spear (Power 5 → 6.5 MAX Lv.10 · Fast Pierce)',
       category: 'Rusted Base',
       rarity: 'Common',
       baseValue: 50,
@@ -177,7 +177,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-wooden-club',
       icon: '🪵',
       iconUrl: '/images/games/queens-domain/items/wooden_club.png',
-      name: 'Wooden Club (Power 10 → 12.4 Lv.9 · Slow Impact)',
+      name: 'Wooden Club (Power 10 → 13 MAX Lv.10 · Slow Impact)',
       category: 'Rusted Base',
       rarity: 'Common',
       baseValue: 100,
@@ -189,7 +189,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-leaf-blade',
       icon: '🍃',
       iconUrl: '/images/games/queens-domain/items/rusted_leaf_blade.png',
-      name: 'Rusted Leaf Blade (Power 6 → 7.44 Lv.9 · Pierce + Slash)',
+      name: 'Rusted Leaf Blade (Power 6 → 7.8 MAX Lv.10 · Pierce + Slash)',
       category: 'Rusted Base',
       rarity: 'Uncommon',
       baseValue: 60,
@@ -201,7 +201,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-morningstar',
       icon: '⛓️',
       iconUrl: '/images/games/queens-domain/items/rusted_great_morning_star.png',
-      name: 'Rusted Great Morning Star (Power 10 → 12.4 Lv.9 · Impact + Pierce)',
+      name: 'Rusted Great Morning Star (Power 10 → 13 MAX Lv.10 · Impact + Pierce)',
       category: 'Rusted Base',
       rarity: 'Uncommon',
       baseValue: 100,
@@ -213,7 +213,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-greatsword',
       icon: '⚔️',
       iconUrl: '/images/games/queens-domain/items/rusted_great_sword.png',
-      name: 'Rusted Great Sword (Power 9 → 11.16 Lv.9 · Heavy Slash)',
+      name: 'Rusted Greatsword (Power 9 → 11.7 MAX Lv.10 · Heavy Slash)',
       category: 'Rusted Base',
       rarity: 'Uncommon',
       baseValue: 90,
@@ -225,7 +225,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-longhammer',
       icon: '🔨',
       iconUrl: '/images/games/queens-domain/items/rusted_longhammer.png',
-      name: 'Rusted Longhammer (Power 8 → 9.92 Lv.9 · Slow Impact)',
+      name: 'Rusted Longhammer (Power 8 → 10.4 MAX Lv.10 · Slow Impact)',
       category: 'Rusted Base',
       rarity: 'Uncommon',
       baseValue: 80,
@@ -237,7 +237,7 @@ export const queensDomainModule: GameModule = {
       id: 'qd-rusted-greataxe',
       icon: '🪓',
       iconUrl: '/images/games/queens-domain/items/rusted_greataxe.png',
-      name: 'Rusted Greataxe (Power 8 → 9.92 Lv.9 · Slash + Impact)',
+      name: 'Rusted Greataxe (Power 8 → 10.4 MAX Lv.10 · Slash + Impact)',
       category: 'Rusted Base',
       rarity: 'Uncommon',
       baseValue: 80,
@@ -294,10 +294,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 3,
       powerKw: 0,
-      biomeOrSource: 'Evolve Holy Sword Endu at Lv.9 (800 Damage XP)',
+      biomeOrSource: 'Evolve Holy Sword Endu at MAX Lv.10 (900 Weapon XP)',
       recipe: [
         { itemId: 'qd-holy-sword-endu', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -328,10 +328,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 3,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Short Sword at Lv.9 + Unlocks Ancient Short Sword (10c)',
+      biomeOrSource: 'Evolve Rusted Short Sword at MAX Lv.10 + Unlocks Ancient Short Sword (10c)',
       recipe: [
         { itemId: 'qd-rusted-shortsword', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -345,10 +345,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 2.5,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Spear at Lv.9 + Unlocks Common Spear (10c)',
+      biomeOrSource: 'Evolve Rusted Spear at MAX Lv.10 + Unlocks Common Spear (10c)',
       recipe: [
         { itemId: 'qd-rusted-spear', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -362,10 +362,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 4,
       powerKw: 0,
-      biomeOrSource: 'Evolve Wooden Club at Lv.9 + Unlocks Hard Wooden Club (10c)',
+      biomeOrSource: 'Evolve Wooden Club at MAX Lv.10 + Unlocks Hard Wooden Club (10c)',
       recipe: [
         { itemId: 'qd-wooden-club', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -379,10 +379,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 2,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Leaf Blade at Lv.9 + Unlocks Ring of the Wind (30c)',
+      biomeOrSource: 'Evolve Rusted Leaf Blade at MAX Lv.10 + Unlocks Gilded Leaf Blade (10c) & Ring of the Wind (30c)',
       recipe: [
         { itemId: 'qd-rusted-leaf-blade', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -396,10 +396,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 4,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Great Morning Star at Lv.9 + Unlocks Bronze Star (10c)',
+      biomeOrSource: 'Evolve Rusted Great Morning Star at MAX Lv.10 + Unlocks Bronze Great Morning Star (10c)',
       recipe: [
         { itemId: 'qd-rusted-morningstar', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -413,10 +413,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 4,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Great Sword at Lv.9 + Unlocks Scaled Greatsword (10c)',
+      biomeOrSource: 'Evolve Rusted Greatsword at MAX Lv.10 + Unlocks Scaled Greatsword (10c)',
       recipe: [
         { itemId: 'qd-rusted-greatsword', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -430,10 +430,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 3,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Longhammer at Lv.9 + Unlocks Silver Longhammer (10c)',
+      biomeOrSource: 'Evolve Rusted Longhammer at MAX Lv.10 + Unlocks Silver Longhammer (10c)',
       recipe: [
         { itemId: 'qd-rusted-longhammer', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -447,10 +447,10 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 4,
       powerKw: 0,
-      biomeOrSource: 'Evolve Rusted Greataxe at Lv.9 + Unlocks Black Steel Greataxe (10c)',
+      biomeOrSource: 'Evolve Rusted Greataxe at MAX Lv.10 + Unlocks Black Steel Greataxe (10c)',
       recipe: [
         { itemId: 'qd-rusted-greataxe', qty: 1 },
-        { itemId: 'qd-xp-block', qty: 8 },
+        { itemId: 'qd-xp-block', qty: 9 },
       ],
     },
     {
@@ -559,7 +559,7 @@ export const queensDomainModule: GameModule = {
       outputQty: 1,
       craftTimeSec: 4,
       powerKw: 0,
-      biomeOrSource: 'Rusted Great Sword → Lv.9 Evolution + 900 XP to Lv.10 Cap',
+      biomeOrSource: 'Rusted Greatsword → MAX Lv.10 Evolution + 900 XP to Lv.10 Cap',
       recipe: [
         { itemId: 'qd-wodaso-lightning', qty: 1 },
         { itemId: 'qd-xp-block', qty: 9 },
@@ -605,7 +605,7 @@ export const queensDomainModule: GameModule = {
       category: 'Boss',
       xPercent: 38,
       yPercent: 34,
-      note: 'Foyer, Stairwell & Forbidden Archives · Grab Azure Torch at main gate gargoyle & Rusted Great Sword in Basement Blood Vault.',
+      note: 'Foyer, Stairwell & Forbidden Archives · Grab Azure Torch at main gate gargoyle & Rusted Greatsword in Basement Blood Vault.',
     },
     {
       id: 'qd-pin-6',

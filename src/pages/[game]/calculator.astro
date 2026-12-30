@@ -958,36 +958,37 @@ const schemas = [
   )}
 
   <!-- ===================================================================== -->
-  <!-- 6. QUEEN'S DOMAIN: Weapon Damage XP & Umbada Shop Coin Planner        -->
+  <!-- 6. QUEEN'S DOMAIN: Weapon XP, Spirit Oil & Umbada Shop Coin Planner   -->
   <!-- ===================================================================== -->
   {game.slug === 'queens-domain' && (
     <>
       <div class="panel" style="margin-bottom:1.15rem;">
         <div class="panel-head">
           <div>
-            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">v1.0 WEAPON XP &amp; EVOLUTION ENGINE</span>
-            <h2 class="panel-title">Weapon Leveling XP Calculator (1 Damage = 1 XP · Overkill Counts!)</h2>
+            <span class="badge rarity-Legendary" style="margin-bottom:0.2rem;">WEAPON XP &amp; MAX EVOLUTION CALCULATOR</span>
+            <h2 class="panel-title">Weapon Leveling XP &amp; Spirit Oil Calculator (~1.5 XP / Sec of Charge Bar)</h2>
             <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
-              Select any specific Rusted weapon, Holy Sword tier, or Lv.25 Secret Code arm to calculate exact remaining damage XP and evolved Power.
+              Weapon XP comes from charge-bar time spent on landed swings rather than damage dealt: each attack that hits counts once (~1.5 XP per second of charge bar; AoE hits give half).
             </div>
           </div>
         </div>
         <div class="panel-body">
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap:0.8rem; margin-bottom:0.9rem;">
             <label>
               <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Select Weapon &amp; Evolution Path</span>
               <select id="qd-wtype" class="input">
-                <option value="rusted-gs" data-cap="9" data-pow="22">Rusted Great Sword → Wodaso's Holy Lightning (Pow 22)</option>
-                <option value="rusted-ms" data-cap="9" data-pow="20">Rusted Morning Star → Jigeki's Rot (Pow 20)</option>
-                <option value="rusted-club" data-cap="9" data-pow="18">Wooden Club → Puwema's Blessed Orb (Pow 18)</option>
-                <option value="rusted-axe" data-cap="9" data-pow="17">Rusted Greataxe → Okbujo's Silver Garden (Pow 17)</option>
-                <option value="rusted-ss" data-cap="9" data-pow="14">Rusted Short Sword → Sipeha's Twisted Heart (Pow 14)</option>
-                <option value="rusted-spear" data-cap="9" data-pow="11">Rusted Spear → Jigeki's Serpent Thrust (Pow 11)</option>
-                <option value="rusted-leaf" data-cap="9" data-pow="10">Rusted Leaf Blade → Puwema's Wind Dancer (Pow 10)</option>
-                <option value="rusted-ham" data-cap="9" data-pow="12">Rusted Longhammer → Sipeha's Void Maul (Pow 12)</option>
-                <option value="akunra" data-cap="10" data-pow="17">True Holy Sword Akunra → Lv.10 (Pow 17 → 22.1)</option>
-                <option value="secret" data-cap="25" data-pow="14">Secret Code Weapon (ZERK / FLYKNIGHT) → Lv.25 (+75%)</option>
-                <option value="pandora" data-cap="100" data-pow="10">Pandora Blade → Lv.100 (+300%)</option>
+                <option value="rusted-gs" data-cap="10" data-pow="9" data-evol="22">Rusted Greatsword (9 → 11.7) → Wodaso's Holy Lightning (Pow 22)</option>
+                <option value="rusted-ms" data-cap="10" data-pow="10" data-evol="20">Rusted Great Morning Star (10 → 13) → Jigeki's Rot (Pow 20)</option>
+                <option value="rusted-club" data-cap="10" data-pow="10" data-evol="18">Wooden Club (10 → 13) → Puwema's Blessed Orb (Pow 18)</option>
+                <option value="rusted-axe" data-cap="10" data-pow="8" data-evol="17">Rusted Greataxe (8 → 10.4) → Okbujo's Silver Garden (Pow 17)</option>
+                <option value="rusted-ss" data-cap="10" data-pow="7" data-evol="14">Rusted Short Sword (7 → 9.1) → Sipeha's Twisted Heart (Pow 14)</option>
+                <option value="rusted-ham" data-cap="10" data-pow="8" data-evol="12">Rusted Longhammer (8 → 10.4) → Sipeha's Void Maul (Pow 12)</option>
+                <option value="rusted-spear" data-cap="10" data-pow="5" data-evol="11">Rusted Spear (5 → 6.5) → Jigeki's Serpent Thrust (Pow 11)</option>
+                <option value="rusted-leaf" data-cap="10" data-pow="6" data-evol="10">Rusted Leaf Blade (6 → 7.8) → Puwema's Wind Dancer (Pow 10)</option>
+                <option value="akunra" data-cap="10" data-pow="17">True Holy Sword Akunra → MAX Lv.10 (Pow 17 → 22.1)</option>
+                <option value="zerk" data-cap="25" data-pow="12">Zerkhander (Code: ZERK) → MAX Lv.25 (Pow 12 → 21)</option>
+                <option value="saurian" data-cap="25" data-pow="11">Saurian Wing (Code: FLYKNIGHT) → MAX Lv.25 (Pow 11 → 19.25)</option>
+                <option value="pandora" data-cap="100" data-pow="5">Pandora Blade → MAX Lv.100 (Pow 5 → 20)</option>
               </select>
             </label>
             <label>
@@ -996,31 +997,46 @@ const schemas = [
               <span id="qd-lv-hint" style="display:none; margin-top:0.22rem; font-size:0.71rem; color:#fbbf24;"></span>
             </label>
             <label>
-              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Brutal Amulet (+25% Shop Buff)</span>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Weapon XP Accessories</span>
+              <select id="qd-xp-mult" class="input">
+                <option value="1">None (~1.5 XP / charge-bar sec)</option>
+                <option value="1.5">Training Band OR Extravagant Hourglass (+50% → 2.25/s)</option>
+                <option value="2">Training Band + Extravagant Hourglass (+100% → 3.0/s)</option>
+              </select>
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Spirit Oil Bottles (250 XP ea)</span>
+              <input id="qd-oil" class="input" type="number" min="0" max="40" step="1" value="0" />
+            </label>
+            <label>
+              <span style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-dim); margin-bottom:0.3rem; text-transform:uppercase;">Brutal Amulet (+25% Damage)</span>
               <select id="qd-amulet" class="input">
-                <option value="1">No Amulet Equipped (1.00x)</option>
-                <option value="1.25" selected>Brutal Amulet Equipped (+25% Power · 24c)</option>
+                <option value="1" selected>No Amulet (Base Weapon Power)</option>
+                <option value="1.25">Brutal Amulet Equipped (+25% · 24c)</option>
               </select>
             </label>
           </div>
 
           <div class="stat-strip">
             <div class="stat-pill">
-              <span>Remaining Damage XP to Cap</span>
-              <strong id="qd-rem-xp" style="color:var(--accent-bright);">800 Damage XP</strong>
+              <span>Remaining XP to MAX</span>
+              <strong id="qd-rem-xp" style="color:var(--accent-bright);">900 Weapon XP</strong>
             </div>
             <div class="stat-pill">
-              <span>Max Level / Evolution Trigger</span>
-              <strong id="qd-bonus-pct" style="color:var(--sky);">Lv.9 (+24%) → Evolves!</strong>
+              <span>Charge-Bar Time (or Spirit Oil)</span>
+              <strong id="qd-charge-sec" style="color:var(--sky);">~600s charge (or 4× Oil)</strong>
             </div>
             <div class="stat-pill">
-              <span>Evolved / Maxed Power</span>
-              <strong id="qd-max-pow" style="color:var(--emerald);">27.5 Power</strong>
+              <span>MAX Level Bonus (cap × 3%)</span>
+              <strong id="qd-bonus-pct" style="color:var(--emerald);">MAX Lv.10 (+30%) → Evolves!</strong>
             </div>
             <div class="stat-pill">
-              <span>Umbada Shop Side-Unlock</span>
-              <strong id="qd-shop-unlock">Unlocks 10-Coin Clean Variant</strong>
+              <span>Weapon Power at MAX</span>
+              <strong id="qd-max-pow">11.7 MAX → 22 Evolved</strong>
             </div>
+          </div>
+          <div style="margin-top:0.65rem; font-size:0.75rem; color:var(--text-dim); line-height:1.45;">
+            <strong>Leveling tips:</strong> Hitting multiple enemies in one swing still counts once, so any durable enemy levels weapons at the same rate. Spirit Oil adds a flat 250 Weapon XP (2.5 levels, 15 Coins unlimited stock at Umbada's Shop in late game) and is not boosted by XP accessories. All 8 Rusted weapons and Wooden Club evolve at MAX (Lv.10, 900 XP from Lv.1) and unlock 10-Coin clean variants in Umbada's Shop.
           </div>
         </div>
       </div>
@@ -1028,42 +1044,128 @@ const schemas = [
       <div class="panel" style="margin-bottom:1.15rem;">
         <div class="panel-head">
           <div>
-            <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">UMBADA'S ISLET SHOP PLANNER</span>
-            <h2 class="panel-title">Duck Figurine Shop Shopping Cart &amp; Treasure Coin Equivalent</h2>
+            <span class="badge rarity-Rare" style="margin-bottom:0.2rem;">UMBADA'S ISLET SHOP &amp; TREASURE HAUL PLANNER</span>
+            <h2 class="panel-title">Umbada's Shop Cart vs. Checkable World Treasure Sell List</h2>
+            <div style="font-size:0.75rem; color:var(--text-dim); margin-top:0.15rem;">
+              Every world Treasure is a one-time pickup with no quest or crafting use. Check off the items you want to buy and the Treasures you have found to compare totals.
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <button type="button" id="qd-tr-top" class="btn btn-xs btn-outline">Check ≥20c Treasures</button>
+            <button type="button" id="qd-tr-all" class="btn btn-xs btn-outline">Check All (59)</button>
+            <button type="button" id="qd-tr-clear" class="btn btn-xs btn-outline">Clear Treasures</button>
           </div>
         </div>
         <div class="panel-body">
-          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:0.6rem; margin-bottom:0.9rem;">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.45rem;">1. Umbada's Shop Target Cart</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:0.55rem; margin-bottom:1rem;">
             {[
-              { label: 'Brutal Amulet (+25% Power · Silver Duck)', coins: 24, checked: true },
-              { label: 'Warding Amulet (+25% DR · Silver Duck)', coins: 20, checked: true },
-              { label: 'Lantern (900 Light · Golden Duck)', coins: 22, checked: false },
+              { label: 'Brutal Amulet (+25% Dmg · Silver Duck)', coins: 24, checked: true },
+              { label: 'Warding Amulet (25% DR · Silver Duck)', coins: 20, checked: true },
+              { label: 'Lantern (Light · Golden Duck)', coins: 22, checked: false },
               { label: 'Trident Key - Amethyst (Golden Duck)', coins: 15, checked: false },
-              { label: 'Plasma Sword (Power 14 · Mech Duck)', coins: 35, checked: false },
-              { label: 'Vampiric Scimitar (Life Steal · Golden Duck)', coins: 42, checked: false },
+              { label: 'Diamond Blade (Pow 16 · Silver Duck)', coins: 25, checked: false },
+              { label: 'Spiked Buckler (20% DR · Silver Duck)', coins: 33, checked: false },
+              { label: 'Occult Warhammer (Pow 12 · Golden Duck)', coins: 30, checked: false },
+              { label: 'Silver Bangle (Fast Throw · Golden Duck)', coins: 35, checked: false },
+              { label: 'Plasma Sword (Pow 14 · Mech Duck)', coins: 35, checked: false },
+              { label: 'Heavy Rifle (Mech Duck)', coins: 40, checked: false },
+              { label: 'Vampiric Scimitar (Golden Duck)', coins: 42, checked: false },
+              { label: 'Spirit Oil (250 Weapon XP · Stage 4)', coins: 15, checked: false },
             ].map((sh) => (
-              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.55rem 0.7rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer; font-size:0.8rem;">
+              <label style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.68rem; border-radius:7px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer; font-size:0.79rem;">
                 <input type="checkbox" class="qd-shop-chk" data-coins={sh.coins} checked={sh.checked} />
                 <span><strong>{sh.coins}c</strong> — {sh.label}</span>
               </label>
             ))}
           </div>
+
+          <div style="font-size:0.76rem; font-weight:700; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.45rem;">2. Checkable Treasures Found (Wiki Sell Prices)</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap:0.45rem; max-height:310px; overflow-y:auto; padding:0.55rem; border-radius:8px; border:1px solid var(--border); background:var(--bg-deep); margin-bottom:0.95rem;">
+            {[
+              { name: 'Gold Crown (Siraatsu Castle 2F)', coins: 60, checked: false },
+              { name: 'Silver Crown (Mausoleum Slime)', coins: 40, checked: false },
+              { name: "Wingcast Game System (Ossi's Lab)", coins: 32, checked: false },
+              { name: 'Jade Puwema Statuette (Sword Sanctum)', coins: 25, checked: false },
+              { name: 'Onyx Sipeha Statuette (Verdant Bridge)', coins: 25, checked: false },
+              { name: 'Quartz Wodaso Statuette (Sin Library)', coins: 25, checked: false },
+              { name: 'Citrine Jigeki Statuette (Jigeki Temple)', coins: 25, checked: false },
+              { name: "Ginger Pendant (Umbada's Islet)", coins: 25, checked: false },
+              { name: "Lilly Pendant (Umbada's Islet)", coins: 25, checked: false },
+              { name: 'Gold Fish Treasure (Erma Eggs)', coins: 22, checked: true },
+              { name: 'Occultist Josami Egg', coins: 22, checked: false },
+              { name: 'Golden Crab (Verdant Lake)', coins: 21, checked: true },
+              { name: 'Stake of Wodaso (Mausoleum Chest)', coins: 20, checked: true },
+              { name: 'Silver Pocket Watch (Petrified Statue)', coins: 20, checked: false },
+              { name: 'Josami Egg (Ritual Site Boss)', coins: 20, checked: false },
+              { name: 'Plush Ratty Bug (Ancient World)', coins: 20, checked: false },
+              { name: 'Brass Pocket Watch (Castle Library)', coins: 19, checked: false },
+              { name: 'Rotten Chalice (Petrified Exit)', coins: 18, checked: false },
+              { name: 'Silver Bell of Frost (Scrap Yard)', coins: 18, checked: false },
+              { name: 'Golden Bell of Fire (Verdant Hollow)', coins: 18, checked: false },
+              { name: "Vampire's Mirror (Dark Tunnels)", coins: 18, checked: false },
+              { name: 'Demonic Crystal Skull (Record of Sin)', coins: 18, checked: false },
+              { name: 'Vigor Lamp (Swamp Safe Point)', coins: 17, checked: false },
+              { name: "Mystic's Mirror (Castle Top Floor)", coins: 17, checked: false },
+              { name: 'Ancient Red Bottle (Sin Maze)', coins: 16, checked: false },
+              { name: 'Fortune Lamp (Tower Teleporter)', coins: 16, checked: false },
+              { name: 'Unholy Bone (Forgotten Dungeon)', coins: 16, checked: false },
+              { name: 'Poison Chalice (Hollow Tree)', coins: 16, checked: false },
+              { name: 'Mechanical Arm (Ancient Teal Door)', coins: 16, checked: false },
+              { name: 'Symbol of Jigeki (Jar Club MAX)', coins: 15, checked: false },
+              { name: 'Ancient Green Bottle (Chef Island)', coins: 15, checked: false },
+              { name: 'Gold Star Lizard Statuette (Ancient)', coins: 15, checked: false },
+              { name: 'Holy Bone of Ruunen (Mausoleum)', coins: 15, checked: false },
+              { name: 'Gold Puwema Statuette (Castle Atrium)', coins: 15, checked: false },
+              { name: 'Gold Sipeha Statuette (Castle Cup Door)', coins: 15, checked: false },
+              { name: 'Gold Wodaso Statuette (Castle Pentacle)', coins: 15, checked: false },
+              { name: 'Gold Jigeki Statuette (Castle Left Wing)', coins: 15, checked: false },
+              { name: 'Demonic Ritual Skull (Scarlet Mimic)', coins: 15, checked: false },
+              { name: 'Ritudeon Compass (Dark Tunnels)', coins: 14, checked: false },
+              { name: 'Ancient Yellow Bottle (Verdant Cliff)', coins: 14, checked: false },
+              { name: 'Elegant Compass (Shipwreck)', coins: 13, checked: false },
+              { name: 'Enchanting Jar (Broken Bridge)', coins: 12, checked: false },
+              { name: 'Gold Ratty Bug Figurine (Tower)', coins: 12, checked: false },
+              { name: 'Cell Phone (Ancient Orange Seal)', coins: 12, checked: false },
+              { name: 'Silver Star Lizard Statuette (Tower)', coins: 10, checked: false },
+              { name: 'Silver Fish Treasure (Obmuer Dagoom)', coins: 10, checked: false },
+              { name: 'Silver Puwema Statuette (Mausoleum)', coins: 10, checked: false },
+              { name: 'Silver Sipeha Statuette', coins: 10, checked: false },
+              { name: 'Silver Wodaso Statuette (Beach Church)', coins: 10, checked: false },
+              { name: 'Silver Jigeki Statuette (Barnacle)', coins: 10, checked: false },
+              { name: 'Gold Nautilus Crown (Obmuer Wind)', coins: 9, checked: false },
+              { name: 'Gold Conch Necklace (Obmuer Stairs)', coins: 9, checked: false },
+              { name: 'Gold Scallop Tiara (Obmuer 4 Slates)', coins: 9, checked: false },
+              { name: 'Charming Jar (Graveyard Beacon)', coins: 8, checked: false },
+              { name: 'Silver Ratty Bug Figurine (Neasied)', coins: 8, checked: false },
+              { name: 'Distinguished Monocle (Tower Gargoyle)', coins: 8, checked: false },
+              { name: 'Silver Nautilus Crown (Obmuer Erda)', coins: 6, checked: false },
+              { name: 'Silver Conch Necklace (Obmuer Yepo)', coins: 6, checked: false },
+              { name: 'Silver Scallop Tiara (Obmuer Wami)', coins: 6, checked: false },
+            ].map((tr) => (
+              <label style="display:flex; align-items:center; gap:0.45rem; padding:0.42rem 0.6rem; border-radius:6px; border:1px solid var(--border); background:var(--bg-rail); cursor:pointer; font-size:0.77rem;">
+                <input type="checkbox" class="qd-treasure-chk" data-coins={tr.coins} checked={tr.checked} />
+                <span><strong>{tr.coins}c</strong> — {tr.name}</span>
+              </label>
+            ))}
+          </div>
+
           <div class="stat-strip">
             <div class="stat-pill">
               <span>Selected Shop Cart Total</span>
               <strong id="qd-cart-coins" style="color:var(--accent-bright);">44 Coins</strong>
             </div>
             <div class="stat-pill">
-              <span>Gold Fish Treasures (22c ea)</span>
-              <strong id="qd-cart-fish" style="color:var(--emerald);">2× Gold Fish</strong>
+              <span>Checked Treasure Sell Value</span>
+              <strong id="qd-treasure-coins" style="color:var(--emerald);">63 Coins (3 items)</strong>
             </div>
             <div class="stat-pill">
-              <span>Stake of Wodaso (20c ea)</span>
-              <strong id="qd-cart-stake" style="color:var(--sky);">3× Stakes</strong>
+              <span>Treasure vs. Cart Balance</span>
+              <strong id="qd-cart-diff" style="color:var(--sky);">+19 Coins Left Over</strong>
             </div>
             <div class="stat-pill">
-              <span>Safe to Sell Treasures?</span>
-              <strong>100% Safe (Zero Quest Traps)</strong>
+              <span>Safe to Sell All Treasures?</span>
+              <strong>Yes (0 Quest / Craft Uses)</strong>
             </div>
           </div>
         </div>
@@ -2042,51 +2144,104 @@ const schemas = [
       updateNaUpg();
     }
 
-    // --- Queen's Domain Weapon XP & Umbada Shop Calculator ---
+    // --- Queen's Domain Weapon XP, Spirit Oil & Umbada Shop Calculator ---
     const qdType = document.getElementById('qd-wtype');
     const qdLv = document.getElementById('qd-cur-lv');
+    const qdXpMult = document.getElementById('qd-xp-mult');
+    const qdOil = document.getElementById('qd-oil');
     const qdAm = document.getElementById('qd-amulet');
     const qdHint = document.getElementById('qd-lv-hint');
     if (qdType && qdLv && qdAm) {
+      function fmtPow(n) {
+        return Number(n.toFixed(2)).toString();
+      }
       function updateQd() {
         const opt = qdType.options[qdType.selectedIndex];
         const t = qdType.value;
         const isRusted = t.startsWith('rusted');
         const cap = parseInt(opt?.getAttribute('data-cap') || '10', 10);
-        const powBase = parseFloat(opt?.getAttribute('data-pow') || '16');
+        const powBase = parseFloat(opt?.getAttribute('data-pow') || '10');
+        const evolBase = parseFloat(opt?.getAttribute('data-evol') || '0');
         const rawCur = Math.round(parseFloat(qdLv.value) || 1);
         const cur = Math.max(1, Math.min(cap, rawCur));
         if (qdHint) {
           if (rawCur > cap) {
-            qdHint.textContent = 'Capped at Lv.' + cap + ' for this weapon tier.';
+            qdHint.textContent = 'MAX level for this weapon is Lv.' + cap + '.';
             qdHint.style.display = 'block';
           } else {
             qdHint.style.display = 'none';
           }
         }
+        const xpMult = parseFloat(qdXpMult?.value || '1') || 1.0;
+        const oils = Math.max(0, Math.round(parseFloat(qdOil?.value || '0') || 0));
         const am = parseFloat(qdAm.value) || 1.0;
-        const remXp = Math.max(0, (cap - cur) * 100);
-        const bonusPct = (cap - 1) * 3;
-        const finalPow = isRusted ? powBase * am : powBase * (1 + bonusPct / 100) * am;
-        document.getElementById('qd-rem-xp').textContent = remXp.toLocaleString('en-US') + ' Damage XP';
-        document.getElementById('qd-bonus-pct').textContent = isRusted ? 'Lv.9 (+24%) → Evolves!' : '+' + bonusPct + '% at Lv.' + cap;
-        document.getElementById('qd-max-pow').textContent = finalPow.toFixed(1) + ' Power';
-        document.getElementById('qd-shop-unlock').textContent = isRusted ? 'Unlocks 10-Coin Clean Variant' : t === 'secret' ? 'Lv.25 Secret Code Cap' : 'Max Standard Scaling';
+
+        const rawRemXp = Math.max(0, (cap - cur) * 100);
+        const netRemXp = Math.max(0, rawRemXp - oils * 250);
+        const xpRate = 1.5 * xpMult;
+        const chargeSec = Math.ceil(netRemXp / xpRate);
+        const oilsNeeded = Math.ceil(netRemXp / 250);
+        const maxBonusPct = cap * 3;
+        const maxedPow = powBase * (1 + maxBonusPct / 100) * am;
+
+        document.getElementById('qd-rem-xp').textContent = netRemXp.toLocaleString('en-US') + ' Weapon XP';
+        document.getElementById('qd-charge-sec').textContent = netRemXp === 0
+          ? '0s (MAX Reached)'
+          : '~' + chargeSec.toLocaleString('en-US') + 's charge (or ' + oilsNeeded + '× Oil)';
+        document.getElementById('qd-bonus-pct').textContent = isRusted
+          ? 'MAX Lv.' + cap + ' (+' + maxBonusPct + '%) → Evolves!'
+          : 'MAX Lv.' + cap + ' (+' + maxBonusPct + '%)';
+        document.getElementById('qd-max-pow').textContent = isRusted && evolBase > 0
+          ? fmtPow(maxedPow) + ' MAX → ' + fmtPow(evolBase * am) + ' Evolved'
+          : fmtPow(maxedPow) + ' Power';
       }
-      [qdType, qdLv, qdAm].forEach((el) => el.addEventListener('input', updateQd));
-      [qdType, qdAm].forEach((el) => el.addEventListener('change', updateQd));
+      [qdType, qdLv, qdXpMult, qdOil, qdAm].forEach((el) => el && el.addEventListener('input', updateQd));
+      [qdType, qdXpMult, qdAm].forEach((el) => el && el.addEventListener('change', updateQd));
       updateQd();
     }
 
     const qdChks = Array.from(document.querySelectorAll('.qd-shop-chk'));
-    if (qdChks.length > 0) {
+    const qdTrChks = Array.from(document.querySelectorAll('.qd-treasure-chk'));
+    const qdTrTopBtn = document.getElementById('qd-tr-top');
+    const qdTrAllBtn = document.getElementById('qd-tr-all');
+    const qdTrClearBtn = document.getElementById('qd-tr-clear');
+    if (qdChks.length > 0 && qdTrChks.length > 0) {
       function updateQdCart() {
-        const sum = qdChks.reduce((s, c) => s + (c.checked ? parseInt(c.getAttribute('data-coins') || '0', 10) : 0), 0);
-        document.getElementById('qd-cart-coins').textContent = sum + ' Coins';
-        document.getElementById('qd-cart-fish').textContent = Math.ceil(sum / 22) + '× Gold Fish';
-        document.getElementById('qd-cart-stake').textContent = Math.ceil(sum / 20) + '× Stakes';
+        const cartSum = qdChks.reduce((s, c) => s + (c.checked ? parseInt(c.getAttribute('data-coins') || '0', 10) : 0), 0);
+        let trCount = 0;
+        const trSum = qdTrChks.reduce((s, c) => {
+          if (!c.checked) return s;
+          trCount += 1;
+          return s + parseInt(c.getAttribute('data-coins') || '0', 10);
+        }, 0);
+        const diff = trSum - cartSum;
+        document.getElementById('qd-cart-coins').textContent = cartSum.toLocaleString('en-US') + ' Coins';
+        document.getElementById('qd-treasure-coins').textContent = trSum.toLocaleString('en-US') + ' Coins (' + trCount + ' checked)';
+        const diffEl = document.getElementById('qd-cart-diff');
+        if (diffEl) {
+          if (diff >= 0) {
+            diffEl.textContent = '+' + diff.toLocaleString('en-US') + ' Coins Left Over';
+            diffEl.style.color = 'var(--emerald)';
+          } else {
+            diffEl.textContent = 'Short ' + Math.abs(diff).toLocaleString('en-US') + ' Coins';
+            diffEl.style.color = '#fbbf24';
+          }
+        }
       }
       qdChks.forEach((c) => c.addEventListener('change', updateQdCart));
+      qdTrChks.forEach((c) => c.addEventListener('change', updateQdCart));
+      qdTrTopBtn?.addEventListener('click', () => {
+        qdTrChks.forEach((c) => { c.checked = parseInt(c.getAttribute('data-coins') || '0', 10) >= 20; });
+        updateQdCart();
+      });
+      qdTrAllBtn?.addEventListener('click', () => {
+        qdTrChks.forEach((c) => { c.checked = true; });
+        updateQdCart();
+      });
+      qdTrClearBtn?.addEventListener('click', () => {
+        qdTrChks.forEach((c) => { c.checked = false; });
+        updateQdCart();
+      });
       updateQdCart();
     }
 
